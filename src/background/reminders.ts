@@ -1,4 +1,5 @@
 import Dexie from 'dexie';
+import { badgeText } from '@/core/gamification/days';
 import { localizeTexts } from '@/core/i18n/content';
 import { isLanguagePreference, type Language, resolveLanguage } from '@/core/i18n/languages';
 import { endOfLocalDay, nextReminderAt, type ScheduleInput } from '@/core/schedule/next-reminder';
@@ -15,14 +16,13 @@ import { getMeta } from '@/db/meta';
 import { CommandFailure } from '@/messaging/server';
 import type { IdleState, ReminderPlatform, Translate } from '@/platform/reminders';
 import type { BackgroundContext } from './context';
+import { type BreakReward, createProgress, PROGRESS_TABLES, type StepReport } from './progress';
 
 export type { ReminderPlatform } from '@/platform/reminders';
 
 const MINUTE = 60_000;
 /** An alarm may fire a little early or late: a reminder this close to its time is due. */
 const DUE_TOLERANCE = 30_000;
-/** A break left open this long (its window was closed or crashed) is ended as abandoned. */
-const STALE_SESSION = 2 * 60 * MINUTE;
 
 export interface StartedBreak {
   session: Session;
@@ -46,6 +46,25 @@ function serial() {
 export function createReminderService(context: BackgroundContext, platform: ReminderPlatform) {
   const { db, clock } = context;
   const queue = serial();
+  const progress = createProgress(context, context.rules);
+  /** A break left open this long (its window was closed or crashed) is ended as abandoned. */
+  const staleSession = context.rules.scheduler.abandonAfterMinutes * MINUTE;
+  const today = () => localDateOf(clock.now(), clock.timeZone());
+
+  /** Rebuild the summaries of the days these sessions belong to (inside a write unit). */
+  async function refreshDays(sessions: readonly Pick<Session, 'localDate' | 'deviceId'>[]): Promise<void> {
+    const keys = new Set(sessions.map((session) => `${session.localDate}|${session.deviceId}`));
+    for (const key of [...keys].sort()) {
+      const [localDate = '', deviceId = ''] = key.split('|');
+      await progress.refreshDay(localDate, deviceId);
+    }
+  }
+
+  /** Toolbar badge: today's counted breaks against the goal. */
+  async function refreshBadge(): Promise<void> {
+    const view = await progress.today(today());
+    await platform.setBadge(badgeText(view.counted, view.goal, view.workday));
+  }
 
   const readState = async () => parseRuntimeState(await platform.readRuntime());
 
@@ -91,6 +110,7 @@ export function createReminderService(context: BackgroundContext, platform: Remi
     const { nextDueAt: _previous, ...rest } = state;
     const next: RuntimeState = due === undefined ? rest : { ...rest, nextDueAt: due };
     await platform.writeRuntime(next);
+    await refreshBadge();
     return next;
   }
 
@@ -139,10 +159,9 @@ export function createReminderService(context: BackgroundContext, platform: Remi
   async function answer(
     sessionId: string,
     event: SessionEvent,
-    extraTables: readonly ('exerciseLogs' | 'exercises')[] = [],
-    extra?: (session: Session) => Promise<void>,
-  ) {
-    const { result } = await context.commit(['sessions', ...extraTables], async () => {
+    whenChanged?: (session: Session) => Promise<Session>,
+  ): Promise<{ session: Session; changed: boolean }> {
+    const { result } = await context.commit(PROGRESS_TABLES, async () => {
       const session = await db.sessions.get(sessionId);
       if (!session) {
         throw new CommandFailure({ code: 'invalid', messageKey: 'errors.sessionNotFound' });
@@ -151,11 +170,14 @@ export function createReminderService(context: BackgroundContext, platform: Remi
       if (!outcome.ok) {
         throw new CommandFailure({ code: 'invalid', messageKey: 'errors.sessionAlreadyAnswered' });
       }
-      if (outcome.changed) {
-        await db.sessions.put(outcome.session);
-        await extra?.(outcome.session);
+      if (!outcome.changed) {
+        return { session: outcome.session, changed: false };
       }
-      return outcome.session;
+      await db.sessions.put(outcome.session);
+      const stored = whenChanged ? await whenChanged(outcome.session) : outcome.session;
+      // Starting moves a break to the day it is done: both days are counted again.
+      await refreshDays([session, stored]);
+      return { session: stored, changed: true };
     });
     return result;
   }
@@ -180,15 +202,18 @@ export function createReminderService(context: BackgroundContext, platform: Remi
       timeZone: clock.timeZone(),
     });
     const previous = state.pendingSessionId;
-    await context.commit(['sessions'], async () => {
+    await context.commit(PROGRESS_TABLES, async () => {
+      const touched: Session[] = [session];
       if (previous) {
         const old = await db.sessions.get(previous);
         const missed = old ? applySessionEvent(old, { type: 'miss', at: now }) : undefined;
         if (missed?.ok && missed.changed) {
           await db.sessions.put(missed.session);
+          touched.push(missed.session);
         }
       }
       await db.sessions.put(session);
+      await refreshDays(touched);
     });
     if (previous) {
       await platform.clearNotification(previous);
@@ -249,7 +274,7 @@ export function createReminderService(context: BackgroundContext, platform: Remi
       const event: SessionEvent | undefined =
         session.status === 'pending' && session.localDate !== today
           ? { type: 'miss', at: now }
-          : session.status === 'in-progress' && now - (session.startedAt ?? now) > STALE_SESSION
+          : session.status === 'in-progress' && now - (session.startedAt ?? now) > staleSession
             ? { type: 'abandon', at: now, stepsDone: session.stepsDone, activeSeconds: session.activeSeconds }
             : undefined;
       const outcome = event ? applySessionEvent(session, event) : undefined;
@@ -257,8 +282,15 @@ export function createReminderService(context: BackgroundContext, platform: Remi
         updates.push(outcome.session);
       }
     }
+    await context.commit(PROGRESS_TABLES, async () => {
+      if (updates.length > 0) {
+        await db.sessions.bulkPut(updates);
+        await refreshDays(updates);
+      }
+      // Day rollover: yesterday's outcome is final.
+      await progress.settleStreak(today);
+    });
     if (updates.length > 0) {
-      await context.commit(['sessions'], () => db.sessions.bulkPut(updates));
       if (state.pendingSessionId && updates.some((session) => session.id === state.pendingSessionId)) {
         await platform.clearNotification(state.pendingSessionId);
         const { pendingSessionId: _pending, snoozedUntil: _snoozed, ...rest } = state;
@@ -293,11 +325,15 @@ export function createReminderService(context: BackgroundContext, platform: Remi
       });
 
   return {
+    /** Progress writes, for other write units (time off changes fold the streak again). */
+    progress,
     /** Browser start or extension install: reminders wait one interval from now. */
     onBrowserStart: guarded(async () => {
       await platform.ensureTickAlarm();
       const current = await settings();
       platform.setIdleThreshold(current.reminders.idleThresholdMinutes * 60);
+      // Days that passed while the browser was closed are settled now.
+      await context.commit(PROGRESS_TABLES, () => progress.settleStreak(today()));
       await reschedule({ ...(await readState()), activeSince: clock.now() });
     }),
     onIdleChange: guarded(async (idle: IdleState) => {
@@ -349,10 +385,14 @@ export function createReminderService(context: BackgroundContext, platform: Remi
             now,
             timeZone: clock.timeZone(),
           });
-          await context.commit(['sessions'], () => db.sessions.put(session));
+          const created = session;
+          await context.commit(PROGRESS_TABLES, async () => {
+            await db.sessions.put(created);
+            await refreshDays([created]);
+          });
           return { session, plan };
         }
-        session = await answer(sessionId, { type: 'start', at: now, timeZone: clock.timeZone() });
+        ({ session } = await answer(sessionId, { type: 'start', at: now, timeZone: clock.timeZone() }));
         if (state.pendingSessionId === sessionId) {
           await platform.clearNotification(sessionId);
           const { pendingSessionId: _pending, snoozedUntil: _snoozed, ...rest } = state;
@@ -365,23 +405,48 @@ export function createReminderService(context: BackgroundContext, platform: Remi
         return { session, plan };
       }),
 
-    /** Done or closed early. Exercise logs are written with the session, in one unit. */
+    /**
+     * Done or closed early. In one write unit: the session with its XP, one log per step, the
+     * day's summary, the lifetime totals and the day's bonuses. Finishing twice returns the
+     * stored break with no new reward.
+     */
     finish: (
       sessionId: string,
       event: Extract<SessionEvent, { type: 'complete' | 'abandon' }>,
-      logs: (session: Session) => Promise<void>,
-    ): Promise<Session> =>
+      steps: readonly StepReport[],
+    ): Promise<{ session: Session; reward: BreakReward }> =>
       queue(async () => {
         await context.writable();
-        const session = await answer(sessionId, event, ['exerciseLogs', 'exercises'], logs);
+        let bonuses: BreakReward['bonuses'] = [];
+        let xpBefore: number | undefined;
+        const { session } = await answer(sessionId, event, async (ended) => {
+          xpBefore = await progress.totalXp();
+          const rewarded = await progress.rewardBreak(ended, steps);
+          await refreshDays([rewarded]);
+          bonuses = await progress.grantDayBonuses(rewarded.localDate, rewarded.deviceId, clock.now());
+          await progress.settleStreak(today());
+          return rewarded;
+        });
+        const xpAfter = await progress.totalXp();
+        const view = await progress.today(session.localDate);
         await breakEnded(sessionId);
-        return session;
+        return {
+          session,
+          reward: {
+            bonuses,
+            xpBefore: xpBefore ?? xpAfter,
+            xpAfter,
+            countedToday: view.counted,
+            goal: view.goal,
+            streak: view.streak,
+          },
+        };
       }),
 
     skip: (sessionId: string): Promise<Session> =>
       queue(async () => {
         await context.writable();
-        const session = await answer(sessionId, { type: 'skip', at: clock.now() });
+        const { session } = await answer(sessionId, { type: 'skip', at: clock.now() });
         await breakEnded(sessionId);
         return session;
       }),

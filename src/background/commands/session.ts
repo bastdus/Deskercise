@@ -1,4 +1,3 @@
-import type { ExerciseLog } from '@/core/schemas/history';
 import { CommandFailure, type CommandHandlers } from '@/messaging/server';
 import type { BackgroundContext } from '../context';
 import type { ReminderService } from '../reminders';
@@ -6,46 +5,20 @@ import type { ReminderService } from '../reminders';
 type SessionCommands =
   'session.start' | 'session.complete' | 'session.abandon' | 'session.skip' | 'session.snooze' | 'dev.remindNow';
 
-/** Breaks: start, finish (with one log per exercise shown), skip and snooze. */
+/** Breaks: start, finish (logs, XP and the day's progress in one write unit), skip and snooze. */
 export function sessionHandlers(
-  { db, clock }: BackgroundContext,
+  { clock }: BackgroundContext,
   reminders: ReminderService,
   options: { devCommands: boolean },
 ): Pick<CommandHandlers, SessionCommands> {
   const finish =
     (type: 'complete' | 'abandon'): CommandHandlers['session.complete'] =>
-    async ({ id, steps, activeSeconds }) => {
-      const stepsDone = steps.filter((step) => step.status === 'done').length;
-      const session = await reminders.finish(id, { type, at: clock.now(), stepsDone, activeSeconds }, async (ended) => {
-        // Snapshots of zone, tags and discretion keep stats right after later edits.
-        const exercises = await db.exercises.bulkGet(steps.map((step) => step.exerciseId));
-        const logs: ExerciseLog[] = steps.flatMap((step, position) => {
-          const exercise = exercises[position];
-          return exercise
-            ? [
-                {
-                  id: `${ended.id}:${step.index}`,
-                  sessionId: ended.id,
-                  deviceId: ended.deviceId,
-                  localDate: ended.localDate,
-                  exerciseId: step.exerciseId,
-                  index: step.index,
-                  status: step.status,
-                  measure: step.measure,
-                  activeSeconds: step.activeSeconds,
-                  // XP comes with the gamification loop (increment 6).
-                  xp: 0,
-                  zone: exercise.bodyZone,
-                  tags: exercise.tags,
-                  discreet: exercise.discreet,
-                },
-              ]
-            : [];
-        });
-        await db.exerciseLogs.bulkPut(logs);
-      });
-      return { session };
-    };
+    ({ id, steps, activeSeconds }) =>
+      reminders.finish(
+        id,
+        { type, at: clock.now(), stepsDone: steps.filter((step) => step.status === 'done').length, activeSeconds },
+        steps,
+      );
 
   return {
     'session.start': async ({ id }) => reminders.start(id),

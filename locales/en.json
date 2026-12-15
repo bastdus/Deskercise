@@ -84,7 +84,8 @@
     "selectedProgram": "This is your current program. Choose another one on the Home tab before deleting it.",
     "sessionNotFound": "This break no longer exists.",
     "sessionAlreadyAnswered": "This break has already been answered.",
-    "timeOffNotFound": "This time off no longer exists."
+    "timeOffNotFound": "This time off no longer exists.",
+    "awayDatesOutOfRange": "Only recent days before today can be marked as away."
   },
   "recovery": {
     "title": "Deskercise needs a repair",

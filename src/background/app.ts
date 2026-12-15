@@ -21,6 +21,7 @@ import { scheduleHandlers } from './commands/schedule';
 import { sessionHandlers } from './commands/session';
 import type { BackgroundContext } from './context';
 import { createReminderService, type ReminderPlatform, type ReminderService } from './reminders';
+import { loadRules } from './rules';
 
 export interface BackgroundDeps {
   db: DeskerciseDb;
@@ -149,7 +150,7 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
     }
   }
 
-  const context: BackgroundContext = { db, clock, newId: deps.newId, commit, writable };
+  const context: BackgroundContext = { db, clock, newId: deps.newId, commit, writable, rules: loadRules() };
   const reminders = createReminderService(context, deps.platform);
 
   const handlers: CommandHandlers = {

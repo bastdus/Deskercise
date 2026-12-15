@@ -84,6 +84,7 @@ export function createFakeBrowser() {
     notifications: new Map<string, ReminderNotification>(),
     opened: [] as { sessionId: string | undefined; openIn: 'window' | 'tab' }[],
     runtime: undefined as unknown,
+    badge: '',
   };
   const platform: ReminderPlatform = {
     async setReminderAlarm(when) {
@@ -101,6 +102,9 @@ export function createFakeBrowser() {
     },
     async clearNotification(id) {
       state.notifications.delete(id);
+    },
+    async setBadge(text) {
+      state.badge = text;
     },
     async openSession(sessionId, openIn) {
       state.opened.push({ sessionId, openIn });

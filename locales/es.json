@@ -85,7 +85,8 @@
     "selectedProgram": "Es tu programa actual. Elige otro en la pestaña Inicio antes de eliminarlo.",
     "sessionNotFound": "Esta pausa ya no existe.",
     "sessionAlreadyAnswered": "Esta pausa ya tiene respuesta.",
-    "timeOffNotFound": "Este día libre ya no existe."
+    "timeOffNotFound": "Este día libre ya no existe.",
+    "awayDatesOutOfRange": "Solo se pueden marcar como ausencia días recientes anteriores a hoy."
   },
   "recovery": {
     "title": "Deskercise necesita una reparación",

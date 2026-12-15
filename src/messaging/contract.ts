@@ -9,6 +9,17 @@ import { plainText } from '@/core/schemas/text';
 import { z } from '@/core/schemas/zod';
 import type { SessionPlan } from '@/core/session/plan';
 
+/** What a finished break earned, for the completion screen. */
+export interface BreakReward {
+  bonuses: { id: string; kind: 'goal' | 'perfect-day'; amount: number }[];
+  xpBefore: number;
+  xpAfter: number;
+  countedToday: number;
+  goal: number;
+  /** The streak as shown today. */
+  streak: number;
+}
+
 /**
  * The typed command API between pages and the background, the single writer
  * (docs/ARCHITECTURE.md §7). Payloads are validated on arrival; results are plain data.
@@ -84,6 +95,8 @@ export const COMMAND_PAYLOADS = {
     .strict()
     .refine((range) => range.from <= range.to, { error: 'dates.endBeforeStart', path: ['to'] }),
   'timeOff.remove': z.object({ id: UuidSchema }).strict(),
+  /** "Were you away?": mark recent missed workdays as days off; the streak is mended. */
+  'streak.markAway': z.object({ dates: z.array(LocalDateSchema).min(1).max(30) }).strict(),
   /** Development and E2E builds only: show a reminder now. Refused in release builds. */
   'dev.remindNow': EmptyPayload,
   'exchange.import': z
@@ -116,8 +129,8 @@ export interface CommandResults {
   'program.delete': { writeSeq: number };
   'program.select': { activeIds: string[]; writeSeq: number };
   'session.start': { session: Session; plan: SessionPlan };
-  'session.complete': { session: Session };
-  'session.abandon': { session: Session };
+  'session.complete': { session: Session; reward: BreakReward };
+  'session.abandon': { session: Session; reward: BreakReward };
   'session.skip': { writeSeq?: number };
   'session.snooze': { until: number };
   'schedule.pauseToday': { until: number };
@@ -125,6 +138,7 @@ export interface CommandResults {
   'schedule.discreetFor': { until: number };
   'timeOff.add': { id: string; writeSeq: number };
   'timeOff.remove': { writeSeq: number };
+  'streak.markAway': { writeSeq: number };
   'dev.remindNow': Record<string, never>;
   'exchange.import': {
     writeSeq: number;

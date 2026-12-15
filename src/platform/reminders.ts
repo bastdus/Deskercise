@@ -25,6 +25,8 @@ export interface ReminderPlatform {
   idleState(thresholdSeconds: number): Promise<IdleState>;
   showNotification(id: string, notification: ReminderNotification): Promise<void>;
   clearNotification(id: string): Promise<void>;
+  /** Toolbar badge text; empty hides it. */
+  setBadge(text: string): Promise<void>;
   /** Open the break page, for a given session or a new break. */
   openSession(sessionId: string | undefined, openIn: 'window' | 'tab'): Promise<void>;
   readRuntime(): Promise<unknown>;
@@ -71,6 +73,12 @@ export function createBrowserReminderPlatform(): ReminderPlatform {
     },
     async clearNotification(id) {
       await browser.notifications.clear(id);
+    },
+    async setBadge(text) {
+      await browser.action.setBadgeText({ text });
+      if (text) {
+        await browser.action.setBadgeBackgroundColor({ color: text === '✓' ? '#15803d' : '#475569' });
+      }
     },
     openSession: openSessionPage,
     readRuntime: () => readLocal('runtime'),

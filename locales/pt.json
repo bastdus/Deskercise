@@ -85,7 +85,8 @@
     "selectedProgram": "Este é o seu programa atual. Escolha outro em Início antes de o apagar.",
     "sessionNotFound": "Esta pausa já não existe.",
     "sessionAlreadyAnswered": "Esta pausa já foi respondida.",
-    "timeOffNotFound": "Este período de folga já não existe."
+    "timeOffNotFound": "Este período de folga já não existe.",
+    "awayDatesOutOfRange": "Só é possível marcar como ausência dias recentes anteriores a hoje."
   },
   "recovery": {
     "title": "O Deskercise precisa de uma reparação",

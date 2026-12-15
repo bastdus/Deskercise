@@ -84,7 +84,8 @@
     "selectedProgram": "Das ist dein aktuelles Programm. Wähle im Tab Start ein anderes, bevor du es löschst.",
     "sessionNotFound": "Diese Pause gibt es nicht mehr.",
     "sessionAlreadyAnswered": "Diese Pause wurde bereits beantwortet.",
-    "timeOffNotFound": "Diese freie Zeit gibt es nicht mehr."
+    "timeOffNotFound": "Diese freie Zeit gibt es nicht mehr.",
+    "awayDatesOutOfRange": "Nur kürzlich vergangene Tage vor heute können als abwesend markiert werden."
   },
   "recovery": {
     "title": "Deskercise muss repariert werden",
