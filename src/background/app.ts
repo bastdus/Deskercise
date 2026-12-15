@@ -15,6 +15,9 @@ import { type SettingsPatch, updateSettings } from '@/db/write/settings';
 import { runWriteUnit, type WriteUnitOutcome } from '@/db/write/unit';
 import type { AppStatus } from '@/messaging/contract';
 import { CommandFailure, type CommandHandlers } from '@/messaging/server';
+import { exchangeHandlers } from './commands/exchange';
+import { libraryHandlers } from './commands/library';
+import type { BackgroundContext } from './context';
 
 export interface BackgroundDeps {
   db: DeskerciseDb;
@@ -138,7 +141,12 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
     }
   }
 
+  const context: BackgroundContext = { db, clock, newId: deps.newId, commit, writable };
+
   const handlers: CommandHandlers = {
+    ...libraryHandlers(context),
+    ...exchangeHandlers(context),
+
     'app.status': () => ensureReady(),
 
     'settings.update': async (payload, { opId }) => {

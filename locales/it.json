@@ -44,7 +44,14 @@
     "internal": "Qualcosa è andato storto. Riprova.",
     "safeMode": "Deskercise non può salvare nulla al momento perché la sua memoria ha un problema.",
     "noMirror": "Su questo dispositivo non è stata trovata nessuna copia dei tuoi progressi.",
-    "backgroundUnavailable": "Deskercise non risponde. Riprova tra un momento."
+    "backgroundUnavailable": "Deskercise non risponde. Riprova tra un momento.",
+    "exerciseNotFound": "Questo esercizio non esiste più.",
+    "programNotFound": "Questo programma non esiste più.",
+    "exerciseInUse": "Questo esercizio è usato da un programma. Toglilo prima dal programma.",
+    "lastActiveProgram": "Tieni almeno un programma per i tuoi promemoria.",
+    "tooManyActivePrograms": "Puoi usare fino a 10 programmi per i tuoi promemoria.",
+    "unknownExercise": "Un passaggio di questo programma usa un esercizio che non esiste più.",
+    "invalidFile": "Questo file non può essere importato."
   },
   "recovery": {
     "title": "Deskercise ha bisogno di una riparazione",

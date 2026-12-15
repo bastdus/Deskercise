@@ -44,7 +44,14 @@
     "internal": "Algo deu errado. Tente novamente.",
     "safeMode": "O Deskercise não consegue guardar nada neste momento porque o armazenamento dele tem um problema.",
     "noMirror": "Nenhuma cópia do seu progresso foi encontrada neste dispositivo.",
-    "backgroundUnavailable": "O Deskercise não responde. Tente novamente daqui a pouco."
+    "backgroundUnavailable": "O Deskercise não responde. Tente novamente daqui a pouco.",
+    "exerciseNotFound": "Este exercício já não existe.",
+    "programNotFound": "Este programa já não existe.",
+    "exerciseInUse": "Um programa usa este exercício. Remova-o primeiro do programa.",
+    "lastActiveProgram": "Mantenha pelo menos um programa para os seus lembretes.",
+    "tooManyActivePrograms": "Você pode usar até 10 programas para os seus lembretes.",
+    "unknownExercise": "Um passo deste programa usa um exercício que já não existe.",
+    "invalidFile": "Este arquivo não pode ser importado."
   },
   "recovery": {
     "title": "O Deskercise precisa de uma reparação",

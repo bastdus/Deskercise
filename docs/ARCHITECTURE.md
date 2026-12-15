@@ -233,15 +233,15 @@ Rules every contributor must follow:
 { cmd: "session.complete", opId, payload }   { ok: true, result } | { ok: false, error: { code, messageKey, details? } }
 ```
 
-| Group      | Commands                                                                                                                    |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------- |
-| settings   | `settings.update` (partial, per section)                                                                                    |
-| library    | `exercise.upsert` · `exercise.delete` · `exercise.duplicate` · `program.upsert` · `program.delete` · `program.duplicate`    |
-| session    | `session.start` · `session.complete` · `session.skip` · `session.snooze` · `session.abandon`                                |
-| schedule   | `schedule.pauseToday` · `schedule.resume` · `schedule.discreetFor` · `timeOff.add` · `timeOff.remove`                       |
-| exchange   | `exchange.applyImportPlan` · `exchange.recordExport` · `milestone.record` (e.g. first share)                                |
-| quests     | `quest.reroll`                                                                                                              |
-| durability | `recovery.restoreFromMirror` · `backup.run` · `import.begin` / `import.batch` / `import.commit` / `import.cancel` (phase 2) |
+| Group      | Commands                                                                                                                                           |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| settings   | `settings.update` (partial, per section)                                                                                                           |
+| library    | `exercise.save` · `exercise.delete` · `program.save` · `program.delete` · `program.setActive` (duplicating opens the editor on a copy, then saves) |
+| session    | `session.start` · `session.complete` · `session.skip` · `session.snooze` · `session.abandon`                                                       |
+| schedule   | `schedule.pauseToday` · `schedule.resume` · `schedule.discreetFor` · `timeOff.add` · `timeOff.remove`                                              |
+| exchange   | `exchange.import` (file text + choices; the background parses and plans again) · `exchange.recordExport` · `milestone.record` (e.g. first share)   |
+| quests     | `quest.reroll`                                                                                                                                     |
+| durability | `recovery.restoreFromMirror` · `backup.run` · `import.begin` / `import.batch` / `import.commit` / `import.cancel` (phase 2)                        |
 
 - Payloads are validated with the same Zod schemas as the data model.
 - `session.complete` is idempotent by `sessionId`: completing twice returns the stored result,

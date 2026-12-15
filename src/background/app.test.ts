@@ -1,74 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { parseCriticalState } from '@/core/durability/critical-state';
-import { createIdGenerator } from '@/core/ids/uuid';
-import type { CriticalState } from '@/core/schemas/critical-state';
-import { createManualClock } from '@/core/time/clock';
 import { getAggregate, setAggregate } from '@/db/aggregates';
 import { getMeta } from '@/db/meta';
-import { createDatabase, type DeskerciseDb } from '@/db/schema';
 import { runWriteUnit } from '@/db/write/unit';
-import type { CommandName, CommandResponse } from '@/messaging/contract';
 import { dispatchCommand } from '@/messaging/server';
+import { command, createProfile, deleteProfiles } from '../../tests/fixtures/background';
 import { NOW } from '../../tests/fixtures/durability';
-import { type BackgroundApp, createBackgroundApp } from './app';
 import { DEFAULT_PROGRAM_SLUGS, loadBuiltins } from './builtins';
 
-const databases: DeskerciseDb[] = [];
-
-/** A browser profile: one database name and one `storage.local` that outlive worker restarts. */
-function createProfile() {
-  const name = `test-${crypto.randomUUID()}`;
-  const clock = createManualClock(NOW, 'Europe/Paris');
-  let stored: unknown;
-  const writeMirror = vi.fn(async (state: CriticalState) => {
-    stored = JSON.parse(JSON.stringify(state));
-  });
-  const announce = vi.fn();
-  return {
-    clock,
-    writeMirror,
-    announce,
-    mirror: () => parseCriticalState(stored),
-    setMirror: (value: unknown) => {
-      stored = value;
-    },
-    /** Start a new worker (a fresh in-memory state, same persistent storage). */
-    start(): { app: BackgroundApp; db: DeskerciseDb } {
-      const db = createDatabase(name);
-      databases.push(db);
-      const app = createBackgroundApp({
-        db,
-        clock,
-        newId: createIdGenerator(clock),
-        readMirror: async () => stored,
-        writeMirror,
-        builtins: loadBuiltins,
-        announce,
-      });
-      return { app, db };
-    },
-  };
-}
-
-async function command<C extends CommandName>(
-  app: BackgroundApp,
-  cmd: C,
-  payload: unknown,
-  opId: string = crypto.randomUUID(),
-): Promise<CommandResponse<C>> {
-  return (await dispatchCommand(app.handlers, {
-    kind: 'deskercise/command',
-    cmd,
-    opId,
-    payload,
-  })) as CommandResponse<C>;
-}
-
-afterEach(async () => {
-  for (const db of databases.splice(0)) {
-    await db.delete();
-  }
-});
+afterEach(deleteProfiles);
 
 describe('first start', () => {
   it('creates the device, default settings and built-in content, then writes the mirror', async () => {

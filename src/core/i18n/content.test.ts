@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { localizeTexts } from './content';
+import { localizeTexts, withLocalizedTexts } from './content';
 
 const exercise = {
   name: 'Chair squats',
@@ -35,5 +35,39 @@ describe('localizeTexts', () => {
       name: 'Full Body',
       description: 'Eight moves.',
     });
+  });
+});
+
+describe('editing localized texts', () => {
+  const item: {
+    name: string;
+    instructions: string;
+    safetyNote?: string;
+    translations: Record<string, { name?: string; instructions?: string; safetyNote?: string }>;
+  } = {
+    name: 'Neck rolls',
+    instructions: 'Roll slowly.',
+    safetyNote: 'Stop if dizzy.',
+    translations: { fr: { name: 'Rotations du cou', instructions: 'Tournez lentement.' } },
+  };
+
+  it('updates the translation of the edited language only', () => {
+    const edited = withLocalizedTexts(item, 'fr-FR', { name: 'Rotations de la tête', instructions: 'Doucement.' });
+    expect(edited.name).toBe('Neck rolls');
+    expect(edited.translations?.fr).toEqual({ name: 'Rotations de la tête', instructions: 'Doucement.' });
+    expect(item.translations.fr?.name).toBe('Rotations du cou');
+  });
+
+  it('updates the main texts when the language has no translation', () => {
+    const edited = withLocalizedTexts(item, 'de', { name: 'Neck circles', safetyNote: '' });
+    expect(edited).toMatchObject({ name: 'Neck circles', instructions: 'Roll slowly.' });
+    expect(edited).not.toHaveProperty('safetyNote');
+    expect(edited.translations).toEqual(item.translations);
+  });
+
+  it('adds a missing optional text to the translation', () => {
+    const edited = withLocalizedTexts(item, 'fr', { name: 'Rotations du cou', safetyNote: 'Arrêtez si vertige.' });
+    expect(edited.translations?.fr?.safetyNote).toBe('Arrêtez si vertige.');
+    expect(edited.safetyNote).toBe('Stop if dizzy.');
   });
 });

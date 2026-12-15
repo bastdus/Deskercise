@@ -28,3 +28,33 @@ export function localizeTexts<T extends Translatable>(item: T, locale: string): 
   }
   return texts as LocalizedTexts<T>;
 }
+
+export type EditableTexts = Partial<Translation> & { name: string };
+
+/**
+ * Write texts edited in `locale` back into an item. If the item has a translation for that locale
+ * (exact, then primary language), the translation is updated; otherwise the main texts are. Other
+ * languages are left untouched. An empty optional text is removed; texts not given are kept.
+ */
+export function withLocalizedTexts<T extends Translatable>(item: T, locale: string, texts: EditableTexts): T {
+  const primary = locale.split('-')[0] ?? locale;
+  const slot = item.translations?.[locale] ? locale : item.translations?.[primary] ? primary : undefined;
+  const target: Record<string, unknown> = slot
+    ? { ...item.translations?.[slot] }
+    : { ...(item as Record<string, unknown>) };
+  for (const key of ['name', 'instructions', 'description', 'safetyNote'] as const) {
+    if (!(key in texts) && key !== 'name') {
+      continue;
+    }
+    const value = texts[key];
+    if (value === undefined || value === '') {
+      delete target[key];
+    } else {
+      target[key] = value;
+    }
+  }
+  if (!slot) {
+    return target as T;
+  }
+  return { ...item, translations: { ...item.translations, [slot]: target as Translation } };
+}

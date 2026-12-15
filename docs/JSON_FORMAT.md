@@ -198,6 +198,9 @@ The **XP reward is never read from the file**: the app computes it from the goal
 | Same id, incoming older             | older           | skip            | replace, keep both |
 | Same id, local copy deleted         | deleted locally | skip            | restore            |
 
+An exercise that an imported program needs is always written when it is missing or deleted
+locally (added or restored), whatever was chosen for it, so a program never points to nothing.
+
 "Keep both" clones the incoming item with a new UUIDv7 and a suffix (`Leg Burner (2)`), and
 re-points the program steps that use it. Imported items keep their original ids so that importing
 a newer version of the same program later updates it.

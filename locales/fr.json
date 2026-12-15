@@ -44,7 +44,14 @@
     "internal": "Un problème est survenu. Veuillez réessayer.",
     "safeMode": "Deskercise ne peut rien enregistrer pour le moment, car son stockage a un problème.",
     "noMirror": "Aucune copie de votre progression n'a été trouvée sur cet appareil.",
-    "backgroundUnavailable": "Deskercise ne répond pas. Réessayez dans un instant."
+    "backgroundUnavailable": "Deskercise ne répond pas. Réessayez dans un instant.",
+    "exerciseNotFound": "Cet exercice n'existe plus.",
+    "programNotFound": "Ce programme n'existe plus.",
+    "exerciseInUse": "Cet exercice est utilisé par un programme. Retirez-le d'abord du programme.",
+    "lastActiveProgram": "Gardez au moins un programme pour vos rappels.",
+    "tooManyActivePrograms": "Vous pouvez utiliser jusqu'à 10 programmes pour vos rappels.",
+    "unknownExercise": "Une étape de ce programme utilise un exercice qui n'existe plus.",
+    "invalidFile": "Ce fichier ne peut pas être importé."
   },
   "recovery": {
     "title": "Deskercise a besoin d'une réparation",

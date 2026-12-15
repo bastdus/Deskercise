@@ -44,7 +44,14 @@
     "internal": "Etwas ist schiefgelaufen. Bitte versuch es noch einmal.",
     "safeMode": "Deskercise kann gerade nichts speichern, weil sein Speicher ein Problem hat.",
     "noMirror": "Auf diesem Gerät wurde keine Kopie deines Fortschritts gefunden.",
-    "backgroundUnavailable": "Deskercise antwortet nicht. Versuch es gleich noch einmal."
+    "backgroundUnavailable": "Deskercise antwortet nicht. Versuch es gleich noch einmal.",
+    "exerciseNotFound": "Diese Übung gibt es nicht mehr.",
+    "programNotFound": "Dieses Programm gibt es nicht mehr.",
+    "exerciseInUse": "Ein Programm verwendet diese Übung. Entferne sie zuerst aus dem Programm.",
+    "lastActiveProgram": "Behalte mindestens ein Programm für deine Erinnerungen.",
+    "tooManyActivePrograms": "Du kannst bis zu 10 Programme für deine Erinnerungen verwenden.",
+    "unknownExercise": "Ein Schritt dieses Programms verwendet eine Übung, die es nicht mehr gibt.",
+    "invalidFile": "Diese Datei kann nicht importiert werden."
   },
   "recovery": {
     "title": "Deskercise muss repariert werden",
