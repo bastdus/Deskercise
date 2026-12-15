@@ -48,7 +48,8 @@
     "check:schemas": "tsx scripts/gen-schemas.ts --check",
     "gen:schemas": "tsx scripts/gen-schemas.ts",
     "data:new": "tsx scripts/new-content.ts",
-    "check:bundle": "tsx scripts/check-bundle.ts"
+    "check:bundle": "tsx scripts/check-bundle.ts",
+    "gen:dataset": "tsx scripts/gen-dataset.ts"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
