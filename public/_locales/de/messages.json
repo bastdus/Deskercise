@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Deskercise – Bewegungspausen am Schreibtisch",
+    "description": "Extension name shown in the browser and the stores."
+  },
+  "extDescription": {
+    "message": "Kostenlose Open-Source-Erinnerungen für kurze, spaßige Bewegungspausen am Schreibtisch. Deine Daten bleiben auf deinem Gerät.",
+    "description": "Store and browser description (max 132 characters)."
+  }
+}

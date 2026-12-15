@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Deskercise – desk exercise breaks",
+    "description": "Extension name shown in the browser and the stores."
+  },
+  "extDescription": {
+    "message": "Free and open-source reminders for short, fun exercise breaks at your desk. Private: your data stays on your device.",
+    "description": "Store and browser description (max 132 characters)."
+  }
+}

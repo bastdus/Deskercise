@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Deskercise – pausas activas en la oficina",
+    "description": "Extension name shown in the browser and the stores."
+  },
+  "extDescription": {
+    "message": "Recordatorios gratuitos y de código abierto para pausas de ejercicio cortas y divertidas. Tus datos se quedan en tu dispositivo.",
+    "description": "Store and browser description (max 132 characters)."
+  }
+}

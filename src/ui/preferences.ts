@@ -1,0 +1,43 @@
+import { isLanguagePreference, type LanguagePreference } from '@/core/i18n/languages';
+import { isThemePreference, type ThemePreference } from '@/ui/theme/theme';
+
+/**
+ * Page-side cache of the appearance preferences, read synchronously before the first
+ * render so pages never flash the wrong theme or language. The settings stored in
+ * IndexedDB stay the source of truth: when they change, this cache is updated.
+ */
+export interface UiPreferences {
+  theme: ThemePreference;
+  language: LanguagePreference;
+}
+
+export const DEFAULT_UI_PREFERENCES: UiPreferences = { theme: 'system', language: 'auto' };
+
+export const UI_PREFERENCES_STORAGE_KEY = 'deskercise.ui-preferences';
+
+export function parseUiPreferences(raw: string | null): UiPreferences {
+  if (!raw) {
+    return { ...DEFAULT_UI_PREFERENCES };
+  }
+  try {
+    const value: unknown = JSON.parse(raw);
+    if (typeof value !== 'object' || value === null) {
+      return { ...DEFAULT_UI_PREFERENCES };
+    }
+    const record = value as Record<string, unknown>;
+    return {
+      theme: isThemePreference(record.theme) ? record.theme : DEFAULT_UI_PREFERENCES.theme,
+      language: isLanguagePreference(record.language) ? record.language : DEFAULT_UI_PREFERENCES.language,
+    };
+  } catch {
+    return { ...DEFAULT_UI_PREFERENCES };
+  }
+}
+
+export function readUiPreferences(storage: Pick<Storage, 'getItem'> = localStorage): UiPreferences {
+  return parseUiPreferences(storage.getItem(UI_PREFERENCES_STORAGE_KEY));
+}
+
+export function writeUiPreferences(preferences: UiPreferences, storage: Pick<Storage, 'setItem'> = localStorage): void {
+  storage.setItem(UI_PREFERENCES_STORAGE_KEY, JSON.stringify(preferences));
+}

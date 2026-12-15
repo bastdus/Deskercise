@@ -1,0 +1,63 @@
+name: New exercise or program
+description: Propose an exercise or a program for the built-in library (no coding needed)
+labels: [content]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Exercises must be safe, low impact and doable at a desk with no equipment beyond a chair, a desk or a wall.
+        Text only: no images or videos. You can also export your exercise from the app and attach the JSON file.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+    validations:
+      required: true
+  - type: textarea
+    id: instructions
+    attributes:
+      label: Step-by-step instructions
+      description: Plain text, up to 1,000 characters. Include a "stop if it hurts" hint when relevant.
+    validations:
+      required: true
+  - type: input
+    id: measure
+    attributes:
+      label: Duration or repetitions
+      placeholder: e.g. 30 seconds, or 10 reps per side
+    validations:
+      required: true
+  - type: dropdown
+    id: zone
+    attributes:
+      label: Main body zone
+      options:
+        [
+          neck,
+          shoulders,
+          upper-back,
+          lower-back,
+          chest,
+          arms,
+          wrists-hands,
+          core,
+          hips,
+          legs,
+          ankles-feet,
+          eyes,
+          full-body,
+        ]
+    validations:
+      required: true
+  - type: dropdown
+    id: discreet
+    attributes:
+      label: Discreet (doable in an open-plan office without standing out)?
+      options: ["Yes", "No"]
+    validations:
+      required: true
+  - type: textarea
+    id: json
+    attributes:
+      label: Exported JSON (optional)
+      render: json

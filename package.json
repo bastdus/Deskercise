@@ -1,0 +1,91 @@
+{
+  "name": "deskercise",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Free, open-source browser extension that reminds desk workers to take short, fun exercise breaks.",
+  "license": "MIT",
+  "author": "Bastien Duseaux",
+  "homepage": "https://bastdus.github.io/Deskercise/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bastdus/Deskercise.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bastdus/Deskercise/issues"
+  },
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "wxt",
+    "dev:firefox": "wxt -b firefox",
+    "build": "wxt build",
+    "build:edge": "wxt build -b edge",
+    "build:firefox": "wxt build -b firefox",
+    "build:all": "pnpm build && pnpm build:edge && pnpm build:firefox",
+    "zip": "wxt zip",
+    "zip:edge": "wxt zip -b edge",
+    "zip:firefox": "wxt zip -b firefox",
+    "zip:all": "pnpm zip && pnpm zip:edge && pnpm zip:firefox",
+    "postinstall": "wxt prepare",
+    "prepare": "husky",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "check:arch": "depcruise src --config .dependency-cruiser.cjs",
+    "check": "pnpm lint && pnpm typecheck && pnpm check:arch && pnpm check:locales",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "e2e": "wxt build && playwright test",
+    "gen:icons": "tsx scripts/gen-icons.ts",
+    "check:locales": "tsx scripts/check-locales.ts",
+    "check:licenses": "tsx scripts/check-licenses.ts"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "i18next": "^27.2.13",
+    "lucide-react": "^1.92.0",
+    "radix-ui": "^1.8.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^18.0.3",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@playwright/test": "^1.66.0",
+    "@swc/core": "^1.16.31",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@wxt-dev/module-react": "^1.2.2",
+    "dependency-cruiser": "^18.9.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wxt": "^0.21.5"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "@swc/core"
+    ]
+  },
+  "lint-staged": {
+    "*": [
+      "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true"
+    ]
+  }
+}

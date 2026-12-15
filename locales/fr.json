@@ -1,0 +1,42 @@
+{
+  "common": {
+    "appName": "Deskercise",
+    "tagline": "De petites pauses, une grande différence.",
+    "openApp": "Ouvrir Deskercise",
+    "privacy": "Vos données restent sur cet appareil. Pas de compte, pas de pistage."
+  },
+  "preferences": {
+    "title": "Apparence et langue",
+    "description": "Ces choix s'appliquent à toutes les pages de Deskercise.",
+    "theme": {
+      "label": "Thème",
+      "system": "Comme mon système",
+      "light": "Clair",
+      "dark": "Sombre"
+    },
+    "language": {
+      "label": "Langue",
+      "auto": "Comme mon navigateur ({{language}})"
+    }
+  },
+  "popup": {
+    "title": "Aujourd'hui",
+    "empty": "Votre première pause arrive bientôt. Configurez votre journée de travail pour commencer."
+  },
+  "options": {
+    "welcome": "Bienvenue dans Deskercise",
+    "intro": "Deskercise vous rappelle de bouger un peu pendant votre journée de travail. Tout reste sur cet appareil.",
+    "underConstruction": "Deskercise se construit pas à pas : d'autres écrans arrivent bientôt."
+  },
+  "session": {
+    "title": "C'est l'heure de la pause",
+    "placeholder": "Les pauses guidées arrivent dans une prochaine version."
+  },
+  "onboarding": {
+    "title": "Bienvenue dans Deskercise",
+    "intro": "Quelques minutes de mouvements doux pendant votre journée de travail, sans compte et sans que rien ne quitte votre appareil.",
+    "safetyTitle": "Écoutez votre corps",
+    "safety": "Ces exercices sont doux et sans impact. Arrêtez si quelque chose vous fait mal, et demandez d'abord l'avis d'un professionnel de santé si vous avez un problème de santé ou une blessure.",
+    "continue": "Continuer"
+  }
+}

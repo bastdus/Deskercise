@@ -1,0 +1,42 @@
+{
+  "common": {
+    "appName": "Deskercise",
+    "tagline": "Piccole pause, grande differenza.",
+    "openApp": "Apri Deskercise",
+    "privacy": "I tuoi dati restano su questo dispositivo. Nessun account, nessun tracciamento."
+  },
+  "preferences": {
+    "title": "Aspetto e lingua",
+    "description": "Queste scelte valgono per tutte le pagine di Deskercise.",
+    "theme": {
+      "label": "Tema",
+      "system": "Come il mio sistema",
+      "light": "Chiaro",
+      "dark": "Scuro"
+    },
+    "language": {
+      "label": "Lingua",
+      "auto": "Come il mio browser ({{language}})"
+    }
+  },
+  "popup": {
+    "title": "Oggi",
+    "empty": "La tua prima pausa sta arrivando. Configura la tua giornata lavorativa per iniziare."
+  },
+  "options": {
+    "welcome": "Ti diamo il benvenuto in Deskercise",
+    "intro": "Deskercise ti ricorda di muoverti un po' durante la giornata lavorativa. Tutto resta su questo dispositivo.",
+    "underConstruction": "Deskercise viene costruito passo dopo passo: presto arriveranno altre schermate."
+  },
+  "session": {
+    "title": "È ora della pausa",
+    "placeholder": "Le pause guidate arriveranno in una prossima versione."
+  },
+  "onboarding": {
+    "title": "Ti diamo il benvenuto in Deskercise",
+    "intro": "Pochi minuti di movimento dolce durante la giornata lavorativa, senza account e senza che nulla lasci il tuo dispositivo.",
+    "safetyTitle": "Ascolta il tuo corpo",
+    "safety": "Questi esercizi sono dolci e a basso impatto. Fermati se senti dolore e, se hai una condizione medica o un infortunio, chiedi prima il parere di un professionista sanitario.",
+    "continue": "Continua"
+  }
+}

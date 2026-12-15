@@ -1,0 +1,42 @@
+{
+  "common": {
+    "appName": "Deskercise",
+    "tagline": "Small breaks, big difference.",
+    "openApp": "Open Deskercise",
+    "privacy": "Your data stays on this device. No account, no tracking."
+  },
+  "preferences": {
+    "title": "Appearance and language",
+    "description": "These choices apply to every Deskercise page.",
+    "theme": {
+      "label": "Theme",
+      "system": "Same as my system",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "language": {
+      "label": "Language",
+      "auto": "Same as my browser ({{language}})"
+    }
+  },
+  "popup": {
+    "title": "Today",
+    "empty": "Your first break is on its way. Set up your workday to get started."
+  },
+  "options": {
+    "welcome": "Welcome to Deskercise",
+    "intro": "Deskercise reminds you to move a little during your workday. Everything stays on this device.",
+    "underConstruction": "Deskercise is being built step by step: more screens are coming soon."
+  },
+  "session": {
+    "title": "Break time",
+    "placeholder": "Guided breaks are coming in a future version."
+  },
+  "onboarding": {
+    "title": "Welcome to Deskercise",
+    "intro": "A few minutes of gentle movement during your workday, with no account and nothing leaving your device.",
+    "safetyTitle": "Listen to your body",
+    "safety": "These exercises are gentle and low impact. Stop if anything hurts, and talk to a health professional first if you have a medical condition or an injury.",
+    "continue": "Continue"
+  }
+}

@@ -1,0 +1,37 @@
+# Synced to GitHub by .github/workflows/labels.yml
+- name: good first issue
+  color: "7057ff"
+  description: Small, well-scoped task for a first contribution
+- name: help wanted
+  color: "008672"
+  description: Extra attention or a volunteer is welcome
+- name: bug
+  color: "d73a4a"
+  description: Something isn't working
+- name: enhancement
+  color: "a2eeef"
+  description: New feature or improvement
+- name: content
+  color: "2f7d4a"
+  description: Exercises, programs, achievements, quests or events (data files)
+- name: i18n
+  color: "fbca04"
+  description: Translations and localisation
+- name: a11y
+  color: "5319e7"
+  description: Accessibility
+- name: performance
+  color: "f9d0c4"
+  description: Speed, storage size, performance budgets
+- name: durability
+  color: "c5def5"
+  description: Storage, backups, sync, recovery
+- name: documentation
+  color: "0075ca"
+  description: Docs only
+- name: dependencies
+  color: "0366d6"
+  description: Dependency updates
+- name: good first translation
+  color: "fef2c0"
+  description: Translate a few strings, no code needed

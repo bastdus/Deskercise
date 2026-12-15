@@ -1,0 +1,33 @@
+import { resolve } from 'node:path';
+import { type BrowserContext, test as base, chromium } from '@playwright/test';
+
+const EXTENSION_PATH = resolve(import.meta.dirname, '../../.output/chrome-mv3');
+
+interface ExtensionFixtures {
+  context: BrowserContext;
+  extensionId: string;
+  extensionUrl: (path: string) => string;
+}
+
+/** A fresh browser profile with the built extension loaded. */
+export const test = base.extend<ExtensionFixtures>({
+  // biome-ignore lint/correctness/noEmptyPattern: Playwright fixtures require an object pattern.
+  context: async ({}, use) => {
+    const context = await chromium.launchPersistentContext('', {
+      channel: 'chromium',
+      locale: 'en-US',
+      args: [`--disable-extensions-except=${EXTENSION_PATH}`, `--load-extension=${EXTENSION_PATH}`],
+    });
+    await use(context);
+    await context.close();
+  },
+  extensionId: async ({ context }, use) => {
+    const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent('serviceworker'));
+    await use(new URL(worker.url()).host);
+  },
+  extensionUrl: async ({ extensionId }, use) => {
+    await use((path: string) => `chrome-extension://${extensionId}/${path.replace(/^\//, '')}`);
+  },
+});
+
+export const expect = test.expect;

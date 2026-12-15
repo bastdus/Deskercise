@@ -1,0 +1,42 @@
+{
+  "common": {
+    "appName": "Deskercise",
+    "tagline": "Kleine Pausen, großer Unterschied.",
+    "openApp": "Deskercise öffnen",
+    "privacy": "Deine Daten bleiben auf diesem Gerät. Kein Konto, kein Tracking."
+  },
+  "preferences": {
+    "title": "Darstellung und Sprache",
+    "description": "Diese Einstellungen gelten für alle Deskercise-Seiten.",
+    "theme": {
+      "label": "Design",
+      "system": "Wie mein System",
+      "light": "Hell",
+      "dark": "Dunkel"
+    },
+    "language": {
+      "label": "Sprache",
+      "auto": "Wie mein Browser ({{language}})"
+    }
+  },
+  "popup": {
+    "title": "Heute",
+    "empty": "Deine erste Pause ist unterwegs. Richte deinen Arbeitstag ein, um loszulegen."
+  },
+  "options": {
+    "welcome": "Willkommen bei Deskercise",
+    "intro": "Deskercise erinnert dich daran, dich während deines Arbeitstags ein wenig zu bewegen. Alles bleibt auf diesem Gerät.",
+    "underConstruction": "Deskercise entsteht Schritt für Schritt: Weitere Seiten folgen bald."
+  },
+  "session": {
+    "title": "Zeit für eine Pause",
+    "placeholder": "Geführte Pausen kommen in einer der nächsten Versionen."
+  },
+  "onboarding": {
+    "title": "Willkommen bei Deskercise",
+    "intro": "Ein paar Minuten sanfte Bewegung während deines Arbeitstags – ohne Konto, und nichts verlässt dein Gerät.",
+    "safetyTitle": "Hör auf deinen Körper",
+    "safety": "Diese Übungen sind sanft und gelenkschonend. Hör auf, wenn etwas schmerzt, und sprich vorher mit medizinischem Fachpersonal, wenn du eine Erkrankung oder Verletzung hast.",
+    "continue": "Weiter"
+  }
+}

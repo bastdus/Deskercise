@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+  <title>Deskercise</title>
+  <!-- Source of the store icons. Regenerate the PNGs with `pnpm gen:icons`. -->
+  <rect width="64" height="64" rx="16" fill="#2f7d4a"/>
+  <path d="M32 44V27" stroke="#f5fbf6" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M32 33C23 33 16.5 27.5 16 18c9 0 15.5 5.5 16 15Z" fill="#cdeed6"/>
+  <path d="M32 28c.5-9.5 7-15 16-15-.5 9.5-7 15-16 15Z" fill="#f5fbf6"/>
+  <path d="M19 41h26l-3.5 13a3 3 0 0 1-2.9 2.2H25.4a3 3 0 0 1-2.9-2.2L19 41Z" fill="#f3e3c9"/>
+</svg>

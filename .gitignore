@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+.output/
+.wxt/
+stats.html
+
+# Tests
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# Local files
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+web-ext.config.ts
+.idea/
