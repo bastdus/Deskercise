@@ -23,8 +23,7 @@ export const EMPTY_TOTALS: Totals = { devices: {} };
 export const CarryOverMapSchema = z.record(UuidSchema, CarryOverSchema);
 export type CarryOverMap = z.infer<typeof CarryOverMapSchema>;
 
-/** The streak checkpoint (`aggregates` key `streak`), advanced by the streak fold. */
-export const StreakStateSchema = z.object({
+const streakCore = {
   /** Last local date whose outcome is final. */
   evaluatedThrough: LocalDateSchema,
   current: CountSchema,
@@ -33,8 +32,20 @@ export const StreakStateSchema = z.object({
   /** Active workdays counted toward the next freeze. */
   earnProgress: CountSchema,
   lastActiveDate: LocalDateSchema.optional(),
+};
+
+/** The streak checkpoint (`aggregates` key `streak`), advanced by the streak fold. */
+export const StreakStateSchema = z.object({
+  ...streakCore,
   /** Missed workdays covered by a freeze (most recent first, capped). */
   frozenDates: z.array(LocalDateSchema).max(366),
+  /** Missed workdays that ended a streak (most recent first, capped). */
+  resetDates: z.array(LocalDateSchema).max(60).optional(),
+  /**
+   * The streak as it was a couple of weeks back: days marked as time off afterwards are folded
+   * again from here (docs/GAMIFICATION.md §6.4).
+   */
+  anchor: z.object(streakCore).optional(),
 });
 export type StreakState = z.infer<typeof StreakStateSchema>;
 
