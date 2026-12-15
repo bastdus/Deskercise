@@ -146,6 +146,13 @@ describe('session lifecycle', () => {
       activeSeconds: 20,
     });
     expect(little.ok && little.session).toMatchObject({ status: 'abandoned', counted: false });
+    const nothing = applySessionEvent(started.session, {
+      type: 'complete',
+      at: NOW + 1,
+      stepsDone: 0,
+      activeSeconds: 0,
+    });
+    expect(nothing.ok && nothing.session).toMatchObject({ status: 'abandoned', counted: false });
     const shortDone = applySessionEvent(started.session, {
       type: 'complete',
       at: NOW + 1,

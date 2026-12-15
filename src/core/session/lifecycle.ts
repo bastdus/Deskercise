@@ -109,14 +109,13 @@ export function applySessionEvent(session: Session, event: SessionEvent): Sessio
       }
       const stepsDone = clampSteps(session, event.stepsDone);
       const counted = isCounted(stepsDone, session.stepsTotal);
+      // Finished with everything done, finished or stopped with part of it, or nothing worth keeping.
       const status =
         event.type === 'complete' && stepsDone === session.stepsTotal
           ? 'completed'
-          : counted
+          : counted || (event.type === 'complete' && stepsDone > 0)
             ? 'partial'
-            : event.type === 'complete'
-              ? 'partial'
-              : 'abandoned';
+            : 'abandoned';
       return done({
         ...session,
         status,
