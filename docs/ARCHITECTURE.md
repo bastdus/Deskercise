@@ -138,7 +138,7 @@ deskercise/
 │   │   │                  · import-plan · merge
 │   │   ├── durability/    critical-state.ts · consistency.ts · crdt.ts
 │   │   ├── stats/         heatmap.ts · overview.ts · history.ts
-│   │   ├── share/         moments.ts · layout.ts · templates.ts · intents.ts
+│   │   ├── share/         moments.ts · layout.ts · intents.ts (phrasings are locale strings)
 │   │   └── mascot/        stage.ts · mood.ts · svg-tree.ts
 │   ├── db/                names.ts · schema.ts · meta.ts · aggregates.ts · read/ (store, settings)
 │   │                      · write/ (unit, initialize, seed, settings, restore, probe…) · jobs/
@@ -156,7 +156,8 @@ deskercise/
 │       ├── popup/         index.html · main.tsx
 │       ├── options/       index.html · main.tsx · routes/
 │       ├── session/       index.html · main.tsx
-│       └── onboarding/    index.html · main.tsx
+│       ├── onboarding/    index.html · main.tsx
+│       └── share/         index.html · main.tsx ("Today's wins" composer, opened in a tab)
 ├── tests/   e2e/ · perf/ · fixtures/
 ├── assets/icon.svg                         # source of the store icons
 ├── public/icon/16.png … 128.png            # generated; the only image files in the repo
@@ -242,11 +243,11 @@ Rules every contributor must follow:
 
 | Group      | Commands                                                                                                                                                                          |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| settings   | `settings.update` (partial, per section)                                                                                                                                          |
+| settings   | `settings.update` (partial, per section; an empty text clears an optional text field)                                                                                             |
 | library    | `exercise.save` · `exercise.delete` · `program.save` · `program.delete` (refused for the current program) · `program.select` (duplicating opens the editor on a copy, then saves) |
 | session    | `session.start` · `session.complete` · `session.skip` · `session.snooze` · `session.abandon`                                                                                      |
 | schedule   | `schedule.pauseToday` · `schedule.resume` · `schedule.discreetFor` · `timeOff.add` · `timeOff.remove` · `streak.markAway` ("Were you away?")                                      |
-| exchange   | `exchange.import` (file text + choices; the background parses and plans again) · `exchange.recordExport` · `milestone.record` (e.g. first share)                                  |
+| exchange   | `exchange.import` (file text + choices; the background parses and plans again) · `exchange.recordExport` · `share.recorded` (a card was shared: "First share")                    |
 | dev        | `dev.remindNow`: development and E2E builds only (`wxt build --mode e2e`), refused in release builds                                                                              |
 | quests     | `quest.reroll`                                                                                                                                                                    |
 | durability | `recovery.restoreFromMirror` · `backup.run` · `import.begin` / `import.batch` / `import.commit` / `import.cancel` (phase 2)                                                       |

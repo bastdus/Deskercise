@@ -35,7 +35,7 @@ export function RecoveryScreen({ health }: { health: Extract<PageHealth, { ok: f
   };
 
   const copyDiagnostics = async () => {
-    const storage = await storageStatus();
+    const status = await storageStatus();
     const text = formatDiagnostics({
       appVersion: appVersion(),
       browser: browserLabel(navigator.userAgent),
@@ -43,9 +43,9 @@ export function RecoveryScreen({ health }: { health: Extract<PageHealth, { ok: f
       safeMode: health.status?.safeMode ?? false,
       mirrorAvailable,
       pageError: health.pageError,
-      persisted: storage.persisted,
-      usageBytes: storage.usageBytes,
-      quotaBytes: storage.quotaBytes,
+      persisted: status.persisted,
+      usageBytes: status.usageBytes,
+      quotaBytes: status.quotaBytes,
       at: new Date().toISOString(),
     });
     try {

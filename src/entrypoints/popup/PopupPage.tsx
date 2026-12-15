@@ -1,4 +1,4 @@
-import { Flame, Settings, Snowflake } from 'lucide-react';
+import { Flame, Settings, Share2, Snowflake } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { levelOf } from '@/core/gamification/levels';
@@ -6,7 +6,7 @@ import { mascotMood, mascotStage } from '@/core/gamification/mascot';
 import { localDateOf } from '@/core/time/local-date';
 import { readProgress } from '@/db/read/progress';
 import { readSettings } from '@/db/read/settings';
-import { openOptionsPage, openSessionPage } from '@/platform/runtime';
+import { openExtensionPage, openOptionsPage, openSessionPage } from '@/platform/runtime';
 import { onLocalChange, readLocal } from '@/platform/storage';
 import { Logo } from '@/ui/components/Logo';
 import { Button } from '@/ui/components/ui/button';
@@ -151,6 +151,12 @@ export function PopupPage() {
           {t('popup.discreet')}
         </Button>
       </div>
+      {progress && progress.countedToday > 0 && (
+        <Button variant="ghost" onClick={() => void openExtensionPage('/share.html').then(() => window.close())}>
+          <Share2 aria-hidden />
+          {t('shareCard.open')}
+        </Button>
+      )}
       {error && (
         <p role="alert" className="text-destructive text-sm">
           {error}

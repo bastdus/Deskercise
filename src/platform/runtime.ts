@@ -1,7 +1,7 @@
 import { browser } from 'wxt/browser';
 
 /** Extension pages that can be opened in a tab. */
-export type ExtensionPagePath = '/onboarding.html' | '/session.html' | '/options.html';
+export type ExtensionPagePath = '/onboarding.html' | '/session.html' | '/options.html' | '/share.html';
 
 export async function openOptionsPage(): Promise<void> {
   await browser.runtime.openOptionsPage();

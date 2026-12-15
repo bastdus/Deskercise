@@ -1,6 +1,6 @@
 import type { GamificationRules } from '../schemas/rules';
 
-type LevelRules = GamificationRules['levels'];
+export type LevelRules = GamificationRules['levels'];
 
 /** Total XP needed to reach a level: base × (level − 1)^exponent. */
 export function xpForLevel(level: number, rules: LevelRules): number {

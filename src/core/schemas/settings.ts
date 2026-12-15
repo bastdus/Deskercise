@@ -11,12 +11,14 @@ import {
   UuidSchema,
 } from './primitives';
 import { plainText } from './text';
+import { SHARE_FORMATS } from './vocabulary';
 import { z } from './zod';
+
+export { SHARE_FORMATS };
 
 export const THEMES = ['system', 'light', 'dark'] as const;
 export const MOTION_PREFERENCES = ['system', 'reduced', 'full'] as const;
 export const PROGRAM_ROTATIONS = ['sequential', 'random', 'balanced'] as const;
-export const SHARE_FORMATS = ['square', 'story', 'landscape'] as const;
 
 const TimeRangeSchema = z
   .object({ start: TimeOfDaySchema, end: TimeOfDaySchema })

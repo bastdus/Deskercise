@@ -99,6 +99,8 @@ export const COMMAND_PAYLOADS = {
   'streak.markAway': z.object({ dates: z.array(LocalDateSchema).min(1).max(30) }).strict(),
   /** Development and E2E builds only: show a reminder now. Refused in release builds. */
   'dev.remindNow': EmptyPayload,
+  /** A share card left the page (shared, copied, saved or posted): unlocks "First share" once. */
+  'share.recorded': EmptyPayload,
   'exchange.import': z
     .object({
       text: z.string().max(SHARE_MAX_BYTES),
@@ -140,6 +142,7 @@ export interface CommandResults {
   'timeOff.remove': { writeSeq: number };
   'streak.markAway': { writeSeq: number };
   'dev.remindNow': Record<string, never>;
+  'share.recorded': { firstShare: boolean; writeSeq: number };
   'exchange.import': {
     writeSeq: number;
     counts: Record<'added' | 'updated' | 'restored' | 'copied' | 'skipped', number>;

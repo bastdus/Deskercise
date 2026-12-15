@@ -57,3 +57,6 @@ export const REST_SECONDS = { min: 0, max: 60 } as const;
 /** Kinds of time off: no reminders on those days, and streaks are kept (docs/GAMIFICATION.md). */
 export const TIME_OFF_KINDS = ['vacation', 'holiday', 'sick', 'rest'] as const;
 export type TimeOffKind = (typeof TIME_OFF_KINDS)[number];
+
+export const SHARE_FORMATS = ['square', 'story', 'landscape'] as const;
+export type ShareFormat = (typeof SHARE_FORMATS)[number];

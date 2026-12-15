@@ -35,12 +35,14 @@ export function parseUiPreferences(raw: string | null): UiPreferences {
   }
 }
 
-export function readUiPreferences(storage: Pick<Storage, 'getItem'> = localStorage): UiPreferences {
-  return parseUiPreferences(storage.getItem(UI_PREFERENCES_STORAGE_KEY));
+// The parameter is not called `storage`: WXT would then inject its own storage helper (~5 KB
+// gzip) into every page, even with auto-imports off.
+export function readUiPreferences(area: Pick<Storage, 'getItem'> = localStorage): UiPreferences {
+  return parseUiPreferences(area.getItem(UI_PREFERENCES_STORAGE_KEY));
 }
 
-export function writeUiPreferences(preferences: UiPreferences, storage: Pick<Storage, 'setItem'> = localStorage): void {
-  storage.setItem(UI_PREFERENCES_STORAGE_KEY, JSON.stringify(preferences));
+export function writeUiPreferences(preferences: UiPreferences, area: Pick<Storage, 'setItem'> = localStorage): void {
+  area.setItem(UI_PREFERENCES_STORAGE_KEY, JSON.stringify(preferences));
 }
 
 /** The appearance preferences stored in the settings (the source of truth). */
