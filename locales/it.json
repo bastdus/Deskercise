@@ -96,5 +96,157 @@
     "notPersisted": "Il browser potrebbe eliminare i dati di Deskercise se lo spazio scarseggia.",
     "usage": "Deskercise usa {{size}}.",
     "ask": "Chiedi al browser di conservarli"
+  },
+  "nav": {
+    "label": "Sezioni",
+    "settings": "Impostazioni",
+    "library": "Libreria"
+  },
+  "library": {
+    "loading": "Caricamento…",
+    "back": "Torna alla libreria",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "edit": "Modifica",
+    "editNamed": "Modifica {{name}}",
+    "duplicate": "Duplica",
+    "duplicateNamed": "Duplica {{name}}",
+    "delete": "Elimina",
+    "deleteNamed": "Elimina {{name}}",
+    "confirmDelete": "Conferma l'eliminazione",
+    "copyName": "{{name}} (copia)",
+    "missing": "Questo elemento non esiste più.",
+    "builtinNotice": "Questo elemento è incluso nell'app. Dopo averlo modificato, gli aggiornamenti non lo cambieranno più.",
+    "programs": {
+      "title": "Programmi",
+      "description": "I promemoria scelgono a turno tra i programmi che usi.",
+      "new": "Nuovo programma",
+      "active": "Usa per i promemoria",
+      "summary_one": "{{count}} esercizio · circa {{length}}",
+      "summary_many": "{{count}} esercizi · circa {{length}}",
+      "summary_other": "{{count}} esercizi · circa {{length}}"
+    },
+    "exercises": {
+      "title": "Esercizi",
+      "description": "Tutti gli esercizi che puoi usare in un programma.",
+      "new": "Nuovo esercizio",
+      "count_one": "{{count}} esercizio",
+      "count_many": "{{count}} esercizi",
+      "count_other": "{{count}} esercizi"
+    },
+    "filters": {
+      "search": "Cerca",
+      "searchPlaceholder": "Nome o etichetta",
+      "all": "Tutti",
+      "discreetOnly": "Solo discreti"
+    },
+    "fields": {
+      "name": "Nome",
+      "instructions": "Istruzioni",
+      "instructionsHint": "Un passaggio per riga.",
+      "safetyNote": "Consiglio di sicurezza (facoltativo)",
+      "description": "Descrizione (facoltativa)",
+      "measure": "Misura",
+      "measureKind": "Tipo",
+      "seconds": "Secondi",
+      "reps": "Ripetizioni",
+      "secondsPerRep": "Secondi per ripetizione",
+      "perSide": "Da fare su ogni lato",
+      "bodyZone": "Zona del corpo",
+      "position": "Posizione",
+      "difficulty": "Difficoltà",
+      "secondaryZones": "Altre zone allenate (fino a {{max}})",
+      "equipment": "Attrezzatura",
+      "discreet": "Discreto",
+      "discreetLong": "Discreto: si può fare in un open space senza farsi notare",
+      "tags": "Etichette",
+      "tagsHint": "Separate da virgole, fino a {{max}}.",
+      "restSeconds": "Pausa tra gli esercizi (secondi)",
+      "accent": "Colore",
+      "steps_one": "Passaggi ({{count}} di {{max}})",
+      "steps_many": "Passaggi ({{count}} di {{max}})",
+      "steps_other": "Passaggi ({{count}} di {{max}})"
+    },
+    "measureKinds": {
+      "duration": "Durata",
+      "reps": "Ripetizioni"
+    },
+    "units": {
+      "seconds_one": "{{count}} s",
+      "seconds_many": "{{count}} s",
+      "seconds_other": "{{count}} s",
+      "reps_one": "{{count}} ripetizione",
+      "reps_many": "{{count}} ripetizioni",
+      "reps_other": "{{count}} ripetizioni",
+      "minutes_one": "{{count}} min",
+      "minutes_many": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "perSide": "{{value}} per lato"
+    },
+    "exerciseEditor": {
+      "newTitle": "Nuovo esercizio",
+      "editTitle": "Modifica esercizio",
+      "copyTitle": "Copia di un esercizio"
+    },
+    "programEditor": {
+      "newTitle": "Nuovo programma",
+      "editTitle": "Modifica programma",
+      "copyTitle": "Copia di un programma",
+      "length": "Circa {{length}} in totale",
+      "noSteps": "Ancora nessun esercizio: aggiungine almeno uno qui sotto.",
+      "addLabel": "Aggiungi un esercizio",
+      "choose": "Scegli un esercizio",
+      "add": "Aggiungi",
+      "moveUp": "Sposta su {{name}} (passaggio {{position}})",
+      "moveDown": "Sposta giù {{name}} (passaggio {{position}})",
+      "remove": "Rimuovi {{name}} (passaggio {{position}})",
+      "unknownExercise": "Esercizio sconosciuto",
+      "deleted": "eliminato",
+      "custom": "personalizzato per questo programma",
+      "missingSteps": "Alcuni passaggi usano esercizi che non esistono più. Rimuovili prima di salvare."
+    },
+    "origin": {
+      "builtin": "Incluso",
+      "user": "Tuo",
+      "imported": "Importato"
+    },
+    "zones": {
+      "neck": "Collo",
+      "shoulders": "Spalle",
+      "upper-back": "Parte alta della schiena",
+      "lower-back": "Zona lombare",
+      "chest": "Petto",
+      "arms": "Braccia",
+      "wrists-hands": "Polsi e mani",
+      "core": "Addome",
+      "hips": "Anche",
+      "legs": "Gambe",
+      "ankles-feet": "Caviglie e piedi",
+      "eyes": "Occhi",
+      "full-body": "Tutto il corpo"
+    },
+    "positions": {
+      "seated": "Seduto",
+      "standing": "In piedi",
+      "either": "Seduto o in piedi"
+    },
+    "difficulties": {
+      "1": "Facile",
+      "2": "Media",
+      "3": "Difficile"
+    },
+    "equipment": {
+      "chair": "Sedia",
+      "desk": "Scrivania",
+      "wall": "Parete"
+    },
+    "accents": {
+      "green": "Verde",
+      "blue": "Blu",
+      "violet": "Viola",
+      "amber": "Ambra",
+      "rose": "Rosa",
+      "slate": "Ardesia"
+    }
   }
 }

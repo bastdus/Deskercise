@@ -96,5 +96,157 @@
     "notPersisted": "Votre navigateur peut supprimer les données de Deskercise si l'espace vient à manquer.",
     "usage": "Deskercise utilise {{size}}.",
     "ask": "Demander au navigateur de les conserver"
+  },
+  "nav": {
+    "label": "Sections",
+    "settings": "Réglages",
+    "library": "Bibliothèque"
+  },
+  "library": {
+    "loading": "Chargement…",
+    "back": "Retour à la bibliothèque",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "edit": "Modifier",
+    "editNamed": "Modifier {{name}}",
+    "duplicate": "Dupliquer",
+    "duplicateNamed": "Dupliquer {{name}}",
+    "delete": "Supprimer",
+    "deleteNamed": "Supprimer {{name}}",
+    "confirmDelete": "Confirmer la suppression",
+    "copyName": "{{name}} (copie)",
+    "missing": "Cet élément n'existe plus.",
+    "builtinNotice": "Cet élément est fourni avec l'application. Une fois modifié, les mises à jour ne le changeront plus.",
+    "programs": {
+      "title": "Programmes",
+      "description": "Les rappels choisissent tour à tour parmi les programmes que vous utilisez.",
+      "new": "Nouveau programme",
+      "active": "Utiliser pour les rappels",
+      "summary_one": "{{count}} exercice · environ {{length}}",
+      "summary_many": "{{count}} exercices · environ {{length}}",
+      "summary_other": "{{count}} exercices · environ {{length}}"
+    },
+    "exercises": {
+      "title": "Exercices",
+      "description": "Tous les exercices utilisables dans un programme.",
+      "new": "Nouvel exercice",
+      "count_one": "{{count}} exercice",
+      "count_many": "{{count}} exercices",
+      "count_other": "{{count}} exercices"
+    },
+    "filters": {
+      "search": "Rechercher",
+      "searchPlaceholder": "Nom ou étiquette",
+      "all": "Tous",
+      "discreetOnly": "Discrets uniquement"
+    },
+    "fields": {
+      "name": "Nom",
+      "instructions": "Instructions",
+      "instructionsHint": "Une étape par ligne.",
+      "safetyNote": "Conseil de sécurité (facultatif)",
+      "description": "Description (facultative)",
+      "measure": "Mesure",
+      "measureKind": "Type",
+      "seconds": "Secondes",
+      "reps": "Répétitions",
+      "secondsPerRep": "Secondes par répétition",
+      "perSide": "À faire de chaque côté",
+      "bodyZone": "Zone du corps",
+      "position": "Position",
+      "difficulty": "Difficulté",
+      "secondaryZones": "Autres zones travaillées (jusqu'à {{max}})",
+      "equipment": "Matériel",
+      "discreet": "Discret",
+      "discreetLong": "Discret : faisable en open space sans se faire remarquer",
+      "tags": "Étiquettes",
+      "tagsHint": "Séparées par des virgules, jusqu'à {{max}}.",
+      "restSeconds": "Repos entre les exercices (secondes)",
+      "accent": "Couleur",
+      "steps_one": "Étapes ({{count}} sur {{max}})",
+      "steps_many": "Étapes ({{count}} sur {{max}})",
+      "steps_other": "Étapes ({{count}} sur {{max}})"
+    },
+    "measureKinds": {
+      "duration": "Durée",
+      "reps": "Répétitions"
+    },
+    "units": {
+      "seconds_one": "{{count}} s",
+      "seconds_many": "{{count}} s",
+      "seconds_other": "{{count}} s",
+      "reps_one": "{{count}} répétition",
+      "reps_many": "{{count}} répétitions",
+      "reps_other": "{{count}} répétitions",
+      "minutes_one": "{{count}} min",
+      "minutes_many": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "perSide": "{{value}} de chaque côté"
+    },
+    "exerciseEditor": {
+      "newTitle": "Nouvel exercice",
+      "editTitle": "Modifier l'exercice",
+      "copyTitle": "Copie d'un exercice"
+    },
+    "programEditor": {
+      "newTitle": "Nouveau programme",
+      "editTitle": "Modifier le programme",
+      "copyTitle": "Copie d'un programme",
+      "length": "Environ {{length}} au total",
+      "noSteps": "Aucun exercice pour l'instant : ajoutez-en au moins un ci-dessous.",
+      "addLabel": "Ajouter un exercice",
+      "choose": "Choisissez un exercice",
+      "add": "Ajouter",
+      "moveUp": "Monter {{name}} (étape {{position}})",
+      "moveDown": "Descendre {{name}} (étape {{position}})",
+      "remove": "Retirer {{name}} (étape {{position}})",
+      "unknownExercise": "Exercice inconnu",
+      "deleted": "supprimé",
+      "custom": "personnalisé pour ce programme",
+      "missingSteps": "Certaines étapes utilisent des exercices qui n'existent plus. Retirez-les avant d'enregistrer."
+    },
+    "origin": {
+      "builtin": "Fourni",
+      "user": "Le vôtre",
+      "imported": "Importé"
+    },
+    "zones": {
+      "neck": "Cou",
+      "shoulders": "Épaules",
+      "upper-back": "Haut du dos",
+      "lower-back": "Bas du dos",
+      "chest": "Poitrine",
+      "arms": "Bras",
+      "wrists-hands": "Poignets et mains",
+      "core": "Sangle abdominale",
+      "hips": "Hanches",
+      "legs": "Jambes",
+      "ankles-feet": "Chevilles et pieds",
+      "eyes": "Yeux",
+      "full-body": "Corps entier"
+    },
+    "positions": {
+      "seated": "Assis",
+      "standing": "Debout",
+      "either": "Assis ou debout"
+    },
+    "difficulties": {
+      "1": "Facile",
+      "2": "Moyen",
+      "3": "Difficile"
+    },
+    "equipment": {
+      "chair": "Chaise",
+      "desk": "Bureau",
+      "wall": "Mur"
+    },
+    "accents": {
+      "green": "Vert",
+      "blue": "Bleu",
+      "violet": "Violet",
+      "amber": "Ambre",
+      "rose": "Rose",
+      "slate": "Ardoise"
+    }
   }
 }

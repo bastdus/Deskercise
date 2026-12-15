@@ -253,7 +253,14 @@ Rules every contributor must follow:
 
 - React 19, Tailwind CSS 4, shadcn/ui (Radix primitives), lucide icons. Design tokens as CSS
   variables; light / dark / system themes.
-- Routing: a tiny typed hash router in `ui/router.ts` (no dependency needed for ~12 routes).
+- Routing: a tiny typed hash router in `ui/router.ts` (no dependency needed for ~12 routes):
+  `#/` settings, `#/library`, `#/library/exercise/<id|new>[?copy=<id>]`,
+  `#/library/program/<id|new>[?copy=<id>]`. Unknown or malformed hashes fall back to settings.
+- Library editing: editors show the texts of the displayed language and save them back there
+  (D28). Forms use native controls with HTML limits taken from `core/schemas/vocabulary.ts`
+  (Zod-free), and the background validates every draft again with the schemas. Steps are
+  reordered with up/down buttons that keep keyboard focus on the moved step; deletions ask for a
+  second click instead of a browser dialog.
 - **i18n**: the interface is available in **English, French, Spanish, Italian, German and
   Portuguese** (`SUPPORTED_LANGUAGES` in `src/core/i18n/languages.ts`). Code, comments and docs
   stay in English. i18next + react-i18next with JSON files in `locales/` (English is the

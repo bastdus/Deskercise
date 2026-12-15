@@ -96,5 +96,151 @@
     "notPersisted": "Dein Browser kann die Daten von Deskercise löschen, wenn der Speicherplatz knapp wird.",
     "usage": "Deskercise belegt {{size}}.",
     "ask": "Browser bitten, sie zu behalten"
+  },
+  "nav": {
+    "label": "Bereiche",
+    "settings": "Einstellungen",
+    "library": "Bibliothek"
+  },
+  "library": {
+    "loading": "Wird geladen…",
+    "back": "Zurück zur Bibliothek",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "edit": "Bearbeiten",
+    "editNamed": "{{name}} bearbeiten",
+    "duplicate": "Duplizieren",
+    "duplicateNamed": "{{name}} duplizieren",
+    "delete": "Löschen",
+    "deleteNamed": "{{name}} löschen",
+    "confirmDelete": "Löschen bestätigen",
+    "copyName": "{{name}} (Kopie)",
+    "missing": "Dieses Element gibt es nicht mehr.",
+    "builtinNotice": "Dieses Element ist in der App enthalten. Sobald du es änderst, ändern Updates es nicht mehr.",
+    "programs": {
+      "title": "Programme",
+      "description": "Erinnerungen wählen abwechselnd aus den Programmen, die du verwendest.",
+      "new": "Neues Programm",
+      "active": "Für Erinnerungen verwenden",
+      "summary_one": "{{count}} Übung · etwa {{length}}",
+      "summary_other": "{{count}} Übungen · etwa {{length}}"
+    },
+    "exercises": {
+      "title": "Übungen",
+      "description": "Alle Übungen, die du in einem Programm verwenden kannst.",
+      "new": "Neue Übung",
+      "count_one": "{{count}} Übung",
+      "count_other": "{{count}} Übungen"
+    },
+    "filters": {
+      "search": "Suchen",
+      "searchPlaceholder": "Name oder Schlagwort",
+      "all": "Alle",
+      "discreetOnly": "Nur unauffällige"
+    },
+    "fields": {
+      "name": "Name",
+      "instructions": "Anleitung",
+      "instructionsHint": "Ein Schritt pro Zeile.",
+      "safetyNote": "Sicherheitshinweis (optional)",
+      "description": "Beschreibung (optional)",
+      "measure": "Umfang",
+      "measureKind": "Art",
+      "seconds": "Sekunden",
+      "reps": "Wiederholungen",
+      "secondsPerRep": "Sekunden pro Wiederholung",
+      "perSide": "Auf jeder Seite",
+      "bodyZone": "Körperbereich",
+      "position": "Haltung",
+      "difficulty": "Schwierigkeit",
+      "secondaryZones": "Weitere trainierte Bereiche (bis zu {{max}})",
+      "equipment": "Hilfsmittel",
+      "discreet": "Unauffällig",
+      "discreetLong": "Unauffällig: im Großraumbüro machbar, ohne aufzufallen",
+      "tags": "Schlagwörter",
+      "tagsHint": "Durch Kommas getrennt, bis zu {{max}}.",
+      "restSeconds": "Pause zwischen den Übungen (Sekunden)",
+      "accent": "Farbe",
+      "steps_one": "Schritte ({{count}} von {{max}})",
+      "steps_other": "Schritte ({{count}} von {{max}})"
+    },
+    "measureKinds": {
+      "duration": "Dauer",
+      "reps": "Wiederholungen"
+    },
+    "units": {
+      "seconds_one": "{{count}} s",
+      "seconds_other": "{{count}} s",
+      "reps_one": "{{count}} Wiederholung",
+      "reps_other": "{{count}} Wiederholungen",
+      "minutes_one": "{{count}} Min.",
+      "minutes_other": "{{count}} Min.",
+      "perSide": "{{value}} pro Seite"
+    },
+    "exerciseEditor": {
+      "newTitle": "Neue Übung",
+      "editTitle": "Übung bearbeiten",
+      "copyTitle": "Kopie einer Übung"
+    },
+    "programEditor": {
+      "newTitle": "Neues Programm",
+      "editTitle": "Programm bearbeiten",
+      "copyTitle": "Kopie eines Programms",
+      "length": "Insgesamt etwa {{length}}",
+      "noSteps": "Noch keine Übungen: Füge unten mindestens eine hinzu.",
+      "addLabel": "Übung hinzufügen",
+      "choose": "Übung auswählen",
+      "add": "Hinzufügen",
+      "moveUp": "{{name}} (Schritt {{position}}) nach oben",
+      "moveDown": "{{name}} (Schritt {{position}}) nach unten",
+      "remove": "{{name}} (Schritt {{position}}) entfernen",
+      "unknownExercise": "Unbekannte Übung",
+      "deleted": "gelöscht",
+      "custom": "für dieses Programm angepasst",
+      "missingSteps": "Einige Schritte verwenden Übungen, die es nicht mehr gibt. Entferne sie vor dem Speichern."
+    },
+    "origin": {
+      "builtin": "Mitgeliefert",
+      "user": "Eigene",
+      "imported": "Importiert"
+    },
+    "zones": {
+      "neck": "Nacken",
+      "shoulders": "Schultern",
+      "upper-back": "Oberer Rücken",
+      "lower-back": "Unterer Rücken",
+      "chest": "Brust",
+      "arms": "Arme",
+      "wrists-hands": "Handgelenke und Hände",
+      "core": "Rumpf",
+      "hips": "Hüften",
+      "legs": "Beine",
+      "ankles-feet": "Knöchel und Füße",
+      "eyes": "Augen",
+      "full-body": "Ganzer Körper"
+    },
+    "positions": {
+      "seated": "Sitzend",
+      "standing": "Stehend",
+      "either": "Sitzend oder stehend"
+    },
+    "difficulties": {
+      "1": "Leicht",
+      "2": "Mittel",
+      "3": "Schwer"
+    },
+    "equipment": {
+      "chair": "Stuhl",
+      "desk": "Schreibtisch",
+      "wall": "Wand"
+    },
+    "accents": {
+      "green": "Grün",
+      "blue": "Blau",
+      "violet": "Violett",
+      "amber": "Bernstein",
+      "rose": "Rosé",
+      "slate": "Schiefer"
+    }
   }
 }

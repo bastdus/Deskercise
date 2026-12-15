@@ -96,5 +96,157 @@
     "notPersisted": "O navegador pode apagar os dados do Deskercise se faltar espaço.",
     "usage": "O Deskercise usa {{size}}.",
     "ask": "Pedir ao navegador que mantenha os dados"
+  },
+  "nav": {
+    "label": "Navegação",
+    "settings": "Configurações",
+    "library": "Biblioteca"
+  },
+  "library": {
+    "loading": "Aguarde…",
+    "back": "Voltar à biblioteca",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "editNamed": "Editar {{name}}",
+    "duplicate": "Duplicar",
+    "duplicateNamed": "Duplicar {{name}}",
+    "delete": "Apagar",
+    "deleteNamed": "Apagar {{name}}",
+    "confirmDelete": "Confirmar",
+    "copyName": "{{name}} (cópia)",
+    "missing": "Este item já não existe.",
+    "builtinNotice": "Este item vem com a aplicação. Depois de o alterar, as atualizações deixam de o modificar.",
+    "programs": {
+      "title": "Programas",
+      "description": "Os lembretes escolhem alternadamente entre os programas que utiliza.",
+      "new": "Novo programa",
+      "active": "Usar nos lembretes",
+      "summary_one": "{{count}} exercício · cerca de {{length}}",
+      "summary_many": "{{count}} exercícios · cerca de {{length}}",
+      "summary_other": "{{count}} exercícios · cerca de {{length}}"
+    },
+    "exercises": {
+      "title": "Exercícios",
+      "description": "Todos os exercícios que pode usar num programa.",
+      "new": "Novo exercício",
+      "count_one": "{{count}} exercício",
+      "count_many": "{{count}} exercícios",
+      "count_other": "{{count}} exercícios"
+    },
+    "filters": {
+      "search": "Pesquisar",
+      "searchPlaceholder": "Nome ou etiqueta",
+      "all": "Todos",
+      "discreetOnly": "Só discretos"
+    },
+    "fields": {
+      "name": "Nome",
+      "instructions": "Instruções",
+      "instructionsHint": "Um passo por linha.",
+      "safetyNote": "Conselho de segurança (opcional)",
+      "description": "Descrição (opcional)",
+      "measure": "Medida",
+      "measureKind": "Tipo",
+      "seconds": "Segundos",
+      "reps": "Repetições",
+      "secondsPerRep": "Segundos por repetição",
+      "perSide": "Feito de cada lado",
+      "bodyZone": "Zona do corpo",
+      "position": "Posição",
+      "difficulty": "Dificuldade",
+      "secondaryZones": "Outras zonas trabalhadas (até {{max}})",
+      "equipment": "Equipamento",
+      "discreet": "Discreto",
+      "discreetLong": "Discreto: pode ser feito num escritório aberto sem chamar a atenção",
+      "tags": "Etiquetas",
+      "tagsHint": "Separadas por vírgulas, até {{max}}.",
+      "restSeconds": "Descanso entre exercícios (segundos)",
+      "accent": "Cor",
+      "steps_one": "Passos ({{count}} de {{max}})",
+      "steps_many": "Passos ({{count}} de {{max}})",
+      "steps_other": "Passos ({{count}} de {{max}})"
+    },
+    "measureKinds": {
+      "duration": "Duração",
+      "reps": "Repetições"
+    },
+    "units": {
+      "seconds_one": "{{count}} s",
+      "seconds_many": "{{count}} s",
+      "seconds_other": "{{count}} s",
+      "reps_one": "{{count}} repetição",
+      "reps_many": "{{count}} repetições",
+      "reps_other": "{{count}} repetições",
+      "minutes_one": "{{count}} min",
+      "minutes_many": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "perSide": "{{value}} de cada lado"
+    },
+    "exerciseEditor": {
+      "newTitle": "Novo exercício",
+      "editTitle": "Editar exercício",
+      "copyTitle": "Cópia de um exercício"
+    },
+    "programEditor": {
+      "newTitle": "Novo programa",
+      "editTitle": "Editar programa",
+      "copyTitle": "Cópia de um programa",
+      "length": "Cerca de {{length}} no total",
+      "noSteps": "Ainda sem exercícios: adicione pelo menos um abaixo.",
+      "addLabel": "Adicionar um exercício",
+      "choose": "Escolha um exercício",
+      "add": "Adicionar",
+      "moveUp": "Subir {{name}} (passo {{position}})",
+      "moveDown": "Descer {{name}} (passo {{position}})",
+      "remove": "Remover {{name}} (passo {{position}})",
+      "unknownExercise": "Exercício desconhecido",
+      "deleted": "apagado",
+      "custom": "personalizado para este programa",
+      "missingSteps": "Alguns passos usam exercícios que já não existem. Remova-os antes de guardar."
+    },
+    "origin": {
+      "builtin": "Incluído",
+      "user": "Seu",
+      "imported": "Importado"
+    },
+    "zones": {
+      "neck": "Pescoço",
+      "shoulders": "Ombros",
+      "upper-back": "Parte superior das costas",
+      "lower-back": "Zona lombar",
+      "chest": "Peito",
+      "arms": "Braços",
+      "wrists-hands": "Pulsos e mãos",
+      "core": "Tronco",
+      "hips": "Bacia",
+      "legs": "Pernas",
+      "ankles-feet": "Tornozelos e pés",
+      "eyes": "Olhos",
+      "full-body": "Corpo inteiro"
+    },
+    "positions": {
+      "seated": "Sentado",
+      "standing": "De pé",
+      "either": "Sentado ou de pé"
+    },
+    "difficulties": {
+      "1": "Fácil",
+      "2": "Média",
+      "3": "Difícil"
+    },
+    "equipment": {
+      "chair": "Cadeira",
+      "desk": "Mesa",
+      "wall": "Parede"
+    },
+    "accents": {
+      "green": "Verde",
+      "blue": "Azul",
+      "violet": "Violeta",
+      "amber": "Âmbar",
+      "rose": "Rosa",
+      "slate": "Ardósia"
+    }
   }
 }

@@ -1,5 +1,8 @@
 import { instantToIso, isoToInstant } from '../time/instant';
+import { ACCENTS, BODY_ZONES, EQUIPMENT, MEASURE_LIMITS, POSITIONS } from './vocabulary';
 import { z } from './zod';
+
+export { ACCENTS, BODY_ZONES, EQUIPMENT, POSITIONS };
 
 /** UUID (the app generates v7, which sorts by creation time; any RFC 9562 version is accepted). */
 export const UuidSchema = z.uuid();
@@ -57,21 +60,6 @@ export const HostnameSchema = z
 /** A non-negative counter. */
 export const CountSchema = z.int().nonnegative();
 
-export const BODY_ZONES = [
-  'neck',
-  'shoulders',
-  'upper-back',
-  'lower-back',
-  'chest',
-  'arms',
-  'wrists-hands',
-  'core',
-  'hips',
-  'legs',
-  'ankles-feet',
-  'eyes',
-  'full-body',
-] as const;
 export const BodyZoneSchema = z.enum(BODY_ZONES);
 export type BodyZone = z.infer<typeof BodyZoneSchema>;
 
@@ -80,16 +68,13 @@ export const DifficultySchema = z.union([z.literal(1), z.literal(2), z.literal(3
 export type Difficulty = z.infer<typeof DifficultySchema>;
 
 /** Office furniture an exercise uses. An empty list means no equipment at all. */
-export const EQUIPMENT = ['chair', 'desk', 'wall'] as const;
 export const EquipmentSchema = z.enum(EQUIPMENT);
 export type Equipment = z.infer<typeof EquipmentSchema>;
 
-export const POSITIONS = ['seated', 'standing', 'either'] as const;
 export const PositionSchema = z.enum(POSITIONS);
 export type Position = z.infer<typeof PositionSchema>;
 
 /** Colour tokens for programs (a UI token, never an image). */
-export const ACCENTS = ['green', 'blue', 'violet', 'amber', 'rose', 'slate'] as const;
 export const AccentSchema = z.enum(ACCENTS);
 export type Accent = z.infer<typeof AccentSchema>;
 
@@ -97,12 +82,12 @@ export type Accent = z.infer<typeof AccentSchema>;
 export const MeasureSchema = z.discriminatedUnion('kind', [
   z.object({
     kind: z.literal('duration'),
-    seconds: z.int().min(5).max(600),
+    seconds: z.int().min(MEASURE_LIMITS.seconds.min).max(MEASURE_LIMITS.seconds.max),
   }),
   z.object({
     kind: z.literal('reps'),
-    reps: z.int().min(1).max(100),
-    secondsPerRep: z.int().min(1).max(20).default(3),
+    reps: z.int().min(MEASURE_LIMITS.reps.min).max(MEASURE_LIMITS.reps.max),
+    secondsPerRep: z.int().min(MEASURE_LIMITS.secondsPerRep.min).max(MEASURE_LIMITS.secondsPerRep.max).default(3),
   }),
 ]);
 export type Measure = z.infer<typeof MeasureSchema>;

@@ -15,19 +15,17 @@ import {
   UuidSchema,
 } from './primitives';
 import { plainText } from './text';
+import {
+  MAX_PROGRAM_STEPS,
+  MAX_SECONDARY_ZONES,
+  MAX_TAGS,
+  MAX_TRANSLATIONS,
+  REST_SECONDS,
+  TEXT_LIMITS,
+} from './vocabulary';
 import { z } from './zod';
 
-export const TEXT_LIMITS = {
-  name: 80,
-  instructions: 1000,
-  description: 500,
-  safetyNote: 200,
-  nickname: 40,
-  note: 80,
-} as const;
-
-export const MAX_TRANSLATIONS = 20;
-export const MAX_PROGRAM_STEPS = 30;
+export { MAX_PROGRAM_STEPS, MAX_TRANSLATIONS, TEXT_LIMITS };
 
 /** Translated texts of an exercise or a program. Missing fields fall back to the main text. */
 export const TranslationSchema = z.object({
@@ -59,12 +57,12 @@ function exerciseSchema<I extends InstantKind>(instant: I) {
     perSide: z.boolean().default(false),
     difficulty: DifficultySchema,
     bodyZone: BodyZoneSchema,
-    secondaryZones: setOf(BodyZoneSchema, 3),
+    secondaryZones: setOf(BodyZoneSchema, MAX_SECONDARY_ZONES),
     /** Doable in an open-plan office without standing out. */
     discreet: z.boolean(),
     position: PositionSchema,
     equipment: setOf(EquipmentSchema, 3),
-    tags: setOf(TagSchema, 10),
+    tags: setOf(TagSchema, MAX_TAGS),
     safetyNote: plainText(TEXT_LIMITS.safetyNote).optional(),
     translations: TranslationsSchema.optional(),
   });
@@ -90,8 +88,8 @@ function programSchema<I extends InstantKind>(instant: I) {
     name: plainText(TEXT_LIMITS.name),
     description: plainText(TEXT_LIMITS.description).optional(),
     steps: z.array(ProgramStepSchema).min(1).max(MAX_PROGRAM_STEPS),
-    restSeconds: z.int().min(0).max(60).default(5),
-    tags: setOf(TagSchema, 10),
+    restSeconds: z.int().min(REST_SECONDS.min).max(REST_SECONDS.max).default(5),
+    tags: setOf(TagSchema, MAX_TAGS),
     accent: AccentSchema.default('green'),
     translations: TranslationsSchema.optional(),
   });

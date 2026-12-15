@@ -1,0 +1,72 @@
+import { ArrowLeft } from 'lucide-react';
+import type * as React from 'react';
+import { useTranslation } from 'react-i18next';
+import { Button } from '@/ui/components/ui/button';
+import { routeHash } from '@/ui/router';
+
+/** The frame shared by the exercise and program editors: back link, title, form, actions. */
+export function EditorLayout({
+  title,
+  notice,
+  error,
+  pending,
+  onSubmit,
+  children,
+}: {
+  title: string;
+  notice?: React.ReactNode;
+  error?: string;
+  pending: boolean;
+  onSubmit: () => void;
+  children: React.ReactNode;
+}) {
+  const { t } = useTranslation();
+  return (
+    <form
+      className="flex flex-col gap-6"
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSubmit();
+      }}
+    >
+      <div className="flex flex-col gap-2">
+        <a
+          href={routeHash({ screen: 'library' })}
+          className="inline-flex items-center gap-1 text-muted-foreground text-sm hover:underline"
+        >
+          <ArrowLeft aria-hidden="true" className="size-4" />
+          {t('library.back')}
+        </a>
+        <h1 className="font-semibold text-2xl tracking-tight">{title}</h1>
+        {notice ? <p className="text-muted-foreground text-sm">{notice}</p> : null}
+      </div>
+      <div className="flex flex-col gap-5 rounded-xl border bg-card p-5 shadow-sm">{children}</div>
+      {error ? (
+        <p role="alert" className="text-destructive text-sm">
+          {error}
+        </p>
+      ) : null}
+      <div className="flex gap-2">
+        <Button type="submit" disabled={pending}>
+          {t('library.save')}
+        </Button>
+        <Button asChild variant="ghost">
+          <a href={routeHash({ screen: 'library' })}>{t('library.cancel')}</a>
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+/** Shown when an editor's item does not exist (deleted elsewhere, or a stale link). */
+export function MissingItem() {
+  const { t } = useTranslation();
+  return (
+    <div className="flex flex-col items-start gap-3">
+      <p>{t('library.missing')}</p>
+      <Button asChild variant="outline">
+        <a href={routeHash({ screen: 'library' })}>{t('library.back')}</a>
+      </Button>
+    </div>
+  );
+}

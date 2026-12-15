@@ -96,5 +96,151 @@
     "notPersisted": "Your browser may delete Deskercise's data if space runs low.",
     "usage": "Deskercise uses {{size}}.",
     "ask": "Ask the browser to keep it"
+  },
+  "nav": {
+    "label": "Sections",
+    "settings": "Settings",
+    "library": "Library"
+  },
+  "library": {
+    "loading": "Loading…",
+    "back": "Back to the library",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "editNamed": "Edit {{name}}",
+    "duplicate": "Duplicate",
+    "duplicateNamed": "Duplicate {{name}}",
+    "delete": "Delete",
+    "deleteNamed": "Delete {{name}}",
+    "confirmDelete": "Confirm deletion",
+    "copyName": "{{name}} (copy)",
+    "missing": "This item no longer exists.",
+    "builtinNotice": "This is a built-in item. Once you change it, app updates will no longer change it.",
+    "programs": {
+      "title": "Programs",
+      "description": "Reminders pick a program from the ones you use, in turn.",
+      "new": "New program",
+      "active": "Use for reminders",
+      "summary_one": "{{count}} exercise · about {{length}}",
+      "summary_other": "{{count}} exercises · about {{length}}"
+    },
+    "exercises": {
+      "title": "Exercises",
+      "description": "Every exercise you can use in a program.",
+      "new": "New exercise",
+      "count_one": "{{count}} exercise",
+      "count_other": "{{count}} exercises"
+    },
+    "filters": {
+      "search": "Search",
+      "searchPlaceholder": "Name or tag",
+      "all": "All",
+      "discreetOnly": "Discreet only"
+    },
+    "fields": {
+      "name": "Name",
+      "instructions": "Instructions",
+      "instructionsHint": "One step per line.",
+      "safetyNote": "Safety note (optional)",
+      "description": "Description (optional)",
+      "measure": "Measure",
+      "measureKind": "Type",
+      "seconds": "Seconds",
+      "reps": "Repetitions",
+      "secondsPerRep": "Seconds per repetition",
+      "perSide": "Done on each side",
+      "bodyZone": "Body zone",
+      "position": "Position",
+      "difficulty": "Difficulty",
+      "secondaryZones": "Other zones worked (up to {{max}})",
+      "equipment": "Equipment",
+      "discreet": "Discreet",
+      "discreetLong": "Discreet: can be done in an open-plan office without standing out",
+      "tags": "Tags",
+      "tagsHint": "Separated by commas, up to {{max}}.",
+      "restSeconds": "Rest between exercises (seconds)",
+      "accent": "Colour",
+      "steps_one": "Steps ({{count}} of {{max}})",
+      "steps_other": "Steps ({{count}} of {{max}})"
+    },
+    "measureKinds": {
+      "duration": "Duration",
+      "reps": "Repetitions"
+    },
+    "units": {
+      "seconds_one": "{{count}} s",
+      "seconds_other": "{{count}} s",
+      "reps_one": "{{count}} rep",
+      "reps_other": "{{count}} reps",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "perSide": "{{value}} per side"
+    },
+    "exerciseEditor": {
+      "newTitle": "New exercise",
+      "editTitle": "Edit exercise",
+      "copyTitle": "Copy of an exercise"
+    },
+    "programEditor": {
+      "newTitle": "New program",
+      "editTitle": "Edit program",
+      "copyTitle": "Copy of a program",
+      "length": "About {{length}} in total",
+      "noSteps": "No exercises yet: add at least one below.",
+      "addLabel": "Add an exercise",
+      "choose": "Choose an exercise",
+      "add": "Add",
+      "moveUp": "Move {{name}} (step {{position}}) up",
+      "moveDown": "Move {{name}} (step {{position}}) down",
+      "remove": "Remove {{name}} (step {{position}})",
+      "unknownExercise": "Unknown exercise",
+      "deleted": "deleted",
+      "custom": "custom for this program",
+      "missingSteps": "Some steps use exercises that no longer exist. Remove them before saving."
+    },
+    "origin": {
+      "builtin": "Built-in",
+      "user": "Yours",
+      "imported": "Imported"
+    },
+    "zones": {
+      "neck": "Neck",
+      "shoulders": "Shoulders",
+      "upper-back": "Upper back",
+      "lower-back": "Lower back",
+      "chest": "Chest",
+      "arms": "Arms",
+      "wrists-hands": "Wrists and hands",
+      "core": "Core",
+      "hips": "Hips",
+      "legs": "Legs",
+      "ankles-feet": "Ankles and feet",
+      "eyes": "Eyes",
+      "full-body": "Full body"
+    },
+    "positions": {
+      "seated": "Seated",
+      "standing": "Standing",
+      "either": "Seated or standing"
+    },
+    "difficulties": {
+      "1": "Easy",
+      "2": "Medium",
+      "3": "Hard"
+    },
+    "equipment": {
+      "chair": "Chair",
+      "desk": "Desk",
+      "wall": "Wall"
+    },
+    "accents": {
+      "green": "Green",
+      "blue": "Blue",
+      "violet": "Violet",
+      "amber": "Amber",
+      "rose": "Rose",
+      "slate": "Slate"
+    }
   }
 }

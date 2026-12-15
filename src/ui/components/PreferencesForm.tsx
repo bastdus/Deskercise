@@ -6,11 +6,9 @@ import {
   resolveLanguage,
   SUPPORTED_LANGUAGES,
 } from '@/core/i18n/languages';
+import { selectClassName } from '@/ui/components/ui/field';
 import { usePreferences } from '@/ui/preferences-context';
 import { isThemePreference, THEME_PREFERENCES } from '@/ui/theme/theme';
-
-const selectClassName =
-  'h-9 w-full rounded-md border border-input bg-background px-3 text-sm shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50';
 
 /** Theme and language pickers. Native selects: accessible and keyboard-friendly by default. */
 export function PreferencesForm() {
