@@ -6,15 +6,19 @@ export type Route =
   | { screen: 'library' }
   | { screen: 'exercise'; id: string | 'new'; copyOf?: string }
   | { screen: 'program'; id: string | 'new'; copyOf?: string }
-  | { screen: 'share' };
+  | { screen: 'share'; program?: string; exercise?: string };
 
 const ID = /^[0-9a-f-]{36}$/i;
 
 export function parseRoute(hash: string): Route {
   const [path = '', query = ''] = hash.replace(/^#\/?/, '').split('?');
   const parts = path.split('/').filter(Boolean);
-  const copy = new URLSearchParams(query).get('copy');
-  const copyOf = copy && ID.test(copy) ? copy : undefined;
+  const params = new URLSearchParams(query);
+  const idParam = (name: string) => {
+    const value = params.get(name);
+    return value && ID.test(value) ? value : undefined;
+  };
+  const copyOf = idParam('copy');
   const [first, kind, id] = parts;
   if (first === 'library') {
     if ((kind === 'exercise' || kind === 'program') && id && (id === 'new' || ID.test(id))) {
@@ -23,7 +27,9 @@ export function parseRoute(hash: string): Route {
     return { screen: 'library' };
   }
   if (first === 'share') {
-    return { screen: 'share' };
+    const program = idParam('program');
+    const exercise = idParam('exercise');
+    return program ? { screen: 'share', program } : exercise ? { screen: 'share', exercise } : { screen: 'share' };
   }
   return { screen: 'settings' };
 }
@@ -33,8 +39,13 @@ export function routeHash(route: Route): string {
     case 'settings':
       return '#/';
     case 'library':
+      return '#/library';
     case 'share':
-      return `#/${route.screen}`;
+      return route.program
+        ? `#/share?program=${route.program}`
+        : route.exercise
+          ? `#/share?exercise=${route.exercise}`
+          : '#/share';
     default:
       return `#/library/${route.screen}/${route.id}${route.copyOf ? `?copy=${route.copyOf}` : ''}`;
   }

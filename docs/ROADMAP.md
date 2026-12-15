@@ -2,8 +2,7 @@
 
 > **Status: validated design (2026-12-15).** Once the repository is public, this roadmap moves
 > to a GitHub Project board; this file keeps the high-level phases. Increments 1–3 are done (daily summaries are written with sessions, in increment 6). Increment 4
-> (library and share files) has its core, commands and library screens; the import and export
-> screens come next.
+> (library and share files) is done too.
 
 Every increment ends with: `pnpm check` (lint, types, architecture, data, locales), tests and
 build all green, docs updated, a CHANGELOG entry through Conventional Commits.

@@ -100,7 +100,8 @@
   "nav": {
     "label": "Sezioni",
     "settings": "Impostazioni",
-    "library": "Libreria"
+    "library": "Libreria",
+    "share": "Condividi"
   },
   "library": {
     "loading": "Caricamento…",
@@ -247,6 +248,111 @@
       "amber": "Ambra",
       "rose": "Rosa",
       "slate": "Ardesia"
+    },
+    "share": "Condividi",
+    "shareNamed": "Condividi {{name}}"
+  },
+  "share": {
+    "title": "Condividi",
+    "intro": "Scambia esercizi e programmi come piccoli file di testo. Non viene inviato nulla: decidi tu dove va ogni file.",
+    "import": {
+      "title": "Importa un file",
+      "description": "Aggiungi esercizi o programmi che qualcuno ha condiviso con te. Scegli cosa tenere prima che cambi qualcosa.",
+      "file": "Scegli un file",
+      "drop": "oppure trascina un file .json in un punto qualsiasi di questa scheda",
+      "paste": "Oppure incolla il testo di un file",
+      "check": "Anteprima",
+      "invalid": "Questo file non può essere importato:",
+      "previewTitle": "Contenuto del file",
+      "from": "Condiviso da {{nickname}}",
+      "unknownFields_one": "{{count}} campo non è usato da questa versione di Deskercise e verrà ignorato",
+      "unknownFields_many": "{{count}} campi non sono usati da questa versione di Deskercise e verranno ignorati",
+      "unknownFields_other": "{{count}} campi non sono usati da questa versione di Deskercise e verranno ignorati",
+      "required": "necessario a un programma importato",
+      "actionFor": "Cosa fare con {{name}}",
+      "confirm_one": "Importa {{count}} elemento",
+      "confirm_many": "Importa {{count}} elementi",
+      "confirm_other": "Importa {{count}} elementi",
+      "nothingToDo": "Tutto il contenuto di questo file è già nella tua libreria.",
+      "done": "Fatto: {{added}} aggiunti, {{updated}} aggiornati, {{restored}} ripristinati, {{copied}} copiati, {{skipped}} saltati."
+    },
+    "export": {
+      "title": "Esporta",
+      "description": "Crea un file da inviare a qualcuno. Contiene solo ciò che selezioni.",
+      "what": "Cosa esportare",
+      "selected_one": "{{count}} selezionato",
+      "selected_many": "{{count}} selezionati",
+      "selected_other": "{{count}} selezionati",
+      "includeNickname": "Includi il mio nickname",
+      "nickname": "Nickname",
+      "download": "Scarica il file",
+      "copy": "Copia il testo",
+      "downloaded": "Salvato come {{fileName}} nei tuoi download.",
+      "copied": "Copiato. Incollalo in un messaggio o in un'email.",
+      "copyFailed": "Non è stato possibile copiare il testo. Scarica invece il file.",
+      "failed": "Questa selezione non può essere esportata: un programma usa un esercizio che non esiste più.",
+      "privacy": "I tuoi progressi, le statistiche e le impostazioni non vengono mai inclusi."
+    },
+    "status": {
+      "new": "Nuovo",
+      "same": "Già nella tua libreria",
+      "update": "Più recente del tuo",
+      "older": "Meno recente del tuo",
+      "deleted": "L'hai eliminato"
+    },
+    "actions": {
+      "add": "Aggiungi",
+      "skip": "Salta",
+      "replace": "Sostituisci il mio",
+      "keep-both": "Tieni entrambi",
+      "restore": "Ripristina"
+    },
+    "issues": {
+      "exercise": "Esercizio",
+      "program": "Programma",
+      "quoted": "«{{name}}»",
+      "translations": "Traduzioni",
+      "messages": {
+        "invalid": "non è valido",
+        "import": {
+          "tooLarge": "Questo file supera i {{maxKb}} KB.",
+          "notJson": "Questo file non è un JSON valido.",
+          "notDeskercise": "Non è un file di condivisione di Deskercise.",
+          "newerVersion": "Questo file è stato creato da una versione più recente di Deskercise (formato {{version}}). Aggiorna l'estensione per importarlo.",
+          "backupNotSupported": "I backup non possono ancora essere importati qui.",
+          "challengeNotSupported": "Le sfide non possono ancora essere importate.",
+          "unknownType": "Questo tipo di file di Deskercise non è supportato.",
+          "tooDeep": "Questo file è troppo annidato (più di {{max}} livelli).",
+          "media": "Immagini, suoni, video e link a contenuti multimediali non sono consentiti ({{path}})."
+        },
+        "text": {
+          "empty": "è vuoto",
+          "forbiddenCharacters": "contiene caratteri non consentiti",
+          "mediaNotAllowed": "contiene un'immagine, un suono, un video o un link multimediale",
+          "tooLong": "è troppo lungo (al massimo {{max}} caratteri)"
+        },
+        "list": {
+          "duplicates": "contiene due volte lo stesso valore"
+        },
+        "translations": {
+          "tooMany": "ha troppe traduzioni"
+        },
+        "ids": {
+          "duplicate": "usa due volte lo stesso identificatore"
+        },
+        "steps": {
+          "unknownExercise": "usa un esercizio che non è nel file"
+        },
+        "validation": {
+          "invalid_type": "manca o ha un tipo errato",
+          "too_big": "è troppo grande (al massimo {{max}})",
+          "too_small": "è troppo piccolo (almeno {{min}})",
+          "invalid_format": "ha un formato non valido",
+          "invalid_value": "ha un valore non consentito",
+          "invalid_union": "non è valido",
+          "custom": "non è valido"
+        }
+      }
     }
   }
 }

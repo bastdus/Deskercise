@@ -255,7 +255,14 @@ Rules every contributor must follow:
   variables; light / dark / system themes.
 - Routing: a tiny typed hash router in `ui/router.ts` (no dependency needed for ~12 routes):
   `#/` settings, `#/library`, `#/library/exercise/<id|new>[?copy=<id>]`,
-  `#/library/program/<id|new>[?copy=<id>]`. Unknown or malformed hashes fall back to settings.
+  `#/library/program/<id|new>[?copy=<id>]`, `#/share[?program=<id>|?exercise=<id>]`. Unknown or
+  malformed hashes fall back to settings.
+- Share files: the share screen parses and plans an import in the page to show a preview (status
+  and allowed actions per item, unknown fields, problems naming the item and field), then sends
+  the file text and the choices to `exchange.import`; the background parses and plans again and
+  writes everything in one unit. Export runs in the page and offers download or copy. This screen
+  is the only page chunk that carries Zod; the native file button is hidden behind a translated
+  label so the picker never shows the system's language.
 - Library editing: editors show the texts of the displayed language and save them back there
   (D28). Forms use native controls with HTML limits taken from `core/schemas/vocabulary.ts`
   (Zod-free), and the background validates every draft again with the schemas. Steps are

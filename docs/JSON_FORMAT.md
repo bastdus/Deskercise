@@ -55,6 +55,10 @@ must resolve to an entry of `exercises`, otherwise the file is invalid.
 Entity fields are defined in [DATA_MODEL](DATA_MODEL.md) §3 (Exercise, Program) and below for
 challenges. Local-only fields (`origin`, `userModified`, `importedAt`) are never exported.
 
+The import screen currently accepts `exercise`, `exercises`, `program` and `programs` files.
+`challenge` and `backup` files are recognised and refused with a clear message until their
+increments ship (D30), so nothing is ever half-imported.
+
 ## 3. Examples
 
 ### `exercise`

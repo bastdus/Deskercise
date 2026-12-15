@@ -9,6 +9,8 @@ describe('options routes', () => {
       { screen: 'settings' },
       { screen: 'library' },
       { screen: 'share' },
+      { screen: 'share', program: ID },
+      { screen: 'share', exercise: ID },
       { screen: 'exercise', id: ID },
       { screen: 'exercise', id: 'new', copyOf: ID },
       { screen: 'program', id: 'new' },

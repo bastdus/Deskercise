@@ -1,4 +1,4 @@
-import { Copy, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Copy, Pencil, Plus, Share2, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { localizeTexts } from '@/core/i18n/content';
@@ -77,15 +77,30 @@ export function ProgramList({ data }: { data: LibraryData }) {
                 />
                 <div className="flex flex-wrap gap-1">
                   <Button asChild size="sm" variant="outline">
-                    <a href={routeHash({ screen: 'program', id: program.id })}>
+                    <a
+                      href={routeHash({ screen: 'program', id: program.id })}
+                      aria-label={t('library.editNamed', { name: texts.name })}
+                    >
                       <Pencil aria-hidden="true" />
                       {t('library.edit')}
                     </a>
                   </Button>
                   <Button asChild size="sm" variant="ghost">
-                    <a href={routeHash({ screen: 'program', id: 'new', copyOf: program.id })}>
+                    <a
+                      href={routeHash({ screen: 'program', id: 'new', copyOf: program.id })}
+                      aria-label={t('library.duplicateNamed', { name: texts.name })}
+                    >
                       <Copy aria-hidden="true" />
                       {t('library.duplicate')}
+                    </a>
+                  </Button>
+                  <Button asChild size="sm" variant="ghost">
+                    <a
+                      href={routeHash({ screen: 'share', program: program.id })}
+                      aria-label={t('library.shareNamed', { name: texts.name })}
+                    >
+                      <Share2 aria-hidden="true" />
+                      {t('library.share')}
                     </a>
                   </Button>
                   <ConfirmButton

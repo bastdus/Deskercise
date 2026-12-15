@@ -1,4 +1,4 @@
-import { Copy, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Copy, Pencil, Plus, Share2, Trash2 } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { localizeTexts } from '@/core/i18n/content';
@@ -151,6 +151,15 @@ export function ExerciseList({ data }: { data: LibraryData }) {
                   >
                     <Copy aria-hidden="true" />
                     {t('library.duplicate')}
+                  </a>
+                </Button>
+                <Button asChild size="sm" variant="ghost">
+                  <a
+                    href={routeHash({ screen: 'share', exercise: exercise.id })}
+                    aria-label={t('library.shareNamed', { name })}
+                  >
+                    <Share2 aria-hidden="true" />
+                    {t('library.share')}
                   </a>
                 </Button>
                 <ConfirmButton

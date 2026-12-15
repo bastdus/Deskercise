@@ -100,7 +100,8 @@
   "nav": {
     "label": "Sections",
     "settings": "Réglages",
-    "library": "Bibliothèque"
+    "library": "Bibliothèque",
+    "share": "Partager"
   },
   "library": {
     "loading": "Chargement…",
@@ -247,6 +248,111 @@
       "amber": "Ambre",
       "rose": "Rose",
       "slate": "Ardoise"
+    },
+    "share": "Partager",
+    "shareNamed": "Partager {{name}}"
+  },
+  "share": {
+    "title": "Partager",
+    "intro": "Échangez exercices et programmes sous forme de petits fichiers texte. Rien n'est envoyé nulle part : vous décidez où va chaque fichier.",
+    "import": {
+      "title": "Importer un fichier",
+      "description": "Ajoutez des exercices ou des programmes qu'on vous a partagés. Vous choisissez quoi garder avant tout changement.",
+      "file": "Choisir un fichier",
+      "drop": "ou déposez un fichier .json n'importe où sur cette carte",
+      "paste": "Ou collez le texte d'un fichier",
+      "check": "Aperçu",
+      "invalid": "Ce fichier ne peut pas être importé :",
+      "previewTitle": "Contenu du fichier",
+      "from": "Partagé par {{nickname}}",
+      "unknownFields_one": "{{count}} champ n'est pas utilisé par cette version de Deskercise et sera ignoré",
+      "unknownFields_many": "{{count}} champs ne sont pas utilisés par cette version de Deskercise et seront ignorés",
+      "unknownFields_other": "{{count}} champs ne sont pas utilisés par cette version de Deskercise et seront ignorés",
+      "required": "nécessaire à un programme importé",
+      "actionFor": "Que faire de {{name}}",
+      "confirm_one": "Importer {{count}} élément",
+      "confirm_many": "Importer {{count}} éléments",
+      "confirm_other": "Importer {{count}} éléments",
+      "nothingToDo": "Tout le contenu de ce fichier est déjà dans votre bibliothèque.",
+      "done": "Terminé : {{added}} ajoutés, {{updated}} mis à jour, {{restored}} restaurés, {{copied}} copiés, {{skipped}} ignorés."
+    },
+    "export": {
+      "title": "Exporter",
+      "description": "Créez un fichier à envoyer à quelqu'un. Il ne contient que ce que vous sélectionnez.",
+      "what": "Quoi exporter",
+      "selected_one": "{{count}} sélectionné",
+      "selected_many": "{{count}} sélectionnés",
+      "selected_other": "{{count}} sélectionnés",
+      "includeNickname": "Inclure mon pseudo",
+      "nickname": "Pseudo",
+      "download": "Télécharger le fichier",
+      "copy": "Copier le texte",
+      "downloaded": "Enregistré sous {{fileName}} dans vos téléchargements.",
+      "copied": "Copié. Collez-le dans un message ou un e-mail.",
+      "copyFailed": "Le texte n'a pas pu être copié. Téléchargez plutôt le fichier.",
+      "failed": "Cette sélection ne peut pas être exportée : un programme utilise un exercice qui n'existe plus.",
+      "privacy": "Votre progression, vos statistiques et vos réglages ne sont jamais inclus."
+    },
+    "status": {
+      "new": "Nouveau",
+      "same": "Déjà dans votre bibliothèque",
+      "update": "Plus récent que le vôtre",
+      "older": "Plus ancien que le vôtre",
+      "deleted": "Vous l'avez supprimé"
+    },
+    "actions": {
+      "add": "Ajouter",
+      "skip": "Ignorer",
+      "replace": "Remplacer le mien",
+      "keep-both": "Garder les deux",
+      "restore": "Restaurer"
+    },
+    "issues": {
+      "exercise": "Exercice",
+      "program": "Programme",
+      "quoted": "« {{name}} »",
+      "translations": "Traductions",
+      "messages": {
+        "invalid": "n'est pas valide",
+        "import": {
+          "tooLarge": "Ce fichier dépasse {{maxKb}} Ko.",
+          "notJson": "Ce fichier n'est pas du JSON valide.",
+          "notDeskercise": "Ce n'est pas un fichier de partage Deskercise.",
+          "newerVersion": "Ce fichier vient d'une version plus récente de Deskercise (format {{version}}). Mettez l'extension à jour pour l'importer.",
+          "backupNotSupported": "Les sauvegardes ne peuvent pas encore être importées ici.",
+          "challengeNotSupported": "Les défis ne peuvent pas encore être importés.",
+          "unknownType": "Ce type de fichier Deskercise n'est pas pris en charge.",
+          "tooDeep": "Ce fichier est trop imbriqué (plus de {{max}} niveaux).",
+          "media": "Les images, sons, vidéos et liens vers des médias ne sont pas autorisés ({{path}})."
+        },
+        "text": {
+          "empty": "est vide",
+          "forbiddenCharacters": "contient des caractères non autorisés",
+          "mediaNotAllowed": "contient une image, un son, une vidéo ou un lien vers un média",
+          "tooLong": "est trop long ({{max}} caractères au maximum)"
+        },
+        "list": {
+          "duplicates": "contient deux fois la même valeur"
+        },
+        "translations": {
+          "tooMany": "a trop de traductions"
+        },
+        "ids": {
+          "duplicate": "utilise deux fois le même identifiant"
+        },
+        "steps": {
+          "unknownExercise": "utilise un exercice absent du fichier"
+        },
+        "validation": {
+          "invalid_type": "est absent ou du mauvais type",
+          "too_big": "est trop grand ({{max}} au maximum)",
+          "too_small": "est trop petit ({{min}} au minimum)",
+          "invalid_format": "a un format non valide",
+          "invalid_value": "a une valeur non autorisée",
+          "invalid_union": "n'est pas valide",
+          "custom": "n'est pas valide"
+        }
+      }
     }
   }
 }

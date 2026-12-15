@@ -6,6 +6,8 @@ export interface Library {
   exercises: ExerciseRow[];
   /** Programs that are not deleted. */
   programs: ProgramRow[];
+  /** Every program, deleted ones included (imports compare with them). */
+  allPrograms: ProgramRow[];
 }
 
 /** The library for the options page: a few hundred rows at most, read in one go. */
@@ -14,5 +16,5 @@ export async function readLibrary(store: ReadStore): Promise<Library> {
     store.getAll<ExerciseRow>('exercises'),
     store.getAll<ProgramRow>('programs'),
   ]);
-  return { exercises, programs: programs.filter((program) => program.deletedAt === undefined) };
+  return { exercises, programs: programs.filter((program) => program.deletedAt === undefined), allPrograms: programs };
 }

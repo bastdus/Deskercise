@@ -53,7 +53,7 @@ test('create an exercise and a program, reorder steps by keyboard, and protect u
   );
 
   // Editor links survive a reload.
-  await card.getByRole('link', { name: 'Edit' }).click();
+  await card.getByRole('link', { name: 'Edit Quick wrists' }).click();
   await page.reload();
   await expect(page.getByLabel('Name')).toHaveValue('Quick wrists');
 });

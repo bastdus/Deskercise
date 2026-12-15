@@ -14,10 +14,12 @@ const ExerciseEditorScreen = lazy(() =>
 const ProgramEditorScreen = lazy(() =>
   import('@/ui/library/ProgramEditor').then((m) => ({ default: m.ProgramEditorScreen })),
 );
+const ShareScreen = lazy(() => import('@/ui/exchange/ShareScreen').then((m) => ({ default: m.ShareScreen })));
 
 const TABS = [
   { route: { screen: 'settings' }, key: 'nav.settings' },
   { route: { screen: 'library' }, key: 'nav.library' },
+  { route: { screen: 'share' }, key: 'nav.share' },
 ] as const satisfies readonly { route: Route; key: string }[];
 
 function tabOf(route: Route): Route['screen'] {
@@ -32,6 +34,8 @@ function Screen({ route }: { route: Route }) {
       return <ExerciseEditorScreen id={route.id} copyOf={route.copyOf} />;
     case 'program':
       return <ProgramEditorScreen id={route.id} copyOf={route.copyOf} />;
+    case 'share':
+      return <ShareScreen program={route.program} exercise={route.exercise} />;
     default:
       return <SettingsScreen />;
   }

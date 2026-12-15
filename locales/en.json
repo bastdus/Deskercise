@@ -100,7 +100,8 @@
   "nav": {
     "label": "Sections",
     "settings": "Settings",
-    "library": "Library"
+    "library": "Library",
+    "share": "Share"
   },
   "library": {
     "loading": "Loading…",
@@ -241,6 +242,108 @@
       "amber": "Amber",
       "rose": "Rose",
       "slate": "Slate"
+    },
+    "share": "Share",
+    "shareNamed": "Share {{name}}"
+  },
+  "share": {
+    "title": "Share",
+    "intro": "Exchange exercises and programs as small text files. Nothing is sent anywhere: you decide where each file goes.",
+    "import": {
+      "title": "Import a file",
+      "description": "Add exercises or programs someone shared with you. You choose what to keep before anything changes.",
+      "file": "Choose a file",
+      "drop": "or drop a .json file anywhere on this card",
+      "paste": "Or paste the text of a file",
+      "check": "Preview",
+      "invalid": "This file cannot be imported:",
+      "previewTitle": "What this file contains",
+      "from": "Shared by {{nickname}}",
+      "unknownFields_one": "{{count}} field is not used by this version of Deskercise and will be ignored",
+      "unknownFields_other": "{{count}} fields are not used by this version of Deskercise and will be ignored",
+      "required": "needed by an imported program",
+      "actionFor": "What to do with {{name}}",
+      "confirm_one": "Import {{count}} item",
+      "confirm_other": "Import {{count}} items",
+      "nothingToDo": "Everything in this file is already in your library.",
+      "done": "Done: {{added}} added, {{updated}} updated, {{restored}} restored, {{copied}} copied, {{skipped}} skipped."
+    },
+    "export": {
+      "title": "Export",
+      "description": "Create a file to send to someone. It contains only what you select.",
+      "what": "What to export",
+      "selected_one": "{{count}} selected",
+      "selected_other": "{{count}} selected",
+      "includeNickname": "Include my nickname",
+      "nickname": "Nickname",
+      "download": "Download the file",
+      "copy": "Copy the text",
+      "downloaded": "Saved as {{fileName}} in your downloads.",
+      "copied": "Copied. Paste it into a message or an email.",
+      "copyFailed": "The text could not be copied. Download the file instead.",
+      "failed": "This selection cannot be exported: a program uses an exercise that no longer exists.",
+      "privacy": "Your progress, statistics and settings are never included."
+    },
+    "status": {
+      "new": "New",
+      "same": "Already in your library",
+      "update": "Newer than yours",
+      "older": "Older than yours",
+      "deleted": "You deleted it"
+    },
+    "actions": {
+      "add": "Add",
+      "skip": "Skip",
+      "replace": "Replace mine",
+      "keep-both": "Keep both",
+      "restore": "Restore"
+    },
+    "issues": {
+      "exercise": "Exercise",
+      "program": "Program",
+      "quoted": "“{{name}}”",
+      "translations": "Translations",
+      "messages": {
+        "invalid": "is not valid",
+        "import": {
+          "tooLarge": "This file is larger than {{maxKb}} KB.",
+          "notJson": "This file is not valid JSON.",
+          "notDeskercise": "This is not a Deskercise share file.",
+          "newerVersion": "This file was made by a newer version of Deskercise (format {{version}}). Update the extension to import it.",
+          "backupNotSupported": "Backups cannot be imported here yet.",
+          "challengeNotSupported": "Challenges cannot be imported yet.",
+          "unknownType": "This kind of Deskercise file is not supported.",
+          "tooDeep": "This file is nested too deeply (more than {{max}} levels).",
+          "media": "Images, sounds, videos and media links are not allowed ({{path}})."
+        },
+        "text": {
+          "empty": "is empty",
+          "forbiddenCharacters": "contains characters that are not allowed",
+          "mediaNotAllowed": "contains an image, a sound, a video or a media link",
+          "tooLong": "is too long (at most {{max}} characters)"
+        },
+        "list": {
+          "duplicates": "contains the same value twice"
+        },
+        "translations": {
+          "tooMany": "has too many translations"
+        },
+        "ids": {
+          "duplicate": "uses the same identifier twice"
+        },
+        "steps": {
+          "unknownExercise": "uses an exercise that is not in the file"
+        },
+        "validation": {
+          "invalid_type": "is missing or has the wrong type",
+          "too_big": "is too large (at most {{max}})",
+          "too_small": "is too small (at least {{min}})",
+          "invalid_format": "has an invalid format",
+          "invalid_value": "has a value that is not allowed",
+          "invalid_union": "is not valid",
+          "custom": "is not valid"
+        }
+      }
     }
   }
 }
