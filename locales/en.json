@@ -45,7 +45,10 @@
     "exerciseInUse": "This exercise is used by a program. Remove it from the program first.",
     "unknownExercise": "A step of this program uses an exercise that no longer exists.",
     "invalidFile": "This file cannot be imported.",
-    "selectedProgram": "This is your current program. Choose another one on the Home tab before deleting it."
+    "selectedProgram": "This is your current program. Choose another one on the Home tab before deleting it.",
+    "sessionNotFound": "This break no longer exists.",
+    "sessionAlreadyAnswered": "This break has already been answered.",
+    "timeOffNotFound": "This time off no longer exists."
   },
   "recovery": {
     "title": "Deskercise needs a repair",
@@ -348,5 +351,11 @@
     "more_one": "+{{count}} more",
     "more_other": "+{{count}} more",
     "manage": "Create or edit programs"
+  },
+  "reminder": {
+    "title": "Time for a short break",
+    "message": "{{program}}, about {{minutes}} min",
+    "start": "Start",
+    "snooze": "In {{minutes}} min"
   }
 }

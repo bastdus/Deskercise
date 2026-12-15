@@ -1,9 +1,13 @@
 import type { Diagnosis } from '@/core/durability/consistency';
 import { SHARE_MAX_BYTES } from '@/core/exchange/limits';
 import { ExerciseDraftSchema, ProgramDraftSchema } from '@/core/library/save';
-import { UuidSchema } from '@/core/schemas/primitives';
+import type { Session } from '@/core/schemas/history';
+import { TEXT_LIMITS, TIME_OFF_KINDS } from '@/core/schemas/library';
+import { LocalDateSchema, MeasureSchema, UuidSchema } from '@/core/schemas/primitives';
 import { SETTINGS_SECTIONS } from '@/core/schemas/settings';
+import { plainText } from '@/core/schemas/text';
 import { z } from '@/core/schemas/zod';
+import type { SessionPlan } from '@/core/session/plan';
 
 /**
  * The typed command API between pages and the background, the single writer
@@ -14,6 +18,27 @@ const EmptyPayload = z.object({}).strict();
 
 /** Partial sections; the merged settings are validated as a whole by the write. */
 const SettingsPatchPayload = z.partialRecord(z.enum(SETTINGS_SECTIONS), z.record(z.string(), z.unknown()));
+
+const SessionEndPayload = z
+  .object({
+    id: UuidSchema,
+    /** What happened to each step shown; steps never reached are not listed. */
+    steps: z
+      .array(
+        z
+          .object({
+            index: z.int().min(0).max(29),
+            exerciseId: UuidSchema,
+            status: z.enum(['done', 'skipped']),
+            measure: MeasureSchema,
+            activeSeconds: z.int().min(0).max(3600),
+          })
+          .strict(),
+      )
+      .max(30),
+    activeSeconds: z.int().min(0).max(86_400),
+  })
+  .strict();
 
 export const COMMAND_PAYLOADS = {
   /** Wait until the background is ready and report the startup diagnosis. Read-only. */
@@ -37,6 +62,30 @@ export const COMMAND_PAYLOADS = {
    * Import a share file. The background parses and plans it again: the page's preview is never
    * trusted. `choices` maps item keys (`exercise:<id>`) to actions.
    */
+  /** Start the break of a reminder (`id`), or a new break now (no id). Returns the steps. */
+  'session.start': z.object({ id: UuidSchema.optional() }).strict(),
+  /** End a break: all steps done (`complete`), or the page was closed early (`abandon`). */
+  'session.complete': SessionEndPayload,
+  'session.abandon': SessionEndPayload,
+  'session.skip': z.object({ id: UuidSchema }).strict(),
+  'session.snooze': z.object({ id: UuidSchema }).strict(),
+  /** No reminders until midnight. */
+  'schedule.pauseToday': EmptyPayload,
+  'schedule.resume': EmptyPayload,
+  /** Breaks keep only discreet exercises for a while ("I'm in a meeting room"). */
+  'schedule.discreetFor': z.object({ minutes: z.int().min(15).max(480) }).strict(),
+  'timeOff.add': z
+    .object({
+      from: LocalDateSchema,
+      to: LocalDateSchema,
+      kind: z.enum(TIME_OFF_KINDS),
+      note: plainText(TEXT_LIMITS.note).optional(),
+    })
+    .strict()
+    .refine((range) => range.from <= range.to, { error: 'dates.endBeforeStart', path: ['to'] }),
+  'timeOff.remove': z.object({ id: UuidSchema }).strict(),
+  /** Development and E2E builds only: show a reminder now. Refused in release builds. */
+  'dev.remindNow': EmptyPayload,
   'exchange.import': z
     .object({
       text: z.string().max(SHARE_MAX_BYTES),
@@ -66,6 +115,17 @@ export interface CommandResults {
   'program.save': { id: string; writeSeq: number };
   'program.delete': { writeSeq: number };
   'program.select': { activeIds: string[]; writeSeq: number };
+  'session.start': { session: Session; plan: SessionPlan };
+  'session.complete': { session: Session };
+  'session.abandon': { session: Session };
+  'session.skip': { writeSeq?: number };
+  'session.snooze': { until: number };
+  'schedule.pauseToday': { until: number };
+  'schedule.resume': Record<string, never>;
+  'schedule.discreetFor': { until: number };
+  'timeOff.add': { id: string; writeSeq: number };
+  'timeOff.remove': { writeSeq: number };
+  'dev.remindNow': Record<string, never>;
   'exchange.import': {
     writeSeq: number;
     counts: Record<'added' | 'updated' | 'restored' | 'copied' | 'skipped', number>;

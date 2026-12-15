@@ -1,0 +1,430 @@
+import Dexie from 'dexie';
+import { localizeTexts } from '@/core/i18n/content';
+import { isLanguagePreference, type Language, resolveLanguage } from '@/core/i18n/languages';
+import { endOfLocalDay, nextReminderAt, type ScheduleInput } from '@/core/schedule/next-reminder';
+import type { Session } from '@/core/schemas/history';
+import { SETTINGS_ROW_ID } from '@/core/schemas/keys';
+import type { Exercise } from '@/core/schemas/library';
+import type { ProgramRow } from '@/core/schemas/rows';
+import { parseRuntimeState, type RuntimeState } from '@/core/schemas/runtime';
+import type { Settings } from '@/core/schemas/settings';
+import { applySessionEvent, createSession, type SessionEvent } from '@/core/session/lifecycle';
+import { planSession, type SessionPlan } from '@/core/session/plan';
+import { localDateOf } from '@/core/time/local-date';
+import { getMeta } from '@/db/meta';
+import { CommandFailure } from '@/messaging/server';
+import type { IdleState, ReminderPlatform, Translate } from '@/platform/reminders';
+import type { BackgroundContext } from './context';
+
+export type { ReminderPlatform } from '@/platform/reminders';
+
+const MINUTE = 60_000;
+/** An alarm may fire a little early or late: a reminder this close to its time is due. */
+const DUE_TOLERANCE = 30_000;
+/** A break left open this long (its window was closed or crashed) is ended as abandoned. */
+const STALE_SESSION = 2 * 60 * MINUTE;
+
+export interface StartedBreak {
+  session: Session;
+  plan: SessionPlan;
+}
+
+/** Run one operation at a time: runtime state is read, changed and written as a whole. */
+function serial() {
+  let last: Promise<unknown> = Promise.resolve();
+  return <T>(work: () => Promise<T>): Promise<T> => {
+    const next = last.then(work, work);
+    last = next.catch(() => undefined);
+    return next;
+  };
+}
+
+/**
+ * Reminders: when they are due, the pending break they create, and how it is answered
+ * (docs/ARCHITECTURE.md §6, reminder pipeline). Scheduler state lives in `storage.local`.
+ */
+export function createReminderService(context: BackgroundContext, platform: ReminderPlatform) {
+  const { db, clock } = context;
+  const queue = serial();
+
+  const readState = async () => parseRuntimeState(await platform.readRuntime());
+
+  async function settings(): Promise<Settings> {
+    const row = await db.settings.get(SETTINGS_ROW_ID);
+    if (!row) {
+      throw new CommandFailure({ code: 'unavailable', messageKey: 'errors.internal' });
+    }
+    const { id: _id, ...rest } = row;
+    return rest;
+  }
+
+  async function scheduleInput(state: RuntimeState, current: Settings): Promise<ScheduleInput> {
+    const now = clock.now();
+    const timeZone = clock.timeZone();
+    const today = localDateOf(now, timeZone);
+    const [remindersToday, timeOff] = await Promise.all([
+      db.sessions
+        .where('localDate')
+        .equals(today)
+        .filter((session) => session.trigger === 'reminder')
+        .count(),
+      db.timeOff.filter((range) => range.deletedAt === undefined).toArray(),
+    ]);
+    return {
+      now,
+      timeZone,
+      workday: current.workday,
+      reminders: current.reminders,
+      remindersToday,
+      timeOff,
+      runtime: state,
+    };
+  }
+
+  /** Recompute the next reminder and set the alarm. A snoozed reminder may come back earlier. */
+  async function reschedule(state: RuntimeState): Promise<RuntimeState> {
+    const current = await settings();
+    const due = nextReminderAt(await scheduleInput(state, current));
+    const snoozed = state.pendingSessionId ? state.snoozedUntil : undefined;
+    const alarm = [due, snoozed].filter((value): value is number => value !== undefined);
+    await platform.setReminderAlarm(alarm.length > 0 ? Math.min(...alarm) : undefined);
+    const { nextDueAt: _previous, ...rest } = state;
+    const next: RuntimeState = due === undefined ? rest : { ...rest, nextDueAt: due };
+    await platform.writeRuntime(next);
+    return next;
+  }
+
+  async function languageOf(current: Settings): Promise<{ t: Translate; language: Language }> {
+    const preference = current.general.language;
+    const language = resolveLanguage(
+      isLanguagePreference(preference) ? preference : 'auto',
+      platform.browserLanguages(),
+    );
+    return { t: await platform.translator(language), language };
+  }
+
+  async function programFor(current: Settings, programId: string | null): Promise<ProgramRow | undefined> {
+    const wanted = programId ?? current.programs.activeIds[0];
+    const program = wanted === undefined ? undefined : await db.programs.get(wanted);
+    if (program && program.deletedAt === undefined) {
+      return program;
+    }
+    // The chosen program was deleted elsewhere: fall back to any program.
+    return (await db.programs.toArray()).find((row) => row.deletedAt === undefined);
+  }
+
+  async function planFor(program: ProgramRow, state: RuntimeState): Promise<SessionPlan> {
+    const exercises = await db.exercises.bulkGet(program.steps.map((step) => step.exerciseId));
+    const byId = new Map<string, Exercise>(
+      exercises.flatMap((exercise) => (exercise ? [[exercise.id, exercise] as const] : [])),
+    );
+    return planSession(program, byId, { discreet: (state.discreetUntil ?? 0) > clock.now() });
+  }
+
+  async function notify(session: Session, current: Settings, state: RuntimeState): Promise<void> {
+    const { t, language } = await languageOf(current);
+    const program = await programFor(current, session.programId);
+    const plan = program ? await planFor(program, state) : undefined;
+    const seconds = (plan?.steps ?? []).reduce((total, step) => total + step.seconds, 0);
+    const name = program ? localizeTexts(program, language).name : '';
+    await platform.showNotification(session.id, {
+      title: t('reminder.title'),
+      message: t('reminder.message', { program: name, minutes: Math.max(1, Math.ceil(seconds / 60)) }),
+      buttons: [t('reminder.start'), t('reminder.snooze', { minutes: current.reminders.snoozeMinutes })],
+      requireInteraction: current.reminders.requireInteraction,
+    });
+  }
+
+  /** Write a session answer; returns the session as stored. */
+  async function answer(
+    sessionId: string,
+    event: SessionEvent,
+    extraTables: readonly ('exerciseLogs' | 'exercises')[] = [],
+    extra?: (session: Session) => Promise<void>,
+  ) {
+    const { result } = await context.commit(['sessions', ...extraTables], async () => {
+      const session = await db.sessions.get(sessionId);
+      if (!session) {
+        throw new CommandFailure({ code: 'invalid', messageKey: 'errors.sessionNotFound' });
+      }
+      const outcome = applySessionEvent(session, event);
+      if (!outcome.ok) {
+        throw new CommandFailure({ code: 'invalid', messageKey: 'errors.sessionAlreadyAnswered' });
+      }
+      if (outcome.changed) {
+        await db.sessions.put(outcome.session);
+        await extra?.(outcome.session);
+      }
+      return outcome.session;
+    });
+    return result;
+  }
+
+  /** Create the pending break of a reminder and show it. The previous unanswered one is missed. */
+  async function remind(state: RuntimeState): Promise<RuntimeState> {
+    const current = await settings();
+    const now = clock.now();
+    const program = await programFor(current, null);
+    if (!program) {
+      return state;
+    }
+    const plan = await planFor(program, state);
+    const deviceId = (await getMeta(db, 'deviceId')) ?? '';
+    const session = createSession({
+      id: context.newId(),
+      deviceId,
+      programId: program.id,
+      trigger: 'reminder',
+      stepsTotal: plan.steps.length,
+      now,
+      timeZone: clock.timeZone(),
+    });
+    const previous = state.pendingSessionId;
+    await context.commit(['sessions'], async () => {
+      if (previous) {
+        const old = await db.sessions.get(previous);
+        const missed = old ? applySessionEvent(old, { type: 'miss', at: now }) : undefined;
+        if (missed?.ok && missed.changed) {
+          await db.sessions.put(missed.session);
+        }
+      }
+      await db.sessions.put(session);
+    });
+    if (previous) {
+      await platform.clearNotification(previous);
+    }
+    const { snoozedUntil: _snoozed, ...rest } = state;
+    const next: RuntimeState = { ...rest, lastRemindedAt: now, pendingSessionId: session.id };
+    await notify(session, current, next);
+    return next;
+  }
+
+  /** The `reminder` alarm: bring back a snoozed reminder, or create a new one if one is due. */
+  async function fire(): Promise<void> {
+    let state = await readState();
+    const now = clock.now();
+    const current = await settings();
+    if (state.pendingSessionId && state.snoozedUntil !== undefined && state.snoozedUntil <= now + DUE_TOLERANCE) {
+      const session = await db.sessions.get(state.pendingSessionId);
+      const { snoozedUntil: _snoozed, ...rest } = state;
+      state = rest;
+      if (session?.status === 'pending') {
+        await notify(session, current, state);
+        await reschedule(state);
+        return;
+      }
+    }
+    const due = nextReminderAt(await scheduleInput(state, current));
+    if (due !== undefined && due <= now + DUE_TOLERANCE) {
+      if (current.reminders.skipWhenIdle) {
+        const idle = await platform.idleState(current.reminders.idleThresholdMinutes * 60);
+        if (idle !== 'active') {
+          // Away from the desk: no reminder and nothing missed. The next one comes one interval
+          // after the user is back (`onIdleChange`).
+          await platform.setReminderAlarm(undefined);
+          const { nextDueAt: _due, ...rest } = state;
+          await platform.writeRuntime(rest);
+          return;
+        }
+      }
+      state = await remind(state);
+    }
+    await reschedule(state);
+  }
+
+  /** Every 5 minutes: close what was left open, then re-arm the reminder (alarms can be lost). */
+  async function tick(): Promise<void> {
+    let state = await readState();
+    const now = clock.now();
+    const today = localDateOf(now, clock.timeZone());
+    const open = (
+      await Promise.all(
+        (['pending', 'in-progress'] as const).map((status) =>
+          db.sessions.where('[status+localDate]').between([status, Dexie.minKey], [status, Dexie.maxKey]).toArray(),
+        ),
+      )
+    ).flat();
+    const updates: Session[] = [];
+    for (const session of open) {
+      const event: SessionEvent | undefined =
+        session.status === 'pending' && session.localDate !== today
+          ? { type: 'miss', at: now }
+          : session.status === 'in-progress' && now - (session.startedAt ?? now) > STALE_SESSION
+            ? { type: 'abandon', at: now, stepsDone: session.stepsDone, activeSeconds: session.activeSeconds }
+            : undefined;
+      const outcome = event ? applySessionEvent(session, event) : undefined;
+      if (outcome?.ok && outcome.changed) {
+        updates.push(outcome.session);
+      }
+    }
+    if (updates.length > 0) {
+      await context.commit(['sessions'], () => db.sessions.bulkPut(updates));
+      if (state.pendingSessionId && updates.some((session) => session.id === state.pendingSessionId)) {
+        await platform.clearNotification(state.pendingSessionId);
+        const { pendingSessionId: _pending, snoozedUntil: _snoozed, ...rest } = state;
+        state = rest;
+      }
+    }
+    state = { ...state, lastSeenNow: Math.max(state.lastSeenNow ?? 0, now) };
+    await reschedule(state);
+  }
+
+  /** The answered break no longer waits: forget it, and count the next interval from now. */
+  async function breakEnded(sessionId: string): Promise<void> {
+    const state = await readState();
+    await platform.clearNotification(sessionId);
+    const now = clock.now();
+    const { pendingSessionId, snoozedUntil, ...rest } = state;
+    const still = pendingSessionId === sessionId ? {} : { pendingSessionId, snoozedUntil };
+    await reschedule({ ...rest, ...dropUndefined(still), lastBreakEndAt: now });
+  }
+
+  /** Only safe when the database works: reminders are skipped in safe mode. */
+  const guarded =
+    <A extends unknown[]>(work: (...args: A) => Promise<void>) =>
+    (...args: A): Promise<void> =>
+      queue(async () => {
+        try {
+          await context.writable();
+        } catch {
+          return;
+        }
+        await work(...args);
+      });
+
+  return {
+    /** Browser start or extension install: reminders wait one interval from now. */
+    onBrowserStart: guarded(async () => {
+      await platform.ensureTickAlarm();
+      const current = await settings();
+      platform.setIdleThreshold(current.reminders.idleThresholdMinutes * 60);
+      await reschedule({ ...(await readState()), activeSince: clock.now() });
+    }),
+    onIdleChange: guarded(async (idle: IdleState) => {
+      if (idle === 'active') {
+        await reschedule({ ...(await readState()), activeSince: clock.now() });
+      }
+    }),
+    onAlarm: guarded(async (name: string) => {
+      if (name === 'reminder') {
+        await fire();
+      } else if (name === 'tick') {
+        await tick();
+      }
+    }),
+    /** Settings, time off or the pause changed. */
+    reschedule: guarded(async () => {
+      const current = await settings();
+      platform.setIdleThreshold(current.reminders.idleThresholdMinutes * 60);
+      await reschedule(await readState());
+    }),
+    /** Open the break page where the user wants it (a small window by default). */
+    openBreak: guarded(async (sessionId?: string) => {
+      await platform.openSession(sessionId, (await settings()).reminders.openIn);
+    }),
+    /** Dev and E2E builds only: remind now, whatever the schedule says. */
+    remindNow: guarded(async () => {
+      await reschedule(await remind(await readState()));
+    }),
+
+    start: (sessionId: string | undefined): Promise<StartedBreak> =>
+      queue(async () => {
+        await context.writable();
+        const current = await settings();
+        const state = await readState();
+        const now = clock.now();
+        let session: Session;
+        if (sessionId === undefined) {
+          const program = await programFor(current, null);
+          if (!program) {
+            throw new CommandFailure({ code: 'invalid', messageKey: 'errors.programNotFound' });
+          }
+          const plan = await planFor(program, state);
+          session = createSession({
+            id: context.newId(),
+            deviceId: (await getMeta(db, 'deviceId')) ?? '',
+            programId: program.id,
+            trigger: 'manual',
+            stepsTotal: plan.steps.length,
+            now,
+            timeZone: clock.timeZone(),
+          });
+          await context.commit(['sessions'], () => db.sessions.put(session));
+          return { session, plan };
+        }
+        session = await answer(sessionId, { type: 'start', at: now, timeZone: clock.timeZone() });
+        if (state.pendingSessionId === sessionId) {
+          await platform.clearNotification(sessionId);
+          const { pendingSessionId: _pending, snoozedUntil: _snoozed, ...rest } = state;
+          await reschedule(rest);
+        }
+        const program = await programFor(current, session.programId);
+        const plan = program
+          ? await planFor(program, state)
+          : { programId: '', steps: [], restSeconds: 0, discreetOnly: false };
+        return { session, plan };
+      }),
+
+    /** Done or closed early. Exercise logs are written with the session, in one unit. */
+    finish: (
+      sessionId: string,
+      event: Extract<SessionEvent, { type: 'complete' | 'abandon' }>,
+      logs: (session: Session) => Promise<void>,
+    ): Promise<Session> =>
+      queue(async () => {
+        await context.writable();
+        const session = await answer(sessionId, event, ['exerciseLogs', 'exercises'], logs);
+        await breakEnded(sessionId);
+        return session;
+      }),
+
+    skip: (sessionId: string): Promise<Session> =>
+      queue(async () => {
+        await context.writable();
+        const session = await answer(sessionId, { type: 'skip', at: clock.now() });
+        await breakEnded(sessionId);
+        return session;
+      }),
+
+    snooze: (sessionId: string): Promise<{ until: number }> =>
+      queue(async () => {
+        await context.writable();
+        const current = await settings();
+        const now = clock.now();
+        await answer(sessionId, { type: 'snooze', at: now });
+        await platform.clearNotification(sessionId);
+        const until = now + current.reminders.snoozeMinutes * MINUTE;
+        await reschedule({ ...(await readState()), pendingSessionId: sessionId, snoozedUntil: until });
+        return { until };
+      }),
+
+    pauseToday: (): Promise<{ until: number }> =>
+      queue(async () => {
+        await context.writable();
+        const until = endOfLocalDay(clock.now(), clock.timeZone());
+        await reschedule({ ...(await readState()), pausedUntil: until });
+        return { until };
+      }),
+
+    resume: (): Promise<void> =>
+      queue(async () => {
+        await context.writable();
+        const { pausedUntil: _paused, ...rest } = await readState();
+        await reschedule(rest);
+      }),
+
+    discreetFor: (minutes: number): Promise<{ until: number }> =>
+      queue(async () => {
+        await context.writable();
+        const until = clock.now() + minutes * MINUTE;
+        await platform.writeRuntime({ ...(await readState()), discreetUntil: until });
+        return { until };
+      }),
+  };
+}
+
+function dropUndefined<T extends object>(value: T): Partial<T> {
+  return Object.fromEntries(Object.entries(value).filter(([, entry]) => entry !== undefined)) as Partial<T>;
+}
+
+export type ReminderService = ReturnType<typeof createReminderService>;

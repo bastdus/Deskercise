@@ -40,7 +40,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "e2e": "wxt build && playwright test",
+    "e2e": "wxt build --mode e2e && playwright test",
     "gen:icons": "tsx scripts/gen-icons.ts",
     "check:locales": "tsx scripts/check-locales.ts",
     "check:licenses": "tsx scripts/check-licenses.ts",

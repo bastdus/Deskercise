@@ -9,6 +9,7 @@ import { createManualClock } from '@/core/time/clock';
 import { createDatabase, type DeskerciseDb } from '@/db/schema';
 import type { CommandName, CommandResponse } from '@/messaging/contract';
 import { dispatchCommand } from '@/messaging/server';
+import type { IdleState, ReminderNotification, ReminderPlatform } from '@/platform/reminders';
 import { NOW } from './durability';
 
 const databases: DeskerciseDb[] = [];
@@ -22,10 +23,12 @@ export function createProfile() {
     stored = JSON.parse(JSON.stringify(state));
   });
   const announce = vi.fn();
+  const browser = createFakeBrowser();
   return {
     clock,
     writeMirror,
     announce,
+    browser,
     mirror: () => parseCriticalState(stored),
     setMirror: (value: unknown) => {
       stored = value;
@@ -42,6 +45,8 @@ export function createProfile() {
         writeMirror,
         builtins: loadBuiltins,
         announce,
+        platform: browser.platform,
+        devCommands: true,
       });
       return { app, db };
     },
@@ -67,4 +72,45 @@ export async function deleteProfiles(): Promise<void> {
   for (const db of databases.splice(0)) {
     await db.delete();
   }
+}
+
+/** The browser side of reminders, in memory: alarms, notifications, idle state, storage.local. */
+export function createFakeBrowser() {
+  const state = {
+    reminderAlarm: undefined as number | undefined,
+    tick: false,
+    idle: 'active' as IdleState,
+    idleThreshold: 0,
+    notifications: new Map<string, ReminderNotification>(),
+    opened: [] as { sessionId: string | undefined; openIn: 'window' | 'tab' }[],
+    runtime: undefined as unknown,
+  };
+  const platform: ReminderPlatform = {
+    async setReminderAlarm(when) {
+      state.reminderAlarm = when;
+    },
+    async ensureTickAlarm() {
+      state.tick = true;
+    },
+    setIdleThreshold(seconds) {
+      state.idleThreshold = seconds;
+    },
+    idleState: async () => state.idle,
+    async showNotification(id, notification) {
+      state.notifications.set(id, notification);
+    },
+    async clearNotification(id) {
+      state.notifications.delete(id);
+    },
+    async openSession(sessionId, openIn) {
+      state.opened.push({ sessionId, openIn });
+    },
+    readRuntime: async () => state.runtime,
+    async writeRuntime(runtime) {
+      state.runtime = JSON.parse(JSON.stringify(runtime));
+    },
+    translator: async (language) => (key, params) => `${language}:${key}${params ? JSON.stringify(params) : ''}`,
+    browserLanguages: () => ['fr-FR'],
+  };
+  return { state, platform };
 }

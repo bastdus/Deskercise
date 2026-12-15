@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
 /**
- * End-to-end tests load the built Chromium extension (.output/chrome-mv3).
+ * End-to-end tests load the built Chromium extension (.output/chrome-mv3-e2e, built with `wxt build --mode e2e`).
  * `pnpm e2e` builds it first.
  */
 export default defineConfig({

@@ -45,7 +45,10 @@
     "exerciseInUse": "Un programa usa este ejercicio. Quítalo primero del programa.",
     "unknownExercise": "Un paso de este programa usa un ejercicio que ya no existe.",
     "invalidFile": "Este archivo no se puede importar.",
-    "selectedProgram": "Es tu programa actual. Elige otro en la pestaña Inicio antes de eliminarlo."
+    "selectedProgram": "Es tu programa actual. Elige otro en la pestaña Inicio antes de eliminarlo.",
+    "sessionNotFound": "Esta pausa ya no existe.",
+    "sessionAlreadyAnswered": "Esta pausa ya tiene respuesta.",
+    "timeOffNotFound": "Este día libre ya no existe."
   },
   "recovery": {
     "title": "Deskercise necesita una reparación",
@@ -358,5 +361,11 @@
     "more_one": "+{{count}} más",
     "more_many": "+{{count}} más",
     "more_other": "+{{count}} más"
+  },
+  "reminder": {
+    "title": "Es hora de una pausa corta",
+    "message": "{{program}}, unos {{minutes}} min",
+    "start": "Empezar",
+    "snooze": "En {{minutes}} min"
   }
 }

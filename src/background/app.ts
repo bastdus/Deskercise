@@ -17,7 +17,10 @@ import type { AppStatus } from '@/messaging/contract';
 import { CommandFailure, type CommandHandlers } from '@/messaging/server';
 import { exchangeHandlers } from './commands/exchange';
 import { libraryHandlers } from './commands/library';
+import { scheduleHandlers } from './commands/schedule';
+import { sessionHandlers } from './commands/session';
 import type { BackgroundContext } from './context';
+import { createReminderService, type ReminderPlatform, type ReminderService } from './reminders';
 
 export interface BackgroundDeps {
   db: DeskerciseDb;
@@ -28,6 +31,10 @@ export interface BackgroundDeps {
   builtins: () => Builtins & { defaultProgramIds: readonly string[] };
   /** Tell open pages which tables changed (a BroadcastChannel in production). */
   announce: (change: DbChange) => void;
+  /** Alarms, idle detection, notifications and windows. */
+  platform: ReminderPlatform;
+  /** Development and E2E builds accept `dev.*` commands; release builds refuse them. */
+  devCommands: boolean;
 }
 
 export interface BackgroundApp {
@@ -35,6 +42,7 @@ export interface BackgroundApp {
   ensureReady: () => Promise<AppStatus>;
   refreshMirror: () => Promise<void>;
   handlers: CommandHandlers;
+  reminders: ReminderService;
 }
 
 const SETUP_TABLES: readonly TableName[] = [
@@ -142,10 +150,13 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
   }
 
   const context: BackgroundContext = { db, clock, newId: deps.newId, commit, writable };
+  const reminders = createReminderService(context, deps.platform);
 
   const handlers: CommandHandlers = {
     ...libraryHandlers(context),
     ...exchangeHandlers(context),
+    ...sessionHandlers(context, reminders, { devCommands: deps.devCommands }),
+    ...scheduleHandlers(context, reminders),
 
     'app.status': () => ensureReady(),
 
@@ -159,6 +170,8 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
         },
         opId,
       );
+      // Work hours, interval or idle threshold may have changed.
+      await reminders.reschedule();
       return { writeSeq };
     },
 
@@ -204,5 +217,5 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
     },
   };
 
-  return { ensureReady, refreshMirror, handlers };
+  return { ensureReady, refreshMirror, handlers, reminders };
 }

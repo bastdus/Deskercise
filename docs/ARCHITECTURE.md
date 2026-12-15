@@ -221,10 +221,17 @@ Rules every contributor must follow:
    A previous unanswered pending session becomes `missed`. The notification id is the session id.
    Chromium shows **Start** and **Snooze** buttons; Firefox (no buttons) opens the session page on
    click, where snooze is available.
-4. **Next reminder** = `max(lastAnsweredBreakEnd, lastRemindedAt) + interval`, clamped to work
-   hours, skipping lunch, respecting the daily cap, "pause for today", vacation and time off.
+4. **Next reminder** (`core/schedule/next-reminder.ts`) = one interval after the latest of the
+   last reminder, the last break's end, and the browser start or return from idle; also at least
+   one interval into each working segment (morning, afternoon). It skips lunch, days off, time off,
+   "pause for today" and days whose cap is reached. A snoozed reminder comes back at the end of the
+   snooze, as the same pending session. Scheduler state (`RuntimeState`) lives in `storage.local`
+   under `runtime`; the logic is in `background/reminders.ts`, the browser calls behind
+   `platform/reminders.ts`.
 5. The session page opens in a focused popup window (`windows.create({ type: "popup" })`,
    configurable to "tab").
+6. **Tick** closes what was left open: a pending session from an earlier day becomes `missed`, a
+   break in progress for over 2 hours becomes `abandoned` (or `partial` if half was done).
 
 ## 7. Command API (messaging)
 
@@ -240,6 +247,7 @@ Rules every contributor must follow:
 | session    | `session.start` · `session.complete` · `session.skip` · `session.snooze` · `session.abandon`                                                                                      |
 | schedule   | `schedule.pauseToday` · `schedule.resume` · `schedule.discreetFor` · `timeOff.add` · `timeOff.remove`                                                                             |
 | exchange   | `exchange.import` (file text + choices; the background parses and plans again) · `exchange.recordExport` · `milestone.record` (e.g. first share)                                  |
+| dev        | `dev.remindNow`: development and E2E builds only (`wxt build --mode e2e`), refused in release builds                                                                              |
 | quests     | `quest.reroll`                                                                                                                                                                    |
 | durability | `recovery.restoreFromMirror` · `backup.run` · `import.begin` / `import.batch` / `import.commit` / `import.cancel` (phase 2)                                                       |
 

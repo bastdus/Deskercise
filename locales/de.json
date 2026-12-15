@@ -45,7 +45,10 @@
     "exerciseInUse": "Ein Programm verwendet diese Übung. Entferne sie zuerst aus dem Programm.",
     "unknownExercise": "Ein Schritt dieses Programms verwendet eine Übung, die es nicht mehr gibt.",
     "invalidFile": "Diese Datei kann nicht importiert werden.",
-    "selectedProgram": "Das ist dein aktuelles Programm. Wähle im Tab Start ein anderes, bevor du es löschst."
+    "selectedProgram": "Das ist dein aktuelles Programm. Wähle im Tab Start ein anderes, bevor du es löschst.",
+    "sessionNotFound": "Diese Pause gibt es nicht mehr.",
+    "sessionAlreadyAnswered": "Diese Pause wurde bereits beantwortet.",
+    "timeOffNotFound": "Diese freie Zeit gibt es nicht mehr."
   },
   "recovery": {
     "title": "Deskercise muss repariert werden",
@@ -348,5 +351,11 @@
     "more_one": "+{{count}} weitere",
     "more_other": "+{{count}} weitere",
     "manage": "Programme erstellen oder bearbeiten"
+  },
+  "reminder": {
+    "title": "Zeit für eine kurze Pause",
+    "message": "{{program}}, etwa {{minutes}} Min.",
+    "start": "Starten",
+    "snooze": "In {{minutes}} Min."
   }
 }

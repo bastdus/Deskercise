@@ -1,7 +1,8 @@
 import { resolve } from 'node:path';
 import { type BrowserContext, test as base, chromium } from '@playwright/test';
 
-const EXTENSION_PATH = resolve(import.meta.dirname, '../../.output/chrome-mv3');
+// Built with `wxt build --mode e2e`: same code as a release, plus the `dev.*` test commands.
+const EXTENSION_PATH = resolve(import.meta.dirname, '../../.output/chrome-mv3-e2e');
 
 interface ExtensionFixtures {
   context: BrowserContext;
