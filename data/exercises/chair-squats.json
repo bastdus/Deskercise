@@ -1,0 +1,53 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000022",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Chair squats",
+      "instructions": "Stand in front of your chair with your feet hip-width apart. If it has wheels, push it against the desk or a wall first.\nSit back slowly until you lightly touch the seat, then stand up.\nKeep your knees in line with your toes. Stop if it hurts.",
+      "measure": {
+        "kind": "reps",
+        "reps": 10,
+        "secondsPerRep": 3
+      },
+      "perSide": false,
+      "difficulty": 2,
+      "bodyZone": "legs",
+      "secondaryZones": ["hips", "core"],
+      "discreet": false,
+      "position": "standing",
+      "equipment": ["chair"],
+      "tags": ["squat", "strength"],
+      "translations": {
+        "fr": {
+          "name": "Squats sur chaise",
+          "instructions": "Debout devant votre chaise, pieds écartés à la largeur des hanches. Si elle a des roulettes, calez-la d'abord contre le bureau ou un mur.\nAsseyez-vous lentement jusqu'à effleurer l'assise, puis relevez-vous.\nGardez les genoux dans l'axe des pieds. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Sentadillas con silla",
+          "instructions": "Ponte de pie delante de tu silla, con los pies a la anchura de las caderas. Si tiene ruedas, apóyala primero contra el escritorio o una pared.\nBaja despacio hasta rozar el asiento y vuelve a levantarte.\nMantén las rodillas alineadas con los pies. Detente si te duele."
+        },
+        "it": {
+          "name": "Squat con la sedia",
+          "instructions": "In piedi davanti alla sedia, con i piedi alla larghezza dei fianchi. Se ha le ruote, bloccala prima contro la scrivania o un muro.\nScendi lentamente fino a sfiorare la seduta, poi rialzati.\nTieni le ginocchia in linea con i piedi. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Kniebeugen mit Stuhl",
+          "instructions": "Stell dich vor deinen Stuhl, die Füße hüftbreit auseinander. Hat er Rollen, schieb ihn vorher gegen den Schreibtisch oder eine Wand.\nSetz dich langsam nach hinten, bis du die Sitzfläche leicht berührst, und steh wieder auf.\nDie Knie zeigen in Richtung der Zehen. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Agachamentos com cadeira",
+          "instructions": "Fique em pé à frente da cadeira, com os pés ligeiramente afastados. Se tiver rodas, encoste-a primeiro à mesa ou a uma parede.\nBaixe devagar até tocar levemente no assento e volte a levantar-se.\nMantenha os joelhos alinhados com os pés. Pare se doer."
+        }
+      }
+    }
+  }
+}

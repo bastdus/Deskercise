@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "titles": [
+    {
+      "level": 1,
+      "title": {
+        "en": "Chair Potato",
+        "fr": "Patate de bureau",
+        "es": "Patata de oficina",
+        "it": "Patata da ufficio",
+        "de": "Bürokartoffel",
+        "pt": "Batata de escritório"
+      }
+    },
+    {
+      "level": 5,
+      "title": {
+        "en": "Desk Sprout",
+        "fr": "Pousse de bureau",
+        "es": "Brote de escritorio",
+        "it": "Germoglio da scrivania",
+        "de": "Schreibtisch-Sprössling",
+        "pt": "Broto de escritório"
+      }
+    },
+    {
+      "level": 10,
+      "title": {
+        "en": "Stretch Rookie",
+        "fr": "Recrue de l'étirement",
+        "es": "Aprendiz del estiramiento",
+        "it": "Recluta dello stretching",
+        "de": "Dehnungs-Neuling",
+        "pt": "Aprendiz de alongamento"
+      }
+    },
+    {
+      "level": 15,
+      "title": {
+        "en": "Cubicle Cruiser",
+        "fr": "Pilote de box",
+        "es": "Trotamundos del cubículo",
+        "it": "Giramondo del cubicolo",
+        "de": "Großraum-Gleiter",
+        "pt": "Navegante de cubículo"
+      }
+    },
+    {
+      "level": 20,
+      "title": {
+        "en": "Desk Warrior",
+        "fr": "As du bureau",
+        "es": "Fiera del escritorio",
+        "it": "Asso della scrivania",
+        "de": "Schreibtisch-Ass",
+        "pt": "Fera do escritório"
+      }
+    },
+    {
+      "level": 25,
+      "title": {
+        "en": "Posture Pro",
+        "fr": "Pro de la posture",
+        "es": "Pro de la postura",
+        "it": "Pro della postura",
+        "de": "Haltungs-Profi",
+        "pt": "Profissional da postura"
+      }
+    },
+    {
+      "level": 30,
+      "title": {
+        "en": "Coffee-Break Athlete",
+        "fr": "Athlète de la pause café",
+        "es": "Atleta de la pausa café",
+        "it": "Atleta della pausa caffè",
+        "de": "Kaffeepausen-Sportskanone",
+        "pt": "Atleta da pausa para café"
+      }
+    },
+    {
+      "level": 35,
+      "title": {
+        "en": "Meeting-Room Mover",
+        "fr": "Tornade de la salle de réunion",
+        "es": "Torbellino de la sala de reuniones",
+        "it": "Tornado della sala riunioni",
+        "de": "Meetingraum-Wirbelwind",
+        "pt": "Furacão da sala de reuniões"
+      }
+    },
+    {
+      "level": 40,
+      "title": {
+        "en": "Open-Space Acrobat",
+        "fr": "Acrobate de l'open space",
+        "es": "Acróbata del open space",
+        "it": "Acrobata dell'open space",
+        "de": "Akrobatik-Star im Großraumbüro",
+        "pt": "Acrobata do open space"
+      }
+    },
+    {
+      "level": 45,
+      "title": {
+        "en": "Ergonomic Ninja",
+        "fr": "Ninja de l'ergonomie",
+        "es": "Ninja de la ergonomía",
+        "it": "Ninja dell'ergonomia",
+        "de": "Ergonomie-Ninja",
+        "pt": "Ninja da ergonomia"
+      }
+    },
+    {
+      "level": 50,
+      "title": {
+        "en": "Office Olympian",
+        "fr": "Médaille d'or du bureau",
+        "es": "Medalla de oro de la oficina",
+        "it": "Medaglia d'oro dell'ufficio",
+        "de": "Büro-Goldmedaille",
+        "pt": "Medalha de ouro do escritório"
+      }
+    },
+    {
+      "level": 55,
+      "title": {
+        "en": "Keyboard Gladiator",
+        "fr": "Star du clavier",
+        "es": "Estrella del teclado",
+        "it": "Stella della tastiera",
+        "de": "Tastatur-Kraftpaket",
+        "pt": "Estrela do teclado"
+      }
+    },
+    {
+      "level": 60,
+      "title": {
+        "en": "Standing-Desk Sage",
+        "fr": "Sage du bureau debout",
+        "es": "Gurú del escritorio de pie",
+        "it": "Guru della scrivania in piedi",
+        "de": "Stehpult-Guru",
+        "pt": "Guru da mesa em pé"
+      }
+    },
+    {
+      "level": 65,
+      "title": {
+        "en": "Corridor Champion",
+        "fr": "Fusée des couloirs",
+        "es": "Cohete de los pasillos",
+        "it": "Razzo dei corridoi",
+        "de": "Flur-Rakete",
+        "pt": "Foguete dos corredores"
+      }
+    },
+    {
+      "level": 70,
+      "title": {
+        "en": "Stairway Hero",
+        "fr": "Idole des escaliers",
+        "es": "Ídolo de las escaleras",
+        "it": "Idolo delle scale",
+        "de": "Treppen-Idol",
+        "pt": "Ídolo das escadas"
+      }
+    },
+    {
+      "level": 75,
+      "title": {
+        "en": "Mobility Maestro",
+        "fr": "Virtuose de la mobilité",
+        "es": "Crack de la movilidad",
+        "it": "Fuoriclasse della mobilità",
+        "de": "Beweglichkeits-Wunder",
+        "pt": "Craque da mobilidade"
+      }
+    },
+    {
+      "level": 80,
+      "title": {
+        "en": "Workday Wizard",
+        "fr": "Génie de la journée de travail",
+        "es": "Genio de la jornada laboral",
+        "it": "Genio della giornata lavorativa",
+        "de": "Arbeitstag-Genie",
+        "pt": "Ás do dia de trabalho"
+      }
+    },
+    {
+      "level": 85,
+      "title": {
+        "en": "Ergonomics Oracle",
+        "fr": "Oracle de l'ergonomie",
+        "es": "Oráculo de la ergonomía",
+        "it": "Oracolo dell'ergonomia",
+        "de": "Ergonomie-Orakel",
+        "pt": "Oráculo da ergonomia"
+      }
+    },
+    {
+      "level": 90,
+      "title": {
+        "en": "Hall-of-Fame Stretcher",
+        "fr": "Panthéon de l'étirement",
+        "es": "Salón de la fama del estiramiento",
+        "it": "Hall of fame dello stretching",
+        "de": "Dehnungs-Ruhmeshalle",
+        "pt": "Galeria da fama do alongamento"
+      }
+    },
+    {
+      "level": 95,
+      "title": {
+        "en": "Desk Legend",
+        "fr": "Légende du bureau",
+        "es": "Leyenda del escritorio",
+        "it": "Leggenda della scrivania",
+        "de": "Schreibtisch-Legende",
+        "pt": "Lenda do escritório"
+      }
+    },
+    {
+      "level": 100,
+      "title": {
+        "en": "Legend of the Open Space",
+        "fr": "Légende de l'open space",
+        "es": "Leyenda del open space",
+        "it": "Leggenda dell'open space",
+        "de": "Legende des Großraumbüros",
+        "pt": "Lenda do open space"
+      }
+    }
+  ]
+}

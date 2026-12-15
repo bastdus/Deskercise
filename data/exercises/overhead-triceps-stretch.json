@@ -1,0 +1,52 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000010",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Overhead triceps stretch",
+      "instructions": "Raise one arm, bend the elbow and let your hand drop behind your head.\nWith the other hand, gently press the elbow back until you feel a stretch at the back of the arm.\nHold, then switch sides. Stop if it hurts.",
+      "measure": {
+        "kind": "duration",
+        "seconds": 20
+      },
+      "perSide": true,
+      "difficulty": 1,
+      "bodyZone": "arms",
+      "secondaryZones": ["shoulders"],
+      "discreet": false,
+      "position": "either",
+      "equipment": [],
+      "tags": ["stretch"],
+      "translations": {
+        "fr": {
+          "name": "Étirement des triceps",
+          "instructions": "Levez un bras, pliez le coude et laissez la main descendre derrière la tête.\nAvec l'autre main, poussez doucement le coude vers l'arrière jusqu'à sentir l'étirement à l'arrière du bras.\nTenez, puis changez de côté. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Estiramiento de tríceps",
+          "instructions": "Levanta un brazo, dobla el codo y deja caer la mano detrás de la cabeza.\nCon la otra mano, empuja suavemente el codo hacia atrás hasta notar el estiramiento en la parte posterior del brazo.\nMantén y cambia de lado. Detente si te duele."
+        },
+        "it": {
+          "name": "Allungamento dei tricipiti",
+          "instructions": "Alza un braccio, piega il gomito e lascia scendere la mano dietro la testa.\nCon l'altra mano, spingi delicatamente il gomito indietro finché senti l'allungamento nella parte posteriore del braccio.\nMantieni, poi cambia lato. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Trizepsdehnung über Kopf",
+          "instructions": "Heb einen Arm, beuge den Ellbogen und lass die Hand hinter den Kopf sinken.\nDrück den Ellbogen mit der anderen Hand sanft nach hinten, bis du eine Dehnung an der Rückseite des Oberarms spürst.\nHalten, dann die Seite wechseln. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Alongamento do tríceps",
+          "instructions": "Levante um braço, dobre o cotovelo e deixe a mão descer atrás da cabeça.\nCom a outra mão, empurre suavemente o cotovelo para trás até sentir o alongamento na parte de trás do braço.\nMantenha e depois troque de lado. Pare se doer."
+        }
+      }
+    }
+  }
+}

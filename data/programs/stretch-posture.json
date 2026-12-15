@@ -1,0 +1,62 @@
+{
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "program",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "program": {
+      "id": "0199a8e0-0000-7000-8000-100000000004",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Stretch & Posture",
+      "description": "Gentle stretches to undo the desk slouch.",
+      "steps": [
+        {
+          "exerciseId": "0199a8e0-0000-7000-8000-000000000002"
+        },
+        {
+          "exerciseId": "0199a8e0-0000-7000-8000-000000000001"
+        },
+        {
+          "exerciseId": "0199a8e0-0000-7000-8000-000000000007"
+        },
+        {
+          "exerciseId": "0199a8e0-0000-7000-8000-000000000005"
+        },
+        {
+          "exerciseId": "0199a8e0-0000-7000-8000-000000000019"
+        },
+        {
+          "exerciseId": "0199a8e0-0000-7000-8000-000000000033"
+        }
+      ],
+      "restSeconds": 5,
+      "tags": ["stretch", "posture"],
+      "accent": "violet",
+      "translations": {
+        "fr": {
+          "name": "Étirements et posture",
+          "description": "Des étirements doux pour effacer la posture voûtée du bureau."
+        },
+        "es": {
+          "name": "Estiramientos y postura",
+          "description": "Estiramientos suaves para deshacer la postura encorvada del escritorio."
+        },
+        "it": {
+          "name": "Allungamenti e postura",
+          "description": "Allungamenti dolci per correggere la postura curva da scrivania."
+        },
+        "de": {
+          "name": "Dehnen & Haltung",
+          "description": "Sanfte Dehnungen gegen die typische Schreibtischhaltung."
+        },
+        "pt": {
+          "name": "Alongamentos e postura",
+          "description": "Alongamentos suaves para corrigir a postura curvada de quem trabalha sentado."
+        }
+      }
+    }
+  }
+}

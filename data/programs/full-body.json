@@ -1,0 +1,68 @@
+{
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "program",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "program": {
+      "id": "0199a8e0-0000-7000-8000-100000000001",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Full Body",
+      "description": "Eight moves to wake up your whole body.",
+      "steps": [
+        {
+          "exerciseId": "0199a8e0-0000-7000-8000-000000000032"
+        },
+        {
+          "exerciseId": "0199a8e0-0000-7000-8000-000000000004"
+        },
+        {
+          "exerciseId": "0199a8e0-0000-7000-8000-000000000022"
+        },
+        {
+          "exerciseId": "0199a8e0-0000-7000-8000-000000000009"
+        },
+        {
+          "exerciseId": "0199a8e0-0000-7000-8000-000000000016"
+        },
+        {
+          "exerciseId": "0199a8e0-0000-7000-8000-000000000023"
+        },
+        {
+          "exerciseId": "0199a8e0-0000-7000-8000-000000000007"
+        },
+        {
+          "exerciseId": "0199a8e0-0000-7000-8000-000000000033"
+        }
+      ],
+      "restSeconds": 5,
+      "tags": ["full-body", "energy"],
+      "accent": "green",
+      "translations": {
+        "fr": {
+          "name": "Corps entier",
+          "description": "Huit mouvements pour réveiller tout le corps."
+        },
+        "es": {
+          "name": "Cuerpo completo",
+          "description": "Ocho movimientos para despertar todo el cuerpo."
+        },
+        "it": {
+          "name": "Corpo intero",
+          "description": "Otto movimenti per risvegliare tutto il corpo."
+        },
+        "de": {
+          "name": "Ganzkörper",
+          "description": "Acht Übungen, die den ganzen Körper aufwecken."
+        },
+        "pt": {
+          "name": "Corpo inteiro",
+          "description": "Oito movimentos para acordar o corpo todo."
+        }
+      }
+    }
+  }
+}

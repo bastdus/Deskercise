@@ -1,0 +1,53 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000020",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Standing hip circles",
+      "instructions": "Stand with your feet hip-width apart and your hands on your hips.\nDraw slow, wide circles with your hips, changing direction halfway through.\nKeep your knees soft. Stop if it hurts.",
+      "measure": {
+        "kind": "reps",
+        "reps": 10,
+        "secondsPerRep": 3
+      },
+      "perSide": false,
+      "difficulty": 1,
+      "bodyZone": "hips",
+      "secondaryZones": ["lower-back"],
+      "discreet": false,
+      "position": "standing",
+      "equipment": [],
+      "tags": ["mobility"],
+      "translations": {
+        "fr": {
+          "name": "Cercles de hanches debout",
+          "instructions": "Debout, pieds écartés à la largeur des hanches, mains sur les hanches.\nDessinez de grands cercles lents avec le bassin, en changeant de sens à mi-parcours.\nGardez les genoux souples. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Círculos de cadera de pie",
+          "instructions": "De pie, con los pies a la anchura de las caderas y las manos en la cintura.\nDibuja círculos amplios y lentos con la cadera y cambia de sentido a la mitad.\nMantén las rodillas ligeramente flexionadas. Detente si te duele."
+        },
+        "it": {
+          "name": "Cerchi con il bacino in piedi",
+          "instructions": "In piedi, con i piedi alla larghezza dei fianchi e le mani sui fianchi.\nDisegna cerchi ampi e lenti con il bacino, cambiando direzione a metà.\nTieni le ginocchia morbide. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Hüftkreisen im Stehen",
+          "instructions": "Stell dich hin, die Füße hüftbreit auseinander, die Hände an den Hüften.\nKreise das Becken langsam und weit und wechsle nach der Hälfte die Richtung.\nDie Knie bleiben locker. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Círculos com a bacia em pé",
+          "instructions": "Em pé, com os pés ligeiramente afastados e as mãos na cintura.\nFaça círculos amplos e lentos com a bacia, trocando de sentido na metade das repetições.\nMantenha os joelhos ligeiramente flexionados. Pare se doer."
+        }
+      }
+    }
+  }
+}

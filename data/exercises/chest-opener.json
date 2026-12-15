@@ -1,0 +1,52 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000008",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Chest opener",
+      "instructions": "Stand tall and interlace your fingers behind your back.\nGently draw your shoulders back and lift your chest, keeping your neck long.\nHold and breathe calmly. Stop if it hurts.",
+      "measure": {
+        "kind": "duration",
+        "seconds": 20
+      },
+      "perSide": false,
+      "difficulty": 1,
+      "bodyZone": "chest",
+      "secondaryZones": ["shoulders"],
+      "discreet": false,
+      "position": "standing",
+      "equipment": [],
+      "tags": ["stretch", "posture"],
+      "translations": {
+        "fr": {
+          "name": "Ouverture de la poitrine",
+          "instructions": "Debout, le dos droit, croisez les doigts derrière le dos.\nTirez doucement les épaules vers l'arrière et ouvrez la poitrine, en gardant la nuque longue.\nTenez en respirant calmement. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Apertura de pecho",
+          "instructions": "De pie, con la espalda recta, entrelaza los dedos detrás de la espalda.\nLleva suavemente los hombros hacia atrás y abre el pecho, con el cuello largo.\nMantén respirando con calma. Detente si te duele."
+        },
+        "it": {
+          "name": "Apertura del petto",
+          "instructions": "In piedi, con la schiena dritta, intreccia le dita dietro la schiena.\nPorta delicatamente le spalle indietro e apri il petto, mantenendo il collo lungo.\nMantieni respirando con calma. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Brustöffner",
+          "instructions": "Stell dich aufrecht hin und verschränke die Finger hinter dem Rücken.\nZieh die Schultern sanft nach hinten und öffne die Brust, der Nacken bleibt lang.\nHalte die Position und atme ruhig. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Abertura do peito",
+          "instructions": "De pé, com as costas direitas, entrelace os dedos atrás das costas.\nLeve suavemente os ombros para trás e abra o peito, mantendo o pescoço alongado.\nMantenha respirando com calma. Pare se doer."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000003",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Gentle neck turns",
+      "instructions": "Sit tall with your shoulders relaxed.\nSlowly turn your head to look over one shoulder, only as far as is comfortable, then come back to the center.\nDo your reps, then switch sides. Stop if it hurts.",
+      "measure": {
+        "kind": "reps",
+        "reps": 8,
+        "secondsPerRep": 3
+      },
+      "perSide": true,
+      "difficulty": 1,
+      "bodyZone": "neck",
+      "secondaryZones": [],
+      "discreet": true,
+      "position": "seated",
+      "equipment": [],
+      "tags": ["mobility"],
+      "translations": {
+        "fr": {
+          "name": "Rotations douces du cou",
+          "instructions": "Asseyez-vous le dos droit, les épaules relâchées.\nTournez lentement la tête pour regarder par-dessus une épaule, seulement tant que c'est confortable, puis revenez au centre.\nFaites vos répétitions, puis changez de côté. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Giros suaves de cuello",
+          "instructions": "Siéntate con la espalda recta y los hombros relajados.\nGira despacio la cabeza para mirar por encima de un hombro, solo hasta donde te resulte cómodo, y vuelve al centro.\nHaz tus repeticiones y cambia de lado. Detente si te duele."
+        },
+        "it": {
+          "name": "Rotazioni dolci del collo",
+          "instructions": "Siediti con la schiena dritta e le spalle rilassate.\nRuota lentamente la testa per guardare oltre una spalla, solo fin dove è comodo, poi torna al centro.\nFai le ripetizioni, poi cambia lato. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Sanfte Kopfdrehungen",
+          "instructions": "Setz dich aufrecht hin und lass die Schultern locker.\nDreh den Kopf langsam, um über eine Schulter zu schauen – nur so weit, wie es angenehm ist –, und komm zurück zur Mitte.\nMach deine Wiederholungen, dann wechsle die Seite. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Rotações suaves do pescoço",
+          "instructions": "Sente-se com as costas direitas e os ombros relaxados.\nRode devagar a cabeça para olhar por cima de um ombro, só até onde for confortável, e volte ao centro.\nFaça as repetições e depois troque de lado. Pare se doer."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000032",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "March on the spot",
+      "instructions": "Stand tall and march on the spot, lifting your knees to a comfortable height.\nSwing your arms naturally and keep a steady pace.\nBreathe freely. Slow down if you get out of breath.",
+      "measure": {
+        "kind": "duration",
+        "seconds": 45
+      },
+      "perSide": false,
+      "difficulty": 1,
+      "bodyZone": "full-body",
+      "secondaryZones": ["legs", "core"],
+      "discreet": false,
+      "position": "standing",
+      "equipment": [],
+      "tags": ["cardio"],
+      "translations": {
+        "fr": {
+          "name": "Marche sur place",
+          "instructions": "Debout, le dos droit, marchez sur place en levant les genoux à une hauteur confortable.\nBalancez les bras naturellement et gardez un rythme régulier.\nRespirez librement. Ralentissez si vous manquez de souffle."
+        },
+        "es": {
+          "name": "Marcha en el sitio",
+          "instructions": "De pie y con la espalda recta, marcha en el sitio levantando las rodillas a una altura cómoda.\nBalancea los brazos con naturalidad y mantén un ritmo constante.\nRespira con libertad. Baja el ritmo si te falta el aire."
+        },
+        "it": {
+          "name": "Marcia sul posto",
+          "instructions": "In piedi, con la schiena dritta, marcia sul posto sollevando le ginocchia a un'altezza comoda.\nOscilla le braccia in modo naturale e mantieni un ritmo costante.\nRespira liberamente. Rallenta se ti manca il fiato."
+        },
+        "de": {
+          "name": "Marschieren auf der Stelle",
+          "instructions": "Stell dich aufrecht hin und marschiere auf der Stelle, die Knie so hoch, wie es angenehm ist.\nLass die Arme natürlich mitschwingen und halte ein gleichmäßiges Tempo.\nAtme frei. Werde langsamer, wenn du außer Atem kommst."
+        },
+        "pt": {
+          "name": "Marcha no lugar",
+          "instructions": "Em pé, com as costas direitas, marche no lugar levantando os joelhos a uma altura confortável.\nBalance os braços naturalmente e mantenha um ritmo regular.\nRespire livremente. Diminua o ritmo se faltar o fôlego."
+        }
+      }
+    }
+  }
+}

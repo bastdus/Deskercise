@@ -1,0 +1,52 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000007",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Seated spinal twist",
+      "instructions": "Sit tall with both feet flat on the floor.\nTurn your upper body to one side, holding the back or the side of your chair for gentle support.\nGrow taller as you breathe in, then switch sides. Stop if it hurts.",
+      "measure": {
+        "kind": "duration",
+        "seconds": 20
+      },
+      "perSide": true,
+      "difficulty": 1,
+      "bodyZone": "upper-back",
+      "secondaryZones": ["lower-back", "core"],
+      "discreet": true,
+      "position": "seated",
+      "equipment": ["chair"],
+      "tags": ["stretch", "mobility"],
+      "translations": {
+        "fr": {
+          "name": "Torsion assise",
+          "instructions": "Asseyez-vous le dos droit, les deux pieds à plat au sol.\nTournez le haut du corps d'un côté en vous tenant au dossier ou au côté de la chaise, sans forcer.\nGrandissez-vous à chaque inspiration, puis changez de côté. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Torsión sentada",
+          "instructions": "Siéntate con la espalda recta y los pies apoyados en el suelo.\nGira el tronco hacia un lado, sujetándote suavemente al respaldo o al lateral de la silla.\nCrece hacia arriba al inspirar y luego cambia de lado. Detente si te duele."
+        },
+        "it": {
+          "name": "Torsione da seduti",
+          "instructions": "Siediti con la schiena dritta e i piedi ben appoggiati a terra.\nRuota il busto da un lato, tenendoti delicatamente allo schienale o al bordo della sedia.\nAllungati verso l'alto mentre inspiri, poi cambia lato. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Sitzende Wirbelsäulendrehung",
+          "instructions": "Setz dich aufrecht hin, beide Füße flach auf dem Boden.\nDreh den Oberkörper zu einer Seite und halte dich dabei sanft an der Rückenlehne oder seitlich am Stuhl fest.\nWerde beim Einatmen etwas größer, dann wechsle die Seite. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Torção sentada",
+          "instructions": "Sente-se com as costas direitas e os pés bem apoiados no chão.\nRode o tronco para um lado, segurando suavemente o encosto ou a lateral da cadeira.\nCresça para cima ao inspirar e depois troque de lado. Pare se doer."
+        }
+      }
+    }
+  }
+}

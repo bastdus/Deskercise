@@ -1,0 +1,52 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000025",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Standing quad stretch",
+      "instructions": "Stand next to your desk and hold it with one hand for balance.\nBend the opposite knee and hold your foot or ankle behind you, bringing the heel toward your buttock.\nKeep your knees close together and stand tall. Switch sides. Stop if it hurts.",
+      "measure": {
+        "kind": "duration",
+        "seconds": 20
+      },
+      "perSide": true,
+      "difficulty": 1,
+      "bodyZone": "legs",
+      "secondaryZones": ["hips"],
+      "discreet": false,
+      "position": "standing",
+      "equipment": ["desk"],
+      "tags": ["stretch"],
+      "translations": {
+        "fr": {
+          "name": "Étirement des quadriceps debout",
+          "instructions": "Debout à côté du bureau, tenez-le d'une main pour l'équilibre.\nPliez le genou opposé et attrapez le pied ou la cheville derrière vous, en rapprochant le talon des fesses.\nGardez les genoux proches et le buste droit. Changez de côté. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Estiramiento de cuádriceps de pie",
+          "instructions": "De pie junto al escritorio, sujétate con una mano para mantener el equilibrio.\nDobla la rodilla contraria y sujeta el pie o el tobillo por detrás, acercando el talón a los glúteos.\nMantén las rodillas juntas y el tronco erguido. Cambia de lado. Detente si te duele."
+        },
+        "it": {
+          "name": "Allungamento del quadricipite in piedi",
+          "instructions": "In piedi accanto alla scrivania, tieniti con una mano per l'equilibrio.\nPiega il ginocchio opposto e afferra il piede o la caviglia dietro di te, portando il tallone verso i glutei.\nTieni le ginocchia vicine e il busto dritto. Cambia lato. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Oberschenkeldehnung im Stehen",
+          "instructions": "Stell dich neben den Schreibtisch und halte dich mit einer Hand daran fest.\nBeuge das andere Knie und greif hinter dir Fuß oder Knöchel, sodass die Ferse Richtung Gesäß kommt.\nDie Knie bleiben nah beieinander, der Oberkörper aufrecht. Seite wechseln. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Alongamento do quadríceps em pé",
+          "instructions": "Em pé ao lado da mesa, segure-a com uma mão para manter o equilíbrio.\nDobre o joelho oposto e segure o pé ou o tornozelo por trás, aproximando o calcanhar dos glúteos.\nMantenha os joelhos próximos e o tronco direito. Troque de lado. Pare se doer."
+        }
+      }
+    }
+  }
+}

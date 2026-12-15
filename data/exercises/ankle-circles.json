@@ -1,0 +1,53 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000028",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Ankle circles",
+      "instructions": "Sit tall and lift one foot slightly off the floor.\nSlowly draw circles with your toes, changing direction halfway through.\nThen switch feet. Stop if it hurts.",
+      "measure": {
+        "kind": "reps",
+        "reps": 10,
+        "secondsPerRep": 2
+      },
+      "perSide": true,
+      "difficulty": 1,
+      "bodyZone": "ankles-feet",
+      "secondaryZones": [],
+      "discreet": true,
+      "position": "seated",
+      "equipment": [],
+      "tags": ["mobility"],
+      "translations": {
+        "fr": {
+          "name": "Cercles des chevilles",
+          "instructions": "Asseyez-vous le dos droit et soulevez légèrement un pied du sol.\nDessinez lentement des cercles avec la pointe du pied, en changeant de sens à mi-parcours.\nPuis changez de pied. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Círculos de tobillo",
+          "instructions": "Siéntate con la espalda recta y levanta un poco un pie del suelo.\nDibuja círculos lentos con la punta del pie y cambia de sentido a la mitad.\nLuego cambia de pie. Detente si te duele."
+        },
+        "it": {
+          "name": "Cerchi con le caviglie",
+          "instructions": "Siediti con la schiena dritta e solleva leggermente un piede da terra.\nDisegna lentamente dei cerchi con la punta del piede, cambiando direzione a metà.\nPoi cambia piede. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Fußkreisen",
+          "instructions": "Setz dich aufrecht hin und heb einen Fuß leicht vom Boden ab.\nZeichne mit den Zehen langsam Kreise und wechsle nach der Hälfte die Richtung.\nDann den Fuß wechseln. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Círculos com os tornozelos",
+          "instructions": "Sente-se com as costas direitas e levante ligeiramente um pé do chão.\nFaça círculos lentos com a ponta do pé, trocando de sentido na metade das repetições.\nDepois troque de pé. Pare se doer."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000034",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Box breathing",
+      "instructions": "Sit comfortably and relax your shoulders.\nBreathe in through your nose for 4 seconds, hold for 4, breathe out for 4, hold for 4.\nRepeat until the timer ends. If you feel dizzy, go back to normal breathing.",
+      "measure": {
+        "kind": "duration",
+        "seconds": 60
+      },
+      "perSide": false,
+      "difficulty": 1,
+      "bodyZone": "full-body",
+      "secondaryZones": [],
+      "discreet": true,
+      "position": "seated",
+      "equipment": [],
+      "tags": ["breathing", "relax"],
+      "translations": {
+        "fr": {
+          "name": "Respiration carrée",
+          "instructions": "Asseyez-vous confortablement et relâchez les épaules.\nInspirez par le nez pendant 4 secondes, retenez 4 secondes, expirez 4 secondes, retenez 4 secondes.\nRecommencez jusqu'à la fin du minuteur. Si la tête vous tourne, reprenez une respiration normale."
+        },
+        "es": {
+          "name": "Respiración cuadrada",
+          "instructions": "Siéntate cómodamente y relaja los hombros.\nInspira por la nariz durante 4 segundos, retén 4, espira durante 4 y retén 4.\nRepite hasta que termine el temporizador. Si te mareas, vuelve a respirar con normalidad."
+        },
+        "it": {
+          "name": "Respirazione quadrata",
+          "instructions": "Siediti comodamente e rilassa le spalle.\nInspira dal naso per 4 secondi, trattieni per 4, espira per 4, trattieni per 4.\nRipeti fino alla fine del timer. Se ti gira la testa, torna a respirare normalmente."
+        },
+        "de": {
+          "name": "Box-Atmung",
+          "instructions": "Setz dich bequem hin und lass die Schultern locker.\nAtme 4 Sekunden durch die Nase ein, halte 4 Sekunden, atme 4 Sekunden aus, halte 4 Sekunden.\nWiederhole das bis zum Ende des Timers. Wenn dir schwindelig wird, atme wieder normal."
+        },
+        "pt": {
+          "name": "Respiração quadrada",
+          "instructions": "Sente-se confortavelmente e relaxe os ombros.\nInspire pelo nariz durante 4 segundos, segure o ar 4 segundos, expire durante 4 e segure de novo 4.\nRepita até o temporizador terminar. Se sentir tontura, volte a respirar normalmente."
+        }
+      }
+    }
+  }
+}

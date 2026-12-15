@@ -100,7 +100,7 @@ deskercise/
 │   └── dependabot.yml
 ├── data/                                   # community content, plain JSON, validated in CI
 │   ├── exercises/<slug>.json               # one "exercise" envelope per file (same format as shares)
-│   ├── programs/<slug>.json                # one "program" envelope per file
+│   ├── programs/<slug>.json                # one "program" envelope per file (steps → data/exercises)
 │   ├── achievements/<group>.json
 │   ├── quests/daily.json · weekly.json
 │   ├── events/<yyyy>-<slug>.json           # seasonal events (quests, badges, cosmetics)
@@ -116,22 +116,24 @@ deskercise/
 │   ├── validate-data.ts                    # data/** against schemas + cross-file checks
 │   ├── check-locales.ts                    # missing keys, placeholder mismatches
 │   ├── gen-dataset.ts                      # synthetic N-year power-user dataset
-│   ├── new-content.ts                      # `pnpm data:new exercise` → file with fresh UUIDv7
+│   ├── new-content.ts                      # `pnpm data:new exercise "Name"` → file with fresh UUIDv7
 │   ├── check-licenses.ts                   # production dependencies use permissive licences
 │   ├── lib/                                # pure helpers for the scripts (tested)
 │   └── gen-icons.ts                        # store PNG icons from the SVG source (via Playwright's Chromium)
 ├── src/
 │   ├── core/
-│   │   ├── time/          clock.ts · local-date.ts · temporal.ts
-│   │   ├── schemas/       primitives · text · exercise · program · session · summary · settings
-│   │   │                  · gamification · envelope · backup · critical-state · rules
+│   │   ├── time/          clock.ts · instant.ts · local-date.ts · temporal.ts
+│   │   ├── ids/           uuid.ts (UUIDv7 from the clock)
+│   │   ├── i18n/          languages.ts · content.ts (localised texts of exercises and programs)
+│   │   ├── schemas/       zod (jitless) · primitives · text · library · settings · history · summary
+│   │   │                  · critical-state · rules · envelope (all file types) · content (built-ins)
 │   │   ├── scheduler/     next-reminder.ts · decide.ts · pick-program.ts
 │   │   ├── session/       outcome.ts · xp.ts
 │   │   ├── gamification/  levels · streak · bonuses · metrics · achievements · quests
 │   │   │                  · rng · cosmetics · events
 │   │   ├── aggregates/    daily-summary.ts · totals.ts · records.ts · rollup.ts
-│   │   ├── exchange/      envelope · codec · migrations/ · media-guard · limits
-│   │   │                  · import-plan · merge · filenames
+│   │   ├── exchange/      filenames · unknown-fields · codec · migrations/ · media-guard · limits
+│   │   │                  · import-plan · merge
 │   │   ├── durability/    critical-state.ts · consistency.ts · crdt.ts
 │   │   ├── stats/         heatmap.ts · overview.ts · history.ts
 │   │   ├── share/         moments.ts · layout.ts · templates.ts · intents.ts

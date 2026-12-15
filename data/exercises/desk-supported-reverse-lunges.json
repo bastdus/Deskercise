@@ -1,0 +1,53 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000026",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Desk-supported reverse lunges",
+      "instructions": "Stand next to your desk, holding it lightly for balance.\nStep one foot back and bend both knees, then push through your front heel to come back up.\nDo your reps, then switch legs. Stop if it hurts.",
+      "measure": {
+        "kind": "reps",
+        "reps": 8,
+        "secondsPerRep": 4
+      },
+      "perSide": true,
+      "difficulty": 2,
+      "bodyZone": "legs",
+      "secondaryZones": ["hips", "core"],
+      "discreet": false,
+      "position": "standing",
+      "equipment": ["desk"],
+      "tags": ["strength"],
+      "translations": {
+        "fr": {
+          "name": "Fentes arrière avec appui",
+          "instructions": "Debout à côté du bureau, tenez-le légèrement pour l'équilibre.\nReculez un pied et pliez les deux genoux, puis poussez sur le talon avant pour revenir.\nFaites vos répétitions, puis changez de jambe. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Zancadas hacia atrás con apoyo",
+          "instructions": "De pie junto al escritorio, sujétate ligeramente para mantener el equilibrio.\nLleva un pie hacia atrás y dobla ambas rodillas; luego empuja con el talón delantero para volver.\nHaz tus repeticiones y cambia de pierna. Detente si te duele."
+        },
+        "it": {
+          "name": "Affondi indietro con appoggio",
+          "instructions": "In piedi accanto alla scrivania, tieniti leggermente per l'equilibrio.\nPorta un piede indietro e piega entrambe le ginocchia, poi spingi sul tallone davanti per tornare su.\nFai le ripetizioni, poi cambia gamba. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Ausfallschritte nach hinten mit Stütze",
+          "instructions": "Stell dich neben den Schreibtisch und halte dich leicht daran fest.\nMach einen Schritt nach hinten und beuge beide Knie, dann drück dich über die vordere Ferse wieder hoch.\nMach deine Wiederholungen, dann wechsle das Bein. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Afundos para trás com apoio",
+          "instructions": "Em pé ao lado da mesa, segure-a levemente para manter o equilíbrio.\nLeve um pé para trás e dobre os dois joelhos; depois empurre com o calcanhar da frente para voltar.\nFaça as repetições e depois troque de perna. Pare se doer."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000015",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Seated core brace",
+      "instructions": "Sit tall with your feet flat on the floor.\nTighten your belly muscles as if bracing for a gentle poke, without holding your breath.\nKeep breathing slowly while you hold. Stop if it hurts.",
+      "measure": {
+        "kind": "duration",
+        "seconds": 30
+      },
+      "perSide": false,
+      "difficulty": 2,
+      "bodyZone": "core",
+      "secondaryZones": ["lower-back"],
+      "discreet": true,
+      "position": "seated",
+      "equipment": [],
+      "tags": ["strength"],
+      "translations": {
+        "fr": {
+          "name": "Gainage assis",
+          "instructions": "Asseyez-vous le dos droit, les pieds à plat au sol.\nContractez les muscles du ventre comme pour encaisser une petite pichenette, sans bloquer la respiration.\nContinuez à respirer lentement pendant le maintien. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Activación abdominal sentada",
+          "instructions": "Siéntate con la espalda recta y los pies apoyados en el suelo.\nAprieta los músculos del abdomen como si fueras a recibir un pequeño toque, sin contener la respiración.\nSigue respirando despacio mientras mantienes. Detente si te duele."
+        },
+        "it": {
+          "name": "Attivazione addominale da seduti",
+          "instructions": "Siediti con la schiena dritta e i piedi appoggiati a terra.\nContrai i muscoli della pancia come per prepararti a un piccolo colpetto, senza trattenere il respiro.\nContinua a respirare lentamente mentre mantieni. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Rumpfspannung im Sitzen",
+          "instructions": "Setz dich aufrecht hin, die Füße flach auf dem Boden.\nSpann die Bauchmuskeln an, als würdest du dich auf einen leichten Stups vorbereiten – ohne die Luft anzuhalten.\nAtme ruhig weiter, während du hältst. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Ativação abdominal sentada",
+          "instructions": "Sente-se com as costas direitas e os pés apoiados no chão.\nContraia os músculos da barriga como se fosse receber um leve toque, sem prender a respiração.\nContinue a respirar devagar enquanto mantém. Pare se doer."
+        }
+      }
+    }
+  }
+}

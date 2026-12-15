@@ -1,0 +1,52 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000033",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Overhead full-body reach",
+      "instructions": "Stand tall with your feet hip-width apart.\nInterlace your fingers and reach up toward the ceiling, palms up, growing as tall as you can.\nBreathe calmly while you hold. Stop if it hurts.",
+      "measure": {
+        "kind": "duration",
+        "seconds": 20
+      },
+      "perSide": false,
+      "difficulty": 1,
+      "bodyZone": "full-body",
+      "secondaryZones": ["shoulders", "core"],
+      "discreet": false,
+      "position": "standing",
+      "equipment": [],
+      "tags": ["stretch", "posture"],
+      "translations": {
+        "fr": {
+          "name": "Grand étirement vers le haut",
+          "instructions": "Debout, pieds écartés à la largeur des hanches.\nCroisez les doigts et tendez les bras vers le plafond, paumes vers le haut, en vous grandissant au maximum.\nRespirez calmement pendant le maintien. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Estiramiento completo hacia arriba",
+          "instructions": "De pie, con los pies a la anchura de las caderas.\nEntrelaza los dedos y estira los brazos hacia el techo, con las palmas hacia arriba, creciendo todo lo que puedas.\nRespira con calma mientras mantienes. Detente si te duele."
+        },
+        "it": {
+          "name": "Grande allungamento verso l'alto",
+          "instructions": "In piedi, con i piedi alla larghezza dei fianchi.\nIntreccia le dita e allunga le braccia verso il soffitto, con i palmi verso l'alto, crescendo il più possibile.\nRespira con calma mentre mantieni. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Ganzkörperstreckung nach oben",
+          "instructions": "Stell dich aufrecht hin, die Füße hüftbreit auseinander.\nVerschränke die Finger und streck die Arme mit den Handflächen nach oben zur Decke – mach dich so groß wie möglich.\nAtme ruhig, während du hältst. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Alongamento total para cima",
+          "instructions": "Em pé, com os pés ligeiramente afastados.\nEntrelace os dedos e estique os braços em direção ao teto, com as palmas para cima, crescendo o mais possível.\nRespire com calma enquanto mantém. Pare se doer."
+        }
+      }
+    }
+  }
+}

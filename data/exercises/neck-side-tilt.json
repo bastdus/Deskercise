@@ -1,0 +1,52 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000001",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Neck side tilt",
+      "instructions": "Sit tall with your shoulders relaxed.\nSlowly tilt your head to bring one ear toward your shoulder, without lifting the shoulder.\nHold and breathe calmly, then switch sides. Stop if it hurts.",
+      "measure": {
+        "kind": "duration",
+        "seconds": 20
+      },
+      "perSide": true,
+      "difficulty": 1,
+      "bodyZone": "neck",
+      "secondaryZones": ["shoulders"],
+      "discreet": true,
+      "position": "seated",
+      "equipment": [],
+      "tags": ["stretch"],
+      "translations": {
+        "fr": {
+          "name": "Inclinaison latérale du cou",
+          "instructions": "Asseyez-vous le dos droit, les épaules relâchées.\nInclinez lentement la tête pour rapprocher une oreille de l'épaule, sans lever l'épaule.\nTenez en respirant calmement, puis changez de côté. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Inclinación lateral del cuello",
+          "instructions": "Siéntate con la espalda recta y los hombros relajados.\nInclina despacio la cabeza para acercar una oreja al hombro, sin subir el hombro.\nMantén la posición respirando con calma y cambia de lado. Detente si te duele."
+        },
+        "it": {
+          "name": "Inclinazione laterale del collo",
+          "instructions": "Siediti con la schiena dritta e le spalle rilassate.\nInclina lentamente la testa per avvicinare un orecchio alla spalla, senza sollevare la spalla.\nMantieni respirando con calma, poi cambia lato. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Seitliche Nackendehnung",
+          "instructions": "Setz dich aufrecht hin und lass die Schultern locker.\nNeige den Kopf langsam zur Seite, sodass ein Ohr Richtung Schulter wandert, ohne die Schulter anzuheben.\nHalte die Position und atme ruhig, dann wechsle die Seite. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Inclinação lateral do pescoço",
+          "instructions": "Sente-se com as costas direitas e os ombros relaxados.\nIncline devagar a cabeça, aproximando uma orelha do ombro, sem levantar o ombro.\nMantenha respirando com calma e depois troque de lado. Pare se doer."
+        }
+      }
+    }
+  }
+}

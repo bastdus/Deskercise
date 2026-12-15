@@ -1,0 +1,62 @@
+{
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "program",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "program": {
+      "id": "0199a8e0-0000-7000-8000-100000000002",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Upper Body",
+      "description": "Release your neck, shoulders and wrists after long typing sessions.",
+      "steps": [
+        {
+          "exerciseId": "0199a8e0-0000-7000-8000-000000000001"
+        },
+        {
+          "exerciseId": "0199a8e0-0000-7000-8000-000000000004"
+        },
+        {
+          "exerciseId": "0199a8e0-0000-7000-8000-000000000006"
+        },
+        {
+          "exerciseId": "0199a8e0-0000-7000-8000-000000000008"
+        },
+        {
+          "exerciseId": "0199a8e0-0000-7000-8000-000000000011"
+        },
+        {
+          "exerciseId": "0199a8e0-0000-7000-8000-000000000009"
+        }
+      ],
+      "restSeconds": 5,
+      "tags": ["upper-body"],
+      "accent": "blue",
+      "translations": {
+        "fr": {
+          "name": "Haut du corps",
+          "description": "Détendez nuque, épaules et poignets après de longues sessions au clavier."
+        },
+        "es": {
+          "name": "Tren superior",
+          "description": "Libera cuello, hombros y muñecas tras largas sesiones de teclado."
+        },
+        "it": {
+          "name": "Parte superiore",
+          "description": "Sciogli collo, spalle e polsi dopo lunghe sessioni alla tastiera."
+        },
+        "de": {
+          "name": "Oberkörper",
+          "description": "Lockert Nacken, Schultern und Handgelenke nach langem Tippen."
+        },
+        "pt": {
+          "name": "Parte superior",
+          "description": "Solte o pescoço, os ombros e os punhos depois de longas sessões ao teclado."
+        }
+      }
+    }
+  }
+}

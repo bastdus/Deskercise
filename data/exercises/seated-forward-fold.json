@@ -1,0 +1,52 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000018",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Seated forward fold",
+      "instructions": "Push your chair back from the desk and sit with your feet apart.\nBreathe out and slowly fold forward, letting your arms and head hang toward the floor.\nCome up slowly, one vertebra at a time. Stop if it hurts or you feel dizzy.",
+      "measure": {
+        "kind": "duration",
+        "seconds": 20
+      },
+      "perSide": false,
+      "difficulty": 1,
+      "bodyZone": "lower-back",
+      "secondaryZones": ["legs"],
+      "discreet": false,
+      "position": "seated",
+      "equipment": ["chair"],
+      "tags": ["stretch"],
+      "translations": {
+        "fr": {
+          "name": "Flexion avant assise",
+          "instructions": "Reculez votre chaise du bureau et asseyez-vous, pieds écartés.\nEn expirant, penchez-vous lentement vers l'avant en laissant pendre les bras et la tête vers le sol.\nRemontez doucement, vertèbre par vertèbre. Arrêtez si ça fait mal ou si la tête vous tourne."
+        },
+        "es": {
+          "name": "Flexión hacia delante sentada",
+          "instructions": "Aleja la silla del escritorio y siéntate con los pies separados.\nAl soltar el aire, inclínate despacio hacia delante y deja caer los brazos y la cabeza hacia el suelo.\nSube despacio, vértebra a vértebra. Detente si te duele o te mareas."
+        },
+        "it": {
+          "name": "Flessione in avanti da seduti",
+          "instructions": "Allontana la sedia dalla scrivania e siediti con i piedi divaricati.\nEspirando, piegati lentamente in avanti lasciando pendere braccia e testa verso il pavimento.\nRisali piano, una vertebra alla volta. Fermati se senti dolore o ti gira la testa."
+        },
+        "de": {
+          "name": "Vorbeuge im Sitzen",
+          "instructions": "Schieb den Stuhl vom Schreibtisch weg und setz dich mit geöffneten Beinen hin.\nAtme aus und beuge dich langsam nach vorn, Arme und Kopf hängen locker Richtung Boden.\nRoll dich langsam Wirbel für Wirbel wieder hoch. Hör auf, wenn es schmerzt oder dir schwindelig wird."
+        },
+        "pt": {
+          "name": "Flexão para a frente sentada",
+          "instructions": "Afaste a cadeira da mesa e sente-se com os pés afastados.\nAo expirar, incline-se devagar para a frente, deixando os braços e a cabeça caírem em direção ao chão.\nSuba devagar, vértebra a vértebra. Pare se doer ou se sentir tontura."
+        }
+      }
+    }
+  }
+}

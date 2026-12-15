@@ -1,0 +1,52 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000011",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Wrist flexor stretch",
+      "instructions": "Hold one arm out in front of you, palm up.\nWith the other hand, gently pull the fingers down and back toward you.\nHold, then switch sides. Stop if it hurts.",
+      "measure": {
+        "kind": "duration",
+        "seconds": 20
+      },
+      "perSide": true,
+      "difficulty": 1,
+      "bodyZone": "wrists-hands",
+      "secondaryZones": ["arms"],
+      "discreet": true,
+      "position": "either",
+      "equipment": [],
+      "tags": ["stretch"],
+      "translations": {
+        "fr": {
+          "name": "Étirement des fléchisseurs du poignet",
+          "instructions": "Tendez un bras devant vous, paume vers le haut.\nAvec l'autre main, tirez doucement les doigts vers le bas et vers vous.\nTenez, puis changez de côté. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Estiramiento de flexores de muñeca",
+          "instructions": "Extiende un brazo al frente con la palma hacia arriba.\nCon la otra mano, tira suavemente de los dedos hacia abajo y hacia ti.\nMantén y cambia de lado. Detente si te duele."
+        },
+        "it": {
+          "name": "Allungamento dei flessori del polso",
+          "instructions": "Stendi un braccio davanti a te, con il palmo verso l'alto.\nCon l'altra mano, tira delicatamente le dita verso il basso e verso di te.\nMantieni, poi cambia lato. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Dehnung der Handgelenkbeuger",
+          "instructions": "Streck einen Arm nach vorn, die Handfläche zeigt nach oben.\nZieh die Finger mit der anderen Hand sanft nach unten und zu dir heran.\nHalten, dann die Seite wechseln. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Alongamento dos flexores do punho",
+          "instructions": "Estique um braço à sua frente, com a palma para cima.\nCom a outra mão, puxe suavemente os dedos para baixo e na sua direção.\nMantenha e depois troque de lado. Pare se doer."
+        }
+      }
+    }
+  }
+}

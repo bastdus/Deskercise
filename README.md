@@ -34,16 +34,16 @@ open-plan office without anyone noticing.
 
 ## Features
 
-| Feature                                                                     | Status                |
-| --------------------------------------------------------------------------- | --------------------- |
-| Smart reminders that respect work hours, lunch, idle time and vacations     | Planned for v0.1      |
-| Guided breaks: timer, step-by-step text instructions, done / skip / snooze  | Planned for v0.1      |
-| Exercise library (~30 safe, office-friendly exercises) and programs         | Planned for v0.1      |
-| Import / export exercises and programs as JSON                              | Planned for v0.1      |
-| XP, levels, daily goal, streaks with freezes                                | Planned for v0.1      |
-| "Today's wins" share card (square, story, landscape)                        | Planned for v0.1      |
-| Backups, optional browser sync, history and heatmap, badges, quests, mascot | Planned for v0.2–v0.4 |
-| Challenges, seasonal events, store releases                                 | Planned for v1.0      |
+| Feature                                                                              | Status                                  |
+| ------------------------------------------------------------------------------------ | --------------------------------------- |
+| Smart reminders that respect work hours, lunch, idle time and vacations              | Planned for v0.1                        |
+| Guided breaks: timer, step-by-step text instructions, done / skip / snooze           | Planned for v0.1                        |
+| Exercise library (34 safe, office-friendly exercises) and 5 programs, in 6 languages | Content ready; screens planned for v0.1 |
+| Import / export exercises and programs as JSON                                       | Planned for v0.1                        |
+| XP, levels, daily goal, streaks with freezes                                         | Planned for v0.1                        |
+| "Today's wins" share card (square, story, landscape)                                 | Planned for v0.1                        |
+| Backups, optional browser sync, history and heatmap, badges, quests, mascot          | Planned for v0.2–v0.4                   |
+| Challenges, seasonal events, store releases                                          | Planned for v1.0                        |
 
 Screenshots will be added with v0.1.
 
@@ -80,15 +80,18 @@ pnpm i && pnpm dev          # opens Chrome with the extension loaded and hot rel
 pnpm dev:firefox            # same with Firefox
 ```
 
-| Command                                                     | What it does                                                                    |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `pnpm build` / `build:edge` / `build:firefox` / `build:all` | Production builds in `.output/`                                                 |
-| `pnpm zip:all`                                              | Store-ready zips (plus a sources zip for Firefox)                               |
-| `pnpm check`                                                | Lint and format (Biome), types (TypeScript 7), architecture rules, translations |
-| `pnpm test` / `test:coverage`                               | Unit tests (Vitest); `src/core` must stay ≥ 80 % covered                        |
-| `pnpm e2e`                                                  | Builds, then runs end-to-end tests in Chromium (Playwright)                     |
-| `pnpm check:licenses`                                       | Production dependencies must use permissive licences                            |
-| `pnpm gen:icons`                                            | Regenerates the store icons from `assets/icon.svg`                              |
+| Command                                                     | What it does                                                                                        |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `pnpm build` / `build:edge` / `build:firefox` / `build:all` | Production builds in `.output/`                                                                     |
+| `pnpm zip:all`                                              | Store-ready zips (plus a sources zip for Firefox)                                                   |
+| `pnpm check`                                                | Lint and format (Biome), types (TypeScript 7), architecture rules, translations, data, JSON Schemas |
+| `pnpm check:data`                                           | Validates the built-in content in `data/`                                                           |
+| `pnpm gen:schemas`                                          | Regenerates the public JSON Schemas in `schemas/v1/`                                                |
+| `pnpm data:new exercise "Name"`                             | Creates a new built-in exercise (or `program`) with a fresh id                                      |
+| `pnpm test` / `test:coverage`                               | Unit tests (Vitest); `src/core` must stay ≥ 80 % covered                                            |
+| `pnpm e2e`                                                  | Builds, then runs end-to-end tests in Chromium (Playwright)                                         |
+| `pnpm check:licenses`                                       | Production dependencies must use permissive licences                                                |
+| `pnpm gen:icons`                                            | Regenerates the store icons from `assets/icon.svg`                                                  |
 
 A devcontainer is included for VS Code and GitHub Codespaces.
 
@@ -103,7 +106,8 @@ src/i18n/         translations setup (shared by pages and the background)
 src/ui/           shared React components, theme, preferences
 src/entrypoints/  popup, options (the app), session, onboarding, background
 locales/          interface translations (one JSON file per language)
-data/             built-in exercises, programs, badges, quests (plain JSON, from increment 2)
+data/             built-in exercises, programs, level titles and rules (plain JSON, in 6 languages)
+schemas/v1/       public JSON Schemas of the exchange format (generated)
 docs/             architecture, data model, storage, JSON format, gamification, roadmap
 ```
 

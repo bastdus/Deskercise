@@ -1,7 +1,7 @@
 # Deskercise — Roadmap
 
 > **Status: validated design (2026-12-15).** Once the repository is public, this roadmap moves
-> to a GitHub Project board; this file keeps the high-level phases.
+> to a GitHub Project board; this file keeps the high-level phases. Increments 1–2 are done.
 
 Every increment ends with: `pnpm check` (lint, types, architecture, data, locales), tests and
 build all green, docs updated, a CHANGELOG entry through Conventional Commits.
@@ -9,7 +9,7 @@ build all green, docs updated, a CHANGELOG entry through Conventional Commits.
 ## Phase 0 — Proposal (this document set)
 
 Architecture, data model, storage strategy, JSON format, gamification rules, roadmap.
-**Waiting for validation.**
+**Validated on 2026-12-15** (see [DECISIONS](DECISIONS.md)).
 
 ## Phase 1 — First iteration (target: v0.1.0, installable in developer mode)
 

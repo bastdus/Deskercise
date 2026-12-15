@@ -1,0 +1,53 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000012",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Wrist circles",
+      "instructions": "Make loose fists and hold your forearms in front of you.\nSlowly circle your wrists, changing direction halfway through.\nKeep your shoulders relaxed. Stop if it hurts.",
+      "measure": {
+        "kind": "reps",
+        "reps": 10,
+        "secondsPerRep": 3
+      },
+      "perSide": false,
+      "difficulty": 1,
+      "bodyZone": "wrists-hands",
+      "secondaryZones": [],
+      "discreet": true,
+      "position": "either",
+      "equipment": [],
+      "tags": ["mobility"],
+      "translations": {
+        "fr": {
+          "name": "Cercles des poignets",
+          "instructions": "Fermez les poings sans serrer, avant-bras devant vous.\nFaites des cercles lents avec les poignets, en changeant de sens à mi-parcours.\nGardez les épaules détendues. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Círculos de muñecas",
+          "instructions": "Cierra los puños sin apretar y coloca los antebrazos delante de ti.\nHaz círculos lentos con las muñecas y cambia de sentido a la mitad.\nMantén los hombros relajados. Detente si te duele."
+        },
+        "it": {
+          "name": "Cerchi con i polsi",
+          "instructions": "Chiudi le mani a pugno senza stringere, con gli avambracci davanti a te.\nDisegna cerchi lenti con i polsi, cambiando direzione a metà.\nTieni le spalle rilassate. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Handgelenkkreisen",
+          "instructions": "Mach locker Fäuste und halte die Unterarme vor dir.\nKreise die Handgelenke langsam und wechsle nach der Hälfte die Richtung.\nLass die Schultern locker. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Círculos com os punhos",
+          "instructions": "Feche as mãos sem apertar, com os antebraços à sua frente.\nFaça círculos lentos com os punhos, trocando de sentido na metade das repetições.\nMantenha os ombros relaxados. Pare se doer."
+        }
+      }
+    }
+  }
+}

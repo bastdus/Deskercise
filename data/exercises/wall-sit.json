@@ -1,0 +1,52 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000027",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Wall sit",
+      "instructions": "Lean your back against a wall and walk your feet forward.\nSlide down until your knees are bent at a comfortable angle, never lower than your hips.\nHold while breathing calmly, then slide back up slowly. Stop if it hurts.",
+      "measure": {
+        "kind": "duration",
+        "seconds": 20
+      },
+      "perSide": false,
+      "difficulty": 3,
+      "bodyZone": "legs",
+      "secondaryZones": ["core"],
+      "discreet": false,
+      "position": "standing",
+      "equipment": ["wall"],
+      "tags": ["strength"],
+      "translations": {
+        "fr": {
+          "name": "Chaise contre le mur",
+          "instructions": "Adossez-vous à un mur et avancez les pieds.\nDescendez en glissant jusqu'à ce que les genoux soient pliés à un angle confortable, jamais plus bas que les hanches.\nTenez en respirant calmement, puis remontez lentement. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Sentadilla isométrica en la pared",
+          "instructions": "Apoya la espalda en una pared y adelanta los pies.\nDesliza la espalda hacia abajo hasta que las rodillas queden dobladas en un ángulo cómodo, nunca por debajo de las caderas.\nMantén respirando con calma y sube despacio. Detente si te duele."
+        },
+        "it": {
+          "name": "Sedia al muro",
+          "instructions": "Appoggia la schiena a un muro e porta i piedi in avanti.\nScivola in basso finché le ginocchia sono piegate a un angolo comodo, mai più in basso dei fianchi.\nMantieni respirando con calma, poi risali lentamente. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Wandsitzen",
+          "instructions": "Lehn dich mit dem Rücken an eine Wand und geh mit den Füßen ein Stück nach vorn.\nRutsch nach unten, bis die Knie in einem angenehmen Winkel gebeugt sind – nie tiefer als die Hüften.\nHalte und atme ruhig, dann rutsch langsam wieder hoch. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Cadeira na parede",
+          "instructions": "Encoste as costas a uma parede e avance os pés.\nDeslize para baixo até os joelhos ficarem dobrados num ângulo confortável, nunca abaixo do nível da bacia.\nMantenha respirando com calma e depois suba devagar. Pare se doer."
+        }
+      }
+    }
+  }
+}

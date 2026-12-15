@@ -1,0 +1,53 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000017",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Seated cat-cow",
+      "instructions": "Sit toward the front of your chair with your hands on your knees.\nBreathe in as you gently arch your back and lift your chest. Breathe out as you round your back and lower your chin.\nMove slowly with your breath. Stop if it hurts.",
+      "measure": {
+        "kind": "reps",
+        "reps": 8,
+        "secondsPerRep": 4
+      },
+      "perSide": false,
+      "difficulty": 1,
+      "bodyZone": "lower-back",
+      "secondaryZones": ["upper-back"],
+      "discreet": false,
+      "position": "seated",
+      "equipment": ["chair"],
+      "tags": ["mobility", "posture"],
+      "translations": {
+        "fr": {
+          "name": "Chat-vache assis",
+          "instructions": "Asseyez-vous vers l'avant de la chaise, les mains sur les genoux.\nInspirez en creusant doucement le dos et en ouvrant la poitrine. Expirez en arrondissant le dos et en baissant le menton.\nBougez lentement, au rythme de votre respiration. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Gato-vaca sentado",
+          "instructions": "Siéntate en la parte delantera de la silla con las manos sobre las rodillas.\nInspira mientras arqueas suavemente la espalda y abres el pecho. Espira mientras redondeas la espalda y bajas la barbilla.\nMuévete despacio, al ritmo de tu respiración. Detente si te duele."
+        },
+        "it": {
+          "name": "Gatto-mucca da seduti",
+          "instructions": "Siediti sulla parte anteriore della sedia, con le mani sulle ginocchia.\nInspira inarcando delicatamente la schiena e aprendo il petto. Espira arrotondando la schiena e abbassando il mento.\nMuoviti lentamente, seguendo il respiro. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Katze-Kuh im Sitzen",
+          "instructions": "Setz dich auf die vordere Stuhlkante, die Hände auf den Knien.\nAtme ein, während du den Rücken sanft ins Hohlkreuz bringst und die Brust öffnest. Atme aus, während du den Rücken rund machst und das Kinn senkst.\nBeweg dich langsam im Rhythmus deines Atems. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Gato-vaca sentado",
+          "instructions": "Sente-se na parte da frente da cadeira, com as mãos sobre os joelhos.\nInspire enquanto arqueia suavemente as costas e abre o peito. Expire enquanto arredonda as costas e baixa o queixo.\nMova-se devagar, ao ritmo da respiração. Pare se doer."
+        }
+      }
+    }
+  }
+}

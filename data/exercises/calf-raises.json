@@ -1,0 +1,53 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000023",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Calf raises",
+      "instructions": "Stand tall, holding the edge of your desk for balance.\nRise slowly onto your toes, then lower your heels with control.\nKeep your body straight. Stop if it hurts.",
+      "measure": {
+        "kind": "reps",
+        "reps": 15,
+        "secondsPerRep": 2
+      },
+      "perSide": false,
+      "difficulty": 1,
+      "bodyZone": "legs",
+      "secondaryZones": ["ankles-feet"],
+      "discreet": false,
+      "position": "standing",
+      "equipment": ["desk"],
+      "tags": ["strength"],
+      "translations": {
+        "fr": {
+          "name": "Montées sur la pointe des pieds",
+          "instructions": "Debout, le dos droit, tenez le bord du bureau pour l'équilibre.\nMontez lentement sur la pointe des pieds, puis redescendez les talons en contrôlant le mouvement.\nGardez le corps droit. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Elevaciones de talones",
+          "instructions": "De pie, con la espalda recta, sujétate al borde del escritorio para mantener el equilibrio.\nSube despacio sobre las puntas de los pies y baja los talones con control.\nMantén el cuerpo recto. Detente si te duele."
+        },
+        "it": {
+          "name": "Sollevamenti sulle punte",
+          "instructions": "In piedi, con la schiena dritta, tieniti al bordo della scrivania per l'equilibrio.\nSali lentamente sulle punte dei piedi, poi abbassa i talloni con controllo.\nTieni il corpo dritto. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Wadenheben",
+          "instructions": "Stell dich aufrecht hin und halte dich zur Balance an der Schreibtischkante fest.\nGeh langsam auf die Zehenspitzen und senk die Fersen kontrolliert wieder ab.\nHalte den Körper gerade. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Elevação dos calcanhares",
+          "instructions": "Em pé, com as costas direitas, segure a beira da mesa para manter o equilíbrio.\nSuba devagar para a ponta dos pés e depois baixe os calcanhares devagar.\nMantenha o corpo direito. Pare se doer."
+        }
+      }
+    }
+  }
+}

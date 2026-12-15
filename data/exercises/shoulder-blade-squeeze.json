@@ -1,0 +1,53 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000006",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Shoulder-blade squeeze",
+      "instructions": "Sit tall with your arms relaxed.\nSqueeze your shoulder blades together and slightly down, as if holding a pencil between them, for 2 seconds.\nRelease slowly and repeat. Stop if it hurts.",
+      "measure": {
+        "kind": "reps",
+        "reps": 10,
+        "secondsPerRep": 3
+      },
+      "perSide": false,
+      "difficulty": 1,
+      "bodyZone": "upper-back",
+      "secondaryZones": ["shoulders"],
+      "discreet": true,
+      "position": "seated",
+      "equipment": [],
+      "tags": ["posture", "strength"],
+      "translations": {
+        "fr": {
+          "name": "Serrage des omoplates",
+          "instructions": "Asseyez-vous le dos droit, les bras détendus.\nRapprochez les omoplates l'une de l'autre en les abaissant légèrement, comme pour tenir un crayon entre elles, pendant 2 secondes.\nRelâchez lentement et recommencez. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Retracción escapular",
+          "instructions": "Siéntate con la espalda recta y los brazos relajados.\nJunta los omóplatos y bájalos un poco, como si sujetaras un lápiz entre ellos, durante 2 segundos.\nSuelta despacio y repite. Detente si te duele."
+        },
+        "it": {
+          "name": "Avvicinamento delle scapole",
+          "instructions": "Siediti con la schiena dritta e le braccia rilassate.\nAvvicina le scapole e abbassale leggermente, come per tenere una matita tra di loro, per 2 secondi.\nRilascia lentamente e ripeti. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Schulterblätter zusammenziehen",
+          "instructions": "Setz dich aufrecht hin, die Arme locker.\nZieh die Schulterblätter zusammen und leicht nach unten, als würdest du einen Stift dazwischen halten – 2 Sekunden lang.\nLangsam lösen und wiederholen. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Aproximação das omoplatas",
+          "instructions": "Sente-se com as costas direitas e os braços relaxados.\nAproxime as omoplatas e baixe-as ligeiramente, como se segurasse um lápis entre elas, durante 2 segundos.\nSolte devagar e repita. Pare se doer."
+        }
+      }
+    }
+  }
+}

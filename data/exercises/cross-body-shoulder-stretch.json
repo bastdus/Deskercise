@@ -1,0 +1,52 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000005",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Cross-body shoulder stretch",
+      "instructions": "Bring one arm across your chest.\nWith the other hand, gently press it toward you just above the elbow until you feel a stretch in the shoulder.\nHold and breathe, then switch sides. Stop if it hurts.",
+      "measure": {
+        "kind": "duration",
+        "seconds": 20
+      },
+      "perSide": true,
+      "difficulty": 1,
+      "bodyZone": "shoulders",
+      "secondaryZones": ["upper-back", "arms"],
+      "discreet": true,
+      "position": "either",
+      "equipment": [],
+      "tags": ["stretch"],
+      "translations": {
+        "fr": {
+          "name": "Étirement de l'épaule bras croisé",
+          "instructions": "Amenez un bras devant la poitrine.\nAvec l'autre main, rapprochez-le doucement de vous en appuyant juste au-dessus du coude, jusqu'à sentir l'étirement dans l'épaule.\nTenez en respirant, puis changez de côté. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Estiramiento cruzado de hombro",
+          "instructions": "Lleva un brazo cruzado por delante del pecho.\nCon la otra mano, acércalo suavemente hacia ti justo por encima del codo hasta notar el estiramiento en el hombro.\nMantén respirando y cambia de lado. Detente si te duele."
+        },
+        "it": {
+          "name": "Allungamento della spalla a braccio incrociato",
+          "instructions": "Porta un braccio davanti al petto.\nCon l'altra mano, avvicinalo delicatamente a te appena sopra il gomito, finché senti l'allungamento nella spalla.\nMantieni respirando, poi cambia lato. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Schulterdehnung vor der Brust",
+          "instructions": "Führe einen Arm quer vor die Brust.\nZieh ihn mit der anderen Hand knapp über dem Ellbogen sanft zu dir heran, bis du eine Dehnung in der Schulter spürst.\nHalte und atme, dann wechsle die Seite. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Alongamento cruzado do ombro",
+          "instructions": "Leve um braço cruzado à frente do peito.\nCom a outra mão, puxe-o suavemente na sua direção, logo acima do cotovelo, até sentir o alongamento no ombro.\nMantenha respirando e depois troque de lado. Pare se doer."
+        }
+      }
+    }
+  }
+}

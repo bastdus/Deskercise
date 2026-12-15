@@ -4,7 +4,10 @@
 >
 > Zod schemas in `src/core/schemas/` are the single source of truth. TypeScript types are inferred
 > with `z.infer`, Dexie rows reuse them, and the public JSON Schema files in `/schemas` are
-> generated from them. The sketches below are simplified Zod.
+> generated from them. The sketches below are simplified Zod. Entities with instants are built
+> twice from one definition: `ExerciseSchema` (epoch ms, database) and `ExerciseWire` (ISO
+> strings, exchange files), and so on for every entity. `src/core/schemas/zod.ts` configures Zod
+> without JIT (`jitless`), as extension pages forbid `eval`.
 
 ## 1. Conventions
 
@@ -36,6 +39,10 @@ const Tag = z
   .string()
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
   .max(30);
+const ContentId = z
+  .string()
+  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+  .max(60); // badges, quests, cosmetics, milestones
 const Hostname = z.string().regex(/^(?=.{1,253}$)([a-z0-9-]{1,63}\.)+[a-z]{2,63}$/i); // Mastodon instance
 const BodyZone = z.enum([
   'neck',
@@ -71,6 +78,7 @@ const Translation = z.object({
   name: PlainText(80).optional(),
   instructions: PlainText(1000, { multiline: true }).optional(),
   description: PlainText(500).optional(),
+  safetyNote: PlainText(200).optional(),
 });
 
 const Exercise = z.object({
@@ -122,7 +130,7 @@ merges resolve conflicts per section (last writer wins) instead of overwriting e
 ```ts
 const Settings = z.object({
   general: z.object({
-    locale: z.union([z.literal('auto'), Locale]),
+    language: z.union([z.literal('auto'), Locale]), // unknown languages fall back to English
     theme: z.enum(['system', 'light', 'dark']),
     motion: z.enum(['system', 'reduced', 'full']),
     sounds: z.boolean(),
@@ -288,15 +296,10 @@ const AchievementUnlock = z.object({
   deviceId: Uuid,
 });
 const Milestone = z.object({
-  id: z.enum([
-    'first-share',
-    'first-export',
-    'first-import',
-    'first-backup',
-    'program-shared',
-    'friend-program-imported',
-    'auto-backup-enabled' /* … */,
-  ]),
+  // Known ids: first-share, first-export, first-import, first-backup, program-shared,
+  // friend-program-imported, auto-backup-enabled. Stored as an open kebab-case id so backups
+  // from newer versions still import.
+  id: ContentId,
   at: Instant,
 });
 const QuestInstance = z.object({
@@ -463,18 +466,19 @@ Typical size: ~4 KB. In `storage.sync` it is split into items (`c.progress`, `c.
 
 ## 10. Content files (`data/`)
 
-| File                                    | Schema                                | Notes                                                      |
-| --------------------------------------- | ------------------------------------- | ---------------------------------------------------------- |
-| `data/exercises/*.json`                 | `exercise` envelope                   | Fixed UUIDv7 ids committed once (`pnpm data:new exercise`) |
-| `data/programs/*.json`                  | `program` envelope                    | Steps reference built-in exercise ids                      |
-| `data/achievements/*.json`              | `AchievementDef[]`                    | Declarative conditions over named metrics                  |
-| `data/quests/daily.json`, `weekly.json` | `QuestDef[]`                          | Same condition language, scoped to a period                |
-| `data/events/*.json`                    | `SeasonalEvent`                       | Date range + quests + badges + cosmetics                   |
-| `data/levels.json`                      | `LevelTitle[]`                        | Title every 5 levels, translated                           |
-| `data/cosmetics.json`                   | `Cosmetic[]`                          | Unlock by level or badge                                   |
-| `data/rules/*.json`                     | `GamificationRules`, `SchedulerRules` | Every tunable number                                       |
+| File                                    | Schema                                 | Notes                                                      |
+| --------------------------------------- | -------------------------------------- | ---------------------------------------------------------- |
+| `data/exercises/*.json`                 | `exercise` envelope                    | Fixed UUIDv7 ids committed once (`pnpm data:new exercise`) |
+| `data/programs/*.json`                  | `program` envelope without `exercises` | Steps reference built-in exercise ids                      |
+| `data/achievements/*.json`              | `AchievementDef[]`                     | Declarative conditions over named metrics                  |
+| `data/quests/daily.json`, `weekly.json` | `QuestDef[]`                           | Same condition language, scoped to a period                |
+| `data/events/*.json`                    | `SeasonalEvent`                        | Date range + quests + badges + cosmetics                   |
+| `data/levels.json`                      | `LevelTitle[]`                         | Title every 5 levels, translated                           |
+| `data/cosmetics.json`                   | `Cosmetic[]`                           | Unlock by level or badge                                   |
+| `data/rules/*.json`                     | `GamificationRules`, `SchedulerRules`  | Every tunable number                                       |
 
-CI checks, beyond schema validation: unique ids across files, every program step references an
-existing exercise, every metric id referenced by an achievement or quest exists, every cosmetic
+`pnpm check:data` (CI) checks, beyond schema validation: unknown fields, unique ids across files,
+file names matching the English name, complete translations in the six interface languages, every
+program step references an existing exercise, every metric id referenced by an achievement or quest exists, every cosmetic
 unlock references an existing badge, every translation key exists in `en`, and no locale has
 placeholders that differ from `en`.

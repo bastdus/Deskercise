@@ -1,0 +1,53 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000004",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Shoulder rolls",
+      "instructions": "Let your arms hang loosely.\nRoll your shoulders up, back and down in slow, wide circles.\nBreathe out as your shoulders come down. Stop if it hurts.",
+      "measure": {
+        "kind": "reps",
+        "reps": 10,
+        "secondsPerRep": 3
+      },
+      "perSide": false,
+      "difficulty": 1,
+      "bodyZone": "shoulders",
+      "secondaryZones": ["upper-back"],
+      "discreet": true,
+      "position": "either",
+      "equipment": [],
+      "tags": ["mobility"],
+      "translations": {
+        "fr": {
+          "name": "Rotations des épaules",
+          "instructions": "Laissez pendre les bras, détendus.\nFaites rouler les épaules vers le haut, vers l'arrière puis vers le bas, en grands cercles lents.\nExpirez quand les épaules redescendent. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Círculos de hombros",
+          "instructions": "Deja los brazos colgando, sueltos.\nLleva los hombros hacia arriba, hacia atrás y hacia abajo en círculos amplios y lentos.\nSuelta el aire al bajar los hombros. Detente si te duele."
+        },
+        "it": {
+          "name": "Rotazioni delle spalle",
+          "instructions": "Lascia le braccia rilassate lungo i fianchi.\nRuota le spalle in alto, indietro e in basso, con cerchi ampi e lenti.\nEspira mentre le spalle scendono. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Schulterkreisen",
+          "instructions": "Lass die Arme locker hängen.\nKreise die Schultern in langsamen, großen Bögen nach oben, hinten und unten.\nAtme aus, wenn die Schultern nach unten gehen. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Rotação dos ombros",
+          "instructions": "Deixe os braços soltos ao longo do corpo.\nRode os ombros para cima, para trás e para baixo, em círculos amplos e lentos.\nSolte o ar quando os ombros descem. Pare se doer."
+        }
+      }
+    }
+  }
+}

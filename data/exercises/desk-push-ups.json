@@ -1,0 +1,53 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000009",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Desk push-ups",
+      "instructions": "Check that your desk is stable and won't move. Place your hands on its edge, shoulder-width apart, and step back until your body is straight.\nBend your elbows to bring your chest toward the desk, then push back up.\nKeep your body in one line. Stop if it hurts.",
+      "measure": {
+        "kind": "reps",
+        "reps": 10,
+        "secondsPerRep": 3
+      },
+      "perSide": false,
+      "difficulty": 2,
+      "bodyZone": "chest",
+      "secondaryZones": ["arms", "core"],
+      "discreet": false,
+      "position": "standing",
+      "equipment": ["desk"],
+      "tags": ["strength"],
+      "translations": {
+        "fr": {
+          "name": "Pompes au bureau",
+          "instructions": "Vérifiez que votre bureau est stable et ne bougera pas. Posez les mains sur le bord, écartées à la largeur des épaules, et reculez les pieds jusqu'à ce que le corps soit droit.\nPliez les coudes pour approcher la poitrine du bureau, puis poussez pour remonter.\nGardez le corps bien aligné. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Flexiones en el escritorio",
+          "instructions": "Comprueba que el escritorio es estable y no se moverá. Apoya las manos en el borde, a la anchura de los hombros, y da unos pasos atrás hasta que el cuerpo quede recto.\nDobla los codos para acercar el pecho al escritorio y luego empuja para volver.\nMantén el cuerpo alineado. Detente si te duele."
+        },
+        "it": {
+          "name": "Piegamenti alla scrivania",
+          "instructions": "Verifica che la scrivania sia stabile e non si sposti. Appoggia le mani sul bordo, alla larghezza delle spalle, e fai qualche passo indietro finché il corpo è dritto.\nPiega i gomiti per avvicinare il petto alla scrivania, poi spingi per tornare su.\nMantieni il corpo in linea. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Liegestütze am Schreibtisch",
+          "instructions": "Prüfe, dass dein Schreibtisch stabil steht und nicht wegrutscht. Stütz die Hände schulterbreit auf die Kante und geh mit den Füßen zurück, bis dein Körper gerade ist.\nBeuge die Ellbogen, um die Brust zum Tisch zu bringen, und drück dich wieder hoch.\nHalte den Körper in einer Linie. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Flexões na mesa",
+          "instructions": "Confirme que a mesa está estável e não se vai mexer. Apoie as mãos na beira da mesa, à largura dos ombros, e recue os pés até o corpo ficar reto.\nDobre os cotovelos para aproximar o peito da mesa e depois empurre para voltar.\nMantenha o corpo alinhado. Pare se doer."
+        }
+      }
+    }
+  }
+}

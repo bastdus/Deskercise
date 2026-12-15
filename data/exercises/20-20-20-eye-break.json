@@ -1,0 +1,52 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000030",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "20-20-20 eye break",
+      "instructions": "Look away from your screen at something at least 6 meters (20 feet) away.\nKeep your gaze there and let your eyes relax until the timer ends.\nBlink normally.",
+      "measure": {
+        "kind": "duration",
+        "seconds": 20
+      },
+      "perSide": false,
+      "difficulty": 1,
+      "bodyZone": "eyes",
+      "secondaryZones": [],
+      "discreet": true,
+      "position": "seated",
+      "equipment": [],
+      "tags": ["eyes", "relax"],
+      "translations": {
+        "fr": {
+          "name": "Pause visuelle 20-20-20",
+          "instructions": "Détournez le regard de l'écran vers un point situé à au moins 6 mètres.\nGardez les yeux posés dessus et laissez-les se détendre jusqu'à la fin du minuteur.\nClignez des yeux normalement."
+        },
+        "es": {
+          "name": "Pausa visual 20-20-20",
+          "instructions": "Aparta la vista de la pantalla y mira algo que esté al menos a 6 metros.\nMantén la mirada ahí y deja que tus ojos se relajen hasta que termine el temporizador.\nParpadea con normalidad."
+        },
+        "it": {
+          "name": "Pausa per gli occhi 20-20-20",
+          "instructions": "Distogli lo sguardo dallo schermo e guarda qualcosa ad almeno 6 metri di distanza.\nTieni lo sguardo lì e lascia rilassare gli occhi fino alla fine del timer.\nSbatti le palpebre normalmente."
+        },
+        "de": {
+          "name": "20-20-20-Augenpause",
+          "instructions": "Schau vom Bildschirm weg auf etwas, das mindestens 6 Meter entfernt ist.\nLass den Blick dort ruhen und die Augen entspannen, bis der Timer abläuft.\nBlinzle ganz normal."
+        },
+        "pt": {
+          "name": "Pausa para os olhos 20-20-20",
+          "instructions": "Desvie o olhar do computador e olhe para algo a pelo menos 6 metros de distância.\nMantenha o olhar aí e deixe os olhos relaxarem até o temporizador terminar.\nPisque normalmente."
+        }
+      }
+    }
+  }
+}

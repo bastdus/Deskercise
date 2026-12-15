@@ -1,0 +1,53 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000029",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Heel-toe rocks",
+      "instructions": "Sit with both feet flat on the floor.\nLift your toes while keeping your heels down, then lower them and lift your heels.\nRock smoothly back and forth. Stop if it hurts.",
+      "measure": {
+        "kind": "reps",
+        "reps": 20,
+        "secondsPerRep": 2
+      },
+      "perSide": false,
+      "difficulty": 1,
+      "bodyZone": "ankles-feet",
+      "secondaryZones": ["legs"],
+      "discreet": true,
+      "position": "seated",
+      "equipment": [],
+      "tags": ["mobility"],
+      "translations": {
+        "fr": {
+          "name": "Bascule talons-pointes",
+          "instructions": "Asseyez-vous, les deux pieds à plat au sol.\nLevez les orteils en gardant les talons au sol, puis reposez-les et levez les talons.\nBasculez ainsi d'avant en arrière, en douceur. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Balanceo talón-punta",
+          "instructions": "Siéntate con los dos pies apoyados en el suelo.\nLevanta las puntas manteniendo los talones apoyados; luego bájalas y levanta los talones.\nBalancéate suavemente adelante y atrás. Detente si te duele."
+        },
+        "it": {
+          "name": "Dondolio tallone-punta",
+          "instructions": "Siediti con entrambi i piedi appoggiati a terra.\nSolleva le punte tenendo i talloni a terra, poi abbassale e solleva i talloni.\nDondola dolcemente avanti e indietro. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Fersen-Zehen-Wippen",
+          "instructions": "Setz dich hin, beide Füße flach auf dem Boden.\nHeb die Zehen an, während die Fersen unten bleiben, dann setz sie ab und heb die Fersen.\nWipp so gleichmäßig vor und zurück. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Balanço calcanhar-ponta",
+          "instructions": "Sente-se com os dois pés apoiados no chão.\nLevante as pontas dos pés mantendo os calcanhares no chão; depois baixe-as e levante os calcanhares.\nBalance suavemente para a frente e para trás. Pare se doer."
+        }
+      }
+    }
+  }
+}

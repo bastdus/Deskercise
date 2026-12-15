@@ -1,0 +1,53 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000016",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Standing side bend",
+      "instructions": "Stand with your feet hip-width apart.\nRaise one arm overhead and slowly lean to the opposite side, then come back to the center.\nKeep your hips still. Do your reps, then switch sides. Stop if it hurts.",
+      "measure": {
+        "kind": "reps",
+        "reps": 8,
+        "secondsPerRep": 3
+      },
+      "perSide": true,
+      "difficulty": 1,
+      "bodyZone": "core",
+      "secondaryZones": ["lower-back"],
+      "discreet": false,
+      "position": "standing",
+      "equipment": [],
+      "tags": ["stretch", "mobility"],
+      "translations": {
+        "fr": {
+          "name": "Inclinaison latérale debout",
+          "instructions": "Debout, pieds écartés à la largeur des hanches.\nLevez un bras au-dessus de la tête et penchez-vous lentement du côté opposé, puis revenez au centre.\nGardez le bassin immobile. Faites vos répétitions, puis changez de côté. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Inclinación lateral de pie",
+          "instructions": "De pie, con los pies a la anchura de las caderas.\nLevanta un brazo por encima de la cabeza e inclínate despacio hacia el lado contrario; luego vuelve al centro.\nMantén la cadera quieta. Haz tus repeticiones y cambia de lado. Detente si te duele."
+        },
+        "it": {
+          "name": "Flessione laterale in piedi",
+          "instructions": "In piedi, con i piedi alla larghezza dei fianchi.\nAlza un braccio sopra la testa e piegati lentamente dal lato opposto, poi torna al centro.\nTieni ferme le anche. Fai le ripetizioni, poi cambia lato. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Seitbeuge im Stehen",
+          "instructions": "Stell dich hin, die Füße hüftbreit auseinander.\nHeb einen Arm über den Kopf und neige dich langsam zur anderen Seite, dann komm zurück zur Mitte.\nDas Becken bleibt ruhig. Mach deine Wiederholungen, dann wechsle die Seite. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Inclinação lateral em pé",
+          "instructions": "Em pé, com os pés ligeiramente afastados.\nLevante um braço acima da cabeça e incline-se devagar para o lado oposto; depois volte ao centro.\nMantenha a bacia parada. Faça as repetições e depois troque de lado. Pare se doer."
+        }
+      }
+    }
+  }
+}

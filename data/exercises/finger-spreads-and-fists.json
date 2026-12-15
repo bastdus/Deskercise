@@ -1,0 +1,53 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000013",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Finger spreads and fists",
+      "instructions": "Make a gentle fist.\nThen open your hand and spread your fingers as wide as is comfortable.\nRepeat with both hands at the same time. Stop if it hurts.",
+      "measure": {
+        "kind": "reps",
+        "reps": 10,
+        "secondsPerRep": 3
+      },
+      "perSide": false,
+      "difficulty": 1,
+      "bodyZone": "wrists-hands",
+      "secondaryZones": [],
+      "discreet": true,
+      "position": "seated",
+      "equipment": [],
+      "tags": ["mobility"],
+      "translations": {
+        "fr": {
+          "name": "Poings et doigts écartés",
+          "instructions": "Fermez doucement le poing.\nPuis ouvrez la main et écartez les doigts autant que c'est confortable.\nRépétez avec les deux mains en même temps. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Puños y dedos abiertos",
+          "instructions": "Cierra la mano suavemente en un puño.\nLuego ábrela y separa los dedos todo lo que te resulte cómodo.\nRepite con las dos manos a la vez. Detente si te duele."
+        },
+        "it": {
+          "name": "Pugni e dita aperte",
+          "instructions": "Chiudi delicatamente la mano a pugno.\nPoi aprila e allarga le dita quanto ti è comodo.\nRipeti con entrambe le mani insieme. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Faust und Finger spreizen",
+          "instructions": "Mach sanft eine Faust.\nÖffne dann die Hand und spreize die Finger so weit, wie es angenehm ist.\nWiederhole mit beiden Händen gleichzeitig. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Punhos e dedos abertos",
+          "instructions": "Feche a mão suavemente.\nDepois abra-a e afaste os dedos o máximo que for confortável.\nRepita com as duas mãos ao mesmo tempo. Pare se doer."
+        }
+      }
+    }
+  }
+}

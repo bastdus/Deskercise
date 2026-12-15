@@ -1,0 +1,53 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000024",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Seated leg extensions",
+      "instructions": "Sit tall, holding the sides of your seat.\nStraighten one knee to lift your foot until the leg is level, hold for 2 seconds, then lower it slowly.\nDo your reps, then switch legs. Stop if it hurts.",
+      "measure": {
+        "kind": "reps",
+        "reps": 10,
+        "secondsPerRep": 4
+      },
+      "perSide": true,
+      "difficulty": 1,
+      "bodyZone": "legs",
+      "secondaryZones": [],
+      "discreet": true,
+      "position": "seated",
+      "equipment": ["chair"],
+      "tags": ["strength"],
+      "translations": {
+        "fr": {
+          "name": "Extensions de jambe assis",
+          "instructions": "Asseyez-vous le dos droit en tenant les côtés de l'assise.\nTendez une jambe pour lever le pied jusqu'à l'horizontale, tenez 2 secondes, puis redescendez lentement.\nFaites vos répétitions, puis changez de jambe. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Extensiones de pierna en la silla",
+          "instructions": "Siéntate con la espalda recta y sujétate a los lados del asiento.\nEstira una rodilla para levantar el pie hasta que la pierna quede horizontal, mantén 2 segundos y bájala despacio.\nHaz tus repeticiones y cambia de pierna. Detente si te duele."
+        },
+        "it": {
+          "name": "Estensioni delle gambe da seduti",
+          "instructions": "Siediti con la schiena dritta, tenendoti ai lati della seduta.\nDistendi un ginocchio per sollevare il piede finché la gamba è orizzontale, mantieni 2 secondi, poi abbassala lentamente.\nFai le ripetizioni, poi cambia gamba. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Beinstrecken im Sitzen",
+          "instructions": "Setz dich aufrecht hin und halte dich seitlich an der Sitzfläche fest.\nStreck ein Knie, bis das Bein waagerecht ist, halte 2 Sekunden und senk es langsam wieder ab.\nMach deine Wiederholungen, dann wechsle das Bein. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Extensões de perna na cadeira",
+          "instructions": "Sente-se com as costas direitas, segurando os lados do assento.\nEstique um joelho para levantar o pé até a perna ficar na horizontal, mantenha 2 segundos e baixe-a devagar.\nFaça as repetições e depois troque de perna. Pare se doer."
+        }
+      }
+    }
+  }
+}

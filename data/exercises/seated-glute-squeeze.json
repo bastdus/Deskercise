@@ -1,0 +1,53 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000021",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Seated glute squeeze",
+      "instructions": "Sit tall with your feet flat on the floor.\nSqueeze your buttocks firmly for 3 seconds, then relax.\nKeep breathing throughout. Stop if it hurts.",
+      "measure": {
+        "kind": "reps",
+        "reps": 10,
+        "secondsPerRep": 4
+      },
+      "perSide": false,
+      "difficulty": 1,
+      "bodyZone": "hips",
+      "secondaryZones": ["legs"],
+      "discreet": true,
+      "position": "seated",
+      "equipment": [],
+      "tags": ["strength"],
+      "translations": {
+        "fr": {
+          "name": "Contraction des fessiers assis",
+          "instructions": "Asseyez-vous le dos droit, les pieds à plat au sol.\nContractez fermement les fessiers pendant 3 secondes, puis relâchez.\nContinuez à respirer tout du long. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Contracción de glúteos",
+          "instructions": "Siéntate con la espalda recta y los pies apoyados en el suelo.\nAprieta con fuerza los glúteos durante 3 segundos y luego relaja.\nSigue respirando todo el tiempo. Detente si te duele."
+        },
+        "it": {
+          "name": "Contrazione dei glutei da seduti",
+          "instructions": "Siediti con la schiena dritta e i piedi appoggiati a terra.\nContrai con decisione i glutei per 3 secondi, poi rilassa.\nContinua a respirare per tutto il tempo. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Gesäß anspannen im Sitzen",
+          "instructions": "Setz dich aufrecht hin, die Füße flach auf dem Boden.\nSpann die Gesäßmuskeln 3 Sekunden lang kräftig an, dann lass locker.\nAtme dabei die ganze Zeit weiter. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Contração dos glúteos",
+          "instructions": "Sente-se com as costas direitas e os pés apoiados no chão.\nContraia bem os glúteos durante 3 segundos e depois relaxe.\nContinue a respirar durante todo o exercício. Pare se doer."
+        }
+      }
+    }
+  }
+}

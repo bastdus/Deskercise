@@ -1,0 +1,53 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000014",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Seated marching",
+      "instructions": "Sit toward the front of your chair with your back straight.\nLift one knee a little, lower it, then lift the other, as if marching.\nKeep a steady rhythm and breathe normally. Stop if it hurts.",
+      "measure": {
+        "kind": "reps",
+        "reps": 20,
+        "secondsPerRep": 2
+      },
+      "perSide": false,
+      "difficulty": 1,
+      "bodyZone": "core",
+      "secondaryZones": ["hips", "legs"],
+      "discreet": true,
+      "position": "seated",
+      "equipment": ["chair"],
+      "tags": ["cardio"],
+      "translations": {
+        "fr": {
+          "name": "Marche assise",
+          "instructions": "Asseyez-vous vers l'avant de la chaise, le dos droit.\nLevez un peu un genou, reposez-le, puis levez l'autre, comme si vous marchiez.\nGardez un rythme régulier et respirez normalement. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Marcha sentada",
+          "instructions": "Siéntate en la parte delantera de la silla con la espalda recta.\nLevanta un poco una rodilla, bájala y luego levanta la otra, como si marcharas.\nMantén un ritmo constante y respira con normalidad. Detente si te duele."
+        },
+        "it": {
+          "name": "Marcia da seduti",
+          "instructions": "Siediti sulla parte anteriore della sedia, con la schiena dritta.\nSolleva un po' un ginocchio, abbassalo, poi solleva l'altro, come se marciassi.\nMantieni un ritmo regolare e respira normalmente. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Marschieren im Sitzen",
+          "instructions": "Setz dich auf die vordere Stuhlkante, der Rücken ist gerade.\nHeb ein Knie ein wenig an, setz den Fuß ab und heb dann das andere – wie beim Marschieren.\nHalte einen gleichmäßigen Rhythmus und atme normal. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Marcha sentada",
+          "instructions": "Sente-se na parte da frente da cadeira, com as costas direitas.\nLevante um pouco um joelho, baixe-o e depois levante o outro, como se marchasse.\nMantenha um ritmo regular e respire normalmente. Pare se doer."
+        }
+      }
+    }
+  }
+}

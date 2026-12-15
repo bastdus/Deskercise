@@ -1,0 +1,52 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000019",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Seated figure-four stretch",
+      "instructions": "Sit tall and rest one ankle on the opposite knee.\nKeep your back straight and lean forward slightly until you feel a stretch in the hip.\nHold, then switch sides. Stop if it hurts.",
+      "measure": {
+        "kind": "duration",
+        "seconds": 30
+      },
+      "perSide": true,
+      "difficulty": 1,
+      "bodyZone": "hips",
+      "secondaryZones": ["lower-back"],
+      "discreet": true,
+      "position": "seated",
+      "equipment": ["chair"],
+      "tags": ["stretch"],
+      "translations": {
+        "fr": {
+          "name": "Étirement en figure 4 assis",
+          "instructions": "Asseyez-vous le dos droit et posez une cheville sur le genou opposé.\nGardez le dos droit et penchez-vous légèrement vers l'avant jusqu'à sentir l'étirement dans la hanche.\nTenez, puis changez de côté. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Estiramiento en figura 4 sentado",
+          "instructions": "Siéntate con la espalda recta y apoya un tobillo sobre la rodilla contraria.\nCon la espalda recta, inclínate un poco hacia delante hasta notar el estiramiento en la cadera.\nMantén y cambia de lado. Detente si te duele."
+        },
+        "it": {
+          "name": "Allungamento a figura 4 da seduti",
+          "instructions": "Siediti con la schiena dritta e appoggia una caviglia sul ginocchio opposto.\nTenendo la schiena dritta, inclinati leggermente in avanti finché senti l'allungamento nell'anca.\nMantieni, poi cambia lato. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Hüftdehnung im Sitzen (Figur 4)",
+          "instructions": "Setz dich aufrecht hin und leg einen Knöchel auf das gegenüberliegende Knie.\nHalte den Rücken gerade und lehn dich leicht nach vorn, bis du eine Dehnung in der Hüfte spürst.\nHalten, dann die Seite wechseln. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Alongamento em 4 sentado",
+          "instructions": "Sente-se com as costas direitas e apoie um tornozelo sobre o joelho oposto.\nCom as costas direitas, incline-se um pouco para a frente até sentir o alongamento na anca (quadril).\nMantenha e depois troque de lado. Pare se doer."
+        }
+      }
+    }
+  }
+}

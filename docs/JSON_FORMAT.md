@@ -70,11 +70,11 @@ challenges. Local-only fields (`origin`, `userModified`, `importedAt`) are never
   "author": {},
   "data": {
     "exercise": {
-      "id": "0199a8e0-0000-7000-8000-000000000014",
-      "createdAt": "2026-10-01T00:00:00.000Z",
-      "updatedAt": "2026-10-01T00:00:00.000Z",
+      "id": "0199a8e0-0000-7000-8000-000000000022",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
       "name": "Chair squats",
-      "instructions": "Stand in front of your chair, feet hip-width apart.\nSit back slowly until you lightly touch the seat, then stand up.\nKeep your knees in line with your toes. Stop if it hurts.",
+      "instructions": "Stand in front of your chair with your feet hip-width apart. If it has wheels, push it against the desk or a wall first.\nSit back slowly until you lightly touch the seat, then stand up.\nKeep your knees in line with your toes. Stop if it hurts.",
       "measure": { "kind": "reps", "reps": 10, "secondsPerRep": 3 },
       "perSide": false,
       "difficulty": 2,
@@ -87,7 +87,7 @@ challenges. Local-only fields (`origin`, `userModified`, `importedAt`) are never
       "translations": {
         "fr": {
           "name": "Squats sur chaise",
-          "instructions": "Debout devant votre chaise, pieds écartés à la largeur des hanches.\nAsseyez-vous lentement jusqu'à effleurer l'assise, puis relevez-vous.\nGardez les genoux dans l'axe des pieds. Arrêtez si ça fait mal."
+          "instructions": "Debout devant votre chaise, pieds écartés à la largeur des hanches. Si elle a des roulettes, calez-la d'abord contre le bureau ou un mur.\nAsseyez-vous lentement jusqu'à effleurer l'assise, puis relevez-vous.\nGardez les genoux dans l'axe des pieds. Arrêtez si ça fait mal."
         }
       }
     }
@@ -114,7 +114,7 @@ challenges. Local-only fields (`origin`, `userModified`, `importedAt`) are never
       "name": "Leg Burner",
       "description": "Five minutes to wake up your legs after a long meeting.",
       "steps": [
-        { "exerciseId": "0199a8e0-0000-7000-8000-000000000014" },
+        { "exerciseId": "0199a8e0-0000-7000-8000-000000000022" },
         {
           "exerciseId": "019b2180-77aa-7b10-a9c3-5d1e2f3a4b5c",
           "measure": { "kind": "duration", "seconds": 30 }
@@ -125,7 +125,7 @@ challenges. Local-only fields (`origin`, `userModified`, `importedAt`) are never
       "accent": "amber"
     },
     "exercises": [
-      { "id": "0199a8e0-0000-7000-8000-000000000014", "…": "full exercise as above" },
+      { "id": "0199a8e0-0000-7000-8000-000000000022", "…": "full exercise as above" },
       {
         "id": "019b2180-77aa-7b10-a9c3-5d1e2f3a4b5c",
         "createdAt": "2026-12-01T09:10:02.000Z",
@@ -334,7 +334,10 @@ Zod issues are turned into human-readable, localized messages with the item's po
 - Generated from the Zod schemas with `z.toJSONSchema(…, { target: "draft-2020-12" })` by
   `pnpm gen:schemas`, committed under `/schemas/v1/`, checked for drift in CI.
 - Files: `deskercise.schema.json` (any file), `exercise`, `exercises`, `program`, `programs`,
-  `challenge`, `backup` (`*.schema.json`).
+  `challenge`, `backup` (`*.schema.json`). Shared definitions (Exercise, Program, Measure,
+  Settings…) appear once under `$defs`; every object is strict (`additionalProperties: false`).
+- `scripts/lib/json-schemas.test.ts` checks that the JSON Schemas accept what Zod accepts (every
+  built-in exercise, a shared program) and reject unknown properties.
 - Published on GitHub Pages at `https://bastdus.github.io/Deskercise/schemas/v1/…`. Published
   versions are immutable; a breaking change gets a new `v2/` folder.
 - This document is mirrored on the site with downloadable example files.

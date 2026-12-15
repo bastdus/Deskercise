@@ -178,6 +178,7 @@
     {
       "includes": [
         "src/core/time/clock.ts",
+        "src/core/time/instant.ts",
         "**/*.test.ts",
         "**/*.test.tsx",
         "tests/**",

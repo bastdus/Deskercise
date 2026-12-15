@@ -1,0 +1,53 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000002",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Chin tucks",
+      "instructions": "Sit tall and look straight ahead.\nGently draw your chin straight back, as if making a double chin, and hold for 2 seconds.\nRelax and repeat. Keep the movement small. Stop if it hurts.",
+      "measure": {
+        "kind": "reps",
+        "reps": 10,
+        "secondsPerRep": 3
+      },
+      "perSide": false,
+      "difficulty": 1,
+      "bodyZone": "neck",
+      "secondaryZones": ["upper-back"],
+      "discreet": true,
+      "position": "seated",
+      "equipment": [],
+      "tags": ["posture", "mobility"],
+      "translations": {
+        "fr": {
+          "name": "Rentrées de menton",
+          "instructions": "Asseyez-vous le dos droit et regardez droit devant vous.\nReculez doucement le menton à l'horizontale, comme pour faire un double menton, et tenez 2 secondes.\nRelâchez et recommencez. Gardez un mouvement de petite amplitude. Arrêtez si ça fait mal."
+        },
+        "es": {
+          "name": "Retracción de barbilla",
+          "instructions": "Siéntate con la espalda recta y mira al frente.\nLleva suavemente la barbilla hacia atrás en línea recta, como si hicieras papada, y mantén 2 segundos.\nRelaja y repite. Haz un movimiento pequeño. Detente si te duele."
+        },
+        "it": {
+          "name": "Retrazione del mento",
+          "instructions": "Siediti con la schiena dritta e guarda davanti a te.\nPorta delicatamente il mento indietro in linea retta, come per fare il doppio mento, e mantieni 2 secondi.\nRilassa e ripeti. Fai un movimento piccolo. Fermati se senti dolore."
+        },
+        "de": {
+          "name": "Kinn zurückziehen",
+          "instructions": "Setz dich aufrecht hin und schau geradeaus.\nZieh das Kinn sanft waagerecht nach hinten, als würdest du ein Doppelkinn machen, und halte 2 Sekunden.\nLocker lassen und wiederholen. Die Bewegung bleibt klein. Hör auf, wenn es schmerzt."
+        },
+        "pt": {
+          "name": "Retração do queixo",
+          "instructions": "Sente-se com as costas direitas e olhe em frente.\nLeve suavemente o queixo para trás, em linha reta, como se fizesse papada, e mantenha 2 segundos.\nRelaxe e repita. Mantenha o movimento pequeno. Pare se doer."
+        }
+      }
+    }
+  }
+}

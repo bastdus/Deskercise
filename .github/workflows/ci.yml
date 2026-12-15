@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   check:
-    name: Lint, types, architecture, translations, licences
+    name: Lint, types, architecture, translations, data, schemas, licences
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -28,6 +28,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm check:arch
       - run: pnpm check:locales
+      - run: pnpm check:data
+      - run: pnpm check:schemas
       - run: pnpm check:licenses
 
   test:

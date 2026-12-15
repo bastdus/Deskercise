@@ -1,0 +1,52 @@
+{
+  "$schema": "https://bastdus.github.io/Deskercise/schemas/v1/exercise.schema.json",
+  "format": "deskercise",
+  "schemaVersion": 1,
+  "type": "exercise",
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "appVersion": "0.1.0",
+  "author": {},
+  "data": {
+    "exercise": {
+      "id": "0199a8e0-0000-7000-8000-000000000031",
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "name": "Palming and slow blinks",
+      "instructions": "Rub your palms together to warm them, then cup them gently over your closed eyes without pressing.\nBreathe slowly and enjoy the darkness.\nThen open your eyes and blink slowly a few times.",
+      "measure": {
+        "kind": "duration",
+        "seconds": 30
+      },
+      "perSide": false,
+      "difficulty": 1,
+      "bodyZone": "eyes",
+      "secondaryZones": [],
+      "discreet": true,
+      "position": "seated",
+      "equipment": [],
+      "tags": ["eyes", "relax"],
+      "translations": {
+        "fr": {
+          "name": "Palming et clignements lents",
+          "instructions": "Frottez vos paumes pour les réchauffer, puis posez-les en coque sur vos yeux fermés, sans appuyer.\nRespirez lentement et profitez de l'obscurité.\nPuis ouvrez les yeux et clignez lentement plusieurs fois."
+        },
+        "es": {
+          "name": "Palmeo y parpadeo lento",
+          "instructions": "Frota las palmas para calentarlas y colócalas en forma de cuenco sobre los ojos cerrados, sin presionar.\nRespira despacio y disfruta de la oscuridad.\nLuego abre los ojos y parpadea despacio varias veces."
+        },
+        "it": {
+          "name": "Palming e battiti di ciglia lenti",
+          "instructions": "Strofina i palmi per scaldarli, poi appoggiali a conca sugli occhi chiusi, senza premere.\nRespira lentamente e goditi il buio.\nPoi apri gli occhi e sbatti lentamente le palpebre qualche volta."
+        },
+        "de": {
+          "name": "Palmieren und langsames Blinzeln",
+          "instructions": "Reib die Handflächen aneinander, um sie zu wärmen, und leg sie dann gewölbt über die geschlossenen Augen, ohne zu drücken.\nAtme langsam und genieß die Dunkelheit.\nÖffne dann die Augen und blinzle ein paarmal langsam."
+        },
+        "pt": {
+          "name": "Palming e piscar lento",
+          "instructions": "Esfregue as palmas das mãos para as aquecer e coloque-as em concha sobre os olhos fechados, sem pressionar.\nRespire devagar e aproveite a escuridão.\nDepois abra os olhos e pisque devagar algumas vezes."
+        }
+      }
+    }
+  }
+}
