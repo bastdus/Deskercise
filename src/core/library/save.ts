@@ -53,24 +53,14 @@ export function deletedRow<R extends Row>(row: R, now: number): R {
   };
 }
 
-export const MAX_ACTIVE_PROGRAMS = 10;
-
-export type ActiveProgramsError = 'lastActiveProgram' | 'tooManyActivePrograms';
-
-/** The rotation after turning a program on or off. At least one, at most ten. */
-export function nextActivePrograms(
+/**
+ * The programs used for reminders once `programId` is deleted. The user picks one program at a
+ * time (D31), so deleting it is refused: they choose another one first.
+ */
+export function activeAfterDeletion(
   activeIds: readonly string[],
   programId: string,
-  active: boolean,
-): { ok: true; activeIds: string[] } | { ok: false; error: ActiveProgramsError } {
+): { ok: true; activeIds: string[] } | { ok: false; error: 'selectedProgram' } {
   const without = activeIds.filter((id) => id !== programId);
-  if (!active) {
-    return without.length === 0 ? { ok: false, error: 'lastActiveProgram' } : { ok: true, activeIds: without };
-  }
-  if (activeIds.includes(programId)) {
-    return { ok: true, activeIds: [...activeIds] };
-  }
-  return without.length >= MAX_ACTIVE_PROGRAMS
-    ? { ok: false, error: 'tooManyActivePrograms' }
-    : { ok: true, activeIds: [...without, programId] };
+  return without.length === 0 ? { ok: false, error: 'selectedProgram' } : { ok: true, activeIds: without };
 }

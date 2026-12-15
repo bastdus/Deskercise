@@ -1,13 +1,16 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Logo } from '@/ui/components/Logo';
+import { HomeScreen } from '@/ui/home/HomeScreen';
 import { cn } from '@/ui/lib/cn';
 import { RecoveryNotice } from '@/ui/recovery/RecoveryNotice';
 import { type Route, routeHash, useRoute } from '@/ui/router';
-import { SettingsScreen } from './SettingsScreen';
 
-// The library screens are loaded on first visit: the settings screen opens without them.
-const LibraryScreen = lazy(() => import('@/ui/library/LibraryScreen').then((m) => ({ default: m.LibraryScreen })));
+// Everything but Home loads on first visit, so the page opens quickly.
+const ProgramsScreen = lazy(() => import('@/ui/library/ProgramsScreen').then((m) => ({ default: m.ProgramsScreen })));
+const ExercisesScreen = lazy(() =>
+  import('@/ui/library/ExercisesScreen').then((m) => ({ default: m.ExercisesScreen })),
+);
 const ExerciseEditorScreen = lazy(() =>
   import('@/ui/library/ExerciseEditor').then((m) => ({ default: m.ExerciseEditorScreen })),
 );
@@ -15,29 +18,36 @@ const ProgramEditorScreen = lazy(() =>
   import('@/ui/library/ProgramEditor').then((m) => ({ default: m.ProgramEditorScreen })),
 );
 const ShareScreen = lazy(() => import('@/ui/exchange/ShareScreen').then((m) => ({ default: m.ShareScreen })));
+const SettingsScreen = lazy(() => import('./SettingsScreen').then((m) => ({ default: m.SettingsScreen })));
 
 const TABS = [
-  { route: { screen: 'settings' }, key: 'nav.settings' },
-  { route: { screen: 'library' }, key: 'nav.library' },
+  { route: { screen: 'home' }, key: 'nav.home' },
+  { route: { screen: 'programs' }, key: 'nav.programs' },
+  { route: { screen: 'exercises' }, key: 'nav.exercises' },
   { route: { screen: 'share' }, key: 'nav.share' },
+  { route: { screen: 'settings' }, key: 'nav.settings' },
 ] as const satisfies readonly { route: Route; key: string }[];
 
 function tabOf(route: Route): Route['screen'] {
-  return route.screen === 'exercise' || route.screen === 'program' ? 'library' : route.screen;
+  return route.screen === 'program' ? 'programs' : route.screen === 'exercise' ? 'exercises' : route.screen;
 }
 
 function Screen({ route }: { route: Route }) {
   switch (route.screen) {
-    case 'library':
-      return <LibraryScreen />;
-    case 'exercise':
-      return <ExerciseEditorScreen id={route.id} copyOf={route.copyOf} />;
+    case 'programs':
+      return <ProgramsScreen />;
+    case 'exercises':
+      return <ExercisesScreen />;
     case 'program':
       return <ProgramEditorScreen id={route.id} copyOf={route.copyOf} />;
+    case 'exercise':
+      return <ExerciseEditorScreen id={route.id} copyOf={route.copyOf} />;
     case 'share':
       return <ShareScreen program={route.program} exercise={route.exercise} />;
-    default:
+    case 'settings':
       return <SettingsScreen />;
+    default:
+      return <HomeScreen />;
   }
 }
 

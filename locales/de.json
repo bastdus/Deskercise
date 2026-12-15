@@ -23,11 +23,6 @@
     "title": "Heute",
     "empty": "Deine erste Pause ist unterwegs. Richte deinen Arbeitstag ein, um loszulegen."
   },
-  "options": {
-    "welcome": "Willkommen bei Deskercise",
-    "intro": "Deskercise erinnert dich daran, dich während deines Arbeitstags ein wenig zu bewegen. Alles bleibt auf diesem Gerät.",
-    "underConstruction": "Deskercise entsteht Schritt für Schritt: Weitere Seiten folgen bald."
-  },
   "session": {
     "title": "Zeit für eine Pause",
     "placeholder": "Geführte Pausen kommen in einer der nächsten Versionen."
@@ -48,10 +43,9 @@
     "exerciseNotFound": "Diese Übung gibt es nicht mehr.",
     "programNotFound": "Dieses Programm gibt es nicht mehr.",
     "exerciseInUse": "Ein Programm verwendet diese Übung. Entferne sie zuerst aus dem Programm.",
-    "lastActiveProgram": "Behalte mindestens ein Programm für deine Erinnerungen.",
-    "tooManyActivePrograms": "Du kannst bis zu 10 Programme für deine Erinnerungen verwenden.",
     "unknownExercise": "Ein Schritt dieses Programms verwendet eine Übung, die es nicht mehr gibt.",
-    "invalidFile": "Diese Datei kann nicht importiert werden."
+    "invalidFile": "Diese Datei kann nicht importiert werden.",
+    "selectedProgram": "Das ist dein aktuelles Programm. Wähle im Tab Start ein anderes, bevor du es löschst."
   },
   "recovery": {
     "title": "Deskercise muss repariert werden",
@@ -99,13 +93,14 @@
   },
   "nav": {
     "label": "Bereiche",
-    "settings": "Einstellungen",
-    "library": "Bibliothek",
-    "share": "Teilen"
+    "home": "Start",
+    "programs": "Programme",
+    "exercises": "Übungen",
+    "share": "Teilen",
+    "settings": "Einstellungen"
   },
   "library": {
     "loading": "Wird geladen…",
-    "back": "Zurück zur Bibliothek",
     "save": "Speichern",
     "cancel": "Abbrechen",
     "edit": "Bearbeiten",
@@ -120,9 +115,8 @@
     "builtinNotice": "Dieses Element ist in der App enthalten. Sobald du es änderst, ändern Updates es nicht mehr.",
     "programs": {
       "title": "Programme",
-      "description": "Erinnerungen wählen abwechselnd aus den Programmen, die du verwendest.",
+      "description": "Erstelle, bearbeite und teile deine Programme. Das Programm für deine Erinnerungen wählst du im Tab Start.",
       "new": "Neues Programm",
-      "active": "Für Erinnerungen verwenden",
       "summary_one": "{{count}} Übung · etwa {{length}}",
       "summary_other": "{{count}} Übungen · etwa {{length}}"
     },
@@ -201,7 +195,6 @@
       "missingSteps": "Einige Schritte verwenden Übungen, die es nicht mehr gibt. Entferne sie vor dem Speichern."
     },
     "origin": {
-      "builtin": "Mitgeliefert",
       "user": "Eigene",
       "imported": "Importiert"
     },
@@ -244,7 +237,9 @@
       "slate": "Schiefer"
     },
     "share": "Teilen",
-    "shareNamed": "{{name}} teilen"
+    "shareNamed": "{{name}} teilen",
+    "backToPrograms": "Zurück zu den Programmen",
+    "backToExercises": "Zurück zu den Übungen"
   },
   "share": {
     "title": "Teilen",
@@ -345,5 +340,13 @@
         }
       }
     }
+  },
+  "home": {
+    "title": "Dein Programm",
+    "description": "Die Erinnerungen schlagen dir die Übungen des Programms vor, das du hier wählst. Du kannst es jederzeit ändern.",
+    "current": "Aktuelles Programm",
+    "more_one": "+{{count}} weitere",
+    "more_other": "+{{count}} weitere",
+    "manage": "Programme erstellen oder bearbeiten"
   }
 }

@@ -23,11 +23,6 @@
     "title": "Oggi",
     "empty": "La tua prima pausa sta arrivando. Configura la tua giornata lavorativa per iniziare."
   },
-  "options": {
-    "welcome": "Ti diamo il benvenuto in Deskercise",
-    "intro": "Deskercise ti ricorda di muoverti un po' durante la giornata lavorativa. Tutto resta su questo dispositivo.",
-    "underConstruction": "Deskercise viene costruito passo dopo passo: presto arriveranno altre schermate."
-  },
   "session": {
     "title": "È ora della pausa",
     "placeholder": "Le pause guidate arriveranno in una prossima versione."
@@ -48,10 +43,9 @@
     "exerciseNotFound": "Questo esercizio non esiste più.",
     "programNotFound": "Questo programma non esiste più.",
     "exerciseInUse": "Questo esercizio è usato da un programma. Toglilo prima dal programma.",
-    "lastActiveProgram": "Tieni almeno un programma per i tuoi promemoria.",
-    "tooManyActivePrograms": "Puoi usare fino a 10 programmi per i tuoi promemoria.",
     "unknownExercise": "Un passaggio di questo programma usa un esercizio che non esiste più.",
-    "invalidFile": "Questo file non può essere importato."
+    "invalidFile": "Questo file non può essere importato.",
+    "selectedProgram": "È il tuo programma attuale. Scegline un altro nella scheda Home prima di eliminarlo."
   },
   "recovery": {
     "title": "Deskercise ha bisogno di una riparazione",
@@ -99,13 +93,14 @@
   },
   "nav": {
     "label": "Sezioni",
-    "settings": "Impostazioni",
-    "library": "Libreria",
-    "share": "Condividi"
+    "home": "Home",
+    "programs": "Programmi",
+    "exercises": "Esercizi",
+    "share": "Condividi",
+    "settings": "Impostazioni"
   },
   "library": {
     "loading": "Caricamento…",
-    "back": "Torna alla libreria",
     "save": "Salva",
     "cancel": "Annulla",
     "edit": "Modifica",
@@ -120,9 +115,8 @@
     "builtinNotice": "Questo elemento è incluso nell'app. Dopo averlo modificato, gli aggiornamenti non lo cambieranno più.",
     "programs": {
       "title": "Programmi",
-      "description": "I promemoria scelgono a turno tra i programmi che usi.",
+      "description": "Crea, modifica e condividi i tuoi programmi. Scegli quello dei promemoria nella scheda Home.",
       "new": "Nuovo programma",
-      "active": "Usa per i promemoria",
       "summary_one": "{{count}} esercizio · circa {{length}}",
       "summary_many": "{{count}} esercizi · circa {{length}}",
       "summary_other": "{{count}} esercizi · circa {{length}}"
@@ -207,7 +201,6 @@
       "missingSteps": "Alcuni passaggi usano esercizi che non esistono più. Rimuovili prima di salvare."
     },
     "origin": {
-      "builtin": "Incluso",
       "user": "Tuo",
       "imported": "Importato"
     },
@@ -250,7 +243,9 @@
       "slate": "Ardesia"
     },
     "share": "Condividi",
-    "shareNamed": "Condividi {{name}}"
+    "shareNamed": "Condividi {{name}}",
+    "backToPrograms": "Torna ai programmi",
+    "backToExercises": "Torna agli esercizi"
   },
   "share": {
     "title": "Condividi",
@@ -354,5 +349,14 @@
         }
       }
     }
+  },
+  "home": {
+    "title": "Il tuo programma",
+    "description": "I promemoria ti propongono gli esercizi del programma che scegli qui. Puoi cambiarlo quando vuoi.",
+    "current": "Programma attuale",
+    "manage": "Crea o modifica programmi",
+    "more_one": "+{{count}} altro",
+    "more_many": "+{{count}} altri",
+    "more_other": "+{{count}} altri"
   }
 }

@@ -49,7 +49,7 @@ export function ProgramEditorScreen({ id, copyOf }: { id: string; copyOf?: strin
   const existing = id === 'new' ? undefined : byId.get(id);
   const source = copyOf ? byId.get(copyOf) : undefined;
   if ((id !== 'new' && !existing) || (copyOf && !source)) {
-    return <MissingItem />;
+    return <MissingItem kind="programs" />;
   }
   return <ProgramEditor key={`${id}:${copyOf ?? ''}`} data={data} existing={existing} source={source} />;
 }
@@ -119,7 +119,7 @@ function ProgramEditor({ data, existing, source }: { data: LibraryData; existing
     };
     const result = await run('program.save', existing ? { id: existing.id, program: draft } : { program: draft });
     if (result) {
-      navigate({ screen: 'library' });
+      navigate({ screen: 'programs' });
     }
   };
 
@@ -135,6 +135,7 @@ function ProgramEditor({ data, existing, source }: { data: LibraryData; existing
 
   return (
     <EditorLayout
+      kind="programs"
       title={title}
       notice={existing?.origin === 'builtin' ? t('library.builtinNotice') : undefined}
       error={error}

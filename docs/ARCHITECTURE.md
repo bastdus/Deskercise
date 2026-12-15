@@ -233,15 +233,15 @@ Rules every contributor must follow:
 { cmd: "session.complete", opId, payload }   { ok: true, result } | { ok: false, error: { code, messageKey, details? } }
 ```
 
-| Group      | Commands                                                                                                                                           |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| settings   | `settings.update` (partial, per section)                                                                                                           |
-| library    | `exercise.save` · `exercise.delete` · `program.save` · `program.delete` · `program.setActive` (duplicating opens the editor on a copy, then saves) |
-| session    | `session.start` · `session.complete` · `session.skip` · `session.snooze` · `session.abandon`                                                       |
-| schedule   | `schedule.pauseToday` · `schedule.resume` · `schedule.discreetFor` · `timeOff.add` · `timeOff.remove`                                              |
-| exchange   | `exchange.import` (file text + choices; the background parses and plans again) · `exchange.recordExport` · `milestone.record` (e.g. first share)   |
-| quests     | `quest.reroll`                                                                                                                                     |
-| durability | `recovery.restoreFromMirror` · `backup.run` · `import.begin` / `import.batch` / `import.commit` / `import.cancel` (phase 2)                        |
+| Group      | Commands                                                                                                                                                                          |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| settings   | `settings.update` (partial, per section)                                                                                                                                          |
+| library    | `exercise.save` · `exercise.delete` · `program.save` · `program.delete` (refused for the current program) · `program.select` (duplicating opens the editor on a copy, then saves) |
+| session    | `session.start` · `session.complete` · `session.skip` · `session.snooze` · `session.abandon`                                                                                      |
+| schedule   | `schedule.pauseToday` · `schedule.resume` · `schedule.discreetFor` · `timeOff.add` · `timeOff.remove`                                                                             |
+| exchange   | `exchange.import` (file text + choices; the background parses and plans again) · `exchange.recordExport` · `milestone.record` (e.g. first share)                                  |
+| quests     | `quest.reroll`                                                                                                                                                                    |
+| durability | `recovery.restoreFromMirror` · `backup.run` · `import.begin` / `import.batch` / `import.commit` / `import.cancel` (phase 2)                                                       |
 
 - Payloads are validated with the same Zod schemas as the data model.
 - `session.complete` is idempotent by `sessionId`: completing twice returns the stored result,
@@ -253,10 +253,12 @@ Rules every contributor must follow:
 
 - React 19, Tailwind CSS 4, shadcn/ui (Radix primitives), lucide icons. Design tokens as CSS
   variables; light / dark / system themes.
-- Routing: a tiny typed hash router in `ui/router.ts` (no dependency needed for ~12 routes):
-  `#/` settings, `#/library`, `#/library/exercise/<id|new>[?copy=<id>]`,
-  `#/library/program/<id|new>[?copy=<id>]`, `#/share[?program=<id>|?exercise=<id>]`. Unknown or
-  malformed hashes fall back to settings.
+- Routing: a tiny typed hash router in `ui/router.ts` (no dependency needed for ~12 routes).
+  Options tabs, in order: Home `#/` (pick the program reminders use), Programs `#/programs`
+  (editor `#/programs/<id|new>[?copy=<id>]`), Exercises `#/exercises` (editor
+  `#/exercises/<id|new>[?copy=<id>]`), Share `#/share[?program=<id>|?exercise=<id>]`, Settings
+  `#/settings`. Unknown or malformed hashes fall back to Home. Only Home is in the initial
+  bundle; the other screens load on first visit.
 - Share files: the share screen parses and plans an import in the page to show a preview (status
   and allowed actions per item, unknown fields, problems naming the item and field), then sends
   the file text and the choices to `exchange.import`; the background parses and plans again and

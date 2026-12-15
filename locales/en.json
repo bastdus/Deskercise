@@ -23,11 +23,6 @@
     "title": "Today",
     "empty": "Your first break is on its way. Set up your workday to get started."
   },
-  "options": {
-    "welcome": "Welcome to Deskercise",
-    "intro": "Deskercise reminds you to move a little during your workday. Everything stays on this device.",
-    "underConstruction": "Deskercise is being built step by step: more screens are coming soon."
-  },
   "session": {
     "title": "Break time",
     "placeholder": "Guided breaks are coming in a future version."
@@ -48,10 +43,9 @@
     "exerciseNotFound": "This exercise no longer exists.",
     "programNotFound": "This program no longer exists.",
     "exerciseInUse": "This exercise is used by a program. Remove it from the program first.",
-    "lastActiveProgram": "Keep at least one program for your reminders.",
-    "tooManyActivePrograms": "You can use up to 10 programs for your reminders.",
     "unknownExercise": "A step of this program uses an exercise that no longer exists.",
-    "invalidFile": "This file cannot be imported."
+    "invalidFile": "This file cannot be imported.",
+    "selectedProgram": "This is your current program. Choose another one on the Home tab before deleting it."
   },
   "recovery": {
     "title": "Deskercise needs a repair",
@@ -99,13 +93,14 @@
   },
   "nav": {
     "label": "Sections",
-    "settings": "Settings",
-    "library": "Library",
-    "share": "Share"
+    "home": "Home",
+    "programs": "Programs",
+    "exercises": "Exercises",
+    "share": "Share",
+    "settings": "Settings"
   },
   "library": {
     "loading": "Loading…",
-    "back": "Back to the library",
     "save": "Save",
     "cancel": "Cancel",
     "edit": "Edit",
@@ -120,9 +115,8 @@
     "builtinNotice": "This is a built-in item. Once you change it, app updates will no longer change it.",
     "programs": {
       "title": "Programs",
-      "description": "Reminders pick a program from the ones you use, in turn.",
+      "description": "Create, edit and share your programs. Choose the one your reminders use on the Home tab.",
       "new": "New program",
-      "active": "Use for reminders",
       "summary_one": "{{count}} exercise · about {{length}}",
       "summary_other": "{{count}} exercises · about {{length}}"
     },
@@ -201,7 +195,6 @@
       "missingSteps": "Some steps use exercises that no longer exist. Remove them before saving."
     },
     "origin": {
-      "builtin": "Built-in",
       "user": "Yours",
       "imported": "Imported"
     },
@@ -244,7 +237,9 @@
       "slate": "Slate"
     },
     "share": "Share",
-    "shareNamed": "Share {{name}}"
+    "shareNamed": "Share {{name}}",
+    "backToPrograms": "Back to programs",
+    "backToExercises": "Back to exercises"
   },
   "share": {
     "title": "Share",
@@ -345,5 +340,13 @@
         }
       }
     }
+  },
+  "home": {
+    "title": "Your program",
+    "description": "Reminders suggest the exercises of the program you choose here. You can change it at any time.",
+    "current": "Current program",
+    "more_one": "+{{count}} more",
+    "more_other": "+{{count}} more",
+    "manage": "Create or edit programs"
   }
 }

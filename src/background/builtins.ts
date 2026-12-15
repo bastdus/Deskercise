@@ -8,7 +8,8 @@ const exerciseFiles = import.meta.glob<unknown>('../../data/exercises/*.json', {
 const programFiles = import.meta.glob<unknown>('../../data/programs/*.json', { eager: true, import: 'default' });
 
 /** Programs active on a new install. Discreet mode is used on demand, not in the rotation. */
-export const DEFAULT_PROGRAM_SLUGS = ['full-body', 'upper-body', 'lower-body', 'stretch-posture'] as const;
+/** The program reminders use on a new install (one at a time, D31). */
+export const DEFAULT_PROGRAM_SLUGS = ['full-body'] as const;
 
 function slugOf(path: string): string {
   return path.slice(path.lastIndexOf('/') + 1, -'.json'.length);

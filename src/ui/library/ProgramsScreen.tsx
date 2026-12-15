@@ -1,42 +1,34 @@
-import { Copy, Pencil, Plus, Share2, Trash2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { Check, Copy, Pencil, Plus, Share2, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { localizeTexts } from '@/core/i18n/content';
 import { programSeconds } from '@/core/library/duration';
 import { ConfirmButton } from '@/ui/components/ConfirmButton';
 import { Button } from '@/ui/components/ui/button';
-import { Checkbox } from '@/ui/components/ui/field';
 import { useCommand } from '@/ui/hooks/use-command';
 import { cn } from '@/ui/lib/cn';
 import { navigate, routeHash } from '@/ui/router';
-import { ACCENT_CLASSES, formatLength } from './format';
-import type { LibraryData } from './use-library';
+import { ACCENT_CLASSES, formatLength, originLabel } from './format';
+import { useLibrary } from './use-library';
 
-export function ProgramList({ data }: { data: LibraryData }) {
+/** Create, edit, duplicate, share and delete programs. Choosing one for reminders is on Home. */
+export function ProgramsScreen() {
   const { t, i18n } = useTranslation();
+  const data = useLibrary();
   const { run, pending, error } = useCommand();
-  // The switch moves at once; the database read that follows the write confirms it.
-  const [optimistic, setOptimistic] = useState<Record<string, boolean>>({});
-  // biome-ignore lint/correctness/useExhaustiveDependencies: a new rotation from the database replaces the guesses.
-  useEffect(() => setOptimistic({}), [data.activeIds]);
-  const setActive = async (id: string, active: boolean) => {
-    setOptimistic((current) => ({ ...current, [id]: active }));
-    if (!(await run('program.setActive', { id, active }))) {
-      setOptimistic(({ [id]: _dropped, ...rest }) => rest);
-    }
-  };
-  const programs = [...data.programs].sort((a, b) => {
-    const active = Number(data.activeIds.includes(b.id)) - Number(data.activeIds.includes(a.id));
-    return active || localizeTexts(a, i18n.language).name.localeCompare(localizeTexts(b, i18n.language).name);
-  });
+  if (!data) {
+    return <p className="text-muted-foreground text-sm">{t('library.loading')}</p>;
+  }
+  const programs = [...data.programs].sort((a, b) =>
+    localizeTexts(a, i18n.language).name.localeCompare(localizeTexts(b, i18n.language).name),
+  );
 
   return (
     <section aria-labelledby="programs-title" className="flex flex-col gap-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <h2 id="programs-title" className="font-semibold text-xl tracking-tight">
+          <h1 id="programs-title" className="font-semibold text-2xl tracking-tight">
             {t('library.programs.title')}
-          </h2>
+          </h1>
           <p className="text-muted-foreground text-sm">{t('library.programs.description')}</p>
         </div>
         <Button onClick={() => navigate({ screen: 'program', id: 'new' })}>
@@ -52,30 +44,35 @@ export function ProgramList({ data }: { data: LibraryData }) {
       <ul className="grid gap-3 sm:grid-cols-2">
         {programs.map((program) => {
           const texts = localizeTexts(program, i18n.language);
-          const active = optimistic[program.id] ?? data.activeIds.includes(program.id);
+          const current = data.activeIds.includes(program.id);
           return (
             <li key={program.id} className="flex overflow-hidden rounded-xl border bg-card shadow-sm">
               <span aria-hidden="true" className={cn('w-1.5 shrink-0', ACCENT_CLASSES[program.accent])} />
               <div className="flex min-w-0 flex-1 flex-col gap-3 p-4">
                 <div className="flex flex-col gap-1">
-                  <h3 className="font-medium leading-tight">{texts.name}</h3>
+                  <div className="flex items-start justify-between gap-2">
+                    <h2 className="font-medium leading-tight">{texts.name}</h2>
+                    {current ? (
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-secondary px-2 py-0.5 font-medium text-secondary-foreground text-xs">
+                        <Check aria-hidden="true" className="size-3" />
+                        {t('home.current')}
+                      </span>
+                    ) : null}
+                  </div>
                   <p className="text-muted-foreground text-xs">
-                    {t('library.programs.summary', {
-                      count: program.steps.length,
-                      length: formatLength(t, programSeconds(program, data.exercisesById)),
-                    })}
-                    {' · '}
-                    {t(`library.origin.${program.origin}`)}
+                    {[
+                      t('library.programs.summary', {
+                        count: program.steps.length,
+                        length: formatLength(t, programSeconds(program, data.exercisesById)),
+                      }),
+                      originLabel(t, program.origin),
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
                   </p>
                   {texts.description ? <p className="text-muted-foreground text-sm">{texts.description}</p> : null}
                 </div>
-                <Checkbox
-                  label={t('library.programs.active')}
-                  checked={active}
-                  disabled={pending}
-                  onChange={(event) => void setActive(program.id, event.target.checked)}
-                />
-                <div className="flex flex-wrap gap-1">
+                <div className="mt-auto flex flex-wrap gap-1">
                   <Button asChild size="sm" variant="outline">
                     <a
                       href={routeHash({ screen: 'program', id: program.id })}

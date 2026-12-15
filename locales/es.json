@@ -23,11 +23,6 @@
     "title": "Hoy",
     "empty": "Tu primera pausa está en camino. Configura tu jornada laboral para empezar."
   },
-  "options": {
-    "welcome": "Te damos la bienvenida a Deskercise",
-    "intro": "Deskercise te recuerda moverte un poco durante tu jornada laboral. Todo se queda en este dispositivo.",
-    "underConstruction": "Deskercise se está construyendo paso a paso: pronto llegarán más pantallas."
-  },
   "session": {
     "title": "Hora de la pausa",
     "placeholder": "Las pausas guiadas llegarán en una próxima versión."
@@ -48,10 +43,9 @@
     "exerciseNotFound": "Este ejercicio ya no existe.",
     "programNotFound": "Este programa ya no existe.",
     "exerciseInUse": "Un programa usa este ejercicio. Quítalo primero del programa.",
-    "lastActiveProgram": "Mantén al menos un programa para tus recordatorios.",
-    "tooManyActivePrograms": "Puedes usar hasta 10 programas para tus recordatorios.",
     "unknownExercise": "Un paso de este programa usa un ejercicio que ya no existe.",
-    "invalidFile": "Este archivo no se puede importar."
+    "invalidFile": "Este archivo no se puede importar.",
+    "selectedProgram": "Es tu programa actual. Elige otro en la pestaña Inicio antes de eliminarlo."
   },
   "recovery": {
     "title": "Deskercise necesita una reparación",
@@ -99,13 +93,14 @@
   },
   "nav": {
     "label": "Secciones",
-    "settings": "Ajustes",
-    "library": "Biblioteca",
-    "share": "Compartir"
+    "home": "Inicio",
+    "programs": "Programas",
+    "exercises": "Ejercicios",
+    "share": "Compartir",
+    "settings": "Ajustes"
   },
   "library": {
     "loading": "Cargando…",
-    "back": "Volver a la biblioteca",
     "save": "Guardar",
     "cancel": "Cancelar",
     "edit": "Editar",
@@ -120,9 +115,8 @@
     "builtinNotice": "Este elemento viene con la aplicación. Si lo cambias, las actualizaciones ya no lo modificarán.",
     "programs": {
       "title": "Programas",
-      "description": "Los recordatorios eligen por turnos entre los programas que usas.",
+      "description": "Crea, edita y comparte tus programas. Elige el de tus recordatorios en la pestaña Inicio.",
       "new": "Nuevo programa",
-      "active": "Usar para los recordatorios",
       "summary_one": "{{count}} ejercicio · unos {{length}}",
       "summary_many": "{{count}} ejercicios · unos {{length}}",
       "summary_other": "{{count}} ejercicios · unos {{length}}"
@@ -207,7 +201,6 @@
       "missingSteps": "Algunos pasos usan ejercicios que ya no existen. Quítalos antes de guardar."
     },
     "origin": {
-      "builtin": "Incluido",
       "user": "Tuyo",
       "imported": "Importado"
     },
@@ -250,7 +243,9 @@
       "slate": "Pizarra"
     },
     "share": "Compartir",
-    "shareNamed": "Compartir {{name}}"
+    "shareNamed": "Compartir {{name}}",
+    "backToPrograms": "Volver a los programas",
+    "backToExercises": "Volver a los ejercicios"
   },
   "share": {
     "title": "Compartir",
@@ -354,5 +349,14 @@
         }
       }
     }
+  },
+  "home": {
+    "title": "Tu programa",
+    "description": "Los recordatorios te proponen los ejercicios del programa que elijas aquí. Puedes cambiarlo cuando quieras.",
+    "current": "Programa actual",
+    "manage": "Crear o editar programas",
+    "more_one": "+{{count}} más",
+    "more_many": "+{{count}} más",
+    "more_other": "+{{count}} más"
   }
 }

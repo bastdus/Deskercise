@@ -31,11 +31,11 @@ test('the popup renders', async ({ context, extensionUrl }) => {
 
 test('language and theme can be changed and are shared across pages', async ({ context, extensionUrl }) => {
   const options = await context.newPage();
-  await options.goto(extensionUrl('options.html'));
-  await expect(options.getByRole('heading', { level: 1 })).toHaveText('Welcome to Deskercise');
+  await options.goto(extensionUrl('options.html#/settings'));
+  await expect(options.getByRole('heading', { level: 1 })).toHaveText('Settings');
 
   await options.getByLabel('Language').selectOption('fr');
-  await expect(options.getByRole('heading', { level: 1 })).toHaveText('Bienvenue dans Deskercise');
+  await expect(options.getByRole('heading', { level: 1 })).toHaveText('Réglages');
   await expect(options.locator('html')).toHaveAttribute('lang', 'fr');
 
   await options.getByLabel('Thème').selectOption('dark');
@@ -48,14 +48,14 @@ test('language and theme can be changed and are shared across pages', async ({ c
 });
 
 for (const [language, heading] of [
-  ['es', 'Te damos la bienvenida a Deskercise'],
-  ['it', 'Ti diamo il benvenuto in Deskercise'],
-  ['de', 'Willkommen bei Deskercise'],
-  ['pt', 'Boas-vindas ao Deskercise'],
+  ['es', 'Ajustes'],
+  ['it', 'Impostazioni'],
+  ['de', 'Einstellungen'],
+  ['pt', 'Configurações'],
 ] as const) {
   test(`the interface is available in ${language}`, async ({ context, extensionUrl }) => {
     const page = await context.newPage();
-    await page.goto(extensionUrl('options.html'));
+    await page.goto(extensionUrl('options.html#/settings'));
     await page.getByLabel('Language').selectOption(language);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
   });

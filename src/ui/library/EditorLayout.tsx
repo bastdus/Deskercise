@@ -4,8 +4,14 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/ui/components/ui/button';
 import { routeHash } from '@/ui/router';
 
+/** The list an editor returns to. */
+export type EditorKind = 'programs' | 'exercises';
+
+const BACK_LABELS = { programs: 'library.backToPrograms', exercises: 'library.backToExercises' } as const;
+
 /** The frame shared by the exercise and program editors: back link, title, form, actions. */
 export function EditorLayout({
+  kind,
   title,
   notice,
   error,
@@ -13,6 +19,7 @@ export function EditorLayout({
   onSubmit,
   children,
 }: {
+  kind: EditorKind;
   title: string;
   notice?: React.ReactNode;
   error?: string;
@@ -31,11 +38,11 @@ export function EditorLayout({
     >
       <div className="flex flex-col gap-2">
         <a
-          href={routeHash({ screen: 'library' })}
+          href={routeHash({ screen: kind })}
           className="inline-flex items-center gap-1 text-muted-foreground text-sm hover:underline"
         >
           <ArrowLeft aria-hidden="true" className="size-4" />
-          {t('library.back')}
+          {t(BACK_LABELS[kind])}
         </a>
         <h1 className="font-semibold text-2xl tracking-tight">{title}</h1>
         {notice ? <p className="text-muted-foreground text-sm">{notice}</p> : null}
@@ -51,7 +58,7 @@ export function EditorLayout({
           {t('library.save')}
         </Button>
         <Button asChild variant="ghost">
-          <a href={routeHash({ screen: 'library' })}>{t('library.cancel')}</a>
+          <a href={routeHash({ screen: kind })}>{t('library.cancel')}</a>
         </Button>
       </div>
     </form>
@@ -59,13 +66,13 @@ export function EditorLayout({
 }
 
 /** Shown when an editor's item does not exist (deleted elsewhere, or a stale link). */
-export function MissingItem() {
+export function MissingItem({ kind }: { kind: EditorKind }) {
   const { t } = useTranslation();
   return (
     <div className="flex flex-col items-start gap-3">
       <p>{t('library.missing')}</p>
       <Button asChild variant="outline">
-        <a href={routeHash({ screen: 'library' })}>{t('library.back')}</a>
+        <a href={routeHash({ screen: kind })}>{t(BACK_LABELS[kind])}</a>
       </Button>
     </div>
   );

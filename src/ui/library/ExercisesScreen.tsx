@@ -3,16 +3,27 @@ import { useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { localizeTexts } from '@/core/i18n/content';
 import { type ExerciseFilters, filterExercises, NO_FILTERS } from '@/core/library/filter';
+import type { ExerciseRow } from '@/core/schemas/rows';
 import { BODY_ZONES, DIFFICULTIES, POSITIONS } from '@/core/schemas/vocabulary';
 import { ConfirmButton } from '@/ui/components/ConfirmButton';
 import { Button } from '@/ui/components/ui/button';
 import { Checkbox, Field, Input, Select } from '@/ui/components/ui/field';
 import { useCommand } from '@/ui/hooks/use-command';
 import { navigate, routeHash } from '@/ui/router';
-import { formatMeasure } from './format';
-import type { LibraryData } from './use-library';
+import { formatMeasure, originLabel } from './format';
+import { useLibrary } from './use-library';
 
-export function ExerciseList({ data }: { data: LibraryData }) {
+/** Create, edit, duplicate, share and delete exercises, with search and filters. */
+export function ExercisesScreen() {
+  const { t } = useTranslation();
+  const data = useLibrary();
+  if (!data) {
+    return <p className="text-muted-foreground text-sm">{t('library.loading')}</p>;
+  }
+  return <ExerciseList exercises={data.exercises} />;
+}
+
+function ExerciseList({ exercises }: { exercises: ExerciseRow[] }) {
   const { t, i18n } = useTranslation();
   const { run, pending, error } = useCommand();
   const [filters, setFilters] = useState<ExerciseFilters>(NO_FILTERS);
@@ -21,19 +32,19 @@ export function ExerciseList({ data }: { data: LibraryData }) {
 
   const shown = useMemo(
     () =>
-      filterExercises(data.exercises, filters, i18n.language).sort((a, b) =>
+      filterExercises(exercises, filters, i18n.language).sort((a, b) =>
         localizeTexts(a, i18n.language).name.localeCompare(localizeTexts(b, i18n.language).name),
       ),
-    [data.exercises, filters, i18n.language],
+    [exercises, filters, i18n.language],
   );
 
   return (
     <section aria-labelledby="exercises-title" className="flex flex-col gap-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <h2 id="exercises-title" className="font-semibold text-xl tracking-tight">
+          <h1 id="exercises-title" className="font-semibold text-2xl tracking-tight">
             {t('library.exercises.title')}
-          </h2>
+          </h1>
           <p className="text-muted-foreground text-sm">{t('library.exercises.description')}</p>
         </div>
         <Button onClick={() => navigate({ screen: 'exercise', id: 'new' })}>
@@ -118,48 +129,53 @@ export function ExerciseList({ data }: { data: LibraryData }) {
         {shown.map((exercise) => {
           const name = localizeTexts(exercise, i18n.language).name;
           return (
-            <li key={exercise.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-              <div className="flex min-w-0 flex-col gap-0.5">
-                <span className="font-medium">{name}</span>
-                <span className="text-muted-foreground text-xs">
+            <li key={exercise.id} className="flex items-center gap-3 px-4 py-3">
+              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="truncate font-medium" title={name}>
+                  {name}
+                </span>
+                <span className="truncate text-muted-foreground text-xs">
                   {[
                     t(`library.zones.${exercise.bodyZone}`),
                     formatMeasure(t, exercise.measure, exercise.perSide),
                     t(`library.difficulties.${exercise.difficulty}`),
                     t(`library.positions.${exercise.position}`),
                     exercise.discreet ? t('library.fields.discreet') : undefined,
-                    t(`library.origin.${exercise.origin}`),
+                    originLabel(t, exercise.origin),
                   ]
                     .filter(Boolean)
                     .join(' · ')}
                 </span>
               </div>
-              <div className="flex flex-wrap gap-1">
+              <div className="flex shrink-0 gap-1">
                 <Button asChild size="sm" variant="outline">
                   <a
                     href={routeHash({ screen: 'exercise', id: exercise.id })}
                     aria-label={t('library.editNamed', { name })}
+                    title={t('library.edit')}
                   >
                     <Pencil aria-hidden="true" />
-                    {t('library.edit')}
+                    <span className="max-md:sr-only">{t('library.edit')}</span>
                   </a>
                 </Button>
                 <Button asChild size="sm" variant="ghost">
                   <a
                     href={routeHash({ screen: 'exercise', id: 'new', copyOf: exercise.id })}
                     aria-label={t('library.duplicateNamed', { name })}
+                    title={t('library.duplicate')}
                   >
                     <Copy aria-hidden="true" />
-                    {t('library.duplicate')}
+                    <span className="max-md:sr-only">{t('library.duplicate')}</span>
                   </a>
                 </Button>
                 <Button asChild size="sm" variant="ghost">
                   <a
                     href={routeHash({ screen: 'share', exercise: exercise.id })}
                     aria-label={t('library.shareNamed', { name })}
+                    title={t('library.share')}
                   >
                     <Share2 aria-hidden="true" />
-                    {t('library.share')}
+                    <span className="max-md:sr-only">{t('library.share')}</span>
                   </a>
                 </Button>
                 <ConfirmButton
@@ -168,10 +184,11 @@ export function ExerciseList({ data }: { data: LibraryData }) {
                   disabled={pending}
                   confirmLabel={t('library.confirmDelete')}
                   aria-label={t('library.deleteNamed', { name })}
+                  title={t('library.delete')}
                   onConfirm={() => void run('exercise.delete', { id: exercise.id })}
                 >
                   <Trash2 aria-hidden="true" />
-                  {t('library.delete')}
+                  <span className="max-md:sr-only">{t('library.delete')}</span>
                 </ConfirmButton>
               </div>
             </li>

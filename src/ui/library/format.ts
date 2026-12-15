@@ -45,3 +45,8 @@ export function parseTags(text: string, max: number): string[] {
     .filter(Boolean);
   return [...new Set(tags)].slice(0, max);
 }
+
+/** Where an item comes from, shown for the user's own and imported items (built-ins are the norm). */
+export function originLabel(t: TFunction, origin: 'builtin' | 'user' | 'imported'): string | undefined {
+  return origin === 'builtin' ? undefined : t(`library.origin.${origin}`);
+}

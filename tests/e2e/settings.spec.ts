@@ -2,7 +2,7 @@ import { expect, test } from './fixtures';
 
 test('appearance settings are saved in the database, not only in the page cache', async ({ context, extensionUrl }) => {
   const options = await context.newPage();
-  await options.goto(extensionUrl('options.html'));
+  await options.goto(extensionUrl('options.html#/settings'));
   await options.getByLabel('Language').selectOption('de');
   await options.getByLabel('Design').selectOption('dark');
   await expect(options.locator('html')).toHaveClass(/dark/);
@@ -28,7 +28,7 @@ test('appearance settings are saved in the database, not only in the page cache'
   await options.evaluate(() => localStorage.clear());
 
   await options.reload();
-  await expect(options.getByRole('heading', { level: 1 })).toHaveText('Willkommen bei Deskercise');
+  await expect(options.getByRole('heading', { level: 1 })).toHaveText('Einstellungen');
   await expect(options.locator('html')).toHaveClass(/dark/);
 });
 

@@ -1,14 +1,14 @@
-import { deletedRow, nextActivePrograms, savedExercise, savedProgram } from '@/core/library/save';
+import { activeAfterDeletion, deletedRow, savedExercise, savedProgram } from '@/core/library/save';
 import { SETTINGS_ROW_ID } from '@/core/schemas/keys';
 import { ExerciseSchema, ProgramSchema } from '@/core/schemas/library';
 import { CommandFailure, type CommandHandlers } from '@/messaging/server';
 import type { BackgroundContext } from '../context';
 
-type LibraryCommands = 'exercise.save' | 'exercise.delete' | 'program.save' | 'program.delete' | 'program.setActive';
+type LibraryCommands = 'exercise.save' | 'exercise.delete' | 'program.save' | 'program.delete' | 'program.select';
 
 const notFound = (messageKey: string) => new CommandFailure({ code: 'invalid', messageKey });
 
-/** Exercises and programs: create, edit, delete (soft) and the reminder rotation. */
+/** Exercises and programs: create, edit, delete (soft) and the program used for reminders. */
 export function libraryHandlers({
   db,
   clock,
@@ -98,7 +98,7 @@ export function libraryHandlers({
             throw notFound('errors.programNotFound');
           }
           if (settings.programs.activeIds.includes(id)) {
-            const next = nextActivePrograms(settings.programs.activeIds, id, false);
+            const next = activeAfterDeletion(settings.programs.activeIds, id);
             if (!next.ok) {
               throw new CommandFailure({ code: 'invalid', messageKey: `errors.${next.error}` });
             }
@@ -116,9 +116,9 @@ export function libraryHandlers({
       return { writeSeq };
     },
 
-    'program.setActive': async ({ id, active }, { opId }) => {
+    'program.select': async ({ id }, { opId }) => {
       await writable();
-      const { result, writeSeq } = await commit(
+      const { writeSeq } = await commit(
         ['settings', 'programs'],
         async () => {
           const program = await db.programs.get(id);
@@ -126,19 +126,15 @@ export function libraryHandlers({
           if (!program || program.deletedAt !== undefined || !settings) {
             throw notFound('errors.programNotFound');
           }
-          const next = nextActivePrograms(settings.programs.activeIds, id, active);
-          if (!next.ok) {
-            throw new CommandFailure({ code: 'invalid', messageKey: `errors.${next.error}` });
-          }
           await db.settings.put({
             ...settings,
-            programs: { ...settings.programs, activeIds: next.activeIds, updatedAt: clock.now() },
+            programs: { ...settings.programs, activeIds: [id], updatedAt: clock.now() },
           });
-          return next.activeIds;
+          return null;
         },
         opId,
       );
-      return { activeIds: result, writeSeq };
+      return { activeIds: [id], writeSeq };
     },
   };
 }

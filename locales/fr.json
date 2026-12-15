@@ -23,11 +23,6 @@
     "title": "Aujourd'hui",
     "empty": "Votre première pause arrive bientôt. Configurez votre journée de travail pour commencer."
   },
-  "options": {
-    "welcome": "Bienvenue dans Deskercise",
-    "intro": "Deskercise vous rappelle de bouger un peu pendant votre journée de travail. Tout reste sur cet appareil.",
-    "underConstruction": "Deskercise se construit pas à pas : d'autres écrans arrivent bientôt."
-  },
   "session": {
     "title": "C'est l'heure de la pause",
     "placeholder": "Les pauses guidées arrivent dans une prochaine version."
@@ -48,10 +43,9 @@
     "exerciseNotFound": "Cet exercice n'existe plus.",
     "programNotFound": "Ce programme n'existe plus.",
     "exerciseInUse": "Cet exercice est utilisé par un programme. Retirez-le d'abord du programme.",
-    "lastActiveProgram": "Gardez au moins un programme pour vos rappels.",
-    "tooManyActivePrograms": "Vous pouvez utiliser jusqu'à 10 programmes pour vos rappels.",
     "unknownExercise": "Une étape de ce programme utilise un exercice qui n'existe plus.",
-    "invalidFile": "Ce fichier ne peut pas être importé."
+    "invalidFile": "Ce fichier ne peut pas être importé.",
+    "selectedProgram": "C'est votre programme actuel. Choisissez-en un autre dans l'onglet Accueil avant de le supprimer."
   },
   "recovery": {
     "title": "Deskercise a besoin d'une réparation",
@@ -99,13 +93,14 @@
   },
   "nav": {
     "label": "Sections",
-    "settings": "Réglages",
-    "library": "Bibliothèque",
-    "share": "Partager"
+    "home": "Accueil",
+    "programs": "Programmes",
+    "exercises": "Exercices",
+    "share": "Partager",
+    "settings": "Réglages"
   },
   "library": {
     "loading": "Chargement…",
-    "back": "Retour à la bibliothèque",
     "save": "Enregistrer",
     "cancel": "Annuler",
     "edit": "Modifier",
@@ -120,9 +115,8 @@
     "builtinNotice": "Cet élément est fourni avec l'application. Une fois modifié, les mises à jour ne le changeront plus.",
     "programs": {
       "title": "Programmes",
-      "description": "Les rappels choisissent tour à tour parmi les programmes que vous utilisez.",
+      "description": "Créez, modifiez et partagez vos programmes. Choisissez celui de vos rappels dans l'onglet Accueil.",
       "new": "Nouveau programme",
-      "active": "Utiliser pour les rappels",
       "summary_one": "{{count}} exercice · environ {{length}}",
       "summary_many": "{{count}} exercices · environ {{length}}",
       "summary_other": "{{count}} exercices · environ {{length}}"
@@ -207,7 +201,6 @@
       "missingSteps": "Certaines étapes utilisent des exercices qui n'existent plus. Retirez-les avant d'enregistrer."
     },
     "origin": {
-      "builtin": "Fourni",
       "user": "Le vôtre",
       "imported": "Importé"
     },
@@ -250,7 +243,9 @@
       "slate": "Ardoise"
     },
     "share": "Partager",
-    "shareNamed": "Partager {{name}}"
+    "shareNamed": "Partager {{name}}",
+    "backToPrograms": "Retour aux programmes",
+    "backToExercises": "Retour aux exercices"
   },
   "share": {
     "title": "Partager",
@@ -354,5 +349,14 @@
         }
       }
     }
+  },
+  "home": {
+    "title": "Votre programme",
+    "description": "Les rappels vous proposent les exercices du programme choisi ici. Vous pouvez en changer à tout moment.",
+    "current": "Programme actuel",
+    "manage": "Créer ou modifier des programmes",
+    "more_one": "+{{count}} autre",
+    "more_many": "+{{count}} autres",
+    "more_other": "+{{count}} autres"
   }
 }

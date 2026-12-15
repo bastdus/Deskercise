@@ -7,11 +7,7 @@ export function SettingsScreen() {
   const { t } = useTranslation();
   return (
     <div className="flex flex-col gap-6">
-      <section className="flex flex-col gap-2">
-        <h1 className="font-semibold text-2xl tracking-tight">{t('options.welcome')}</h1>
-        <p className="text-muted-foreground">{t('options.intro')}</p>
-        <p className="text-muted-foreground text-sm">{t('options.underConstruction')}</p>
-      </section>
+      <h1 className="font-semibold text-2xl tracking-tight">{t('nav.settings')}</h1>
       <Card>
         <CardHeader>
           <CardTitle>{t('preferences.title')}</CardTitle>

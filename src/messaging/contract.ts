@@ -31,8 +31,8 @@ export const COMMAND_PAYLOADS = {
   'exercise.delete': z.object({ id: UuidSchema }).strict(),
   'program.save': z.object({ id: UuidSchema.optional(), program: ProgramDraftSchema }).strict(),
   'program.delete': z.object({ id: UuidSchema }).strict(),
-  /** Add a program to the reminder rotation, or remove it (at least one, at most ten). */
-  'program.setActive': z.object({ id: UuidSchema, active: z.boolean() }).strict(),
+  /** Make this program the one reminders use (one at a time, D31). */
+  'program.select': z.object({ id: UuidSchema }).strict(),
   /**
    * Import a share file. The background parses and plans it again: the page's preview is never
    * trusted. `choices` maps item keys (`exercise:<id>`) to actions.
@@ -65,7 +65,7 @@ export interface CommandResults {
   'exercise.delete': { writeSeq: number };
   'program.save': { id: string; writeSeq: number };
   'program.delete': { writeSeq: number };
-  'program.setActive': { activeIds: string[]; writeSeq: number };
+  'program.select': { activeIds: string[]; writeSeq: number };
   'exchange.import': {
     writeSeq: number;
     counts: Record<'added' | 'updated' | 'restored' | 'copied' | 'skipped', number>;

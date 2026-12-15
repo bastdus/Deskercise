@@ -1,13 +1,44 @@
 import { expect, test } from './fixtures';
 
+test('the tabs are in order and Home selects the program reminders use', async ({ context, extensionUrl }) => {
+  const page = await context.newPage();
+  await page.goto(extensionUrl('options.html'));
+  const nav = page.getByRole('navigation', { name: 'Sections' });
+  await expect(nav.getByRole('link')).toHaveText(['Home', 'Programs', 'Exercises', 'Share', 'Settings']);
+  await expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
+
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Your program');
+  await expect(page.getByRole('radio', { name: /^Full Body/ })).toBeChecked();
+  await expect(page.getByRole('radio')).toHaveCount(5);
+
+  // Choose by keyboard: arrows move the choice inside the radio group.
+  await page.getByRole('radio', { name: /^Full Body/ }).focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(page.getByRole('radio', { name: /^Lower Body/ })).toBeChecked();
+  await expect(page.getByRole('radio', { name: /^Full Body/ })).not.toBeChecked();
+
+  // The choice is saved: it survives a reload and shows in the Programs tab.
+  await page.reload();
+  await expect(page.getByRole('radio', { name: /^Lower Body/ })).toBeChecked();
+  await nav.getByRole('link', { name: 'Programs' }).click();
+  const lower = page.getByRole('listitem').filter({ hasText: 'Lower Body' });
+  await expect(lower).toContainText('Current program');
+  await expect(page.getByText('Built-in')).toHaveCount(0);
+
+  // The current program cannot be deleted.
+  await page.getByRole('button', { name: 'Delete Lower Body' }).click();
+  await page.getByRole('button', { name: 'Confirm deletion' }).click();
+  await expect(page.getByRole('alert')).toHaveText(
+    'This is your current program. Choose another one on the Home tab before deleting it.',
+  );
+});
+
 test('create an exercise and a program, reorder steps by keyboard, and protect used exercises', async ({
   context,
   extensionUrl,
 }) => {
   const page = await context.newPage();
-  await page.goto(extensionUrl('options.html#/library'));
-  await expect(page.getByRole('heading', { name: 'Programs' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Library' })).toHaveAttribute('aria-current', 'page');
+  await page.goto(extensionUrl('options.html#/exercises'));
 
   // A new exercise.
   await page.getByRole('button', { name: 'New exercise' }).click();
@@ -19,12 +50,22 @@ test('create an exercise and a program, reorder steps by keyboard, and protect u
   await page.getByLabel('Tags').fill('Fingers, desk fun');
   await page.getByRole('button', { name: 'Save' }).click();
 
-  await expect(page.getByRole('heading', { name: 'Exercises' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Exercises');
   await page.getByLabel('Search').fill('pen twirl');
   await expect(page.getByText('1 exercise', { exact: true })).toBeVisible();
   await expect(page.getByText('Wrists and hands · 20 s · Easy · Seated · Discreet · Yours')).toBeVisible();
 
+  // Rows stay on one line: long text is cut, the actions keep their place.
+  await page.setViewportSize({ width: 700, height: 900 });
+  const row = page.getByRole('listitem').filter({ hasText: 'Pen twirls' });
+  const rowBox = await row.boundingBox();
+  const deleteBox = await row.getByRole('button', { name: 'Delete Pen twirls' }).boundingBox();
+  expect(deleteBox && rowBox && deleteBox.y + deleteBox.height <= rowBox.y + rowBox.height).toBe(true);
+  expect(deleteBox && rowBox && deleteBox.x > rowBox.x + rowBox.width / 2).toBe(true);
+  await page.setViewportSize({ width: 1280, height: 900 });
+
   // A program using it, with the steps reordered from the keyboard.
+  await page.getByRole('link', { name: 'Programs' }).click();
   await page.getByRole('button', { name: 'New program' }).click();
   await page.getByLabel('Name').fill('Quick wrists');
   const add = page.getByLabel('Add an exercise');
@@ -40,20 +81,24 @@ test('create an exercise and a program, reorder steps by keyboard, and protect u
   await expect(page.getByRole('button', { name: 'Move Pen twirls (step 1) down' })).toBeFocused();
   await page.getByRole('button', { name: 'Save' }).click();
 
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Programs');
   const card = page.getByRole('listitem').filter({ hasText: 'Quick wrists' });
   await expect(card).toContainText('2 exercises');
-  await card.getByLabel('Use for reminders').check();
-  await expect(card.getByLabel('Use for reminders')).toBeChecked();
+  await expect(card).toContainText('Yours');
 
   // An exercise used by a program cannot be deleted.
+  await page.getByRole('link', { name: 'Exercises' }).click();
   await page.getByRole('button', { name: 'Delete Pen twirls' }).click();
   await page.getByRole('button', { name: 'Confirm deletion' }).click();
   await expect(page.getByRole('alert')).toHaveText(
     'This exercise is used by a program. Remove it from the program first.',
   );
 
-  // Editor links survive a reload.
+  // Editor links survive a reload, and go back to their own tab.
+  await page.getByRole('link', { name: 'Programs' }).click();
   await card.getByRole('link', { name: 'Edit Quick wrists' }).click();
   await page.reload();
   await expect(page.getByLabel('Name')).toHaveValue('Quick wrists');
+  await page.getByRole('link', { name: 'Back to programs' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Programs');
 });

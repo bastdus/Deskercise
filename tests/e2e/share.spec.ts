@@ -3,7 +3,7 @@ import { expect, test } from './fixtures';
 
 test('export a program, then import a changed copy of the file', async ({ context, extensionUrl }) => {
   const page = await context.newPage();
-  await page.goto(extensionUrl('options.html#/library'));
+  await page.goto(extensionUrl('options.html#/programs'));
   await page.getByRole('link', { name: 'Share Full Body' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Share');
   await expect(page.getByLabel('Full Body')).toBeChecked();
@@ -49,6 +49,6 @@ test('export a program, then import a changed copy of the file', async ({ contex
   await page.getByRole('button', { name: 'Preview' }).click();
   await expect(page.getByRole('alert')).toContainText('This is not a Deskercise share file.');
 
-  await page.getByRole('link', { name: 'Library' }).click();
+  await page.getByRole('link', { name: 'Programs', exact: true }).click();
   await expect(page.getByRole('listitem').filter({ hasText: 'Friday Mix' })).toContainText('Imported');
 });

@@ -123,7 +123,7 @@ export function ExerciseEditorScreen({ id, copyOf }: { id: string; copyOf?: stri
   const existing = id === 'new' ? undefined : data.exercisesById.get(id);
   const source = copyOf ? data.exercisesById.get(copyOf) : undefined;
   if ((id !== 'new' && (!existing || existing.deletedAt !== undefined)) || (copyOf && !source)) {
-    return <MissingItem />;
+    return <MissingItem kind="exercises" />;
   }
   return <ExerciseEditor key={`${id}:${copyOf ?? ''}`} data={data} existing={existing} source={source} />;
 }
@@ -157,12 +157,19 @@ function ExerciseEditor({ existing, source }: { data: LibraryData; existing?: Ex
     const draft = draftOf(form, existing, locale);
     const result = await run('exercise.save', existing ? { id: existing.id, exercise: draft } : { exercise: draft });
     if (result) {
-      navigate({ screen: 'library' });
+      navigate({ screen: 'exercises' });
     }
   };
 
   return (
-    <EditorLayout title={title} notice={notice} error={error} pending={pending} onSubmit={() => void save()}>
+    <EditorLayout
+      kind="exercises"
+      title={title}
+      notice={notice}
+      error={error}
+      pending={pending}
+      onSubmit={() => void save()}
+    >
       <Field id={field('name')} label={t('library.fields.name')}>
         <Input
           id={field('name')}

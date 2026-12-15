@@ -155,7 +155,7 @@ const Settings = z.object({
     updatedAt: Instant,
   }),
   programs: z.object({
-    activeIds: z.array(Uuid).min(1).max(10),
+    activeIds: z.array(Uuid).min(1).max(10), // one id today: the program chosen on Home (D31)
     rotation: z.enum(['sequential', 'random', 'balanced']),
     updatedAt: Instant,
   }),

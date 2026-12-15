@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ExerciseRow } from '../schemas/rows';
-import { deletedRow, nextActivePrograms, savedExercise, savedProgram } from './save';
+import { activeAfterDeletion, deletedRow, savedExercise, savedProgram } from './save';
 
 const draft = {
   name: 'Wrist circles',
@@ -51,13 +51,10 @@ describe('saving library items', () => {
   });
 });
 
-describe('active programs', () => {
-  it('turns programs on and off within the limits', () => {
-    expect(nextActivePrograms(['a', 'b'], 'b', false)).toEqual({ ok: true, activeIds: ['a'] });
-    expect(nextActivePrograms(['a'], 'a', false)).toEqual({ ok: false, error: 'lastActiveProgram' });
-    expect(nextActivePrograms(['a'], 'b', true)).toEqual({ ok: true, activeIds: ['a', 'b'] });
-    expect(nextActivePrograms(['a'], 'a', true)).toEqual({ ok: true, activeIds: ['a'] });
-    const ten = Array.from({ length: 10 }, (_, index) => `p${index}`);
-    expect(nextActivePrograms(ten, 'new', true)).toEqual({ ok: false, error: 'tooManyActivePrograms' });
+describe('deleting a program used for reminders', () => {
+  it('refuses to delete the only selected program', () => {
+    expect(activeAfterDeletion(['a', 'b'], 'b')).toEqual({ ok: true, activeIds: ['a'] });
+    expect(activeAfterDeletion(['a'], 'b')).toEqual({ ok: true, activeIds: ['a'] });
+    expect(activeAfterDeletion(['a'], 'a')).toEqual({ ok: false, error: 'selectedProgram' });
   });
 });

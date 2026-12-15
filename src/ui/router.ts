@@ -2,44 +2,55 @@ import { useEffect, useState } from 'react';
 
 /** The options page's screens, addressed by the URL hash so they can be bookmarked and reloaded. */
 export type Route =
-  | { screen: 'settings' }
-  | { screen: 'library' }
-  | { screen: 'exercise'; id: string | 'new'; copyOf?: string }
+  | { screen: 'home' }
+  | { screen: 'programs' }
+  | { screen: 'exercises' }
   | { screen: 'program'; id: string | 'new'; copyOf?: string }
-  | { screen: 'share'; program?: string; exercise?: string };
+  | { screen: 'exercise'; id: string | 'new'; copyOf?: string }
+  | { screen: 'share'; program?: string; exercise?: string }
+  | { screen: 'settings' };
 
 const ID = /^[0-9a-f-]{36}$/i;
 
+const EDITORS = { programs: 'program', exercises: 'exercise' } as const;
+
 export function parseRoute(hash: string): Route {
   const [path = '', query = ''] = hash.replace(/^#\/?/, '').split('?');
-  const parts = path.split('/').filter(Boolean);
+  const [first, id] = path.split('/').filter(Boolean);
   const params = new URLSearchParams(query);
   const idParam = (name: string) => {
     const value = params.get(name);
     return value && ID.test(value) ? value : undefined;
   };
-  const copyOf = idParam('copy');
-  const [first, kind, id] = parts;
-  if (first === 'library') {
-    if ((kind === 'exercise' || kind === 'program') && id && (id === 'new' || ID.test(id))) {
-      return id === 'new' && copyOf ? { screen: kind, id, copyOf } : { screen: kind, id };
+  switch (first) {
+    case 'programs':
+    case 'exercises': {
+      if (id === undefined || (id !== 'new' && !ID.test(id))) {
+        return { screen: first };
+      }
+      const copyOf = id === 'new' ? idParam('copy') : undefined;
+      return copyOf ? { screen: EDITORS[first], id, copyOf } : { screen: EDITORS[first], id };
     }
-    return { screen: 'library' };
+    case 'share': {
+      const program = idParam('program');
+      const exercise = idParam('exercise');
+      return program ? { screen: 'share', program } : exercise ? { screen: 'share', exercise } : { screen: 'share' };
+    }
+    case 'settings':
+      return { screen: 'settings' };
+    default:
+      return { screen: 'home' };
   }
-  if (first === 'share') {
-    const program = idParam('program');
-    const exercise = idParam('exercise');
-    return program ? { screen: 'share', program } : exercise ? { screen: 'share', exercise } : { screen: 'share' };
-  }
-  return { screen: 'settings' };
 }
 
 export function routeHash(route: Route): string {
   switch (route.screen) {
-    case 'settings':
+    case 'home':
       return '#/';
-    case 'library':
-      return '#/library';
+    case 'programs':
+    case 'exercises':
+    case 'settings':
+      return `#/${route.screen}`;
     case 'share':
       return route.program
         ? `#/share?program=${route.program}`
@@ -47,7 +58,7 @@ export function routeHash(route: Route): string {
           ? `#/share?exercise=${route.exercise}`
           : '#/share';
     default:
-      return `#/library/${route.screen}/${route.id}${route.copyOf ? `?copy=${route.copyOf}` : ''}`;
+      return `#/${route.screen}s/${route.id}${route.copyOf ? `?copy=${route.copyOf}` : ''}`;
   }
 }
 

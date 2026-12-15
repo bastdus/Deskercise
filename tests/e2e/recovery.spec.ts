@@ -4,7 +4,7 @@ import { expect, test } from './fixtures';
 /** Wait until the background has committed the German language (and mirrored it). */
 async function chooseGerman(page: Page): Promise<void> {
   await page.getByLabel('Language').selectOption('de');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Willkommen bei Deskercise');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Einstellungen');
 }
 
 async function mirroredLanguage(worker: Worker): Promise<unknown> {
@@ -22,7 +22,7 @@ async function serviceWorker(page: Page): Promise<Worker> {
 
 test('restores progress and settings when the browser deletes the database', async ({ context, extensionUrl }) => {
   const options = await context.newPage();
-  await options.goto(extensionUrl('options.html'));
+  await options.goto(extensionUrl('options.html#/settings'));
   await chooseGerman(options);
   const worker = await serviceWorker(options);
   await expect.poll(() => mirroredLanguage(worker)).toBe('de');
@@ -39,19 +39,19 @@ test('restores progress and settings when the browser deletes the database', asy
   );
 
   const page = await context.newPage();
-  await page.goto(extensionUrl('options.html'));
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Willkommen bei Deskercise');
+  await page.goto(extensionUrl('options.html#/settings'));
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Einstellungen');
   await expect(page.getByRole('heading', { name: 'Dein Fortschritt wurde wiederhergestellt' })).toBeVisible();
   await page.getByRole('button', { name: 'OK' }).click();
   await expect(page.getByRole('heading', { name: 'Dein Fortschritt wurde wiederhergestellt' })).toBeHidden();
   await page.reload();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Willkommen bei Deskercise');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Einstellungen');
   await expect(page.getByRole('heading', { name: 'Dein Fortschritt wurde wiederhergestellt' })).toBeHidden();
 });
 
 test('shows the recovery screen for an unusable database and repairs it', async ({ context, extensionUrl }) => {
   const options = await context.newPage();
-  await options.goto(extensionUrl('options.html'));
+  await options.goto(extensionUrl('options.html#/settings'));
   await chooseGerman(options);
   const worker = await serviceWorker(options);
   await expect.poll(() => mirroredLanguage(worker)).toBe('de');
@@ -75,7 +75,7 @@ test('shows the recovery screen for an unusable database and repairs it', async 
   );
 
   const page = await context.newPage();
-  await page.goto(extensionUrl('options.html'));
+  await page.goto(extensionUrl('options.html#/settings'));
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Deskercise muss repariert werden');
 
   const download = page.waitForEvent('download');
@@ -89,6 +89,6 @@ test('shows the recovery screen for an unusable database and repairs it', async 
   await page.getByLabel('Ich verstehe, dass die beschädigten Daten gelöscht werden.').check();
   await confirm.click();
 
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Willkommen bei Deskercise');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Einstellungen');
   await expect(page.getByRole('heading', { name: 'Dein Fortschritt wurde wiederhergestellt' })).toBeVisible();
 });

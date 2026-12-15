@@ -75,7 +75,7 @@ describe('exercises', () => {
 });
 
 describe('programs', () => {
-  it('creates a program from existing exercises and manages the rotation', async () => {
+  it('creates a program from existing exercises and selects it for reminders', async () => {
     const { app, db } = await started();
     const { id: exerciseId } = ok(await command(app, 'exercise.save', { exercise: draft }));
     const { id } = ok(
@@ -84,11 +84,17 @@ describe('programs', () => {
     expect(await db.programs.get(id)).toMatchObject({ restSeconds: 5, accent: 'green', origin: 'user' });
 
     const before = (await db.settings.get('settings'))?.programs.activeIds ?? [];
-    const { activeIds } = ok(await command(app, 'program.setActive', { id, active: true }));
-    expect(activeIds).toEqual([...before, id]);
+    expect(before).toHaveLength(1);
+    expect(ok(await command(app, 'program.select', { id })).activeIds).toEqual([id]);
+    expect((await db.settings.get('settings'))?.programs.activeIds).toEqual([id]);
 
+    // The selected program cannot be deleted; once another one is chosen, it can.
+    expect(await command(app, 'program.delete', { id })).toMatchObject({
+      ok: false,
+      error: { messageKey: 'errors.selectedProgram' },
+    });
+    ok(await command(app, 'program.select', { id: before[0] ?? '' }));
     ok(await command(app, 'program.delete', { id }));
-    expect((await db.settings.get('settings'))?.programs.activeIds).toEqual(before);
     expect((await db.programs.get(id))?.deletedAt).toBeDefined();
   });
 
@@ -102,20 +108,11 @@ describe('programs', () => {
     });
   });
 
-  it('keeps at least one program in the rotation', async () => {
-    const { app, db } = await started();
-    const active = (await db.settings.get('settings'))?.programs.activeIds ?? [];
-    for (const id of active.slice(1)) {
-      ok(await command(app, 'program.setActive', { id, active: false }));
-    }
-    const last = active[0] ?? '';
-    expect(await command(app, 'program.setActive', { id: last, active: false })).toMatchObject({
+  it('refuses to select a deleted or unknown program', async () => {
+    const { app } = await started();
+    expect(await command(app, 'program.select', { id: '0199a8e0-0000-7000-8000-00000000dead' })).toMatchObject({
       ok: false,
-      error: { messageKey: 'errors.lastActiveProgram' },
-    });
-    expect(await command(app, 'program.delete', { id: last })).toMatchObject({
-      ok: false,
-      error: { messageKey: 'errors.lastActiveProgram' },
+      error: { messageKey: 'errors.programNotFound' },
     });
   });
 });
