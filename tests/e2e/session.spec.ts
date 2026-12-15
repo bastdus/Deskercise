@@ -1,6 +1,9 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 
+/** Inside extension pages, the extension API is the `chrome` global. */
+declare const chrome: typeof import('wxt/browser').browser;
+
 /** Send a command as an extension page does. */
 function command(page: Page, cmd: string, payload: object) {
   return page.evaluate(
