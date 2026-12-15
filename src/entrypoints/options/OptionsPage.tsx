@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { Logo } from '@/ui/components/Logo';
 import { PreferencesForm } from '@/ui/components/PreferencesForm';
+import { StorageCard } from '@/ui/components/StorageCard';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui/components/ui/card';
+import { RecoveryNotice } from '@/ui/recovery/RecoveryNotice';
 
 export function OptionsPage() {
   const { t } = useTranslation();
@@ -14,6 +16,7 @@ export function OptionsPage() {
         </div>
       </header>
       <main className="mx-auto flex max-w-4xl flex-col gap-6 px-6 py-8">
+        <RecoveryNotice />
         <section className="flex flex-col gap-2">
           <h1 className="font-semibold text-2xl tracking-tight">{t('options.welcome')}</h1>
           <p className="text-muted-foreground">{t('options.intro')}</p>
@@ -28,6 +31,7 @@ export function OptionsPage() {
             <PreferencesForm />
           </CardContent>
         </Card>
+        <StorageCard />
         <p className="text-muted-foreground text-xs">{t('common.privacy')}</p>
       </main>
     </div>

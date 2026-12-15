@@ -45,5 +45,49 @@
     "safeMode": "Deskercise kann gerade nichts speichern, weil sein Speicher ein Problem hat.",
     "noMirror": "Auf diesem Gerät wurde keine Kopie deines Fortschritts gefunden.",
     "backgroundUnavailable": "Deskercise antwortet nicht. Versuch es gleich noch einmal."
+  },
+  "recovery": {
+    "title": "Deskercise muss repariert werden",
+    "intro": "Deskercise kann seine Daten auf diesem Gerät nicht lesen. Folge den Schritten unten der Reihe nach.",
+    "safeMode": "Bis dahin funktionieren die Erinnerungen mit deinen gespeicherten Einstellungen weiter, aber Pausen werden nicht aufgezeichnet.",
+    "rescue": {
+      "title": "1. Sichern, was noch lesbar ist",
+      "description": "Lädt eine Datei mit allem herunter, was Deskercise noch lesen kann. Bewahre sie auf: Eine spätere Version kann sie importieren.",
+      "button": "Rettungsdatei herunterladen",
+      "done": "Die Rettungsdatei liegt in deinen Downloads."
+    },
+    "reset": {
+      "restoreTitle": "2. Reparieren und Fortschritt wiederherstellen",
+      "restoreDescription": "Löscht die beschädigten Daten und stellt dann Level, XP, Serie, Abzeichen und Einstellungen aus der auf diesem Gerät gespeicherten Kopie wieder her. Der genaue Verlauf früherer Pausen lässt sich so nicht wiederherstellen.",
+      "restoreButton": "Reparieren …",
+      "restoreConfirm": "Löschen und wiederherstellen",
+      "title": "2. Neu anfangen",
+      "description": "Löscht die beschädigten Daten und beginnt neu mit den mitgelieferten Übungen. Auf diesem Gerät wurde keine Kopie deines Fortschritts gefunden.",
+      "button": "Neu anfangen …",
+      "confirm": "Löschen und neu anfangen",
+      "confirmLabel": "Ich verstehe, dass die beschädigten Daten gelöscht werden.",
+      "cancel": "Abbrechen",
+      "failed": "Die Reparatur hat nicht funktioniert. Kopiere die Diagnosedaten und melde das Problem."
+    },
+    "diagnostics": {
+      "title": "3. Problem melden",
+      "description": "Kopiert technische Details (Versionen und Fehlernamen, keine persönlichen Daten), die du in einen Fehlerbericht auf GitHub einfügen kannst.",
+      "button": "Diagnosedaten kopieren",
+      "copied": "Diagnosedaten kopiert.",
+      "failed": "Kopieren nicht möglich: Dein Browser hat den Zugriff auf die Zwischenablage blockiert."
+    }
+  },
+  "notice": {
+    "title": "Dein Fortschritt wurde wiederhergestellt",
+    "evicted": "Dein Browser hat die Daten von Deskercise gelöscht, vermutlich um Speicherplatz freizugeben. Level, XP, Serie, Abzeichen und Einstellungen wurden aus einer auf diesem Gerät gespeicherten Kopie wiederhergestellt, aber der genaue Verlauf früherer Pausen konnte nicht wiederhergestellt werden.",
+    "partialLoss": "Einige neuere Änderungen an den Daten von Deskercise gingen verloren. Level, XP, Serie, Abzeichen und Einstellungen wurden aus einer auf diesem Gerät gespeicherten Kopie wiederhergestellt.",
+    "dismiss": "OK"
+  },
+  "storage": {
+    "title": "Speicher",
+    "persisted": "Dein Browser behält die Daten von Deskercise auch bei knappem Speicherplatz.",
+    "notPersisted": "Dein Browser kann die Daten von Deskercise löschen, wenn der Speicherplatz knapp wird.",
+    "usage": "Deskercise belegt {{size}}.",
+    "ask": "Browser bitten, sie zu behalten"
   }
 }

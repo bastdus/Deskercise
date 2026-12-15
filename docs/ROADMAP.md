@@ -1,7 +1,7 @@
 # Deskercise — Roadmap
 
 > **Status: validated design (2026-12-15).** Once the repository is public, this roadmap moves
-> to a GitHub Project board; this file keeps the high-level phases. Increments 1–2 are done; increment 3 is in progress (data layer done, recovery screen next).
+> to a GitHub Project board; this file keeps the high-level phases. Increments 1–3 are done (daily summaries are written with sessions, in increment 6).
 
 Every increment ends with: `pnpm check` (lint, types, architecture, data, locales), tests and
 build all green, docs updated, a CHANGELOG entry through Conventional Commits.

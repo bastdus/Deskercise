@@ -45,5 +45,49 @@
     "safeMode": "Deskercise non può salvare nulla al momento perché la sua memoria ha un problema.",
     "noMirror": "Su questo dispositivo non è stata trovata nessuna copia dei tuoi progressi.",
     "backgroundUnavailable": "Deskercise non risponde. Riprova tra un momento."
+  },
+  "recovery": {
+    "title": "Deskercise ha bisogno di una riparazione",
+    "intro": "Deskercise non riesce a leggere i suoi dati su questo dispositivo. Segui i passaggi qui sotto nell'ordine.",
+    "safeMode": "Nel frattempo i promemoria continuano a funzionare con le impostazioni salvate, ma le pause non vengono registrate.",
+    "rescue": {
+      "title": "1. Salva ciò che si può ancora leggere",
+      "description": "Scarica un file con tutto ciò che Deskercise riesce ancora a leggere. Conservalo: una versione futura potrà importarlo.",
+      "button": "Scarica un file di recupero",
+      "done": "Il file di recupero è nei tuoi download."
+    },
+    "reset": {
+      "restoreTitle": "2. Ripara e ripristina i tuoi progressi",
+      "restoreDescription": "Elimina i dati danneggiati, poi ripristina livello, XP, serie, badge e impostazioni dalla copia salvata su questo dispositivo. La cronologia dettagliata delle pause passate non può essere ripristinata così.",
+      "restoreButton": "Ripara…",
+      "restoreConfirm": "Elimina e ripristina",
+      "title": "2. Ricomincia da capo",
+      "description": "Elimina i dati danneggiati e riparte con gli esercizi inclusi. Su questo dispositivo non è stata trovata nessuna copia dei tuoi progressi.",
+      "button": "Ricomincia da capo…",
+      "confirm": "Elimina e ricomincia",
+      "confirmLabel": "Ho capito che i dati danneggiati verranno eliminati.",
+      "cancel": "Annulla",
+      "failed": "La riparazione non ha funzionato. Copia le informazioni di diagnostica e segnala il problema."
+    },
+    "diagnostics": {
+      "title": "3. Segnala il problema",
+      "description": "Copia dettagli tecnici (versioni e nomi degli errori, nessun dato personale) da incollare in una segnalazione su GitHub.",
+      "button": "Copia le informazioni di diagnostica",
+      "copied": "Informazioni di diagnostica copiate.",
+      "failed": "Impossibile copiare: il browser ha bloccato l'accesso agli appunti."
+    }
+  },
+  "notice": {
+    "title": "I tuoi progressi sono stati ripristinati",
+    "evicted": "Il browser ha eliminato i dati di Deskercise, probabilmente per liberare spazio. Livello, XP, serie, badge e impostazioni sono stati ripristinati da una copia salvata su questo dispositivo, ma non è stato possibile recuperare la cronologia dettagliata delle pause passate.",
+    "partialLoss": "Alcune modifiche recenti sono andate perse nei dati di Deskercise. Livello, XP, serie, badge e impostazioni sono stati ripristinati da una copia salvata su questo dispositivo.",
+    "dismiss": "OK"
+  },
+  "storage": {
+    "title": "Archiviazione",
+    "persisted": "Il browser conserva i dati di Deskercise anche quando lo spazio scarseggia.",
+    "notPersisted": "Il browser potrebbe eliminare i dati di Deskercise se lo spazio scarseggia.",
+    "usage": "Deskercise usa {{size}}.",
+    "ask": "Chiedi al browser di conservarli"
   }
 }

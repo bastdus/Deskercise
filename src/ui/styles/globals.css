@@ -90,6 +90,15 @@
   }
 }
 
+/*
+ * Chrome injects an unlayered `body { font-size: 75% }` into extension pages, which beats any
+ * rule in a cascade layer. This unlayered, more specific rule restores the standard base size.
+ */
+html body {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
 /* Honour reduced motion everywhere (the user can also force it in Settings → `.reduce-motion`). */
 @media (prefers-reduced-motion: reduce) {
   *,

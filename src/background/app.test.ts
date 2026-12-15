@@ -258,3 +258,45 @@ describe('commands', () => {
     expect(await getMeta(db, 'recoveryNotice')).toBeUndefined();
   });
 });
+
+describe('database reset', () => {
+  it('repairs a broken database and restores the essentials from the mirror', async () => {
+    const profile = createProfile();
+    const first = profile.start();
+    await first.app.ensureReady();
+    await command(first.app, 'settings.update', { goal: { dailyBreaks: 4 } });
+
+    const { app, db } = profile.start();
+    vi.spyOn(db, 'open').mockRejectedValueOnce(new DOMException('corrupted', 'UnknownError'));
+    expect((await app.ensureReady()).safeMode).toBe(true);
+
+    expect(await command(app, 'recovery.resetDatabase', { confirm: false })).toMatchObject({ ok: false });
+    const response = await command(app, 'recovery.resetDatabase', { confirm: true });
+    expect(response).toEqual({ ok: true, result: { diagnosis: 'evicted', safeMode: false, mirrorAvailable: true } });
+    expect((await db.settings.get('settings'))?.goal.dailyBreaks).toBe(4);
+    expect(await command(app, 'settings.update', { goal: { dailyBreaks: 5 } })).toMatchObject({ ok: true });
+  });
+
+  it('starts again from scratch without a mirror', async () => {
+    const profile = createProfile();
+    const { app, db } = profile.start();
+    await app.ensureReady();
+    profile.setMirror(undefined);
+    const response = await command(app, 'recovery.resetDatabase', { confirm: true });
+    expect(response).toMatchObject({ ok: true, result: { diagnosis: 'fresh-install', safeMode: false } });
+    expect(await db.exercises.count()).toBe(loadBuiltins().exercises.length);
+  });
+
+  it('runs the startup check again when another context deletes the database', async () => {
+    const profile = createProfile();
+    const { app, db } = profile.start();
+    await app.ensureReady();
+    await new Promise<void>((resolve, reject) => {
+      const deletion = indexedDB.deleteDatabase(db.name);
+      deletion.onsuccess = () => resolve();
+      deletion.onerror = () => reject(deletion.error);
+    });
+    expect(await app.ensureReady()).toMatchObject({ diagnosis: 'evicted', safeMode: false });
+    expect(await getMeta(db, 'recoveryNotice')).toMatchObject({ kind: 'evicted' });
+  });
+});

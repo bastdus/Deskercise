@@ -10,3 +10,8 @@ export async function openOptionsPage(): Promise<void> {
 export async function openExtensionPage(path: ExtensionPagePath): Promise<void> {
   await browser.tabs.create({ url: browser.runtime.getURL(path) });
 }
+
+/** The extension's version, from the manifest. */
+export function appVersion(): string {
+  return browser.runtime.getManifest().version;
+}

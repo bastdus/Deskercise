@@ -45,5 +45,49 @@
     "safeMode": "Deskercise ne peut rien enregistrer pour le moment, car son stockage a un problème.",
     "noMirror": "Aucune copie de votre progression n'a été trouvée sur cet appareil.",
     "backgroundUnavailable": "Deskercise ne répond pas. Réessayez dans un instant."
+  },
+  "recovery": {
+    "title": "Deskercise a besoin d'une réparation",
+    "intro": "Deskercise n'arrive pas à lire ses données sur cet appareil. Suivez les étapes ci-dessous dans l'ordre.",
+    "safeMode": "En attendant, les rappels continuent avec vos réglages enregistrés, mais les pauses ne sont pas enregistrées.",
+    "rescue": {
+      "title": "1. Sauvegarder ce qui peut encore être lu",
+      "description": "Télécharge un fichier avec tout ce que Deskercise peut encore lire. Gardez-le : une prochaine version pourra l'importer.",
+      "button": "Télécharger un fichier de secours",
+      "done": "Le fichier de secours est dans vos téléchargements."
+    },
+    "reset": {
+      "restoreTitle": "2. Réparer et restaurer votre progression",
+      "restoreDescription": "Supprime les données endommagées, puis restaure votre niveau, vos XP, votre série, vos badges et vos réglages à partir de la copie enregistrée sur cet appareil. L'historique détaillé des pauses passées ne peut pas être restauré ainsi.",
+      "restoreButton": "Réparer…",
+      "restoreConfirm": "Supprimer et restaurer",
+      "title": "2. Repartir de zéro",
+      "description": "Supprime les données endommagées et repart avec les exercices intégrés. Aucune copie de votre progression n'a été trouvée sur cet appareil.",
+      "button": "Repartir de zéro…",
+      "confirm": "Supprimer et repartir de zéro",
+      "confirmLabel": "Je comprends que les données endommagées seront supprimées.",
+      "cancel": "Annuler",
+      "failed": "La réparation n'a pas fonctionné. Copiez les informations de diagnostic et signalez le problème."
+    },
+    "diagnostics": {
+      "title": "3. Signaler le problème",
+      "description": "Copie des détails techniques (versions et noms d'erreurs, aucune donnée personnelle) à coller dans un signalement sur GitHub.",
+      "button": "Copier les informations de diagnostic",
+      "copied": "Informations de diagnostic copiées.",
+      "failed": "Copie impossible : votre navigateur a bloqué l'accès au presse-papiers."
+    }
+  },
+  "notice": {
+    "title": "Votre progression a été restaurée",
+    "evicted": "Votre navigateur a supprimé les données de Deskercise, sans doute pour libérer de l'espace. Votre niveau, vos XP, votre série, vos badges et vos réglages ont été restaurés à partir d'une copie enregistrée sur cet appareil, mais l'historique détaillé des pauses passées n'a pas pu être récupéré.",
+    "partialLoss": "Des modifications récentes ont été perdues dans les données de Deskercise. Votre niveau, vos XP, votre série, vos badges et vos réglages ont été restaurés à partir d'une copie enregistrée sur cet appareil.",
+    "dismiss": "OK"
+  },
+  "storage": {
+    "title": "Stockage",
+    "persisted": "Votre navigateur conserve les données de Deskercise même quand l'espace manque.",
+    "notPersisted": "Votre navigateur peut supprimer les données de Deskercise si l'espace vient à manquer.",
+    "usage": "Deskercise utilise {{size}}.",
+    "ask": "Demander au navigateur de les conserver"
   }
 }

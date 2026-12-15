@@ -125,6 +125,12 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
     return ready;
   }
 
+  // Another context deleted or upgraded the database (eviction, a reset from a page, an update):
+  // Dexie closes this connection, and the next command runs the startup check again.
+  db.on('versionchange', () => {
+    ready = undefined;
+  });
+
   async function writable(): Promise<void> {
     const status = await ensureReady();
     if (status.safeMode) {
@@ -168,6 +174,12 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
         opId,
       );
       return { writeSeq, badgesRestored: result.badgesRestored };
+    },
+
+    'recovery.resetDatabase': async () => {
+      ready = undefined;
+      await db.delete();
+      return ensureReady();
     },
 
     'recovery.dismissNotice': async (_payload, { opId }) => {

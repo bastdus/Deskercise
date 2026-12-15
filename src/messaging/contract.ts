@@ -18,6 +18,11 @@ export const COMMAND_PAYLOADS = {
   'settings.update': SettingsPatchPayload,
   'recovery.restoreFromMirror': EmptyPayload,
   'recovery.dismissNotice': EmptyPayload,
+  /**
+   * Delete the database and set it up again. The background then restores the essentials from
+   * the mirror when one exists. Allowed in safe mode; pages ask for a double confirmation first.
+   */
+  'recovery.resetDatabase': z.object({ confirm: z.literal(true) }).strict(),
 } as const;
 
 export type CommandName = keyof typeof COMMAND_PAYLOADS;
@@ -35,6 +40,7 @@ export interface CommandResults {
   'settings.update': { writeSeq: number };
   'recovery.restoreFromMirror': { writeSeq: number; badgesRestored: number };
   'recovery.dismissNotice': { writeSeq: number };
+  'recovery.resetDatabase': AppStatus;
 }
 
 export const COMMAND_ERROR_CODES = ['invalid', 'unknown-command', 'safe-mode', 'unavailable', 'internal'] as const;

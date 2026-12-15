@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { openOptionsPage } from '@/platform/runtime';
 import { Logo } from '@/ui/components/Logo';
 import { Button } from '@/ui/components/ui/button';
+import { RecoveryNotice } from '@/ui/recovery/RecoveryNotice';
 
 export function PopupPage() {
   const { t } = useTranslation();
@@ -20,6 +21,7 @@ export function PopupPage() {
           <Settings aria-hidden="true" />
         </Button>
       </header>
+      <RecoveryNotice compact />
       <section aria-labelledby="popup-today" className="flex flex-col gap-2">
         <h1 id="popup-today" className="font-semibold text-base">
           {t('popup.title')}

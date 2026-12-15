@@ -112,8 +112,9 @@ Properties tested with fast-check: `merge(A, B) = merge(B, A)`, `merge(A, A) = A
 
 ### 7.1 Persistent storage
 
-Onboarding calls `navigator.storage.persist()` (a Window-only API, so it runs in a page).
-Settings shows `persisted()` and the `estimate()` usage, with a button to ask again.
+Onboarding calls `navigator.storage.persist()` when the user continues (a Window-only API, so it
+runs in a page). Settings shows `persisted()` and the `estimate()` usage, with a button to ask
+again. The `unlimitedStorage` permission already protects extension data in Chromium.
 
 ### 7.2 Critical-state mirror
 
@@ -144,13 +145,27 @@ redoes it. The diagnosis lives in `core/durability/consistency.ts`, the merge pl
 
 ### 7.4 Recovery screen
 
-Never a blank app. It offers:
+Never a blank app. Every page runs the check before its first render (`ui/health.ts`: the
+background's `app.status`, then the page's own read connection). If the database cannot be used,
+the page shows the recovery screen instead (`ui/recovery/`, loaded on demand). In order:
 
-1. **Restore from the mirror**: level, XP, streak, badges and settings come back immediately.
-2. **Import a backup file** (drag & drop or file picker).
-3. **Rescue export**: read what is still readable, table by table, into a backup file.
-4. **Copy diagnostic info**: error names and versions, no personal data.
-5. **Reset the database**: double confirmation, only after offering the rescue export.
+1. **Rescue export**: read what is still readable, table by table, into a
+   `deskercise-rescue-<date>.json` file (`{ format: "deskercise-rescue", version: 1, tables,
+   unreadable }`). Backup import (phase 2) will accept it.
+2. **Repair**: `recovery.resetDatabase` deletes the database and runs the startup check again.
+   With a mirror, the essentials (level, XP, streak, badges, settings) come back at once ("Repair
+   and restore your progress"); without one, the app starts again with the built-in content.
+   Double confirmation: a button, then a checkbox and a destructive button.
+3. **Copy diagnostic info**: version, browser name and major version, diagnosis, error name,
+   persistence and usage rounded to MB. No messages (they may contain paths), no personal data.
+4. **Import a backup file** joins this screen with the backup import in phase 2.
+
+After a restore, pages show a notice once ("Your progress was restored"), stored as
+`meta.recoveryNotice` until dismissed.
+
+If the database is deleted while the background runs (an eviction, a reset from a page), Dexie's
+`versionchange` event clears the background's readiness, and the next command runs the startup
+check again. Both paths are covered by end-to-end tests (`tests/e2e/recovery.spec.ts`).
 
 ### 7.5 Device epochs
 

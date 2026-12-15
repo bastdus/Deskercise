@@ -45,5 +45,49 @@
     "safeMode": "Deskercise no puede guardar nada ahora mismo porque su almacenamiento tiene un problema.",
     "noMirror": "No se ha encontrado ninguna copia de tu progreso en este dispositivo.",
     "backgroundUnavailable": "Deskercise no responde. Inténtalo de nuevo en un momento."
+  },
+  "recovery": {
+    "title": "Deskercise necesita una reparación",
+    "intro": "Deskercise no puede leer sus datos en este dispositivo. Sigue los pasos de abajo en orden.",
+    "safeMode": "Mientras tanto, los recordatorios siguen funcionando con tus ajustes guardados, pero las pausas no se registran.",
+    "rescue": {
+      "title": "1. Guarda lo que todavía se puede leer",
+      "description": "Descarga un archivo con todo lo que Deskercise todavía puede leer. Consérvalo: una versión futura podrá importarlo.",
+      "button": "Descargar un archivo de rescate",
+      "done": "El archivo de rescate está en tus descargas."
+    },
+    "reset": {
+      "restoreTitle": "2. Repara y restaura tu progreso",
+      "restoreDescription": "Borra los datos dañados y luego restaura tu nivel, tus XP, tu racha, tus insignias y tus ajustes a partir de la copia guardada en este dispositivo. El historial detallado de las pausas pasadas no se puede restaurar así.",
+      "restoreButton": "Reparar…",
+      "restoreConfirm": "Borrar y restaurar",
+      "title": "2. Empieza de nuevo",
+      "description": "Borra los datos dañados y empieza de nuevo con los ejercicios incluidos. No se ha encontrado ninguna copia de tu progreso en este dispositivo.",
+      "button": "Empezar de nuevo…",
+      "confirm": "Borrar y empezar de nuevo",
+      "confirmLabel": "Entiendo que los datos dañados se borrarán.",
+      "cancel": "Cancelar",
+      "failed": "La reparación no ha funcionado. Copia la información de diagnóstico e informa del problema."
+    },
+    "diagnostics": {
+      "title": "3. Informa del problema",
+      "description": "Copia detalles técnicos (versiones y nombres de errores, ningún dato personal) para pegarlos en un informe de error en GitHub.",
+      "button": "Copiar la información de diagnóstico",
+      "copied": "Información de diagnóstico copiada.",
+      "failed": "No se ha podido copiar: tu navegador ha bloqueado el acceso al portapapeles."
+    }
+  },
+  "notice": {
+    "title": "Tu progreso se ha restaurado",
+    "evicted": "Tu navegador ha borrado los datos de Deskercise, probablemente para liberar espacio. Tu nivel, tus XP, tu racha, tus insignias y tus ajustes se han restaurado a partir de una copia guardada en este dispositivo, pero no se ha podido recuperar el historial detallado de las pausas pasadas.",
+    "partialLoss": "Se han perdido algunos cambios recientes en los datos de Deskercise. Tu nivel, tus XP, tu racha, tus insignias y tus ajustes se han restaurado a partir de una copia guardada en este dispositivo.",
+    "dismiss": "Entendido"
+  },
+  "storage": {
+    "title": "Almacenamiento",
+    "persisted": "Tu navegador conserva los datos de Deskercise incluso cuando falta espacio.",
+    "notPersisted": "Tu navegador puede borrar los datos de Deskercise si falta espacio.",
+    "usage": "Deskercise usa {{size}}.",
+    "ask": "Pedir al navegador que los conserve"
   }
 }

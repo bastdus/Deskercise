@@ -1,5 +1,6 @@
 import { HeartPulse } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { requestPersistence } from '@/platform/persist';
 import { openOptionsPage } from '@/platform/runtime';
 import { Logo } from '@/ui/components/Logo';
 import { PreferencesForm } from '@/ui/components/PreferencesForm';
@@ -34,7 +35,13 @@ export function OnboardingPage() {
         </CardHeader>
       </Card>
       <div className="flex justify-end">
-        <Button size="lg" onClick={() => void openOptionsPage()}>
+        <Button
+          size="lg"
+          onClick={() => {
+            // Ask the browser to keep our data under storage pressure (docs/STORAGE.md §7.1).
+            void requestPersistence().finally(() => openOptionsPage());
+          }}
+        >
           {t('onboarding.continue')}
         </Button>
       </div>

@@ -25,6 +25,8 @@ test('the popup renders', async ({ context, extensionUrl }) => {
   await page.goto(extensionUrl('popup.html'));
   await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Open Deskercise' }).first()).toBeVisible();
+  // Chrome's default `font-size: 75%` for extension pages must not leak into ours.
+  expect(await page.evaluate(() => getComputedStyle(document.body).fontSize)).toBe('16px');
 });
 
 test('language and theme can be changed and are shared across pages', async ({ context, extensionUrl }) => {

@@ -45,5 +45,49 @@
     "safeMode": "O Deskercise não consegue guardar nada neste momento porque o armazenamento dele tem um problema.",
     "noMirror": "Nenhuma cópia do seu progresso foi encontrada neste dispositivo.",
     "backgroundUnavailable": "O Deskercise não responde. Tente novamente daqui a pouco."
+  },
+  "recovery": {
+    "title": "O Deskercise precisa de uma reparação",
+    "intro": "O Deskercise não consegue ler os dados dele neste dispositivo. Siga os passos abaixo, um de cada vez.",
+    "safeMode": "Enquanto isso, os lembretes seguem ativos com as suas configurações guardadas, mas as pausas não ficam guardadas.",
+    "rescue": {
+      "title": "1. Guarde o que ainda pode ser lido",
+      "description": "Cria um arquivo com tudo o que o Deskercise ainda consegue ler. Guarde-o: uma versão futura vai poder importá-lo.",
+      "button": "Guardar um arquivo de recuperação",
+      "done": "O arquivo de recuperação está na sua pasta de downloads."
+    },
+    "reset": {
+      "restoreTitle": "2. Repare e restaure o seu progresso",
+      "restoreDescription": "Apaga os dados danificados e depois restaura o seu nível, XP, sequência, medalhas e configurações a partir da cópia guardada neste dispositivo. O histórico detalhado das pausas anteriores não pode ser restaurado desta forma.",
+      "restoreButton": "Reparar…",
+      "restoreConfirm": "Apagar e restaurar",
+      "title": "2. Começar de novo",
+      "description": "Apaga os dados danificados e recomeça com os exercícios incluídos. Nenhuma cópia do seu progresso foi encontrada neste dispositivo.",
+      "button": "Começar de novo…",
+      "confirm": "Apagar e começar de novo",
+      "confirmLabel": "Entendo que os dados danificados vão ser apagados.",
+      "cancel": "Cancelar",
+      "failed": "A reparação não funcionou. Copie as informações de diagnóstico e comunique o problema."
+    },
+    "diagnostics": {
+      "title": "3. Comunique o problema",
+      "description": "Copia detalhes técnicos (versões e nomes de erros, nenhum dado pessoal) para colar em um relatório de erro no GitHub.",
+      "button": "Copiar informações de diagnóstico",
+      "copied": "Informações de diagnóstico copiadas.",
+      "failed": "Não foi possível copiar: o navegador bloqueou o acesso à área de transferência."
+    }
+  },
+  "notice": {
+    "title": "O seu progresso foi restaurado",
+    "evicted": "O navegador apagou os dados do Deskercise, provavelmente por falta de espaço. O seu nível, XP, sequência, medalhas e configurações foram restaurados a partir de uma cópia guardada neste dispositivo, mas não foi possível recuperar o histórico detalhado das pausas anteriores.",
+    "partialLoss": "Algumas alterações recentes nos dados do Deskercise foram perdidas. O seu nível, XP, sequência, medalhas e configurações foram restaurados a partir de uma cópia guardada neste dispositivo.",
+    "dismiss": "OK"
+  },
+  "storage": {
+    "title": "Armazenamento",
+    "persisted": "O navegador mantém os dados do Deskercise mesmo quando falta espaço.",
+    "notPersisted": "O navegador pode apagar os dados do Deskercise se faltar espaço.",
+    "usage": "O Deskercise usa {{size}}.",
+    "ask": "Pedir ao navegador que mantenha os dados"
   }
 }
