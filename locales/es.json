@@ -21,7 +21,15 @@
   },
   "popup": {
     "title": "Hoy",
-    "empty": "Tu primera pausa está en camino. Configura tu jornada laboral para empezar."
+    "progress": "Pausas hoy: {{done}} de {{goal}}",
+    "next": "Próxima pausa hacia las {{time}}",
+    "paused": "Recordatorios en pausa hasta mañana.",
+    "noneScheduled": "No hay recordatorios previstos por ahora.",
+    "discreetUntil": "Modo discreto hasta las {{time}}",
+    "breakNow": "Hacer una pausa ahora",
+    "pauseToday": "Pausar por hoy",
+    "resume": "Reanudar recordatorios",
+    "discreet": "Discreto 2 h"
   },
   "session": {
     "title": "Hora de la pausa",
@@ -59,7 +67,9 @@
     "intro": "Unos minutos de movimiento suave durante tu jornada laboral, sin cuenta y sin que nada salga de tu dispositivo.",
     "safetyTitle": "Escucha a tu cuerpo",
     "safety": "Estos ejercicios son suaves y de bajo impacto. Detente si algo te duele y consulta primero a un profesional de la salud si tienes alguna afección o lesión.",
-    "continue": "Continuar"
+    "continue": "Continuar",
+    "workdayTitle": "Tu jornada",
+    "workdayDescription": "Los recordatorios solo llegan en este horario. Podrás cambiarlo todo más tarde en Ajustes."
   },
   "errors": {
     "invalidRequest": "Deskercise no ha entendido esta solicitud.",
@@ -394,5 +404,53 @@
     "message": "{{program}}, unos {{minutes}} min",
     "start": "Empezar",
     "snooze": "En {{minutes}} min"
+  },
+  "schedule": {
+    "title": "Jornada y recordatorios",
+    "description": "Los recordatorios solo llegan en tus días laborables, entre estas horas, nunca durante la comida.",
+    "days": "Días laborables",
+    "start": "Inicio",
+    "end": "Fin",
+    "lunch": "Pausa para comer",
+    "lunchStart": "Comida desde",
+    "lunchEnd": "Comida hasta",
+    "interval": "Recordarme",
+    "everyMinutes_one": "Cada {{count}} min",
+    "everyMinutes_other": "Cada {{count}} min",
+    "everyMinutes_many": "Cada {{count}} min",
+    "goal": "Objetivo diario",
+    "breaksPerDay_one": "{{count}} pausa al día",
+    "breaksPerDay_other": "{{count}} pausas al día",
+    "breaksPerDay_many": "{{count}} pausas al día",
+    "snooze": "Posponer",
+    "openIn": "Abrir las pausas en",
+    "openInWindow": "Una ventana pequeña",
+    "openInTab": "Una pestaña",
+    "skipWhenIdle": "Sin recordatorios cuando no estoy frente al ordenador",
+    "requireInteraction": "Mantener los recordatorios en pantalla hasta que responda",
+    "errors": {
+      "noDays": "Elige al menos un día laborable.",
+      "endBeforeStart": "La jornada debe terminar después de empezar.",
+      "lunchEndBeforeStart": "La comida debe terminar después de empezar.",
+      "lunchOutside": "La comida debe estar dentro de la jornada."
+    }
+  },
+  "timeOff": {
+    "title": "Días libres",
+    "description": "Sin recordatorios esos días, y tu racha se mantiene.",
+    "empty": "No hay días libres previstos.",
+    "kind": "Tipo",
+    "from": "Desde",
+    "to": "Hasta",
+    "add": "Añadir",
+    "remove": "Quitar",
+    "removeLabel": "Quitar {{kind}}, {{dates}}",
+    "endBeforeStart": "El último día debe ser igual o posterior al primero.",
+    "kinds": {
+      "vacation": "Vacaciones",
+      "holiday": "Festivo",
+      "sick": "Baja por enfermedad",
+      "rest": "Día libre"
+    }
   }
 }

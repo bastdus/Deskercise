@@ -11,6 +11,18 @@ export async function openExtensionPage(path: ExtensionPagePath): Promise<void> 
   await browser.tabs.create({ url: browser.runtime.getURL(path) });
 }
 
+const SESSION_WINDOW = { width: 440, height: 720 };
+
+/** Open the break page in a small window or a tab, for a reminder's session or a new break. */
+export async function openSessionPage(sessionId: string | undefined, openIn: 'window' | 'tab'): Promise<void> {
+  const url = browser.runtime.getURL(`/session.html${sessionId ? `?session=${sessionId}` : ''}`);
+  if (openIn === 'tab') {
+    await browser.tabs.create({ url });
+    return;
+  }
+  await browser.windows.create({ url, type: 'popup', focused: true, ...SESSION_WINDOW });
+}
+
 /** Close the page's own tab or window (`window.close()` is refused for tabs the user opened). */
 export async function closeOwnPage(): Promise<void> {
   const tab = await browser.tabs.getCurrent();

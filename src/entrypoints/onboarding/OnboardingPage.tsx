@@ -6,6 +6,8 @@ import { Logo } from '@/ui/components/Logo';
 import { PreferencesForm } from '@/ui/components/PreferencesForm';
 import { Button } from '@/ui/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui/components/ui/card';
+import { ProgramSelect } from '@/ui/home/ProgramSelect';
+import { ScheduleForm } from '@/ui/schedule/ScheduleForm';
 
 export function OnboardingPage() {
   const { t } = useTranslation();
@@ -23,6 +25,16 @@ export function OnboardingPage() {
         </CardHeader>
         <CardContent>
           <PreferencesForm />
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>{t('onboarding.workdayTitle')}</CardTitle>
+          <CardDescription>{t('onboarding.workdayDescription')}</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-5">
+          <ScheduleForm compact />
+          <ProgramSelect />
         </CardContent>
       </Card>
       <Card role="note" className="border-primary/30 bg-accent/40">

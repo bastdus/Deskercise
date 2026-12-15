@@ -21,7 +21,15 @@
   },
   "popup": {
     "title": "Heute",
-    "empty": "Deine erste Pause ist unterwegs. Richte deinen Arbeitstag ein, um loszulegen."
+    "progress": "Pausen heute: {{done}} von {{goal}}",
+    "next": "Nächste Pause gegen {{time}}",
+    "paused": "Erinnerungen bis morgen pausiert.",
+    "noneScheduled": "Gerade ist keine Erinnerung geplant.",
+    "discreetUntil": "Diskreter Modus bis {{time}}",
+    "breakNow": "Jetzt eine Pause machen",
+    "pauseToday": "Heute pausieren",
+    "resume": "Erinnerungen fortsetzen",
+    "discreet": "2 Std. diskret"
   },
   "session": {
     "title": "Zeit für eine Pause",
@@ -58,7 +66,9 @@
     "intro": "Ein paar Minuten sanfte Bewegung während deines Arbeitstags – ohne Konto, und nichts verlässt dein Gerät.",
     "safetyTitle": "Hör auf deinen Körper",
     "safety": "Diese Übungen sind sanft und gelenkschonend. Hör auf, wenn etwas schmerzt, und sprich vorher mit medizinischem Fachpersonal, wenn du eine Erkrankung oder Verletzung hast.",
-    "continue": "Weiter"
+    "continue": "Weiter",
+    "workdayTitle": "Dein Arbeitstag",
+    "workdayDescription": "Erinnerungen kommen nur in diesen Zeiten. Du kannst alles später in den Einstellungen ändern."
   },
   "errors": {
     "invalidRequest": "Deskercise hat diese Anfrage nicht verstanden.",
@@ -383,5 +393,51 @@
     "message": "{{program}}, etwa {{minutes}} Min.",
     "start": "Starten",
     "snooze": "In {{minutes}} Min."
+  },
+  "schedule": {
+    "title": "Arbeitstag und Erinnerungen",
+    "description": "Erinnerungen kommen nur an deinen Arbeitstagen, in diesen Zeiten, nie in der Mittagspause.",
+    "days": "Arbeitstage",
+    "start": "Beginn",
+    "end": "Ende",
+    "lunch": "Mittagspause",
+    "lunchStart": "Mittag ab",
+    "lunchEnd": "Mittag bis",
+    "interval": "Erinnere mich",
+    "everyMinutes_one": "Alle {{count}} Min.",
+    "everyMinutes_other": "Alle {{count}} Min.",
+    "goal": "Tagesziel",
+    "breaksPerDay_one": "{{count}} Pause pro Tag",
+    "breaksPerDay_other": "{{count}} Pausen pro Tag",
+    "snooze": "Verschieben um",
+    "openIn": "Pausen öffnen in",
+    "openInWindow": "Einem kleinen Fenster",
+    "openInTab": "Einem Browser-Tab",
+    "skipWhenIdle": "Keine Erinnerungen, wenn ich nicht am Computer bin",
+    "requireInteraction": "Erinnerungen sichtbar lassen, bis ich antworte",
+    "errors": {
+      "noDays": "Wähle mindestens einen Arbeitstag.",
+      "endBeforeStart": "Der Arbeitstag muss nach seinem Beginn enden.",
+      "lunchEndBeforeStart": "Die Mittagspause muss nach ihrem Beginn enden.",
+      "lunchOutside": "Die Mittagspause muss im Arbeitstag liegen."
+    }
+  },
+  "timeOff": {
+    "title": "Freie Tage",
+    "description": "An diesen Tagen keine Erinnerungen, und deine Serie bleibt erhalten.",
+    "empty": "Keine freien Tage geplant.",
+    "kind": "Art",
+    "from": "Von",
+    "to": "Bis",
+    "add": "Hinzufügen",
+    "remove": "Entfernen",
+    "removeLabel": "{{kind}} entfernen, {{dates}}",
+    "endBeforeStart": "Der letzte Tag muss gleich oder nach dem ersten liegen.",
+    "kinds": {
+      "vacation": "Urlaub",
+      "holiday": "Feiertag",
+      "sick": "Krankheit",
+      "rest": "Freier Tag"
+    }
   }
 }

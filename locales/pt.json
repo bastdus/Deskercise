@@ -21,7 +21,15 @@
   },
   "popup": {
     "title": "Hoje",
-    "empty": "A sua primeira pausa está a caminho. Configure o seu dia de trabalho para começar."
+    "progress": "Pausas hoje: {{done}} de {{goal}}",
+    "next": "Próxima pausa por volta das {{time}}",
+    "paused": "Lembretes pausados até amanhã.",
+    "noneScheduled": "Nenhum lembrete previsto por agora.",
+    "discreetUntil": "Modo discreto até às {{time}}",
+    "breakNow": "Fazer uma pausa agora",
+    "pauseToday": "Pausar por hoje",
+    "resume": "Retomar lembretes",
+    "discreet": "Discreto por 2 h"
   },
   "session": {
     "title": "Hora da pausa",
@@ -59,7 +67,9 @@
     "intro": "Alguns minutos de movimento suave durante o dia de trabalho, sem conta e sem que nada saia do seu dispositivo.",
     "safetyTitle": "Ouça o seu corpo",
     "safety": "Estes exercícios são suaves e de baixo impacto. Pare se algo doer e fale primeiro com um profissional de saúde se tiver alguma doença ou lesão.",
-    "continue": "Continuar"
+    "continue": "Continuar",
+    "workdayTitle": "O seu dia de trabalho",
+    "workdayDescription": "Os lembretes só chegam nestes horários. Pode mudar tudo mais tarde nas Configurações."
   },
   "errors": {
     "invalidRequest": "O Deskercise não entendeu este pedido.",
@@ -394,5 +404,53 @@
     "message": "{{program}}, cerca de {{minutes}} min",
     "start": "Começar",
     "snooze": "Daqui a {{minutes}} min"
+  },
+  "schedule": {
+    "title": "Dia de trabalho e lembretes",
+    "description": "Os lembretes só chegam nos seus dias de trabalho, nestes horários, nunca durante o almoço.",
+    "days": "Dias de trabalho",
+    "start": "Início",
+    "end": "Fim",
+    "lunch": "Pausa para almoço",
+    "lunchStart": "Almoço das",
+    "lunchEnd": "Almoço até",
+    "interval": "Lembrar",
+    "everyMinutes_one": "A cada {{count}} min",
+    "everyMinutes_other": "A cada {{count}} min",
+    "everyMinutes_many": "A cada {{count}} min",
+    "goal": "Meta diária",
+    "breaksPerDay_one": "{{count}} pausa por dia",
+    "breaksPerDay_other": "{{count}} pausas por dia",
+    "breaksPerDay_many": "{{count}} pausas por dia",
+    "snooze": "Adiar por",
+    "openIn": "Abrir as pausas em",
+    "openInWindow": "Uma janela pequena",
+    "openInTab": "Uma aba do navegador",
+    "skipWhenIdle": "Sem lembretes quando não estiver no computador",
+    "requireInteraction": "Manter os lembretes na tela até eu responder",
+    "errors": {
+      "noDays": "Escolha pelo menos um dia de trabalho.",
+      "endBeforeStart": "O dia de trabalho deve terminar depois de começar.",
+      "lunchEndBeforeStart": "O almoço deve terminar depois de começar.",
+      "lunchOutside": "O almoço deve estar dentro do dia de trabalho."
+    }
+  },
+  "timeOff": {
+    "title": "Folgas",
+    "description": "Sem lembretes nesses dias, e a sua sequência é mantida.",
+    "empty": "Nenhuma folga prevista.",
+    "kind": "Tipo",
+    "from": "De",
+    "to": "Até",
+    "add": "Adicionar",
+    "remove": "Remover",
+    "removeLabel": "Remover {{kind}}, {{dates}}",
+    "endBeforeStart": "O último dia deve ser igual ou posterior ao primeiro.",
+    "kinds": {
+      "vacation": "Férias",
+      "holiday": "Feriado",
+      "sick": "Licença médica",
+      "rest": "Dia de folga"
+    }
   }
 }

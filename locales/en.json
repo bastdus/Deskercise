@@ -21,7 +21,15 @@
   },
   "popup": {
     "title": "Today",
-    "empty": "Your first break is on its way. Set up your workday to get started."
+    "progress": "Breaks today: {{done}} of {{goal}}",
+    "next": "Next break around {{time}}",
+    "paused": "Reminders paused until tomorrow.",
+    "noneScheduled": "No reminder planned for now.",
+    "discreetUntil": "Discreet mode until {{time}}",
+    "breakNow": "Take a break now",
+    "pauseToday": "Pause for today",
+    "resume": "Resume reminders",
+    "discreet": "Discreet for 2 h"
   },
   "session": {
     "title": "Break time",
@@ -58,7 +66,9 @@
     "intro": "A few minutes of gentle movement during your workday, with no account and nothing leaving your device.",
     "safetyTitle": "Listen to your body",
     "safety": "These exercises are gentle and low impact. Stop if anything hurts, and talk to a health professional first if you have a medical condition or an injury.",
-    "continue": "Continue"
+    "continue": "Continue",
+    "workdayTitle": "Your workday",
+    "workdayDescription": "Reminders only come during these hours. You can change everything later in Settings."
   },
   "errors": {
     "invalidRequest": "Deskercise could not understand this request.",
@@ -383,5 +393,51 @@
     "message": "{{program}}, about {{minutes}} min",
     "start": "Start",
     "snooze": "In {{minutes}} min"
+  },
+  "schedule": {
+    "title": "Workday and reminders",
+    "description": "Reminders only come on your work days, between these hours, never during lunch.",
+    "days": "Work days",
+    "start": "Start",
+    "end": "End",
+    "lunch": "Lunch break",
+    "lunchStart": "Lunch from",
+    "lunchEnd": "Lunch until",
+    "interval": "Remind me",
+    "everyMinutes_one": "Every {{count}} min",
+    "everyMinutes_other": "Every {{count}} min",
+    "goal": "Daily goal",
+    "breaksPerDay_one": "{{count}} break a day",
+    "breaksPerDay_other": "{{count}} breaks a day",
+    "snooze": "Snooze for",
+    "openIn": "Open breaks in",
+    "openInWindow": "A small window",
+    "openInTab": "A browser tab",
+    "skipWhenIdle": "No reminders when I'm away from the computer",
+    "requireInteraction": "Keep reminders on screen until I answer",
+    "errors": {
+      "noDays": "Choose at least one work day.",
+      "endBeforeStart": "The workday must end after it starts.",
+      "lunchEndBeforeStart": "Lunch must end after it starts.",
+      "lunchOutside": "Lunch must be within the workday."
+    }
+  },
+  "timeOff": {
+    "title": "Time off",
+    "description": "No reminders on these days, and your streak is kept.",
+    "empty": "No time off planned.",
+    "kind": "Kind",
+    "from": "From",
+    "to": "To",
+    "add": "Add",
+    "remove": "Remove",
+    "removeLabel": "Remove {{kind}}, {{dates}}",
+    "endBeforeStart": "The last day must be on or after the first day.",
+    "kinds": {
+      "vacation": "Vacation",
+      "holiday": "Public holiday",
+      "sick": "Sick leave",
+      "rest": "Day off"
+    }
   }
 }

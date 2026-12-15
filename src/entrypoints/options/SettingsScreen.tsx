@@ -2,12 +2,24 @@ import { useTranslation } from 'react-i18next';
 import { PreferencesForm } from '@/ui/components/PreferencesForm';
 import { StorageCard } from '@/ui/components/StorageCard';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui/components/ui/card';
+import { ScheduleForm } from '@/ui/schedule/ScheduleForm';
+import { TimeOffCard } from '@/ui/schedule/TimeOffCard';
 
 export function SettingsScreen() {
   const { t } = useTranslation();
   return (
     <div className="flex flex-col gap-6">
       <h1 className="font-semibold text-2xl tracking-tight">{t('nav.settings')}</h1>
+      <Card>
+        <CardHeader>
+          <CardTitle>{t('schedule.title')}</CardTitle>
+          <CardDescription>{t('schedule.description')}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ScheduleForm />
+        </CardContent>
+      </Card>
+      <TimeOffCard />
       <Card>
         <CardHeader>
           <CardTitle>{t('preferences.title')}</CardTitle>

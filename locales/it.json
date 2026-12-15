@@ -21,7 +21,15 @@
   },
   "popup": {
     "title": "Oggi",
-    "empty": "La tua prima pausa sta arrivando. Configura la tua giornata lavorativa per iniziare."
+    "progress": "Pause oggi: {{done}} su {{goal}}",
+    "next": "Prossima pausa verso le {{time}}",
+    "paused": "Promemoria sospesi fino a domani.",
+    "noneScheduled": "Nessun promemoria previsto per ora.",
+    "discreetUntil": "Modalità discreta fino alle {{time}}",
+    "breakNow": "Fai una pausa ora",
+    "pauseToday": "Sospendi per oggi",
+    "resume": "Riprendi i promemoria",
+    "discreet": "Discreto per 2 h"
   },
   "session": {
     "title": "È ora della pausa",
@@ -59,7 +67,9 @@
     "intro": "Pochi minuti di movimento dolce durante la giornata lavorativa, senza account e senza che nulla lasci il tuo dispositivo.",
     "safetyTitle": "Ascolta il tuo corpo",
     "safety": "Questi esercizi sono dolci e a basso impatto. Fermati se senti dolore e, se hai una condizione medica o un infortunio, chiedi prima il parere di un professionista sanitario.",
-    "continue": "Continua"
+    "continue": "Continua",
+    "workdayTitle": "La tua giornata lavorativa",
+    "workdayDescription": "I promemoria arrivano solo in questi orari. Potrai cambiare tutto più tardi nelle Impostazioni."
   },
   "errors": {
     "invalidRequest": "Deskercise non ha capito questa richiesta.",
@@ -394,5 +404,53 @@
     "message": "{{program}}, circa {{minutes}} min",
     "start": "Inizia",
     "snooze": "Tra {{minutes}} min"
+  },
+  "schedule": {
+    "title": "Giornata lavorativa e promemoria",
+    "description": "I promemoria arrivano solo nei giorni lavorativi, in questi orari, mai durante la pausa pranzo.",
+    "days": "Giorni lavorativi",
+    "start": "Inizio",
+    "end": "Fine",
+    "lunch": "Pausa pranzo",
+    "lunchStart": "Pranzo dalle",
+    "lunchEnd": "Pranzo fino alle",
+    "interval": "Ricordamelo",
+    "everyMinutes_one": "Ogni {{count}} min",
+    "everyMinutes_other": "Ogni {{count}} min",
+    "everyMinutes_many": "Ogni {{count}} min",
+    "goal": "Obiettivo giornaliero",
+    "breaksPerDay_one": "{{count}} pausa al giorno",
+    "breaksPerDay_other": "{{count}} pause al giorno",
+    "breaksPerDay_many": "{{count}} pause al giorno",
+    "snooze": "Rimanda di",
+    "openIn": "Apri le pause in",
+    "openInWindow": "Una piccola finestra",
+    "openInTab": "Una scheda",
+    "skipWhenIdle": "Nessun promemoria quando non sono al computer",
+    "requireInteraction": "Tieni i promemoria sullo schermo finché non rispondo",
+    "errors": {
+      "noDays": "Scegli almeno un giorno lavorativo.",
+      "endBeforeStart": "La giornata deve finire dopo l'inizio.",
+      "lunchEndBeforeStart": "Il pranzo deve finire dopo l'inizio.",
+      "lunchOutside": "Il pranzo deve essere dentro la giornata lavorativa."
+    }
+  },
+  "timeOff": {
+    "title": "Giorni liberi",
+    "description": "Nessun promemoria in quei giorni, e la tua serie viene mantenuta.",
+    "empty": "Nessun giorno libero previsto.",
+    "kind": "Tipo",
+    "from": "Dal",
+    "to": "Al",
+    "add": "Aggiungi",
+    "remove": "Rimuovi",
+    "removeLabel": "Rimuovi {{kind}}, {{dates}}",
+    "endBeforeStart": "L'ultimo giorno deve essere uguale o successivo al primo.",
+    "kinds": {
+      "vacation": "Ferie",
+      "holiday": "Festività",
+      "sick": "Malattia",
+      "rest": "Giorno di riposo"
+    }
   }
 }

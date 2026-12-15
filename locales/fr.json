@@ -21,7 +21,15 @@
   },
   "popup": {
     "title": "Aujourd'hui",
-    "empty": "Votre première pause arrive bientôt. Configurez votre journée de travail pour commencer."
+    "progress": "Pauses aujourd'hui : {{done}} sur {{goal}}",
+    "next": "Prochaine pause vers {{time}}",
+    "paused": "Rappels suspendus jusqu'à demain.",
+    "noneScheduled": "Aucun rappel prévu pour le moment.",
+    "discreetUntil": "Mode discret jusqu'à {{time}}",
+    "breakNow": "Faire une pause maintenant",
+    "pauseToday": "Suspendre aujourd'hui",
+    "resume": "Reprendre les rappels",
+    "discreet": "Discret pendant 2 h"
   },
   "session": {
     "title": "C'est l'heure de la pause",
@@ -59,7 +67,9 @@
     "intro": "Quelques minutes de mouvements doux pendant votre journée de travail, sans compte et sans que rien ne quitte votre appareil.",
     "safetyTitle": "Écoutez votre corps",
     "safety": "Ces exercices sont doux et sans impact. Arrêtez si quelque chose vous fait mal, et demandez d'abord l'avis d'un professionnel de santé si vous avez un problème de santé ou une blessure.",
-    "continue": "Continuer"
+    "continue": "Continuer",
+    "workdayTitle": "Votre journée de travail",
+    "workdayDescription": "Les rappels n'arrivent que pendant ces heures. Vous pourrez tout changer plus tard dans les réglages."
   },
   "errors": {
     "invalidRequest": "Deskercise n'a pas compris cette demande.",
@@ -394,5 +404,53 @@
     "message": "{{program}}, environ {{minutes}} min",
     "start": "Commencer",
     "snooze": "Dans {{minutes}} min"
+  },
+  "schedule": {
+    "title": "Journée de travail et rappels",
+    "description": "Les rappels n'arrivent que vos jours de travail, entre ces heures, jamais pendant le déjeuner.",
+    "days": "Jours de travail",
+    "start": "Début",
+    "end": "Fin",
+    "lunch": "Pause déjeuner",
+    "lunchStart": "Déjeuner de",
+    "lunchEnd": "Déjeuner jusqu'à",
+    "interval": "Me le rappeler",
+    "everyMinutes_one": "Toutes les {{count}} min",
+    "everyMinutes_other": "Toutes les {{count}} min",
+    "everyMinutes_many": "Toutes les {{count}} min",
+    "goal": "Objectif quotidien",
+    "breaksPerDay_one": "{{count}} pause par jour",
+    "breaksPerDay_other": "{{count}} pauses par jour",
+    "breaksPerDay_many": "{{count}} pauses par jour",
+    "snooze": "Reporter de",
+    "openIn": "Ouvrir les pauses dans",
+    "openInWindow": "Une petite fenêtre",
+    "openInTab": "Un onglet",
+    "skipWhenIdle": "Pas de rappel quand je ne suis pas devant l'ordinateur",
+    "requireInteraction": "Garder les rappels à l'écran jusqu'à ma réponse",
+    "errors": {
+      "noDays": "Choisissez au moins un jour de travail.",
+      "endBeforeStart": "La journée doit finir après son début.",
+      "lunchEndBeforeStart": "Le déjeuner doit finir après son début.",
+      "lunchOutside": "Le déjeuner doit être dans la journée de travail."
+    }
+  },
+  "timeOff": {
+    "title": "Congés",
+    "description": "Aucun rappel ces jours-là, et votre série est conservée.",
+    "empty": "Aucun congé prévu.",
+    "kind": "Type",
+    "from": "Du",
+    "to": "Au",
+    "add": "Ajouter",
+    "remove": "Retirer",
+    "removeLabel": "Retirer {{kind}}, {{dates}}",
+    "endBeforeStart": "Le dernier jour doit être le même jour ou après le premier.",
+    "kinds": {
+      "vacation": "Vacances",
+      "holiday": "Jour férié",
+      "sick": "Arrêt maladie",
+      "rest": "Jour de repos"
+    }
   }
 }

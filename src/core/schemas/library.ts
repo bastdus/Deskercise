@@ -22,6 +22,7 @@ import {
   MAX_TRANSLATIONS,
   REST_SECONDS,
   TEXT_LIMITS,
+  TIME_OFF_KINDS,
 } from './vocabulary';
 import { z } from './zod';
 
@@ -99,7 +100,7 @@ export const ProgramSchema = programSchema(InstantSchema);
 export const ProgramWire = programSchema(InstantCodec);
 export type Program = z.output<typeof ProgramSchema>;
 
-export const TIME_OFF_KINDS = ['vacation', 'holiday', 'sick', 'rest'] as const;
+export { TIME_OFF_KINDS };
 
 function timeOffSchema<I extends InstantKind>(instant: I) {
   return z

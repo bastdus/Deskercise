@@ -2,6 +2,7 @@ import { browser } from 'wxt/browser';
 import type { Language } from '@/core/i18n/languages';
 import type { RuntimeState } from '@/core/schemas/runtime';
 import { createI18n } from '@/i18n';
+import { openSessionPage } from './runtime';
 import { readLocal, writeLocal } from './storage';
 
 export type IdleState = 'active' | 'idle' | 'locked';
@@ -33,7 +34,6 @@ export interface ReminderPlatform {
 }
 
 const TICK_MINUTES = 5;
-const SESSION_WINDOW = { width: 440, height: 720 };
 
 /** The reminder pipeline's browser side: alarms, idle, notifications, windows, storage. */
 export function createBrowserReminderPlatform(): ReminderPlatform {
@@ -72,14 +72,7 @@ export function createBrowserReminderPlatform(): ReminderPlatform {
     async clearNotification(id) {
       await browser.notifications.clear(id);
     },
-    async openSession(sessionId, openIn) {
-      const url = browser.runtime.getURL(`/session.html${sessionId ? `?session=${sessionId}` : ''}`);
-      if (openIn === 'tab') {
-        await browser.tabs.create({ url });
-        return;
-      }
-      await browser.windows.create({ url, type: 'popup', focused: true, ...SESSION_WINDOW });
-    },
+    openSession: openSessionPage,
     readRuntime: () => readLocal('runtime'),
     writeRuntime: (state: RuntimeState) => writeLocal('runtime', state),
     translator(language) {
