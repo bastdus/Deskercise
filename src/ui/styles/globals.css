@@ -119,3 +119,25 @@ html body {
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
 }
+
+/* Gamification: the mascot's sway and the confetti fall (both off with reduced motion). */
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translateY(-10vh) rotate(0deg);
+  }
+  100% {
+    opacity: 0.9;
+    transform: translateY(105vh) rotate(540deg);
+  }
+}

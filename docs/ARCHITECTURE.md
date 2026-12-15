@@ -245,7 +245,7 @@ Rules every contributor must follow:
 | settings   | `settings.update` (partial, per section)                                                                                                                                          |
 | library    | `exercise.save` · `exercise.delete` · `program.save` · `program.delete` (refused for the current program) · `program.select` (duplicating opens the editor on a copy, then saves) |
 | session    | `session.start` · `session.complete` · `session.skip` · `session.snooze` · `session.abandon`                                                                                      |
-| schedule   | `schedule.pauseToday` · `schedule.resume` · `schedule.discreetFor` · `timeOff.add` · `timeOff.remove`                                                                             |
+| schedule   | `schedule.pauseToday` · `schedule.resume` · `schedule.discreetFor` · `timeOff.add` · `timeOff.remove` · `streak.markAway` ("Were you away?")                                      |
 | exchange   | `exchange.import` (file text + choices; the background parses and plans again) · `exchange.recordExport` · `milestone.record` (e.g. first share)                                  |
 | dev        | `dev.remindNow`: development and E2E builds only (`wxt build --mode e2e`), refused in release builds                                                                              |
 | quests     | `quest.reroll`                                                                                                                                                                    |

@@ -47,7 +47,7 @@ describe('session runner', () => {
       ],
     });
     // Nothing moves once finished.
-    expect(runnerReducer(state, { type: 'skip', now: 200_000 }).results).toHaveLength(3);
+    expect(runnerReducer(state, { type: 'skip', now: 200_000 })).toBe(state);
   });
 
   it('pauses the clock', () => {

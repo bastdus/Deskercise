@@ -440,5 +440,52 @@
       "sick": "Krankheit",
       "rest": "Freier Tag"
     }
+  },
+  "gamification": {
+    "ringLabel_one": "{{count}} von {{goal}} Pausen heute",
+    "ringLabel_other": "{{count}} von {{goal}} Pausen heute",
+    "level": "Level {{level}}",
+    "stars_one": "{{count}} Stern",
+    "stars_other": "{{count}} Sterne",
+    "totalXp": "{{xp}} XP",
+    "toNext": "{{xp}} XP bis Level {{level}}",
+    "mascot": "Sprössling, die Pflanze: {{stage}}, {{mood}}",
+    "stages": {
+      "seed": "ein Samen",
+      "sprout": "ein Spross",
+      "seedling": "ein Setzling",
+      "young": "eine junge Pflanze",
+      "bushy": "eine buschige Pflanze",
+      "blooming": "in Blüte",
+      "grand": "prächtig"
+    },
+    "moods": {
+      "radiant": "strahlend",
+      "happy": "fröhlich",
+      "calm": "ruhig",
+      "sleepy": "schläfrig"
+    },
+    "streak_one": "{{count}} Tag in Folge",
+    "streak_other": "{{count}} Tage in Folge",
+    "freezes_one": "{{count}} Serienschutz",
+    "freezes_other": "{{count}} Serienschutz",
+    "away_one": "Warst du am {{dates}} weg? Markiere ihn als freien Tag, dann bleibt deine Serie, wie sie war.",
+    "away_other": "Warst du am {{dates}} weg? Markiere sie als freie Tage, dann bleibt deine Serie, wie sie war.",
+    "markAway_one": "Als freien Tag markieren",
+    "markAway_other": "Als freie Tage markieren",
+    "lines": {
+      "exercises": "Übungen",
+      "completion": "Alle Schritte erledigt",
+      "pace": "Kurz nach der letzten Pause",
+      "reflex": "Schneller Reflex",
+      "combo_one": "Combo ×{{count}}",
+      "combo_other": "Combo ×{{count}}",
+      "goal": "Tagesziel erreicht",
+      "perfect": "Perfekter Tag"
+    },
+    "earned": "+{{xp}} XP",
+    "capReached": "Du hast heute schon viele XP gesammelt: Diese Pause zählt trotzdem für dein Ziel und deine Serie.",
+    "levelUp": "Level {{level}}! Gut gemacht.",
+    "goalReached": "Tagesziel erreicht. Gut gemacht!"
   }
 }

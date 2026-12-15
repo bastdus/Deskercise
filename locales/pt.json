@@ -453,5 +453,59 @@
       "sick": "Licença médica",
       "rest": "Dia de folga"
     }
+  },
+  "gamification": {
+    "ringLabel_one": "{{count}} de {{goal}} pausas hoje",
+    "ringLabel_many": "{{count}} de {{goal}} pausas hoje",
+    "ringLabel_other": "{{count}} de {{goal}} pausas hoje",
+    "level": "Nível {{level}}",
+    "stars_one": "{{count}} estrela",
+    "stars_many": "{{count}} estrelas",
+    "stars_other": "{{count}} estrelas",
+    "totalXp": "{{xp}} XP",
+    "toNext": "{{xp}} XP até o nível {{level}}",
+    "mascot": "Broto, a planta: {{stage}}, {{mood}}",
+    "stages": {
+      "seed": "uma semente",
+      "sprout": "um broto",
+      "seedling": "uma muda",
+      "young": "uma planta jovem",
+      "bushy": "uma planta frondosa",
+      "blooming": "em flor",
+      "grand": "majestosa"
+    },
+    "moods": {
+      "radiant": "radiante",
+      "happy": "contente",
+      "calm": "calma",
+      "sleepy": "sonolenta"
+    },
+    "streak_one": "Sequência de {{count}} dia",
+    "streak_many": "Sequência de {{count}} dias",
+    "streak_other": "Sequência de {{count}} dias",
+    "freezes_one": "{{count}} proteção de sequência",
+    "freezes_many": "{{count}} proteções de sequência",
+    "freezes_other": "{{count}} proteções de sequência",
+    "away_one": "Esteve fora em {{dates}}? Marque como dia de folga e a sua sequência fica como estava.",
+    "away_many": "Esteve fora em {{dates}}? Marque-os como dias de folga e a sua sequência fica como estava.",
+    "away_other": "Esteve fora em {{dates}}? Marque-os como dias de folga e a sua sequência fica como estava.",
+    "markAway_one": "Marcar como dia de folga",
+    "markAway_many": "Marcar como dias de folga",
+    "markAway_other": "Marcar como dias de folga",
+    "lines": {
+      "exercises": "Exercícios",
+      "completion": "Todos os passos feitos",
+      "pace": "Perto da pausa anterior",
+      "reflex": "Reflexo rápido",
+      "combo_one": "Combo ×{{count}}",
+      "combo_many": "Combo ×{{count}}",
+      "combo_other": "Combo ×{{count}}",
+      "goal": "Meta diária alcançada",
+      "perfect": "Dia perfeito"
+    },
+    "earned": "+{{xp}} XP",
+    "capReached": "Já ganhou muita XP hoje: esta pausa continua a contar para a sua meta e a sua sequência.",
+    "levelUp": "Nível {{level}}! Muito bem.",
+    "goalReached": "Meta diária alcançada. Muito bem!"
   }
 }

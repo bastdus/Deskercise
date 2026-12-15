@@ -9,12 +9,14 @@ import type { SessionPlan } from '@/core/session/plan';
 import { readLibrary } from '@/db/read/library';
 import { readSettings } from '@/db/read/settings';
 import { sendCommand } from '@/messaging/client';
+import type { BreakReward } from '@/messaging/contract';
 import { closeOwnPage } from '@/platform/runtime';
 import { Logo } from '@/ui/components/Logo';
 import { Button } from '@/ui/components/ui/button';
 import { useCommand } from '@/ui/hooks/use-command';
 import { useDbQuery } from '@/ui/hooks/use-db-query';
 import { formatLength, formatMeasure } from '@/ui/library/format';
+import { BreakSummary } from './BreakSummary';
 import { type RunnerAction, type RunnerState, runnerReducer, runnerReport, startRunner } from './runner';
 
 const TABLES = ['sessions', 'programs', 'exercises', 'settings'] as const;
@@ -27,7 +29,8 @@ function sessionIdFromUrl(): string | undefined {
   return id && UUID.test(id) ? id : undefined;
 }
 
-type Stage = { kind: 'intro' } | { kind: 'running'; sessionId: string } | { kind: 'ended'; session: Session };
+type Stage =
+  { kind: 'intro' } | { kind: 'running'; sessionId: string } | { kind: 'ended'; session: Session; reward: BreakReward };
 
 type Action = RunnerAction | { type: 'init'; plan: SessionPlan; now: number };
 const reducer = (state: RunnerState | null, action: Action): RunnerState | null =>
@@ -71,11 +74,20 @@ export function SessionScreen() {
     }
   };
 
+  // One ending per break: a second answer would carry no reward and hide the first one.
+  const ending = useRef(false);
   const finish = useCallback(
     async (cmd: 'session.complete' | 'session.abandon', state: RunnerState, id: string) => {
+      if (ending.current) {
+        return;
+      }
+      ending.current = true;
       const ended = await run(cmd, { id, ...runnerReport(state) });
+      if (!ended) {
+        ending.current = false;
+      }
       if (ended) {
-        setStage({ kind: 'ended', session: ended.session });
+        setStage({ kind: 'ended', session: ended.session, reward: ended.reward });
       }
     },
     [run],
@@ -111,18 +123,12 @@ export function SessionScreen() {
   const programs = new Map<string, ProgramRow>(data.library.allPrograms.map((program) => [program.id, program]));
 
   if (stage.kind === 'ended') {
-    const { session } = stage;
+    const { session, reward } = stage;
     const stopped = session.status === 'abandoned';
     return (
       <Frame>
         <FocusedHeading>{t(stopped ? 'session.stoppedTitle' : 'session.doneTitle')}</FocusedHeading>
-        <p className="text-muted-foreground">
-          {t('session.summary', {
-            done: session.stepsDone,
-            total: session.stepsTotal,
-            time: formatLength(t, session.activeSeconds),
-          })}
-        </p>
+        <BreakSummary session={session} reward={reward} />
         <p role="status" className="sr-only">
           {t(stopped ? 'session.stoppedTitle' : 'session.doneTitle')}
         </p>

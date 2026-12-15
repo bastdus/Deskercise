@@ -453,5 +453,59 @@
       "sick": "Malattia",
       "rest": "Giorno di riposo"
     }
+  },
+  "gamification": {
+    "ringLabel_one": "{{count}} pausa su {{goal}} oggi",
+    "ringLabel_many": "{{count}} pause su {{goal}} oggi",
+    "ringLabel_other": "{{count}} pause su {{goal}} oggi",
+    "level": "Livello {{level}}",
+    "stars_one": "{{count}} stella",
+    "stars_many": "{{count}} stelle",
+    "stars_other": "{{count}} stelle",
+    "totalXp": "{{xp}} XP",
+    "toNext": "{{xp}} XP al livello {{level}}",
+    "mascot": "Germoglio, la pianta: {{stage}}, {{mood}}",
+    "stages": {
+      "seed": "un seme",
+      "sprout": "un germoglio",
+      "seedling": "una piantina",
+      "young": "una giovane pianta",
+      "bushy": "una pianta folta",
+      "blooming": "in fiore",
+      "grand": "maestosa"
+    },
+    "moods": {
+      "radiant": "raggiante",
+      "happy": "contenta",
+      "calm": "tranquilla",
+      "sleepy": "assonnata"
+    },
+    "streak_one": "Serie di {{count}} giorno",
+    "streak_many": "Serie di {{count}} giorni",
+    "streak_other": "Serie di {{count}} giorni",
+    "freezes_one": "{{count}} protezione della serie",
+    "freezes_many": "{{count}} protezioni della serie",
+    "freezes_other": "{{count}} protezioni della serie",
+    "away_one": "Eri assente il {{dates}}? Segnalo come giorno libero e la tua serie resta com'era.",
+    "away_many": "Eri assente nei giorni {{dates}}? Segnali come giorni liberi e la tua serie resta com'era.",
+    "away_other": "Eri assente nei giorni {{dates}}? Segnali come giorni liberi e la tua serie resta com'era.",
+    "markAway_one": "Segna come giorno libero",
+    "markAway_many": "Segna come giorni liberi",
+    "markAway_other": "Segna come giorni liberi",
+    "lines": {
+      "exercises": "Esercizi",
+      "completion": "Tutti i passi completati",
+      "pace": "Vicino alla pausa precedente",
+      "reflex": "Riflesso rapido",
+      "combo_one": "Combo ×{{count}}",
+      "combo_many": "Combo ×{{count}}",
+      "combo_other": "Combo ×{{count}}",
+      "goal": "Obiettivo giornaliero raggiunto",
+      "perfect": "Giornata perfetta"
+    },
+    "earned": "+{{xp}} XP",
+    "capReached": "Oggi hai già guadagnato molti XP: questa pausa conta comunque per il tuo obiettivo e la tua serie.",
+    "levelUp": "Livello {{level}}! Ben fatto.",
+    "goalReached": "Obiettivo giornaliero raggiunto. Ben fatto!"
   }
 }

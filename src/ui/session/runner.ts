@@ -118,6 +118,10 @@ function advance(state: RunnerState, now: number): RunnerState {
 }
 
 export function runnerReducer(state: RunnerState, action: RunnerAction): RunnerState {
+  // A finished break no longer changes: late key presses must not look like news.
+  if (state.phase === 'finished') {
+    return state;
+  }
   const current = advance(state, action.now);
   if (current.phase === 'finished') {
     return current;

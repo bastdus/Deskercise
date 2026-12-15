@@ -440,5 +440,52 @@
       "sick": "Sick leave",
       "rest": "Day off"
     }
+  },
+  "gamification": {
+    "ringLabel_one": "{{count}} of {{goal}} breaks today",
+    "ringLabel_other": "{{count}} of {{goal}} breaks today",
+    "level": "Level {{level}}",
+    "stars_one": "{{count}} star",
+    "stars_other": "{{count}} stars",
+    "totalXp": "{{xp}} XP",
+    "toNext": "{{xp}} XP to level {{level}}",
+    "mascot": "Sprout the plant: {{stage}}, {{mood}}",
+    "stages": {
+      "seed": "a seed",
+      "sprout": "a sprout",
+      "seedling": "a seedling",
+      "young": "a young plant",
+      "bushy": "a bushy plant",
+      "blooming": "in bloom",
+      "grand": "grand"
+    },
+    "moods": {
+      "radiant": "radiant",
+      "happy": "happy",
+      "calm": "calm",
+      "sleepy": "sleepy"
+    },
+    "streak_one": "{{count}}-day streak",
+    "streak_other": "{{count}}-day streak",
+    "freezes_one": "{{count}} streak freeze",
+    "freezes_other": "{{count}} streak freezes",
+    "away_one": "Were you away on {{dates}}? Mark it as a day off and your streak stays as it was.",
+    "away_other": "Were you away on {{dates}}? Mark them as days off and your streak stays as it was.",
+    "markAway_one": "Mark as a day off",
+    "markAway_other": "Mark as days off",
+    "lines": {
+      "exercises": "Exercises",
+      "completion": "Every step done",
+      "pace": "Close to the last break",
+      "reflex": "Quick reflex",
+      "combo_one": "Combo ×{{count}}",
+      "combo_other": "Combo ×{{count}}",
+      "goal": "Daily goal reached",
+      "perfect": "Perfect day"
+    },
+    "earned": "+{{xp}} XP",
+    "capReached": "You've earned plenty of XP today: this break still counts for your goal and streak.",
+    "levelUp": "Level {{level}}! Well done.",
+    "goalReached": "Daily goal reached. Well done!"
   }
 }

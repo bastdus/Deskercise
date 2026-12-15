@@ -453,5 +453,59 @@
       "sick": "Arrêt maladie",
       "rest": "Jour de repos"
     }
+  },
+  "gamification": {
+    "ringLabel_one": "{{count}} pause sur {{goal}} aujourd'hui",
+    "ringLabel_many": "{{count}} pauses sur {{goal}} aujourd'hui",
+    "ringLabel_other": "{{count}} pauses sur {{goal}} aujourd'hui",
+    "level": "Niveau {{level}}",
+    "stars_one": "{{count}} étoile",
+    "stars_many": "{{count}} étoiles",
+    "stars_other": "{{count}} étoiles",
+    "totalXp": "{{xp}} XP",
+    "toNext": "{{xp}} XP avant le niveau {{level}}",
+    "mascot": "Pousse, la plante : {{stage}}, {{mood}}",
+    "stages": {
+      "seed": "une graine",
+      "sprout": "une pousse",
+      "seedling": "un jeune plant",
+      "young": "une jeune plante",
+      "bushy": "une plante touffue",
+      "blooming": "en fleurs",
+      "grand": "majestueuse"
+    },
+    "moods": {
+      "radiant": "rayonnante",
+      "happy": "contente",
+      "calm": "calme",
+      "sleepy": "endormie"
+    },
+    "streak_one": "Série de {{count}} jour",
+    "streak_many": "Série de {{count}} jours",
+    "streak_other": "Série de {{count}} jours",
+    "freezes_one": "{{count}} gel de série",
+    "freezes_many": "{{count}} gels de série",
+    "freezes_other": "{{count}} gels de série",
+    "away_one": "Étiez-vous absent le {{dates}} ? Marquez-le comme jour de repos et votre série reste intacte.",
+    "away_many": "Étiez-vous absent les {{dates}} ? Marquez-les comme jours de repos et votre série reste intacte.",
+    "away_other": "Étiez-vous absent les {{dates}} ? Marquez-les comme jours de repos et votre série reste intacte.",
+    "markAway_one": "Marquer comme jour de repos",
+    "markAway_many": "Marquer comme jours de repos",
+    "markAway_other": "Marquer comme jours de repos",
+    "lines": {
+      "exercises": "Exercices",
+      "completion": "Toutes les étapes faites",
+      "pace": "Proche de la pause précédente",
+      "reflex": "Réflexe rapide",
+      "combo_one": "Combo ×{{count}}",
+      "combo_many": "Combo ×{{count}}",
+      "combo_other": "Combo ×{{count}}",
+      "goal": "Objectif du jour atteint",
+      "perfect": "Journée parfaite"
+    },
+    "earned": "+{{xp}} XP",
+    "capReached": "Vous avez gagné beaucoup d'XP aujourd'hui : cette pause compte quand même pour votre objectif et votre série.",
+    "levelUp": "Niveau {{level}} ! Bravo.",
+    "goalReached": "Objectif du jour atteint. Bravo !"
   }
 }
