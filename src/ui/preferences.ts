@@ -1,4 +1,5 @@
 import { isLanguagePreference, type LanguagePreference } from '@/core/i18n/languages';
+import type { Settings } from '@/core/schemas/settings';
 import { isThemePreference, type ThemePreference } from '@/ui/theme/theme';
 
 /**
@@ -40,4 +41,14 @@ export function readUiPreferences(storage: Pick<Storage, 'getItem'> = localStora
 
 export function writeUiPreferences(preferences: UiPreferences, storage: Pick<Storage, 'setItem'> = localStorage): void {
   storage.setItem(UI_PREFERENCES_STORAGE_KEY, JSON.stringify(preferences));
+}
+
+/** The appearance preferences stored in the settings (the source of truth). */
+export function preferencesFromSettings(settings: Settings): UiPreferences {
+  const { theme, language } = settings.general;
+  return { theme, language: isLanguagePreference(language) ? language : 'auto' };
+}
+
+export function samePreferences(a: UiPreferences, b: UiPreferences): boolean {
+  return a.theme === b.theme && a.language === b.language;
 }

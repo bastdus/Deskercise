@@ -30,6 +30,20 @@ module.exports = {
       to: { path: '^src/(db/write|background)/' },
     },
     {
+      name: 'pages-read-without-dexie',
+      severity: 'error',
+      comment:
+        'Dexie is the background writer library. Pages and db/read use plain IndexedDB, which keeps Dexie out of the popup budget (docs/ARCHITECTURE.md §8).',
+      from: {
+        path: '^src/(ui|entrypoints|db/read|db/names)',
+        pathNot: ['^src/entrypoints/background[.]ts$', '[.]test[.]tsx?$'],
+      },
+      to: {
+        path: ['node_modules/dexie/', '^src/db/(schema|write/|meta|aggregates)'],
+        dependencyTypesNot: ['type-only'],
+      },
+    },
+    {
       name: 'db-below-ui-and-platform',
       severity: 'error',
       comment: 'The data layer must not depend on UI, platform adapters or the background.',

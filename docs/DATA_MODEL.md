@@ -383,15 +383,25 @@ A derived cache, updated in the same transaction as each write and fully rebuild
 | `days`                                                         | counts of days matching named predicates (early bird, afternoon slump, night owl, all zones covered…) used by badges                                    |
 | `streak`                                                       | `{ evaluatedThrough, current, best, freezes, earnProgress, lastActiveDate, frozenDates[] }`                                                             |
 | `carryOver`                                                    | per-device XP and totals restored from the mirror/sync when the detailed history is missing                                                             |
+| `restoredActivity`                                             | active days restored from the mirror's 120-day bitmap (their summaries are gone)                                                                        |
 
-`totalXp = Σ_device max(localSessionXp[d] + localBonusXp[d], carryOver[d]) ` — see STORAGE §8.
+`totals` is stored per device (`{ devices: { [deviceId]: { breaks, countedBreaks, exercises,
+activeSeconds, sessionXp, bonusXp } } }`), so the grow-only counters can be derived:
+`totalXp = Σ_device max(localSessionXp[d] + localBonusXp[d], carryOver[d])` — see STORAGE §8.
+Aggregate rows are validated on read; a damaged row is treated as missing and rebuilt.
+
+Library rows add local-only fields that are never exported: `origin` (`builtin`, `user`,
+`imported`), `userModified` (a built-in the user edited or deleted: app updates leave it alone)
+and `importedAt`.
 
 ## 7. Technical tables
 
 ```ts
 const Meta = z.object({ key: z.string(), value: z.unknown() });
-// keys: deviceId, installedAt, writeSeq, schemaVersion, lastBackupAt, recentOps (ring of 200),
-//       restoredFromMirrorAt, seedVersion
+// keys: deviceId, previousDeviceIds (older epochs), installedAt, writeSeq, lastBackupAt,
+//       recentOps (ring of 200 { opId, result }), restoredFromMirrorAt, recoveryNotice
+//       ({ kind: 'evicted' | 'partial-loss', at }, until dismissed), seedVersion
+//       ("<count>:<latest updatedAt>" of the shipped content)
 const Job = z.object({
   id: z.string(),
   kind: z.enum(['rollup', 'migration', 'import', 'recompute']),

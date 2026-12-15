@@ -38,5 +38,12 @@
     "safetyTitle": "Escucha a tu cuerpo",
     "safety": "Estos ejercicios son suaves y de bajo impacto. Detente si algo te duele y consulta primero a un profesional de la salud si tienes alguna afección o lesión.",
     "continue": "Continuar"
+  },
+  "errors": {
+    "invalidRequest": "Deskercise no ha entendido esta solicitud.",
+    "internal": "Algo ha salido mal. Inténtalo de nuevo.",
+    "safeMode": "Deskercise no puede guardar nada ahora mismo porque su almacenamiento tiene un problema.",
+    "noMirror": "No se ha encontrado ninguna copia de tu progreso en este dispositivo.",
+    "backgroundUnavailable": "Deskercise no responde. Inténtalo de nuevo en un momento."
   }
 }

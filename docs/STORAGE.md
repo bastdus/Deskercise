@@ -124,16 +124,23 @@ After every committed write unit the background writes the `critical` object (~4
 
 Runs in the background on start and in each page before its first render.
 
-| IndexedDB                 | Mirror  | Diagnosis                              | Action                                                                                                                    |
-| ------------------------- | ------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `writeSeq` = mirror       | —       | Healthy                                | —                                                                                                                         |
-| `writeSeq` > mirror       | —       | Killed between commit and mirror write | Refresh the mirror                                                                                                        |
-| Empty                     | Absent  | Fresh install                          | Onboarding, with "restore from a backup" and, if sync data exists, "welcome back"                                         |
-| Empty                     | Present | **Eviction / data loss**               | Restore critical state, start a new device epoch (§7.5), banner: "import your latest backup to recover your full history" |
-| `writeSeq` < mirror       | Present | Partial loss                           | Merge the mirror into aggregates (never decrease), same banner                                                            |
-| Fails to open / corrupted | —       | Broken database                        | Recovery screen; background in **safe mode**                                                                              |
+| IndexedDB                                      | Mirror      | Diagnosis                              | Action                                                                                                                    |
+| ---------------------------------------------- | ----------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `writeSeq` = mirror                            | Same device | Healthy                                | —                                                                                                                         |
+| `writeSeq` > mirror, or no mirror              | —           | Killed between commit and mirror write | Refresh the mirror                                                                                                        |
+| Empty                                          | Absent      | Fresh install                          | Onboarding, with "restore from a backup" and, if sync data exists, "welcome back"                                         |
+| Empty                                          | Present     | **Eviction / data loss**               | Restore critical state, start a new device epoch (§7.5), banner: "import your latest backup to recover your full history" |
+| `writeSeq` < mirror (or = from another device) | Present     | Partial loss                           | Merge the mirror into aggregates (never decrease), new epoch if the mirror knew more about this device, same banner       |
+| Fails to open / corrupted                      | —           | Broken database                        | Recovery screen; background in **safe mode**                                                                              |
 
 In safe mode, reminders keep working from the mirrored settings, but no history is written.
+A database that opens but cannot be written to during setup is treated the same way.
+
+Restores are idempotent: `writeSeq` carries on from the mirror's value, counters take the
+maximum, badges and milestones are unions, so a worker killed in the middle of a restore simply
+redoes it. The diagnosis lives in `core/durability/consistency.ts`, the merge plan in
+`core/durability/restore.ts`, and the scenarios are tested end to end against a fake IndexedDB in
+`background/app.test.ts`.
 
 ### 7.4 Recovery screen
 

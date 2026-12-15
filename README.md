@@ -86,6 +86,7 @@ pnpm dev:firefox            # same with Firefox
 | `pnpm zip:all`                                              | Store-ready zips (plus a sources zip for Firefox)                                                   |
 | `pnpm check`                                                | Lint and format (Biome), types (TypeScript 7), architecture rules, translations, data, JSON Schemas |
 | `pnpm check:data`                                           | Validates the built-in content in `data/`                                                           |
+| `pnpm check:bundle`                                         | After a build: page JavaScript sizes against their budgets (popup ≤ 120 KB gzip)                    |
 | `pnpm gen:schemas`                                          | Regenerates the public JSON Schemas in `schemas/v1/`                                                |
 | `pnpm data:new exercise "Name"`                             | Creates a new built-in exercise (or `program`) with a fresh id                                      |
 | `pnpm test` / `test:coverage`                               | Unit tests (Vitest); `src/core` must stay ≥ 80 % covered                                            |

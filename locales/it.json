@@ -38,5 +38,12 @@
     "safetyTitle": "Ascolta il tuo corpo",
     "safety": "Questi esercizi sono dolci e a basso impatto. Fermati se senti dolore e, se hai una condizione medica o un infortunio, chiedi prima il parere di un professionista sanitario.",
     "continue": "Continua"
+  },
+  "errors": {
+    "invalidRequest": "Deskercise non ha capito questa richiesta.",
+    "internal": "Qualcosa è andato storto. Riprova.",
+    "safeMode": "Deskercise non può salvare nulla al momento perché la sua memoria ha un problema.",
+    "noMirror": "Su questo dispositivo non è stata trovata nessuna copia dei tuoi progressi.",
+    "backgroundUnavailable": "Deskercise non risponde. Riprova tra un momento."
   }
 }

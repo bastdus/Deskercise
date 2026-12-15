@@ -38,5 +38,12 @@
     "safetyTitle": "Ouça o seu corpo",
     "safety": "Estes exercícios são suaves e de baixo impacto. Pare se algo doer e fale primeiro com um profissional de saúde se tiver alguma doença ou lesão.",
     "continue": "Continuar"
+  },
+  "errors": {
+    "invalidRequest": "O Deskercise não entendeu este pedido.",
+    "internal": "Algo deu errado. Tente novamente.",
+    "safeMode": "O Deskercise não consegue guardar nada neste momento porque o armazenamento dele tem um problema.",
+    "noMirror": "Nenhuma cópia do seu progresso foi encontrada neste dispositivo.",
+    "backgroundUnavailable": "O Deskercise não responde. Tente novamente daqui a pouco."
   }
 }

@@ -1,12 +1,23 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { expect, test } from './fixtures';
 
 test('opens the onboarding page on install', async ({ context, extensionId }) => {
   const onboardingUrl = `chrome-extension://${extensionId}/onboarding.html`;
-  const page =
-    context.pages().find((candidate) => candidate.url() === onboardingUrl) ??
-    (await context.waitForEvent('page', { predicate: (candidate) => candidate.url() === onboardingUrl }));
-  await expect(page.getByRole('heading', { level: 1, name: 'Welcome to Deskercise' })).toBeVisible();
-  await expect(page.getByRole('note')).toContainText('Stop if anything hurts');
+  // The tab opens once the background has set up the database, and may start as about:blank.
+  const findPage = () => context.pages().find((candidate) => candidate.url() === onboardingUrl);
+  await expect.poll(() => findPage() !== undefined, { timeout: 15_000 }).toBe(true);
+  const page = findPage();
+  if (!page) {
+    throw new Error('onboarding page expected');
+  }
+  // A tab the extension opens itself may not get Playwright's locale emulation, so it can follow
+  // the operating system's language: compare with the strings of the language actually shown.
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  const language = await page.locator('html').getAttribute('lang');
+  const strings = JSON.parse(readFileSync(resolve(import.meta.dirname, `../../locales/${language}.json`), 'utf8'));
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(strings.onboarding.title);
+  await expect(page.getByRole('note').getByRole('heading')).toHaveText(strings.onboarding.safetyTitle);
 });
 
 test('the popup renders', async ({ context, extensionUrl }) => {

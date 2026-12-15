@@ -106,6 +106,7 @@ export const SettingsSchema = settingsSchema(InstantSchema);
 export const SettingsWire = settingsSchema(InstantCodec);
 export type Settings = z.output<typeof SettingsSchema>;
 export type SettingsSection = keyof Settings;
+export const SETTINGS_SECTIONS = Object.keys(SettingsSchema.shape) as [SettingsSection, ...SettingsSection[]];
 
 /** Default settings. `activeProgramIds` come from the built-in content (core never reads files). */
 export function createDefaultSettings(now: Instant, activeProgramIds: readonly string[]): Settings {

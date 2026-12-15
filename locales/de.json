@@ -38,5 +38,12 @@
     "safetyTitle": "Hör auf deinen Körper",
     "safety": "Diese Übungen sind sanft und gelenkschonend. Hör auf, wenn etwas schmerzt, und sprich vorher mit medizinischem Fachpersonal, wenn du eine Erkrankung oder Verletzung hast.",
     "continue": "Weiter"
+  },
+  "errors": {
+    "invalidRequest": "Deskercise hat diese Anfrage nicht verstanden.",
+    "internal": "Etwas ist schiefgelaufen. Bitte versuch es noch einmal.",
+    "safeMode": "Deskercise kann gerade nichts speichern, weil sein Speicher ein Problem hat.",
+    "noMirror": "Auf diesem Gerät wurde keine Kopie deines Fortschritts gefunden.",
+    "backgroundUnavailable": "Deskercise antwortet nicht. Versuch es gleich noch einmal."
   }
 }

@@ -64,8 +64,10 @@ background, executed as one short Dexie transaction (a _write unit_), then mirro
 ```
 src/
   core/         pure TS. Allowed deps: zod, the global Temporal. Nothing else.
-  db/           Dexie schema + migrations, read repositories (any context),
-                write units (background only), job runners
+  db/           names.ts (database and table names, no runtime deps) ·
+                read/ — page reads on plain IndexedDB (no Dexie, keeps the popup small) ·
+                schema, meta, aggregates, write/ — Dexie, background only: write units,
+                the background's own reads, job runners
   platform/     thin adapters over browser APIs, each with an interface + in-memory fake
   messaging/    command contract (Zod) + typed client (pages) / server (background)
   background/   composition root of the background: handlers, reminders, jobs, mirror
@@ -138,11 +140,13 @@ deskercise/
 │   │   ├── stats/         heatmap.ts · overview.ts · history.ts
 │   │   ├── share/         moments.ts · layout.ts · templates.ts · intents.ts
 │   │   └── mascot/        stage.ts · mood.ts · svg-tree.ts
-│   ├── db/                schema.ts · open.ts · read/ · write/ · jobs/
+│   ├── db/                names.ts · schema.ts · meta.ts · aggregates.ts · read/ (store, settings)
+│   │                      · write/ (unit, initialize, seed, settings, restore, probe…) · jobs/
 │   ├── messaging/         contract.ts · client.ts · server.ts
 │   ├── platform/          alarms · notifications · idle · storage · downloads · action · tabs
 │   │                      · windows · clipboard · web-share · canvas · persist · fakes/
-│   ├── background/        index.ts · bootstrap.ts · commands/ · reminders.ts · day-rollover.ts
+│   ├── background/        index.ts · app.ts (startup check, commands) · builtins.ts · reminders.ts
+│   │                      · day-rollover.ts
 │   │                      · toolbar.ts · mirror.ts · jobs.ts
 │   ├── i18n/              index.ts (createI18n, setLanguage) · i18next.d.ts (typed keys)
 │   ├── ui/                components/ui (shadcn) · components/ · hooks/ · theme/ · preferences
@@ -267,8 +271,13 @@ Rules every contributor must follow:
   never the only signal, `aria-live="polite"` for step changes and timer milestones (not every
   second), session shortcuts (Space pause/resume, Enter done, S skip, Esc close),
   `prefers-reduced-motion` honoured plus a manual override, axe scans in E2E.
-- **Performance**: popup JS budget ≤ 120 KB gzip; heavy options routes (stats, share composer,
-  import) are lazy-loaded.
+- **Performance**: popup JS budget ≤ 120 KB gzip, checked in CI by `pnpm check:bundle`; heavy
+  options routes (stats, share composer, import) are lazy-loaded. Pages read IndexedDB through a
+  small plain-IndexedDB store (`db/read/store.ts`) and never bundle Dexie (~33 KB gzip), which
+  only the background uses (lint rule `pages-read-without-dexie`). After each committed write unit
+  the background posts `{ tables, writeSeq }` on the `deskercise:db-changes` BroadcastChannel and
+  `useDbQuery` re-reads. Pages open the existing database without upgrading it and reload on
+  `versionchange`.
 
 ## 9. Sharing pipeline
 

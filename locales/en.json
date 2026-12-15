@@ -38,5 +38,12 @@
     "safetyTitle": "Listen to your body",
     "safety": "These exercises are gentle and low impact. Stop if anything hurts, and talk to a health professional first if you have a medical condition or an injury.",
     "continue": "Continue"
+  },
+  "errors": {
+    "invalidRequest": "Deskercise could not understand this request.",
+    "internal": "Something went wrong. Please try again.",
+    "safeMode": "Deskercise cannot save right now because its storage has a problem.",
+    "noMirror": "No saved copy of your progress was found on this device.",
+    "backgroundUnavailable": "Deskercise is not responding. Try again in a moment."
   }
 }

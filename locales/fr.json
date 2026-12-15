@@ -38,5 +38,12 @@
     "safetyTitle": "Écoutez votre corps",
     "safety": "Ces exercices sont doux et sans impact. Arrêtez si quelque chose vous fait mal, et demandez d'abord l'avis d'un professionnel de santé si vous avez un problème de santé ou une blessure.",
     "continue": "Continuer"
+  },
+  "errors": {
+    "invalidRequest": "Deskercise n'a pas compris cette demande.",
+    "internal": "Un problème est survenu. Veuillez réessayer.",
+    "safeMode": "Deskercise ne peut rien enregistrer pour le moment, car son stockage a un problème.",
+    "noMirror": "Aucune copie de votre progression n'a été trouvée sur cet appareil.",
+    "backgroundUnavailable": "Deskercise ne répond pas. Réessayez dans un instant."
   }
 }

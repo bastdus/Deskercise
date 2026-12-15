@@ -7,6 +7,7 @@ export default defineConfig({
   test: {
     include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts'],
     environment: 'node',
+    setupFiles: ['tests/setup/indexeddb.ts'],
     restoreMocks: true,
     coverage: {
       provider: 'v8',
