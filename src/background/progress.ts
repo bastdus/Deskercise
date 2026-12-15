@@ -79,6 +79,10 @@ export function createProgress({ db, clock }: BackgroundContext, rules: Rules) {
         .toArray(),
       db.dailySummaries.get([localDate, deviceId]),
     ]);
+    // A rolled-up day has no rows left to rebuild from: its summary is the record.
+    if (previous?.detail === 'rolled-up') {
+      return previous;
+    }
     const next = buildDailySummary({
       localDate,
       deviceId,

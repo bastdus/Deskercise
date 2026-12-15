@@ -331,7 +331,7 @@ export function createReminderService(context: BackgroundContext, platform: Remi
     progress,
     /** Browser start or extension install: reminders wait one interval from now. */
     onBrowserStart: guarded(async () => {
-      await platform.ensureTickAlarm();
+      await platform.ensureAlarms();
       const current = await settings();
       platform.setIdleThreshold(current.reminders.idleThresholdMinutes * 60);
       // Days that passed while the browser was closed are settled now.

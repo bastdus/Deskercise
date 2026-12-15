@@ -46,7 +46,14 @@ export function startBackground(): void {
   });
 
   browser.alarms.onAlarm.addListener((alarm) => {
-    void app.ensureReady().then(() => reminders.onAlarm(alarm.name));
+    void app.ensureReady().then(() =>
+      alarm.name === 'maintenance'
+        ? app.maintenance.run().then(
+            () => undefined,
+            (error: unknown) => console.warn('Deskercise: maintenance failed', error),
+          )
+        : reminders.onAlarm(alarm.name),
+    );
   });
 
   browser.idle.onStateChanged.addListener((state) => {

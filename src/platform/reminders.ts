@@ -20,7 +20,8 @@ export interface ReminderNotification {
 export interface ReminderPlatform {
   /** One-shot `reminder` alarm; undefined clears it. */
   setReminderAlarm(when: number | undefined): Promise<void>;
-  ensureTickAlarm(): Promise<void>;
+  /** The periodic alarms: `tick` (5 min) and `maintenance` (6 h, first run 1 min after start). */
+  ensureAlarms(): Promise<void>;
   setIdleThreshold(seconds: number): void;
   idleState(thresholdSeconds: number): Promise<IdleState>;
   showNotification(id: string, notification: ReminderNotification): Promise<void>;
@@ -36,6 +37,7 @@ export interface ReminderPlatform {
 }
 
 const TICK_MINUTES = 5;
+const MAINTENANCE_MINUTES = 6 * 60;
 
 /** The reminder pipeline's browser side: alarms, idle, notifications, windows, storage. */
 export function createBrowserReminderPlatform(): ReminderPlatform {
@@ -47,9 +49,12 @@ export function createBrowserReminderPlatform(): ReminderPlatform {
         await browser.alarms.create('reminder', { when });
       }
     },
-    async ensureTickAlarm() {
+    async ensureAlarms() {
       if (!(await browser.alarms.get('tick'))) {
         await browser.alarms.create('tick', { periodInMinutes: TICK_MINUTES, delayInMinutes: 1 });
+      }
+      if (!(await browser.alarms.get('maintenance'))) {
+        await browser.alarms.create('maintenance', { periodInMinutes: MAINTENANCE_MINUTES, delayInMinutes: 1 });
       }
     },
     setIdleThreshold(seconds) {

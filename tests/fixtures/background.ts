@@ -79,6 +79,7 @@ export function createFakeBrowser() {
   const state = {
     reminderAlarm: undefined as number | undefined,
     tick: false,
+    maintenance: false,
     idle: 'active' as IdleState,
     idleThreshold: 0,
     notifications: new Map<string, ReminderNotification>(),
@@ -90,8 +91,9 @@ export function createFakeBrowser() {
     async setReminderAlarm(when) {
       state.reminderAlarm = when;
     },
-    async ensureTickAlarm() {
+    async ensureAlarms() {
       state.tick = true;
+      state.maintenance = true;
     },
     setIdleThreshold(seconds) {
       state.idleThreshold = seconds;

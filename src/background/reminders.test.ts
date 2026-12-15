@@ -44,6 +44,7 @@ describe('reminders', () => {
   it('arms the first reminder one interval after the browser starts', async () => {
     const { browser, runtime } = await started();
     expect(browser.tick).toBe(true);
+    expect(browser.maintenance).toBe(true);
     expect(browser.idleThreshold).toBe(300);
     expect(browser.reminderAlarm).toBe(at('2026-12-15', '10:45'));
     expect(runtime()).toMatchObject({ activeSince: at('2026-12-15', '10:00'), nextDueAt: at('2026-12-15', '10:45') });

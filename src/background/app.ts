@@ -21,6 +21,7 @@ import { scheduleHandlers } from './commands/schedule';
 import { sessionHandlers } from './commands/session';
 import { shareHandlers } from './commands/share';
 import type { BackgroundContext } from './context';
+import { createMaintenance, type Maintenance } from './maintenance';
 import { createReminderService, type ReminderPlatform, type ReminderService } from './reminders';
 import { loadRules } from './rules';
 
@@ -45,6 +46,8 @@ export interface BackgroundApp {
   refreshMirror: () => Promise<void>;
   handlers: CommandHandlers;
   reminders: ReminderService;
+  /** The `maintenance` alarm's work: rollup of old detail. */
+  maintenance: Maintenance;
 }
 
 const SETUP_TABLES: readonly TableName[] = [
@@ -153,6 +156,7 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
 
   const context: BackgroundContext = { db, clock, newId: deps.newId, commit, writable, rules: loadRules() };
   const reminders = createReminderService(context, deps.platform);
+  const maintenance = createMaintenance(context, reminders.progress);
 
   const handlers: CommandHandlers = {
     ...libraryHandlers(context),
@@ -220,5 +224,5 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
     },
   };
 
-  return { ensureReady, refreshMirror, handlers, reminders };
+  return { ensureReady, refreshMirror, handlers, reminders, maintenance };
 }
