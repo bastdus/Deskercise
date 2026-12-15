@@ -1,0 +1,9 @@
+{
+  "$comment": "p50 budgets in milliseconds (docs/STORAGE.md §10). PERF_BUDGET_FACTOR scales them for slower runners; changing it needs a documented reason in the pull request.",
+  "popupData": 50,
+  "shareData": 50,
+  "historyPage": 50,
+  "yearOfSummaries": 100,
+  "sessionComplete": 50,
+  "rollupChunk": 200
+}

@@ -101,6 +101,64 @@ export function createProgress({ db, clock }: BackgroundContext, rules: Rules) {
     return next;
   }
 
+  /**
+   * Check many days against rows already read (the rollup): settings, calendar and totals are
+   * read once, changed summaries written in bulk. Rolled-up days are left as they are.
+   */
+  async function healDays(
+    keys: readonly { localDate: LocalDate; deviceId: string }[],
+    sessions: readonly Session[],
+    logs: readonly ExerciseLog[],
+  ): Promise<number> {
+    if (keys.length === 0) {
+      return 0;
+    }
+    const current = await settings();
+    const days = await calendar(current);
+    const previous = await db.dailySummaries.bulkGet(
+      keys.map((key) => [key.localDate, key.deviceId] as [string, string]),
+    );
+    const group = <T extends { localDate: string; deviceId: string }>(rows: readonly T[]) => {
+      const map = new Map<string, T[]>();
+      for (const row of rows) {
+        const id = `${row.localDate}|${row.deviceId}`;
+        map.set(id, [...(map.get(id) ?? []), row]);
+      }
+      return map;
+    };
+    const sessionsByDay = group(sessions);
+    const logsByDay = group(logs);
+    let totals = await getTotals(db);
+    const changed: DailySummary[] = [];
+    keys.forEach((key, position) => {
+      const before = previous[position];
+      if (before?.detail === 'rolled-up') {
+        return;
+      }
+      const id = `${key.localDate}|${key.deviceId}`;
+      const next = buildDailySummary({
+        localDate: key.localDate,
+        deviceId: key.deviceId,
+        sessions: sessionsByDay.get(id) ?? [],
+        logs: logsByDay.get(id) ?? [],
+        goal: current.goal.dailyBreaks,
+        workday: isWorkday(key.localDate, days),
+        previous: before,
+        now: clock.now(),
+      });
+      if (before && sameCounts(before, next)) {
+        return;
+      }
+      changed.push(next);
+      totals = applySummaryChange(totals, before, next);
+    });
+    if (changed.length > 0) {
+      await db.dailySummaries.bulkPut(changed);
+      await setAggregate(db, 'totals', totals);
+    }
+    return changed.length;
+  }
+
   async function totalXp(): Promise<number> {
     const counters = progressCounters(await getTotals(db), await getCarryOver(db));
     return Object.values(counters.xp).reduce((sum, xp) => sum + xp, 0);
@@ -253,7 +311,7 @@ export function createProgress({ db, clock }: BackgroundContext, rules: Rules) {
     return { counted, goal, workday: isWorkday(localDate, days), streak: displayedStreak(streak, active) };
   }
 
-  return { refreshDay, rewardBreak, grantDayBonuses, settleStreak, streakBehind, refold, today, totalXp };
+  return { refreshDay, healDays, rewardBreak, grantDayBonuses, settleStreak, streakBehind, refold, today, totalXp };
 }
 
 export type Progress = ReturnType<typeof createProgress>;

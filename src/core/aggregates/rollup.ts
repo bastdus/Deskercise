@@ -1,7 +1,10 @@
 import type { LocalDate } from '../time/local-date';
 
-/** Sessions read per rollup chunk (docs/STORAGE.md §6). */
-export const ROLLUP_CHUNK_SESSIONS = 500;
+/**
+ * Sessions read per rollup chunk (docs/STORAGE.md §6: at most 500). Deleting rows and their
+ * index entries dominates a chunk; 250 keeps it near 60 ms on a laptop, well under 200 ms.
+ */
+export const ROLLUP_CHUNK_SESSIONS = 250;
 
 function daysInMonth(year: number, month: number): number {
   if (month === 2) {

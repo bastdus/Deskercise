@@ -132,10 +132,16 @@ describe('rollup', () => {
     profile.clock.set(instantAt('2026-06-01', 10 * 60, TZ));
     const first = await app.maintenance.rollupChunk();
     expect(first.more).toBe(true);
-    // 500 sessions: day 0 (1) + 31 whole days (496) + 3 of day 32, which waits.
-    expect(first.dates).toHaveLength(32);
-    expect(await db.sessions.where('localDate').equals(addDays('2025-01-06', 32)).count()).toBe(16);
-    expect(ROLLUP_CHUNK_SESSIONS).toBe(500);
+    // One chunk: day 0 (1 session), then whole days of 16, then part of a day, which waits.
+    const whole = Math.floor((ROLLUP_CHUNK_SESSIONS - 1) / 16);
+    expect((ROLLUP_CHUNK_SESSIONS - 1) % 16).not.toBe(0);
+    expect(first.dates).toHaveLength(whole + 1);
+    expect(
+      await db.sessions
+        .where('localDate')
+        .equals(addDays('2025-01-06', whole + 1))
+        .count(),
+    ).toBe(16);
     await app.maintenance.run();
     expect(await db.sessions.count()).toBe(0);
     expect(await db.dailySummaries.filter((summary) => summary.detail === 'live').count()).toBe(0);

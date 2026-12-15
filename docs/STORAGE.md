@@ -95,7 +95,8 @@ Properties tested with fast-check: `merge(A, B) = merge(B, A)`, `merge(A, A) = A
 - Detailed sessions and exercise logs are kept for **12 months** by default (3–120 months or
   "forever").
 - A `rollup` job (from the `maintenance` alarm) walks local dates older than the cutoff in
-  ascending order, in chunks of ≤ 500 sessions:
+  ascending order, in chunks of ≤ 500 sessions (250 today, `ROLLUP_CHUNK_SESSIONS`: deleting rows and their
+  index entries dominates a chunk):
   1. Verify that the summary for `(date, device)` matches a recompute from its detailed rows and
      fix it if not (self-healing).
   2. In the same transaction, delete the sessions and logs of that day, and mark the summary
@@ -214,8 +215,12 @@ to the old id, and `max(local, carryOver)` per device prevents double counting.
 
 - Dataset: `pnpm gen:dataset --profile power --years 10 --devices 2 --seed 42` (deterministic).
   - **Steady state** (12 months of detail + 10 years of summaries): seeded directly, used on every PR.
-  - **Pre-rollup** (~700k rows): nightly; imported through the real backup flow, then the rollup
-    job runs, then the budgets are measured again.
+  - **Pre-rollup** (~700k rows): nightly (`nightly-perf.yml`, `PERF_DATASET=pre-rollup`); the
+    rollup job runs to the end, then the budgets are measured again. Rows are written directly
+    for now; phase 2 seeds them through the real backup import.
+  - The steady-state run keeps 24 months of detail so the rollup chunk has work to measure.
+  - Stats, history and options views come in phase 2: until then their budgets measure the
+    queries they will run (a year of summaries + totals, the 50 latest sessions).
 - Method: real Chromium IndexedDB through Vitest browser mode; 3 warm-up runs + 15 measured
   runs; p50 must be under budget, p95 is reported. Budgets live in `tests/perf/budgets.json`.
   GitHub runners are roughly mid-range-laptop class; a `PERF_BUDGET_FACTOR` exists for slower

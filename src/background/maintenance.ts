@@ -55,20 +55,29 @@ export function createMaintenance({ db, clock, commit, writable }: BackgroundCon
         dates.sort();
       }
       const now = clock.now();
-      for (const date of dates) {
-        const summaries = await db.dailySummaries.where('localDate').equals(date).toArray();
-        const devices = new Set([
-          ...batch.filter((session) => session.localDate === date).map((session) => session.deviceId),
-          ...summaries.filter((summary) => summary.detail === 'live').map((summary) => summary.deviceId),
+      const first = dates[0];
+      const last = dates.at(-1);
+      if (first !== undefined && last !== undefined) {
+        // Whole days from first to last: every row in that range is rolled up together.
+        const inRange = (row: { localDate: LocalDate }) => row.localDate >= first && row.localDate <= last;
+        const [logs, summaries] = await Promise.all([
+          db.exerciseLogs.where('localDate').between(first, last, true, true).toArray(),
+          db.dailySummaries.where('localDate').between(first, last, true, true).toArray(),
         ]);
-        for (const deviceId of devices) {
-          await progress.refreshDay(date, deviceId);
+        const sessions = batch.filter(inRange);
+        const keys = new Map<string, { localDate: LocalDate; deviceId: string }>();
+        for (const row of [...sessions, ...logs, ...summaries.filter((summary) => summary.detail === 'live')]) {
+          keys.set(`${row.localDate}|${row.deviceId}`, { localDate: row.localDate, deviceId: row.deviceId });
         }
-        await db.exerciseLogs.where('localDate').equals(date).delete();
-        await db.sessions.where('localDate').equals(date).delete();
-        const checked = await db.dailySummaries.where('localDate').equals(date).toArray();
+        await progress.healDays([...keys.values()], sessions, logs);
+        // The batch holds every session of these whole days, and the logs were just read.
+        await db.exerciseLogs.bulkDelete(logs.map((log) => log.id));
+        await db.sessions.bulkDelete(sessions.map((session) => session.id));
+        const checked = await db.dailySummaries.where('localDate').between(first, last, true, true).toArray();
         await db.dailySummaries.bulkPut(
-          checked.map((summary) => ({ ...summary, detail: 'rolled-up' as const, updatedAt: now })),
+          checked
+            .filter((summary) => summary.detail === 'live')
+            .map((summary) => ({ ...summary, detail: 'rolled-up' as const, updatedAt: now })),
         );
       }
       const job = await db.jobs.get(ROLLUP_JOB);
