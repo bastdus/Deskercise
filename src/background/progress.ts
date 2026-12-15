@@ -215,6 +215,11 @@ export function createProgress({ db, clock }: BackgroundContext, rules: Rules) {
     return next;
   }
 
+  /** True when days before today are still to be settled (read outside a write unit). */
+  async function streakBehind(today: LocalDate): Promise<boolean> {
+    return (await streakState(today)).evaluatedThrough < addDays(today, -1);
+  }
+
   /** Fold the recent days again, after time off changed. */
   async function refold(today: LocalDate): Promise<StreakState> {
     const state = await settleStreak(today);
@@ -244,7 +249,7 @@ export function createProgress({ db, clock }: BackgroundContext, rules: Rules) {
     return { counted, goal, workday: isWorkday(localDate, days), streak: displayedStreak(streak, active) };
   }
 
-  return { refreshDay, rewardBreak, grantDayBonuses, settleStreak, refold, today, totalXp };
+  return { refreshDay, rewardBreak, grantDayBonuses, settleStreak, streakBehind, refold, today, totalXp };
 }
 
 export type Progress = ReturnType<typeof createProgress>;

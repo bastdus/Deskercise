@@ -282,14 +282,16 @@ export function createReminderService(context: BackgroundContext, platform: Remi
         updates.push(outcome.session);
       }
     }
-    await context.commit(PROGRESS_TABLES, async () => {
-      if (updates.length > 0) {
-        await db.sessions.bulkPut(updates);
-        await refreshDays(updates);
-      }
-      // Day rollover: yesterday's outcome is final.
-      await progress.settleStreak(today);
-    });
+    // Day rollover: yesterday's outcome is final. Nothing to write on most ticks.
+    if (updates.length > 0 || (await progress.streakBehind(today))) {
+      await context.commit(PROGRESS_TABLES, async () => {
+        if (updates.length > 0) {
+          await db.sessions.bulkPut(updates);
+          await refreshDays(updates);
+        }
+        await progress.settleStreak(today);
+      });
+    }
     if (updates.length > 0) {
       if (state.pendingSessionId && updates.some((session) => session.id === state.pendingSessionId)) {
         await platform.clearNotification(state.pendingSessionId);
@@ -333,7 +335,9 @@ export function createReminderService(context: BackgroundContext, platform: Remi
       const current = await settings();
       platform.setIdleThreshold(current.reminders.idleThresholdMinutes * 60);
       // Days that passed while the browser was closed are settled now.
-      await context.commit(PROGRESS_TABLES, () => progress.settleStreak(today()));
+      if (await progress.streakBehind(today())) {
+        await context.commit(PROGRESS_TABLES, () => progress.settleStreak(today()));
+      }
       await reschedule({ ...(await readState()), activeSince: clock.now() });
     }),
     onIdleChange: guarded(async (idle: IdleState) => {
