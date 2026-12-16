@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { BackupReminder } from '@/ui/backup/BackupReminder';
 import { Logo } from '@/ui/components/Logo';
 import { HomeScreen } from '@/ui/home/HomeScreen';
 import { cn } from '@/ui/lib/cn';
@@ -88,6 +89,7 @@ export function OptionsPage() {
       </header>
       <main className="mx-auto flex max-w-4xl flex-col gap-6 px-6 py-8">
         <RecoveryNotice />
+        <BackupReminder />
         <Suspense fallback={<p className="text-muted-foreground text-sm">{t('library.loading')}</p>}>
           <Screen route={route} />
         </Suspense>

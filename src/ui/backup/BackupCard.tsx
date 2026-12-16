@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui/
 import { useCommand } from '@/ui/hooks/use-command';
 import { useDbQuery } from '@/ui/hooks/use-db-query';
 import { downloadBlob } from '@/ui/lib/download';
+import { AutoBackupSettings } from './AutoBackupSettings';
 import { buildBackupFile, pageTimeZone } from './backup-file';
 import { RestoreSection } from './RestoreSection';
 
@@ -38,11 +39,16 @@ export function BackupCard() {
   const data = useDbQuery(
     ['meta', 'settings'],
     async (store) => {
-      const [last, settings] = await Promise.all([
+      const [last, failed, settings] = await Promise.all([
         store.get<{ value: number }>('meta', 'lastBackupAt'),
+        store.get<{ value: number }>('meta', 'autoBackupFailedAt'),
         readSettings(store),
       ]);
-      return { lastBackupAt: last?.value, compress: settings?.backup.compress ?? true };
+      return {
+        lastBackupAt: last?.value,
+        autoFailedAt: settings?.backup.auto ? failed?.value : undefined,
+        compress: settings?.backup.compress ?? true,
+      };
     },
     [],
   );
@@ -80,6 +86,12 @@ export function BackupCard() {
             ? t('backup.never')
             : t('backup.last', { when: ago(data.lastBackupAt, i18n.language) })}
         </p>
+        {data?.autoFailedAt === undefined ? null : (
+          <p className="text-destructive text-sm">
+            {t('backup.auto.failed', { when: ago(data.autoFailedAt, i18n.language) })}
+          </p>
+        )}
+        <AutoBackupSettings details />
         <div className="flex flex-wrap gap-2">
           <Button size="sm" disabled={!data || busy} onClick={() => void download('full')}>
             {t('backup.download')}

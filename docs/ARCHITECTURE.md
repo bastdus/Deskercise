@@ -147,7 +147,8 @@ deskercise/
 │   ├── platform/          alarms · notifications · idle · storage · downloads · action · tabs
 │   │                      · windows · clipboard · web-share · canvas · persist · files · fakes/
 │   ├── background/        index.ts · app.ts (startup check, commands) · builtins.ts · reminders.ts
-│   │                      · backup-import.ts (merge a backup batch by batch) · maintenance.ts
+│   │                      · backup-import.ts (merge a backup batch by batch) · auto-backup.ts
+│   │                      · maintenance.ts
 │   │                      · day-rollover.ts
 │   │                      · toolbar.ts · mirror.ts · jobs.ts
 │   ├── i18n/              index.ts (createI18n, setLanguage) · i18next.d.ts (typed keys)
@@ -209,7 +210,7 @@ Rules every contributor must follow:
 | `reminder`    | one-shot at the next due time (recomputed after every relevant event) | decide → idle check → create pending session → notify                                                             |
 | `tick`        | every 5 min                                                           | day rollover (streak evaluation, quest rotation, end-of-day recap flag), re-arm `reminder`, refresh toolbar badge |
 | `maintenance` | every 6 h + 1 min after startup                                       | rollup chunks, pending jobs, integrity check                                                                      |
-| `backup`      | daily check (phase 2)                                                 | automatic backup if due, prune old files                                                                          |
+| `backup`      | every hour, first run 2 min after start                               | automatic backup if due and the user is active, delete files beyond the last N                                    |
 | `sync-flush`  | 1 min after a dirty mark (phase 2)                                    | push critical state to `storage.sync` within quotas                                                               |
 
 ### Reminder pipeline
@@ -253,7 +254,7 @@ Rules every contributor must follow:
 | backup     | `backup.recorded` (a page saved a backup file: `lastBackupAt`, "First backup")                                                                                                    |
 | dev        | `dev.remindNow`: development and E2E builds only (`wxt build --mode e2e`), refused in release builds                                                                              |
 | quests     | `quest.reroll`                                                                                                                                                                    |
-| durability | `recovery.restoreFromMirror` · `import.begin` / `import.batch` / `import.commit` / `import.cancel` (merge a backup, batch by batch) · `backup.run` (9d)                           |
+| durability | `recovery.restoreFromMirror` · `import.begin` / `import.batch` / `import.commit` / `import.cancel` (merge a backup, batch by batch) · `backup.recorded` · `backup.reminder`       |
 
 - Payloads are validated with the same Zod schemas as the data model.
 - `session.complete` is idempotent by `sessionId`: completing twice returns the stored result,
@@ -345,8 +346,8 @@ toggled; the nickname is off by default. Nothing is ever shared automatically.
 
 - `clipboardWrite` is **not requested**: every copy is user-initiated from an extension page.
   It will be added only if a target browser turns out to require it.
-- If `data:` URL downloads prove unreliable for large backups on Chromium, `offscreen` (Chromium
-  only) is the fallback, to be decided in phase 2 (see DECISIONS, D12).
+- `offscreen` is **not requested**: the phase-2 spike showed that `data:` URL downloads work for
+  backups far larger than a ten-year history (see DECISIONS, D12).
 - No host permissions, no content scripts, no `externally_connectable`, no remote code.
 - CSP: MV3 default (`script-src 'self'; object-src 'self'`), no `unsafe-eval`. Zod is configured
   with `z.config({ jitless: true })` so it never tries `new Function`.

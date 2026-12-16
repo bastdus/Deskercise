@@ -69,7 +69,9 @@
     "safety": "Ces exercices sont doux et sans impact. Arrêtez si quelque chose vous fait mal, et demandez d'abord l'avis d'un professionnel de santé si vous avez un problème de santé ou une blessure.",
     "continue": "Continuer",
     "workdayTitle": "Votre journée de travail",
-    "workdayDescription": "Les rappels n'arrivent que pendant ces heures. Vous pourrez tout changer plus tard dans les réglages."
+    "workdayDescription": "Les rappels n'arrivent que pendant ces heures. Vous pourrez tout changer plus tard dans les réglages.",
+    "backupTitle": "Sauvegardes",
+    "backupDescription": "Une fois par semaine, Deskercise enregistre un fichier de sauvegarde de votre historique dans vos téléchargements. Rien n’est envoyé nulle part."
   },
   "errors": {
     "invalidRequest": "Deskercise n'a pas compris cette demande.",
@@ -175,6 +177,30 @@
       "noStop": "Gardez cette page ouverte jusqu’à la fin.",
       "done": "Vos données ont été remplacées par la sauvegarde. La sauvegarde de sécurité est dans vos téléchargements.",
       "interrupted": "Le remplacement de vos données ne s’est pas terminé : seule une partie de la sauvegarde est ici. Importez à nouveau le même fichier pour le terminer, ou restaurez la sauvegarde de sécurité depuis vos téléchargements."
+    },
+    "auto": {
+      "label": "Sauvegarder automatiquement",
+      "frequency": "Fréquence",
+      "everyDay": "Tous les jours",
+      "everyWeek": "Toutes les semaines",
+      "everyTwoWeeks": "Toutes les 2 semaines",
+      "everyMonth": "Tous les mois",
+      "everyDays_one": "Tous les jours",
+      "everyDays_many": "Tous les {{count}} jours",
+      "everyDays_other": "Tous les {{count}} jours",
+      "keepLabel": "Fichiers à garder",
+      "keep_one": "Garder le dernier fichier",
+      "keep_many": "Garder les {{count}} derniers fichiers",
+      "keep_other": "Garder les {{count}} derniers fichiers",
+      "where": "Les sauvegardes automatiques vont dans le dossier Deskercise de vos téléchargements, quand vous êtes devant votre ordinateur.",
+      "failed": "La dernière sauvegarde automatique n’a pas fonctionné ({{when}}). Elle sera retentée plus tard."
+    },
+    "reminder": {
+      "title": "Les sauvegardes automatiques sont désactivées",
+      "text": "Votre historique n’existe que dans ce navigateur. Un fichier de sauvegarde permet de le retrouver après un problème ou sur un nouvel ordinateur.",
+      "turnOn": "Les activer",
+      "later": "Pas maintenant",
+      "never": "Ne plus me le rappeler"
     }
   },
   "nav": {

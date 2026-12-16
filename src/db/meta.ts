@@ -1,3 +1,4 @@
+import type { AutoBackupFile, BackupReminder } from '@/core/backup/auto';
 import type { DeskerciseDb } from './schema';
 
 /** A command already applied, so a retried message returns the same result (docs/ARCHITECTURE.md §7). */
@@ -26,6 +27,12 @@ export interface MetaValues {
   restoredFromMirrorAt: number;
   recoveryNotice: RecoveryNotice;
   lastBackupAt: number;
+  /** Files the automatic backups saved, to keep only the last N (docs/STORAGE.md §11). */
+  autoBackups: AutoBackupFile[];
+  /** The last automatic backup that failed; cleared by the next one that works. */
+  autoBackupFailedAt: number;
+  /** The user's answer to "automatic backups are off". */
+  backupReminder: BackupReminder;
 }
 
 export type MetaKey = keyof MetaValues;

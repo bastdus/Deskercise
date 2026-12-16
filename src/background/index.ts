@@ -4,8 +4,9 @@ import { systemClock } from '@/core/time/clock';
 import { DB_CHANGES_CHANNEL } from '@/db/names';
 import { createDatabase } from '@/db/schema';
 import { dispatchCommand, isCommandRequest } from '@/messaging/server';
+import { createBrowserDownloads } from '@/platform/downloads';
 import { createBrowserReminderPlatform } from '@/platform/reminders';
-import { openExtensionPage } from '@/platform/runtime';
+import { appVersion, openExtensionPage } from '@/platform/runtime';
 import { readLocal, writeLocal } from '@/platform/storage';
 import { createBackgroundApp } from './app';
 import { loadBuiltins } from './builtins';
@@ -29,6 +30,8 @@ export function startBackground(): void {
     announce: (change) => changes.postMessage(change),
     platform,
     devCommands: import.meta.env.MODE !== 'production',
+    downloads: createBrowserDownloads(),
+    appVersion: appVersion(),
   });
   const { reminders } = app;
 
@@ -46,14 +49,21 @@ export function startBackground(): void {
   });
 
   browser.alarms.onAlarm.addListener((alarm) => {
-    void app.ensureReady().then(() =>
-      alarm.name === 'maintenance'
-        ? app.maintenance.run().then(
-            () => undefined,
-            (error: unknown) => console.warn('Deskercise: maintenance failed', error),
-          )
-        : reminders.onAlarm(alarm.name),
-    );
+    void app.ensureReady().then(() => {
+      if (alarm.name === 'maintenance') {
+        return app.maintenance.run().then(
+          () => undefined,
+          (error: unknown) => console.warn('Deskercise: maintenance failed', error),
+        );
+      }
+      if (alarm.name === 'backup') {
+        return app.autoBackup.run().then(
+          () => undefined,
+          (error: unknown) => console.warn('Deskercise: automatic backup failed', error),
+        );
+      }
+      return reminders.onAlarm(alarm.name);
+    });
   });
 
   browser.idle.onStateChanged.addListener((state) => {

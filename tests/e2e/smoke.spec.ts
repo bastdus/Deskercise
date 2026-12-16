@@ -18,6 +18,8 @@ test('opens the onboarding page on install', async ({ context, extensionId }) =>
   const strings = JSON.parse(readFileSync(resolve(import.meta.dirname, `../../locales/${language}.json`), 'utf8'));
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(strings.onboarding.title);
   await expect(page.getByRole('note').getByRole('heading')).toHaveText(strings.onboarding.safetyTitle);
+  // Automatic backups are explained and on by default; the user can turn them off here.
+  await expect(page.getByLabel(strings.backup.auto.label)).toBeChecked();
 });
 
 test('the popup renders', async ({ context, extensionUrl }) => {

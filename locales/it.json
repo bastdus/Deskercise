@@ -69,7 +69,9 @@
     "safety": "Questi esercizi sono dolci e a basso impatto. Fermati se senti dolore e, se hai una condizione medica o un infortunio, chiedi prima il parere di un professionista sanitario.",
     "continue": "Continua",
     "workdayTitle": "La tua giornata lavorativa",
-    "workdayDescription": "I promemoria arrivano solo in questi orari. Potrai cambiare tutto più tardi nelle Impostazioni."
+    "workdayDescription": "I promemoria arrivano solo in questi orari. Potrai cambiare tutto più tardi nelle Impostazioni.",
+    "backupTitle": "Backup",
+    "backupDescription": "Una volta alla settimana, Deskercise salva un file di backup della tua cronologia nella cartella dei download. Nulla viene inviato altrove."
   },
   "errors": {
     "invalidRequest": "Deskercise non ha capito questa richiesta.",
@@ -175,6 +177,30 @@
       "noStop": "Tieni aperta questa pagina fino alla fine.",
       "done": "I tuoi dati sono stati sostituiti dal backup. Il backup di sicurezza è nei tuoi download.",
       "interrupted": "La sostituzione dei tuoi dati non è terminata: qui c’è solo una parte del backup. Importa di nuovo lo stesso file per completarla, oppure ripristina il backup di sicurezza dai tuoi download."
+    },
+    "auto": {
+      "label": "Salva un backup automaticamente",
+      "frequency": "Frequenza",
+      "everyDay": "Ogni giorno",
+      "everyWeek": "Ogni settimana",
+      "everyTwoWeeks": "Ogni 2 settimane",
+      "everyMonth": "Ogni mese",
+      "everyDays_one": "Ogni giorno",
+      "everyDays_many": "Ogni {{count}} giorni",
+      "everyDays_other": "Ogni {{count}} giorni",
+      "keepLabel": "File da conservare",
+      "keep_one": "Conserva l’ultimo file",
+      "keep_many": "Conserva gli ultimi {{count}} file",
+      "keep_other": "Conserva gli ultimi {{count}} file",
+      "where": "I backup automatici vanno nella cartella Deskercise dei tuoi download, quando sei al computer.",
+      "failed": "L’ultimo backup automatico non è riuscito ({{when}}). Verrà ritentato più tardi."
+    },
+    "reminder": {
+      "title": "I backup automatici sono disattivati",
+      "text": "La tua cronologia esiste solo in questo browser. Un file di backup ti permette di recuperarla dopo un problema o su un nuovo computer.",
+      "turnOn": "Attivali",
+      "later": "Non ora",
+      "never": "Non ricordarmelo più"
     }
   },
   "nav": {

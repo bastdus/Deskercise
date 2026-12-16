@@ -38,7 +38,8 @@ Architecture, data model, storage strategy, JSON format, gamification rules, roa
     seeds through it.
   - **9c** Replace everything: safety backup first, double confirmation, clear then merge,
     finished by importing again if interrupted; the repaired recovery screen leads to the import.
-  - **9d** Automatic backups: `backup` alarm, `data:` URL spike, keep last N, reminder banner.
+  - **9d** Automatic backups: hourly `backup` alarm, `data:` URL (spike: no `offscreen`), keep
+    last N, reminder banner, onboarding switch.
 - **Optional browser sync** with the CRDT merge rules.
 - **Achievements** (58 badges) and **quests** (daily, weekly, reroll).
 - **Mascot** moods and animations, **cosmetics** and the appearance screen.

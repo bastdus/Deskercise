@@ -69,7 +69,9 @@
     "safety": "Estes exercícios são suaves e de baixo impacto. Pare se algo doer e fale primeiro com um profissional de saúde se tiver alguma doença ou lesão.",
     "continue": "Continuar",
     "workdayTitle": "O seu dia de trabalho",
-    "workdayDescription": "Os lembretes só chegam nestes horários. Pode mudar tudo mais tarde nas Configurações."
+    "workdayDescription": "Os lembretes só chegam nestes horários. Pode mudar tudo mais tarde nas Configurações.",
+    "backupTitle": "Backups",
+    "backupDescription": "Uma vez por semana, o Deskercise cria um arquivo de backup do seu histórico na pasta de downloads. Nada é enviado para lugar nenhum."
   },
   "errors": {
     "invalidRequest": "O Deskercise não entendeu este pedido.",
@@ -175,6 +177,30 @@
       "noStop": "Mantenha esta página aberta até o fim.",
       "done": "Os seus dados foram substituídos pelo backup. O backup de segurança está nos seus downloads.",
       "interrupted": "A substituição dos seus dados não terminou: só uma parte do backup está aqui. Importe o mesmo arquivo de novo para concluir, ou restaure o backup de segurança a partir dos seus downloads."
+    },
+    "auto": {
+      "label": "Fazer backup automaticamente",
+      "frequency": "Frequência",
+      "everyDay": "Todos os dias",
+      "everyWeek": "Toda semana",
+      "everyTwoWeeks": "A cada 2 semanas",
+      "everyMonth": "Todo mês",
+      "everyDays_one": "Todos os dias",
+      "everyDays_many": "A cada {{count}} dias",
+      "everyDays_other": "A cada {{count}} dias",
+      "keepLabel": "Arquivos a manter",
+      "keep_one": "Manter o último arquivo",
+      "keep_many": "Manter os últimos {{count}} arquivos",
+      "keep_other": "Manter os últimos {{count}} arquivos",
+      "where": "Os backups automáticos vão para a pasta Deskercise dos seus downloads, quando você está no computador.",
+      "failed": "O último backup automático não funcionou ({{when}}). Ele vai ser tentado de novo mais tarde."
+    },
+    "reminder": {
+      "title": "Os backups automáticos estão desativados",
+      "text": "O seu histórico só existe neste navegador. Um arquivo de backup permite recuperá-lo depois de um problema ou em um computador novo.",
+      "turnOn": "Ativar",
+      "later": "Agora não",
+      "never": "Não lembrar de novo"
     }
   },
   "nav": {

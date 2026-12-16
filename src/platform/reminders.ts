@@ -20,7 +20,7 @@ export interface ReminderNotification {
 export interface ReminderPlatform {
   /** One-shot `reminder` alarm; undefined clears it. */
   setReminderAlarm(when: number | undefined): Promise<void>;
-  /** The periodic alarms: `tick` (5 min) and `maintenance` (6 h, first run 1 min after start). */
+  /** The periodic alarms: `tick` (5 min), `maintenance` (6 h, first run 1 min after start), `backup` (1 h). */
   ensureAlarms(): Promise<void>;
   setIdleThreshold(seconds: number): void;
   idleState(thresholdSeconds: number): Promise<IdleState>;
@@ -38,6 +38,7 @@ export interface ReminderPlatform {
 
 const TICK_MINUTES = 5;
 const MAINTENANCE_MINUTES = 6 * 60;
+const BACKUP_CHECK_MINUTES = 60;
 
 /** The reminder pipeline's browser side: alarms, idle, notifications, windows, storage. */
 export function createBrowserReminderPlatform(): ReminderPlatform {
@@ -55,6 +56,10 @@ export function createBrowserReminderPlatform(): ReminderPlatform {
       }
       if (!(await browser.alarms.get('maintenance'))) {
         await browser.alarms.create('maintenance', { periodInMinutes: MAINTENANCE_MINUTES, delayInMinutes: 1 });
+      }
+      // Hourly and cheap: a backup is written only when due and the user is at the computer.
+      if (!(await browser.alarms.get('backup'))) {
+        await browser.alarms.create('backup', { periodInMinutes: BACKUP_CHECK_MINUTES, delayInMinutes: 2 });
       }
     },
     setIdleThreshold(seconds) {

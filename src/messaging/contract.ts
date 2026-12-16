@@ -157,6 +157,10 @@ export const COMMAND_PAYLOADS = {
   'share.recorded': EmptyPayload,
   /** A backup file was saved; `until` is the instant it covers up to (its `data.until`). */
   'backup.recorded': z.object({ kind: z.enum(['full', 'incremental']), until: InstantSchema }).strict(),
+  /** The answer to "automatic backups are off": ask again in a week, or never. */
+  'backup.reminder': z.object({ answer: z.enum(['later', 'never']) }).strict(),
+  /** E2E and development builds: run an automatic backup now, due or not. */
+  'dev.autoBackup': EmptyPayload,
   'import.begin': z
     .object({
       source: z.enum(['backup', 'rescue']),
@@ -214,6 +218,8 @@ export interface CommandResults {
   'dev.remindNow': Record<string, never>;
   'share.recorded': { firstShare: boolean; writeSeq: number };
   'backup.recorded': { firstBackup: boolean; lastBackupAt: number; writeSeq: number };
+  'backup.reminder': { writeSeq: number };
+  'dev.autoBackup': { outcome: 'saved' | 'not-due' | 'away' | 'failed' | 'busy' };
   'import.begin': { jobId: string; writeSeq: number };
   'import.batch': { done: number; total: number; writeSeq: number };
   /** Items added and updated by the whole import (sessions, library, badges, bonus XP). */

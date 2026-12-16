@@ -9,6 +9,7 @@ import { createManualClock } from '@/core/time/clock';
 import { createDatabase, type DeskerciseDb } from '@/db/schema';
 import type { CommandName, CommandResponse } from '@/messaging/contract';
 import { dispatchCommand } from '@/messaging/server';
+import type { BackupDownloads } from '@/platform/downloads';
 import type { IdleState, ReminderNotification, ReminderPlatform } from '@/platform/reminders';
 import { NOW } from './durability';
 
@@ -47,6 +48,8 @@ export function createProfile() {
         announce,
         platform: browser.platform,
         devCommands: true,
+        downloads: browser.downloads,
+        appVersion: '0.1.0',
       });
       return { app, db };
     },
@@ -86,6 +89,24 @@ export function createFakeBrowser() {
     opened: [] as { sessionId: string | undefined; openIn: 'window' | 'tab' }[],
     runtime: undefined as unknown,
     badge: '',
+    backupCheck: false,
+    /** Files in the fake Downloads folder, by download id. */
+    files: new Map<number, { name: string; file: Blob }>(),
+    nextDownloadId: 1,
+    failDownloads: false,
+  };
+  const downloads: BackupDownloads = {
+    async save(file, name) {
+      if (state.failDownloads) {
+        throw new Error('disk full');
+      }
+      const id = state.nextDownloadId++;
+      state.files.set(id, { name, file });
+      return id;
+    },
+    async remove(id) {
+      state.files.delete(id);
+    },
   };
   const platform: ReminderPlatform = {
     async setReminderAlarm(when) {
@@ -94,6 +115,7 @@ export function createFakeBrowser() {
     async ensureAlarms() {
       state.tick = true;
       state.maintenance = true;
+      state.backupCheck = true;
     },
     setIdleThreshold(seconds) {
       state.idleThreshold = seconds;
@@ -118,5 +140,5 @@ export function createFakeBrowser() {
     translator: async (language) => (key, params) => `${language}:${key}${params ? JSON.stringify(params) : ''}`,
     browserLanguages: () => ['fr-FR'],
   };
-  return { state, platform };
+  return { state, platform, downloads };
 }

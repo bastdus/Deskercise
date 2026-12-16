@@ -2,7 +2,10 @@ import { readFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 import { BackupFileSchema } from '../../src/core/schemas/envelope';
 import { expect, extensionUrlOf, launchProfile, test } from './fixtures';
-import { doBreak } from './helpers';
+import { command, doBreak } from './helpers';
+
+/** Inside extension pages and the worker, the extension API is the `chrome` global. */
+declare const chrome: typeof import('wxt/browser').browser;
 
 test('download a full backup, then only what changed since', async ({ context, extensionUrl }) => {
   const page = await context.newPage();
@@ -118,4 +121,36 @@ test('replace everything with a backup, after a safety backup', async ({ context
   const popup = await context.newPage();
   await popup.goto(extensionUrl('popup.html'));
   await expect(popup.getByRole('img', { name: '1 of 6 breaks today' })).toBeVisible();
+});
+
+test('automatic backups: saved by the background, old files deleted, reminder when off', async ({
+  context,
+  extensionUrl,
+}) => {
+  const page = await context.newPage();
+  await doBreak(page, extensionUrl('session.html'));
+  await page.goto(extensionUrl('options.html#/settings'));
+  await expect(page.getByLabel('Save a backup automatically')).toBeChecked();
+  await expect(page.getByLabel('How often')).toHaveValue('7');
+
+  // Keep one file: the second automatic backup deletes the first one's file.
+  expect(await command(page, 'settings.update', { backup: { keep: 1 } })).toMatchObject({ ok: true });
+  expect(await command(page, 'dev.autoBackup', {})).toMatchObject({ ok: true, result: { outcome: 'saved' } });
+  expect(await command(page, 'dev.autoBackup', {})).toMatchObject({ ok: true, result: { outcome: 'saved' } });
+  const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent('serviceworker'));
+  const files = await worker.evaluate(async () =>
+    (await chrome.downloads.search({})).map((item) => ({ state: item.state, size: item.fileSize })),
+  );
+  expect(files).toHaveLength(1);
+  expect(files[0]?.state).toBe('complete');
+  expect(files[0]?.size).toBeGreaterThan(0);
+  await expect(page.getByText('Last backup: today.')).toBeVisible();
+
+  // Turned off: the reminder shows on every tab until answered.
+  await page.getByLabel('Save a backup automatically').uncheck();
+  await expect(page.getByRole('heading', { name: 'Automatic backups are off' })).toBeVisible();
+  await page.getByRole('button', { name: 'Not now' }).click();
+  await expect(page.getByRole('heading', { name: 'Automatic backups are off' })).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Automatic backups are off' })).toHaveCount(0);
 });

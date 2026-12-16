@@ -69,7 +69,9 @@
     "safety": "Estos ejercicios son suaves y de bajo impacto. Detente si algo te duele y consulta primero a un profesional de la salud si tienes alguna afección o lesión.",
     "continue": "Continuar",
     "workdayTitle": "Tu jornada",
-    "workdayDescription": "Los recordatorios solo llegan en este horario. Podrás cambiarlo todo más tarde en Ajustes."
+    "workdayDescription": "Los recordatorios solo llegan en este horario. Podrás cambiarlo todo más tarde en Ajustes.",
+    "backupTitle": "Copias de seguridad",
+    "backupDescription": "Una vez por semana, Deskercise guarda una copia de seguridad de tu historial en tu carpeta de descargas. No se envía nada a ningún sitio."
   },
   "errors": {
     "invalidRequest": "Deskercise no ha entendido esta solicitud.",
@@ -175,6 +177,30 @@
       "noStop": "Mantén esta página abierta hasta el final.",
       "done": "Tus datos se reemplazaron por la copia de seguridad. La copia previa está en tus descargas.",
       "interrupted": "El reemplazo de tus datos no terminó: solo hay aquí una parte de la copia de seguridad. Vuelve a importar el mismo archivo para completarlo, o restaura la copia previa desde tus descargas."
+    },
+    "auto": {
+      "label": "Guardar una copia de seguridad automáticamente",
+      "frequency": "Frecuencia",
+      "everyDay": "Cada día",
+      "everyWeek": "Cada semana",
+      "everyTwoWeeks": "Cada 2 semanas",
+      "everyMonth": "Cada mes",
+      "everyDays_one": "Cada día",
+      "everyDays_many": "Cada {{count}} días",
+      "everyDays_other": "Cada {{count}} días",
+      "keepLabel": "Archivos que conservar",
+      "keep_one": "Conservar el último archivo",
+      "keep_many": "Conservar los últimos {{count}} archivos",
+      "keep_other": "Conservar los últimos {{count}} archivos",
+      "where": "Las copias automáticas se guardan en la carpeta Deskercise de tus descargas, cuando estás frente al ordenador.",
+      "failed": "La última copia automática no funcionó ({{when}}). Se volverá a intentar más tarde."
+    },
+    "reminder": {
+      "title": "Las copias de seguridad automáticas están desactivadas",
+      "text": "Tu historial solo existe en este navegador. Un archivo de copia de seguridad te permite recuperarlo tras un problema o en un ordenador nuevo.",
+      "turnOn": "Activarlas",
+      "later": "Ahora no",
+      "never": "No volver a recordármelo"
     }
   },
   "nav": {

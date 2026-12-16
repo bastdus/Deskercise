@@ -16,6 +16,8 @@ import { type SettingsPatch, updateSettings } from '@/db/write/settings';
 import { runWriteUnit, type WriteUnitOutcome } from '@/db/write/unit';
 import type { AppStatus } from '@/messaging/contract';
 import { CommandFailure, type CommandHandlers } from '@/messaging/server';
+import type { BackupDownloads } from '@/platform/downloads';
+import { type AutoBackup, createAutoBackup } from './auto-backup';
 import { createBackupImport } from './backup-import';
 import { backupHandlers } from './commands/backup';
 import { exchangeHandlers } from './commands/exchange';
@@ -41,6 +43,10 @@ export interface BackgroundDeps {
   platform: ReminderPlatform;
   /** Development and E2E builds accept `dev.*` commands; release builds refuse them. */
   devCommands: boolean;
+  /** Saves automatic backups into Downloads. */
+  downloads: BackupDownloads;
+  /** Written into backup files. */
+  appVersion: string;
 }
 
 export interface BackgroundApp {
@@ -51,6 +57,8 @@ export interface BackgroundApp {
   reminders: ReminderService;
   /** The `maintenance` alarm's work: rollup of old detail. */
   maintenance: Maintenance;
+  /** The `backup` alarm's work: an automatic backup when one is due. */
+  autoBackup: AutoBackup;
 }
 
 const SETUP_TABLES: readonly TableName[] = [
@@ -163,6 +171,11 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
     resetUserData(db, { now: clock.now(), today: today(), newDeviceId: deps.newId, builtins: deps.builtins() }),
   );
   const maintenance = createMaintenance(context, reminders.progress, imports);
+  const autoBackup = createAutoBackup(context, {
+    downloads: deps.downloads,
+    idleState: (seconds) => deps.platform.idleState(seconds),
+    appVersion: deps.appVersion,
+  });
 
   const handlers: CommandHandlers = {
     ...libraryHandlers(context),
@@ -171,7 +184,11 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
     ...scheduleHandlers(context, reminders),
     ...shareHandlers(context),
     // Settings may have changed: work hours, interval, the program in use.
-    ...backupHandlers(context, imports, () => reminders.reschedule()),
+    ...backupHandlers(
+      context,
+      { imports, autoBackup, afterImport: () => reminders.reschedule() },
+      { devCommands: deps.devCommands },
+    ),
 
     'app.status': () => ensureReady(),
 
@@ -232,5 +249,5 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
     },
   };
 
-  return { ensureReady, refreshMirror, handlers, reminders, maintenance };
+  return { ensureReady, refreshMirror, handlers, reminders, maintenance, autoBackup };
 }

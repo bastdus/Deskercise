@@ -68,7 +68,9 @@
     "safety": "Diese Übungen sind sanft und gelenkschonend. Hör auf, wenn etwas schmerzt, und sprich vorher mit medizinischem Fachpersonal, wenn du eine Erkrankung oder Verletzung hast.",
     "continue": "Weiter",
     "workdayTitle": "Dein Arbeitstag",
-    "workdayDescription": "Erinnerungen kommen nur in diesen Zeiten. Du kannst alles später in den Einstellungen ändern."
+    "workdayDescription": "Erinnerungen kommen nur in diesen Zeiten. Du kannst alles später in den Einstellungen ändern.",
+    "backupTitle": "Sicherungen",
+    "backupDescription": "Einmal pro Woche speichert Deskercise eine Sicherungsdatei deines Verlaufs in deinen Downloads. Nichts wird irgendwohin gesendet."
   },
   "errors": {
     "invalidRequest": "Deskercise hat diese Anfrage nicht verstanden.",
@@ -174,6 +176,28 @@
       "noStop": "Lass diese Seite bis zum Ende geöffnet.",
       "done": "Deine Daten wurden durch die Sicherung ersetzt. Die Sicherheitskopie liegt in deinen Downloads.",
       "interrupted": "Das Ersetzen deiner Daten wurde nicht abgeschlossen: Nur ein Teil der Sicherung ist hier. Importiere dieselbe Datei erneut, um es abzuschließen, oder stelle die Sicherheitskopie aus deinen Downloads wieder her."
+    },
+    "auto": {
+      "label": "Automatisch eine Sicherung speichern",
+      "frequency": "Wie oft",
+      "everyDay": "Jeden Tag",
+      "everyWeek": "Jede Woche",
+      "everyTwoWeeks": "Alle 2 Wochen",
+      "everyMonth": "Jeden Monat",
+      "everyDays_one": "Jeden Tag",
+      "everyDays_other": "Alle {{count}} Tage",
+      "keepLabel": "Aufzubewahrende Dateien",
+      "keep_one": "Die letzte Datei behalten",
+      "keep_other": "Die letzten {{count}} Dateien behalten",
+      "where": "Automatische Sicherungen landen im Ordner Deskercise in deinen Downloads, wenn du am Computer bist.",
+      "failed": "Die letzte automatische Sicherung hat nicht geklappt ({{when}}). Sie wird später erneut versucht."
+    },
+    "reminder": {
+      "title": "Automatische Sicherungen sind aus",
+      "text": "Dein Verlauf existiert nur in diesem Browser. Mit einer Sicherungsdatei bekommst du ihn nach einem Problem oder auf einem neuen Computer zurück.",
+      "turnOn": "Einschalten",
+      "later": "Nicht jetzt",
+      "never": "Nicht mehr erinnern"
     }
   },
   "nav": {

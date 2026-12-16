@@ -68,7 +68,9 @@
     "safety": "These exercises are gentle and low impact. Stop if anything hurts, and talk to a health professional first if you have a medical condition or an injury.",
     "continue": "Continue",
     "workdayTitle": "Your workday",
-    "workdayDescription": "Reminders only come during these hours. You can change everything later in Settings."
+    "workdayDescription": "Reminders only come during these hours. You can change everything later in Settings.",
+    "backupTitle": "Backups",
+    "backupDescription": "Once a week, Deskercise saves a backup file of your history to your Downloads folder. Nothing is sent anywhere."
   },
   "errors": {
     "invalidRequest": "Deskercise could not understand this request.",
@@ -174,6 +176,28 @@
       "noStop": "Keep this page open until the end.",
       "done": "Your data was replaced by the backup. The safety backup is in your downloads.",
       "interrupted": "Replacing your data did not finish: only part of the backup is here. Import the same file again to complete it, or restore the safety backup from your downloads."
+    },
+    "auto": {
+      "label": "Save a backup automatically",
+      "frequency": "How often",
+      "everyDay": "Every day",
+      "everyWeek": "Every week",
+      "everyTwoWeeks": "Every 2 weeks",
+      "everyMonth": "Every month",
+      "everyDays_one": "Every day",
+      "everyDays_other": "Every {{count}} days",
+      "keepLabel": "Files to keep",
+      "keep_one": "Keep the last file",
+      "keep_other": "Keep the last {{count}} files",
+      "where": "Automatic backups go to the Deskercise folder in your Downloads, when you are at your computer.",
+      "failed": "The last automatic backup did not work ({{when}}). It will try again later."
+    },
+    "reminder": {
+      "title": "Automatic backups are off",
+      "text": "Your history only lives in this browser. A backup file lets you get it back after a problem or on a new computer.",
+      "turnOn": "Turn them on",
+      "later": "Not now",
+      "never": "Don’t remind me again"
     }
   },
   "nav": {

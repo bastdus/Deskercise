@@ -2,6 +2,7 @@ import { HeartPulse } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { requestPersistence } from '@/platform/persist';
 import { openOptionsPage } from '@/platform/runtime';
+import { AutoBackupSettings } from '@/ui/backup/AutoBackupSettings';
 import { Logo } from '@/ui/components/Logo';
 import { PreferencesForm } from '@/ui/components/PreferencesForm';
 import { Button } from '@/ui/components/ui/button';
@@ -35,6 +36,15 @@ export function OnboardingPage() {
         <CardContent className="flex flex-col gap-5">
           <ScheduleForm compact />
           <ProgramSelect />
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>{t('onboarding.backupTitle')}</CardTitle>
+          <CardDescription>{t('onboarding.backupDescription')}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <AutoBackupSettings />
         </CardContent>
       </Card>
       <Card role="note" className="border-primary/30 bg-accent/40">

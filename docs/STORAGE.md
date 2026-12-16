@@ -229,23 +229,32 @@ to the old id, and `max(local, carryOver)` per device prevents double counting.
   GitHub runners are roughly mid-range-laptop class; a `PERF_BUDGET_FACTOR` exists for slower
   runners but changing it requires a documented reason in the PR.
 
-## 11. Automatic backups (phase 2)
+## 11. Automatic backups
 
 - Default: **on, weekly**, keep the last **5** files, gzip on. Onboarding explains it and lets the
-  user turn it off.
-- The `backup` alarm checks daily. When a backup is due and the user is active, the background
-  streams tables into JSON text, gzips it with `CompressionStream`, and saves it with
+  user turn it off; Settings › Backups offers every day / week / 2 weeks / month and 3–20 files.
+- The `backup` alarm checks every hour (`background/auto-backup.ts`, rules in
+  `core/backup/auto.ts`). A backup is due when automatic backups are on, some history exists, and
+  the latest backup of any kind (a manual one counts) is at least the interval old. It is written
+  only while the user is at the computer (idle state `active` within 5 minutes), so a download
+  never pops up on a locked screen.
+- The background writes a full backup with the options page's writer (`db/read/backup.ts` on its
+  own read-only connection, `CompressionStream`) and saves it with
   `downloads.download({ filename: "Deskercise/deskercise-backup-2026-12-15.deskercise.json.gz",
-  saveAs: false, conflictAction: "uniquify" })`.
-- Chromium service workers have no `URL.createObjectURL`, so the file goes through a `data:` URL.
-  Firefox's background page uses a blob URL. If `data:` URLs turn out to be unreliable for large
-  files, the fallback is an offscreen document (needs the `offscreen` permission, Chromium only).
-  This is spiked at the start of phase 2.
-- Keep last N: download ids are stored in `meta`; after a successful backup the oldest files
-  beyond N are deleted with `downloads.removeFile` + `downloads.erase` (only files the extension
-  created; errors from moved or deleted files are ignored).
-- Settings shows "Last backup: 3 days ago". If automatic backups are off, a small in-app banner
-  reminds the user at most once a week; it can be dismissed for good.
+  saveAs: false, conflictAction: "uniquify" })`, then waits for the download to complete.
+- Chromium service workers have no `URL.createObjectURL`, so the file goes through a `data:` URL
+  (base64). The spike (Chromium, December 2026) saved files up to 9 MB (a 12 MB URL) byte for
+  byte in under 250 ms; a ten-year power history is about 4 MB. Firefox's background page uses a
+  blob URL. No `offscreen` permission (D12).
+- Then, in one write unit: `lastBackupAt` (and the "First backup" badge), and the list of
+  automatic files (`meta.autoBackups`: download id and date). The files beyond N, oldest first,
+  are deleted with `downloads.removeFile` + `downloads.erase`: only files the extension saved;
+  errors from moved or deleted files are ignored. Manual backups are never deleted.
+- A failure is stored (`meta.autoBackupFailedAt`): Settings says so, and the next try waits
+  6 hours. The next success clears it.
+- Settings shows "Last backup: 3 days ago". If automatic backups are off, a banner on the options
+  pages offers "Turn them on", "Not now" (asks again in a week) or "Don't remind me again"
+  (`meta.backupReminder`).
 
 ## 12. Migrations
 
