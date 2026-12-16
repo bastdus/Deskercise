@@ -7,7 +7,6 @@
   },
   "preferences": {
     "title": "Apparence et langue",
-    "description": "Ces choix s'appliquent à toutes les pages de Deskercise.",
     "theme": {
       "label": "Thème",
       "system": "Comme mon système",
@@ -69,7 +68,6 @@
     "safety": "Ces exercices sont doux et sans impact. Arrêtez si quelque chose vous fait mal, et demandez d'abord l'avis d'un professionnel de santé si vous avez un problème de santé ou une blessure.",
     "continue": "Continuer",
     "workdayTitle": "Votre journée de travail",
-    "workdayDescription": "Les rappels n'arrivent que pendant ces heures. Vous pourrez tout changer plus tard dans les réglages.",
     "backupTitle": "Sauvegardes",
     "backupDescription": "Une fois par semaine, Deskercise enregistre un fichier de sauvegarde de votre historique dans vos téléchargements. Rien n’est envoyé nulle part.",
     "restore": "Vous utilisez déjà Deskercise sur un autre ordinateur ?"
@@ -210,7 +208,8 @@
     "programs": "Programmes",
     "exercises": "Exercices",
     "share": "Partager",
-    "settings": "Réglages"
+    "settings": "Réglages",
+    "profile": "Profil"
   },
   "library": {
     "loading": "Chargement…",
@@ -228,7 +227,6 @@
     "builtinNotice": "Cet élément est fourni avec l'application. Une fois modifié, les mises à jour ne le changeront plus.",
     "programs": {
       "title": "Programmes",
-      "description": "Créez, modifiez et partagez vos programmes. Choisissez celui de vos rappels dans l'onglet Accueil.",
       "new": "Nouveau programme",
       "summary_one": "{{count}} exercice · environ {{length}}",
       "summary_many": "{{count}} exercices · environ {{length}}",
@@ -236,7 +234,6 @@
     },
     "exercises": {
       "title": "Exercices",
-      "description": "Tous les exercices utilisables dans un programme.",
       "new": "Nouvel exercice",
       "count_one": "{{count}} exercice",
       "count_many": "{{count}} exercices",
@@ -363,10 +360,8 @@
   },
   "share": {
     "title": "Partager",
-    "intro": "Échangez exercices et programmes sous forme de petits fichiers texte. Rien n'est envoyé nulle part : vous décidez où va chaque fichier.",
     "import": {
       "title": "Importer un fichier",
-      "description": "Ajoutez des exercices ou des programmes qu'on vous a partagés. Vous choisissez quoi garder avant tout changement.",
       "file": "Choisir un fichier",
       "drop": "ou déposez un fichier .json n'importe où sur cette carte",
       "paste": "Ou collez le texte d'un fichier",
@@ -387,7 +382,6 @@
     },
     "export": {
       "title": "Exporter",
-      "description": "Créez un fichier à envoyer à quelqu'un. Il ne contient que ce que vous sélectionnez.",
       "what": "Quoi exporter",
       "selected_one": "{{count}} sélectionné",
       "selected_many": "{{count}} sélectionnés",
@@ -469,12 +463,8 @@
   },
   "home": {
     "title": "Votre programme",
-    "description": "Les rappels vous proposent les exercices du programme choisi ici. Vous pouvez en changer à tout moment.",
     "current": "Programme actuel",
-    "manage": "Créer ou modifier des programmes",
-    "more_one": "+{{count}} autre",
-    "more_many": "+{{count}} autres",
-    "more_other": "+{{count}} autres"
+    "start": "Lancer {{name}}"
   },
   "reminder": {
     "title": "C'est l'heure d'une petite pause",
@@ -484,7 +474,6 @@
   },
   "schedule": {
     "title": "Journée de travail et rappels",
-    "description": "Les rappels n'arrivent que vos jours de travail, entre ces heures, jamais pendant le déjeuner.",
     "days": "Jours de travail",
     "start": "Début",
     "end": "Fin",
@@ -661,5 +650,15 @@
     "firstShare": "Badge débloqué : Premier partage !",
     "failed": "Cela n'a pas fonctionné. Essayez autrement.",
     "levelLabel": "niveau · {{title}}"
+  },
+  "profile": {
+    "streak": "Jours d'affilée",
+    "best": "Record",
+    "breaks": "Pauses",
+    "exercises": "Exercices",
+    "activeTime": "Temps actif",
+    "xp": "XP",
+    "lifetime": "Depuis le début",
+    "freezes": "Gels de série"
   }
 }

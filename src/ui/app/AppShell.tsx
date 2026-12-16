@@ -1,4 +1,4 @@
-import { Dumbbell, House, ListChecks, type LucideIcon, Settings, Share2 } from 'lucide-react';
+import { CircleUser, Dumbbell, House, ListChecks, type LucideIcon, Settings, Share2 } from 'lucide-react';
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackupReminder } from '@/ui/backup/BackupReminder';
@@ -25,6 +25,7 @@ const ShareScreen = lazy(() => import('@/ui/exchange/ShareScreen').then((m) => (
 const OnboardingScreen = lazy(() =>
   import('@/ui/onboarding/OnboardingScreen').then((m) => ({ default: m.OnboardingScreen })),
 );
+const ProfileScreen = lazy(() => import('@/ui/profile/ProfileScreen').then((m) => ({ default: m.ProfileScreen })));
 const WinsScreen = lazy(() => import('@/ui/share/WinsScreen').then((m) => ({ default: m.WinsScreen })));
 const SettingsScreen = lazy(() => import('@/ui/settings/SettingsScreen').then((m) => ({ default: m.SettingsScreen })));
 
@@ -33,13 +34,14 @@ const TABS = [
   { route: { screen: 'programs' }, key: 'nav.programs', icon: ListChecks },
   { route: { screen: 'exercises' }, key: 'nav.exercises', icon: Dumbbell },
   { route: { screen: 'share' }, key: 'nav.share', icon: Share2 },
+  { route: { screen: 'profile' }, key: 'nav.profile', icon: CircleUser },
   { route: { screen: 'settings' }, key: 'nav.settings', icon: Settings },
 ] as const satisfies readonly { route: Route; key: string; icon: LucideIcon }[];
 
 const PARENT_TABS: Partial<Record<Route['screen'], Route['screen']>> = {
   program: 'programs',
   exercise: 'exercises',
-  wins: 'home',
+  wins: 'profile',
 };
 
 function tabOf(route: Route): Route['screen'] {
@@ -62,6 +64,8 @@ function Screen({ route }: { route: Route }) {
       return <SettingsScreen section={route.section} />;
     case 'wins':
       return <WinsScreen />;
+    case 'profile':
+      return <ProfileScreen />;
     default:
       return <HomeScreen />;
   }
@@ -108,7 +112,6 @@ export function AppShell({ surface }: { surface: 'popup' | 'page' }) {
       <Suspense fallback={<p className="text-muted-foreground text-sm">{t('library.loading')}</p>}>
         <Screen route={route} />
       </Suspense>
-      <p className="text-muted-foreground text-xs">{t('common.privacy')}</p>
     </>
   );
 
@@ -135,7 +138,7 @@ export function AppShell({ surface }: { surface: 'popup' | 'page' }) {
           {content}
         </main>
         <nav aria-label={t('nav.label')} className="border-t bg-card">
-          <ul className="grid grid-cols-5">
+          <ul className="grid grid-cols-6">
             {TABS.map(({ key, route: target, icon: Icon }) => (
               <li key={key}>
                 <a
@@ -143,7 +146,7 @@ export function AppShell({ surface }: { surface: 'popup' | 'page' }) {
                   aria-current={current === target.screen ? 'page' : undefined}
                   className={cn(
                     TAB_LINK,
-                    'flex h-14 flex-col items-center justify-center gap-0.5 font-medium text-[11px] leading-tight tracking-tight',
+                    'flex h-14 flex-col items-center justify-center gap-0.5 font-medium text-[10px] leading-tight tracking-tight',
                     'aria-[current=page]:bg-secondary',
                   )}
                 >

@@ -20,11 +20,7 @@ export function ShareScreen({ program, exercise }: { program?: string; exercise?
       : undefined;
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <h1 className="font-semibold text-2xl tracking-tight">{t('share.title')}</h1>
-        <p className="text-muted-foreground">{t('share.intro')}</p>
-      </div>
-      <ImportPanel data={data} />
+      <h1 className="font-semibold text-2xl tracking-tight">{t('share.title')}</h1>
       <ExportPanel
         key={`${program ?? ''}:${exercise ?? ''}`}
         data={data}
@@ -32,6 +28,7 @@ export function ShareScreen({ program, exercise }: { program?: string; exercise?
         showNickname={share.showNickname}
         preselect={preselect}
       />
+      <ImportPanel data={data} />
     </div>
   );
 }

@@ -7,7 +7,6 @@
   },
   "preferences": {
     "title": "Aparência e idioma",
-    "description": "Estas escolhas valem para todas as páginas do Deskercise.",
     "theme": {
       "label": "Tema",
       "system": "Igual ao meu sistema",
@@ -69,7 +68,6 @@
     "safety": "Estes exercícios são suaves e de baixo impacto. Pare se algo doer e fale primeiro com um profissional de saúde se tiver alguma doença ou lesão.",
     "continue": "Continuar",
     "workdayTitle": "O seu dia de trabalho",
-    "workdayDescription": "Os lembretes só chegam nestes horários. Pode mudar tudo mais tarde nas Configurações.",
     "backupTitle": "Backups",
     "backupDescription": "Uma vez por semana, o Deskercise cria um arquivo de backup do seu histórico na pasta de downloads. Nada é enviado para lugar nenhum.",
     "restore": "Já usa o Deskercise em outro computador?"
@@ -210,7 +208,8 @@
     "programs": "Programas",
     "exercises": "Exercícios",
     "share": "Compartilhar",
-    "settings": "Configurações"
+    "settings": "Configurações",
+    "profile": "Perfil"
   },
   "library": {
     "loading": "Aguarde…",
@@ -228,7 +227,6 @@
     "builtinNotice": "Este item vem com a aplicação. Depois de o alterar, as atualizações deixam de o modificar.",
     "programs": {
       "title": "Programas",
-      "description": "Crie, edite e compartilhe os seus programas. Escolha o dos seus lembretes em Início.",
       "new": "Novo programa",
       "summary_one": "{{count}} exercício · cerca de {{length}}",
       "summary_many": "{{count}} exercícios · cerca de {{length}}",
@@ -236,7 +234,6 @@
     },
     "exercises": {
       "title": "Exercícios",
-      "description": "Todos os exercícios que pode usar num programa.",
       "new": "Novo exercício",
       "count_one": "{{count}} exercício",
       "count_many": "{{count}} exercícios",
@@ -363,10 +360,8 @@
   },
   "share": {
     "title": "Compartilhar",
-    "intro": "Troque exercícios e programas em pequenos arquivos de texto. Nada é enviado para lugar nenhum: é você quem decide para onde vai cada arquivo.",
     "import": {
       "title": "Importar um arquivo",
-      "description": "Adicione exercícios ou programas que lhe enviaram. Escolha o que manter antes de qualquer mudança.",
       "file": "Escolher um arquivo",
       "drop": "ou arraste um arquivo .json para este cartão",
       "paste": "Ou cole o texto de um arquivo",
@@ -387,7 +382,6 @@
     },
     "export": {
       "title": "Exportar",
-      "description": "Crie um arquivo para enviar a alguém. Só contém o que selecionar.",
       "what": "O que exportar",
       "selected_one": "{{count}} selecionado",
       "selected_many": "{{count}} selecionados",
@@ -469,12 +463,8 @@
   },
   "home": {
     "title": "O seu programa",
-    "description": "Os lembretes propõem os exercícios do programa que escolher aqui. Pode mudá-lo a qualquer momento.",
     "current": "Programa atual",
-    "manage": "Criar ou editar programas",
-    "more_one": "+{{count}} outro",
-    "more_many": "+{{count}} outros",
-    "more_other": "+{{count}} outros"
+    "start": "Iniciar {{name}}"
   },
   "reminder": {
     "title": "Hora de uma pequena pausa",
@@ -484,7 +474,6 @@
   },
   "schedule": {
     "title": "Dia de trabalho e lembretes",
-    "description": "Os lembretes só chegam nos seus dias de trabalho, nestes horários, nunca durante o almoço.",
     "days": "Dias de trabalho",
     "start": "Início",
     "end": "Fim",
@@ -661,5 +650,15 @@
     "firstShare": "Distintivo desbloqueado: Primeira partilha!",
     "failed": "Não funcionou. Tente de outra forma.",
     "levelLabel": "nível · {{title}}"
+  },
+  "profile": {
+    "streak": "Dias seguidos",
+    "best": "Recorde",
+    "breaks": "Pausas",
+    "exercises": "Exercícios",
+    "activeTime": "Tempo ativo",
+    "xp": "XP",
+    "lifetime": "Desde o início",
+    "freezes": "Proteções de sequência"
   }
 }

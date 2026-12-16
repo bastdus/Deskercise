@@ -27,7 +27,7 @@ test('an editor keeps its draft when the popup closes, and drops it when left', 
   await second.getByRole('link', { name: 'Cancel' }).click();
   await expect(second.getByRole('heading', { level: 1 })).toHaveText('Exercises');
   await second.goto(extensionUrl('popup.html'));
-  await expect(second.getByRole('heading', { level: 1 })).toHaveText('Today');
+  await expect(second.getByRole('heading', { level: 1 })).toHaveText('Home');
 });
 
 test('files are chosen in a tab, and downloads go straight to Downloads', async ({ context, extensionUrl }) => {

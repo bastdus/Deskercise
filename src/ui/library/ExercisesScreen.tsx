@@ -45,7 +45,6 @@ function ExerciseList({ exercises }: { exercises: ExerciseRow[] }) {
           <h1 id="exercises-title" className="font-semibold text-2xl tracking-tight">
             {t('library.exercises.title')}
           </h1>
-          <p className="text-muted-foreground text-sm">{t('library.exercises.description')}</p>
         </div>
         <Button onClick={() => navigate({ screen: 'exercise', id: 'new' })}>
           <Plus aria-hidden="true" />

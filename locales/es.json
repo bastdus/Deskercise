@@ -7,7 +7,6 @@
   },
   "preferences": {
     "title": "Apariencia e idioma",
-    "description": "Estas opciones se aplican a todas las páginas de Deskercise.",
     "theme": {
       "label": "Tema",
       "system": "Igual que mi sistema",
@@ -69,7 +68,6 @@
     "safety": "Estos ejercicios son suaves y de bajo impacto. Detente si algo te duele y consulta primero a un profesional de la salud si tienes alguna afección o lesión.",
     "continue": "Continuar",
     "workdayTitle": "Tu jornada",
-    "workdayDescription": "Los recordatorios solo llegan en este horario. Podrás cambiarlo todo más tarde en Ajustes.",
     "backupTitle": "Copias de seguridad",
     "backupDescription": "Una vez por semana, Deskercise guarda una copia de seguridad de tu historial en tu carpeta de descargas. No se envía nada a ningún sitio.",
     "restore": "¿Ya usas Deskercise en otro equipo?"
@@ -210,7 +208,8 @@
     "programs": "Programas",
     "exercises": "Ejercicios",
     "share": "Compartir",
-    "settings": "Ajustes"
+    "settings": "Ajustes",
+    "profile": "Perfil"
   },
   "library": {
     "loading": "Cargando…",
@@ -228,7 +227,6 @@
     "builtinNotice": "Este elemento viene con la aplicación. Si lo cambias, las actualizaciones ya no lo modificarán.",
     "programs": {
       "title": "Programas",
-      "description": "Crea, edita y comparte tus programas. Elige el de tus recordatorios en la pestaña Inicio.",
       "new": "Nuevo programa",
       "summary_one": "{{count}} ejercicio · unos {{length}}",
       "summary_many": "{{count}} ejercicios · unos {{length}}",
@@ -236,7 +234,6 @@
     },
     "exercises": {
       "title": "Ejercicios",
-      "description": "Todos los ejercicios que puedes usar en un programa.",
       "new": "Nuevo ejercicio",
       "count_one": "{{count}} ejercicio",
       "count_many": "{{count}} ejercicios",
@@ -363,10 +360,8 @@
   },
   "share": {
     "title": "Compartir",
-    "intro": "Intercambia ejercicios y programas como pequeños archivos de texto. No se envía nada: tú decides adónde va cada archivo.",
     "import": {
       "title": "Importar un archivo",
-      "description": "Añade ejercicios o programas que alguien compartió contigo. Eliges qué conservar antes de que cambie nada.",
       "file": "Elegir un archivo",
       "drop": "o suelta un archivo .json en cualquier parte de esta tarjeta",
       "paste": "O pega el texto de un archivo",
@@ -387,7 +382,6 @@
     },
     "export": {
       "title": "Exportar",
-      "description": "Crea un archivo para enviárselo a alguien. Solo contiene lo que selecciones.",
       "what": "Qué exportar",
       "selected_one": "{{count}} seleccionado",
       "selected_many": "{{count}} seleccionados",
@@ -469,12 +463,8 @@
   },
   "home": {
     "title": "Tu programa",
-    "description": "Los recordatorios te proponen los ejercicios del programa que elijas aquí. Puedes cambiarlo cuando quieras.",
     "current": "Programa actual",
-    "manage": "Crear o editar programas",
-    "more_one": "+{{count}} más",
-    "more_many": "+{{count}} más",
-    "more_other": "+{{count}} más"
+    "start": "Empezar {{name}}"
   },
   "reminder": {
     "title": "Es hora de una pausa corta",
@@ -484,7 +474,6 @@
   },
   "schedule": {
     "title": "Jornada y recordatorios",
-    "description": "Los recordatorios solo llegan en tus días laborables, entre estas horas, nunca durante la comida.",
     "days": "Días laborables",
     "start": "Inicio",
     "end": "Fin",
@@ -661,5 +650,15 @@
     "firstShare": "Insignia desbloqueada: ¡Primera vez compartiendo!",
     "failed": "No ha funcionado. Prueba de otra forma.",
     "levelLabel": "nivel · {{title}}"
+  },
+  "profile": {
+    "streak": "Días seguidos",
+    "best": "Récord",
+    "breaks": "Pausas",
+    "exercises": "Ejercicios",
+    "activeTime": "Tiempo activo",
+    "xp": "XP",
+    "lifetime": "Desde el principio",
+    "freezes": "Protectores de racha"
   }
 }

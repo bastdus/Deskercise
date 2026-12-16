@@ -7,7 +7,6 @@
   },
   "preferences": {
     "title": "Appearance and language",
-    "description": "These choices apply to every Deskercise page.",
     "theme": {
       "label": "Theme",
       "system": "Same as my system",
@@ -68,7 +67,6 @@
     "safety": "These exercises are gentle and low impact. Stop if anything hurts, and talk to a health professional first if you have a medical condition or an injury.",
     "continue": "Continue",
     "workdayTitle": "Your workday",
-    "workdayDescription": "Reminders only come during these hours. You can change everything later in Settings.",
     "backupTitle": "Backups",
     "backupDescription": "Once a week, Deskercise saves a backup file of your history to your Downloads folder. Nothing is sent anywhere.",
     "restore": "Already using Deskercise on another computer?"
@@ -207,7 +205,8 @@
     "programs": "Programs",
     "exercises": "Exercises",
     "share": "Share",
-    "settings": "Settings"
+    "settings": "Settings",
+    "profile": "Profile"
   },
   "library": {
     "loading": "Loading…",
@@ -225,14 +224,12 @@
     "builtinNotice": "This is a built-in item. Once you change it, app updates will no longer change it.",
     "programs": {
       "title": "Programs",
-      "description": "Create, edit and share your programs. Choose the one your reminders use on the Home tab.",
       "new": "New program",
       "summary_one": "{{count}} exercise · about {{length}}",
       "summary_other": "{{count}} exercises · about {{length}}"
     },
     "exercises": {
       "title": "Exercises",
-      "description": "Every exercise you can use in a program.",
       "new": "New exercise",
       "count_one": "{{count}} exercise",
       "count_other": "{{count}} exercises"
@@ -354,10 +351,8 @@
   },
   "share": {
     "title": "Share",
-    "intro": "Exchange exercises and programs as small text files. Nothing is sent anywhere: you decide where each file goes.",
     "import": {
       "title": "Import a file",
-      "description": "Add exercises or programs someone shared with you. You choose what to keep before anything changes.",
       "file": "Choose a file",
       "drop": "or drop a .json file anywhere on this card",
       "paste": "Or paste the text of a file",
@@ -376,7 +371,6 @@
     },
     "export": {
       "title": "Export",
-      "description": "Create a file to send to someone. It contains only what you select.",
       "what": "What to export",
       "selected_one": "{{count}} selected",
       "selected_other": "{{count}} selected",
@@ -457,11 +451,8 @@
   },
   "home": {
     "title": "Your program",
-    "description": "Reminders suggest the exercises of the program you choose here. You can change it at any time.",
     "current": "Current program",
-    "more_one": "+{{count}} more",
-    "more_other": "+{{count}} more",
-    "manage": "Create or edit programs"
+    "start": "Start {{name}}"
   },
   "reminder": {
     "title": "Time for a short break",
@@ -471,7 +462,6 @@
   },
   "schedule": {
     "title": "Workday and reminders",
-    "description": "Reminders only come on your work days, between these hours, never during lunch.",
     "days": "Work days",
     "start": "Start",
     "end": "End",
@@ -632,5 +622,15 @@
     "firstShare": "Badge unlocked: First share!",
     "failed": "That did not work. Try another way.",
     "levelLabel": "level · {{title}}"
+  },
+  "profile": {
+    "streak": "Day streak",
+    "best": "Best streak",
+    "breaks": "Breaks",
+    "exercises": "Exercises",
+    "activeTime": "Active time",
+    "xp": "XP",
+    "lifetime": "Since the start",
+    "freezes": "Streak freezes"
   }
 }

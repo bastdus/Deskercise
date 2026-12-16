@@ -13,7 +13,7 @@ import { SHARE_MAX_BYTES } from '@/core/exchange/limits';
 import { type ParseResult, parseShareText } from '@/core/exchange/parse';
 import { localizeTexts } from '@/core/i18n/content';
 import { Button, buttonVariants } from '@/ui/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/ui/components/ui/card';
 import { Field, Select, Textarea } from '@/ui/components/ui/field';
 import { useCommand } from '@/ui/hooks/use-command';
 import { cn } from '@/ui/lib/cn';
@@ -75,7 +75,6 @@ export function ImportPanel({ data }: { data: LibraryData }) {
     >
       <CardHeader>
         <CardTitle id="import-title">{t('share.import.title')}</CardTitle>
-        <CardDescription>{t('share.import.description')}</CardDescription>
       </CardHeader>
       <CardContent className="gap-4">
         {isPopup() ? (

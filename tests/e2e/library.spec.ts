@@ -4,11 +4,14 @@ test('the tabs are in order and Home selects the program reminders use', async (
   const page = await context.newPage();
   await page.goto(extensionUrl('options.html'));
   const nav = page.getByRole('navigation', { name: 'Sections' });
-  await expect(nav.getByRole('link')).toHaveText(['Home', 'Programs', 'Exercises', 'Share', 'Settings']);
+  await expect(nav.getByRole('link')).toHaveText(['Home', 'Programs', 'Exercises', 'Share', 'Profile', 'Settings']);
   await expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
 
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Today');
-  await expect(page.getByRole('heading', { level: 2, name: 'Your program' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Home');
+  await expect(page.getByRole('button', { name: 'Start Full Body' })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Your program' })).toBeVisible();
+  // Only the chosen program shows its exercises.
+  await expect(page.getByRole('group', { name: 'Your program' }).getByRole('listitem')).toHaveCount(8);
   await expect(page.getByRole('radio', { name: /^Full Body/ })).toBeChecked();
   await expect(page.getByRole('radio')).toHaveCount(5);
 
@@ -23,7 +26,11 @@ test('the tabs are in order and Home selects the program reminders use', async (
   await expect(page.getByRole('radio', { name: /^Lower Body/ })).toBeChecked();
   await nav.getByRole('link', { name: 'Programs' }).click();
   const lower = page.getByRole('listitem').filter({ hasText: 'Lower Body' });
-  await expect(lower).toContainText('Current program');
+  await expect(lower.getByLabel('Current program')).toBeVisible();
+  // A program unfolds to show its description and every exercise.
+  await expect(lower.getByRole('listitem')).toHaveCount(0);
+  await lower.getByRole('button', { name: /^Lower Body/ }).click();
+  await expect(lower.getByRole('listitem')).not.toHaveCount(0);
   await expect(page.getByText('Built-in')).toHaveCount(0);
 
   // The current program cannot be deleted.
@@ -84,6 +91,7 @@ test('create an exercise and a program, reorder steps by keyboard, and protect u
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Programs');
   const card = page.getByRole('listitem').filter({ hasText: 'Quick wrists' });
+  await card.getByRole('button', { name: 'Quick wrists', exact: true }).click();
   await expect(card).toContainText('2 exercises');
   await expect(card).toContainText('Yours');
 

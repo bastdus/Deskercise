@@ -43,7 +43,6 @@ export function OnboardingScreen() {
       <Card>
         <CardHeader>
           <CardTitle>{t('preferences.title')}</CardTitle>
-          <CardDescription>{t('preferences.description')}</CardDescription>
         </CardHeader>
         <CardContent>
           <PreferencesForm />
@@ -52,7 +51,6 @@ export function OnboardingScreen() {
       <Card>
         <CardHeader>
           <CardTitle>{t('onboarding.workdayTitle')}</CardTitle>
-          <CardDescription>{t('onboarding.workdayDescription')}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           <ScheduleForm compact />

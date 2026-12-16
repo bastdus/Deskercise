@@ -41,13 +41,13 @@
  └──────────────────────────┘      └───────────────────────────────────────────┘
 ```
 
-| Context           | Role                                                                                                                                                                                                                           | DB access    |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
-| `background`      | Single writer, scheduler, notifications, idle detection, toolbar badge, mirror, backups, jobs                                                                                                                                  | read + write |
-| `popup` (the app) | The welcome after a fresh install (D68), then the whole app in 400 × 600 (D63): Home (today's ring, next reminder, "break now", pause / discreet, streak, level, mascot, program choice), Programs, Exercises, Share, Settings | read-only    |
-| `options`         | The same screens (`ui/app/AppShell.tsx`) in a tab: file imports, "replace everything", and people who prefer a full page                                                                                                       | read-only    |
-| `session`         | Guided break: timer, steps, done / skip / snooze, completion screen                                                                                                                                                            | read-only    |
-| Recovery screen   | Rendered by any page when the DB check fails (see STORAGE §7)                                                                                                                                                                  | via commands |
+| Context           | Role                                                                                                                                                                                                                                                                    | DB access    |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| `background`      | Single writer, scheduler, notifications, idle detection, toolbar badge, mirror, backups, jobs                                                                                                                                                                           | read + write |
+| `popup` (the app) | The welcome after a fresh install (D68), then the whole app in 400 × 600 (D63): Home (start the program, next reminder, pause / discreet, program choice), Programs, Exercises, Share, Profile (today's ring, level, mascot, streaks, lifetime counters, D69), Settings | read-only    |
+| `options`         | The same screens (`ui/app/AppShell.tsx`) in a tab: file imports, "replace everything", and people who prefer a full page                                                                                                                                                | read-only    |
+| `session`         | Guided break: timer, steps, done / skip / snooze, completion screen                                                                                                                                                                                                     | read-only    |
+| Recovery screen   | Rendered by any page when the DB check fails (see STORAGE §7)                                                                                                                                                                                                           | via commands |
 
 **Read path.** Pages open Dexie through a read-only facade (only `get`/`where`/`toArray`/… are
 exposed) and use `useLiveQuery`. Dexie notifies other same-origin contexts when a transaction
@@ -153,7 +153,7 @@ deskercise/
 │   ├── i18n/              index.ts (createI18n, setLanguage) · i18next.d.ts (typed keys)
 │   ├── ui/                components/ui (shadcn) · components/ · hooks/ · theme/ · preferences
 │   │                      · router.ts · app/ (AppShell: the tabs, shared by popup and options)
-│   │                      · home/ · library/ · exchange/ · settings/ · onboarding/ · share/ · backup/
+│   │                      · home/ · profile/ · library/ · exchange/ · settings/ · onboarding/ · share/ · backup/
 │   └── entrypoints/
 │       ├── background.ts
 │       ├── popup/         index.html · main.tsx (the app, D63)

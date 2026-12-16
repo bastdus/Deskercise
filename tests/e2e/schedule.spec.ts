@@ -51,7 +51,7 @@ test('time off is listed and can be removed', async ({ context, extensionUrl }) 
 test('the popup pauses reminders for the day and turns on discreet mode', async ({ context, extensionUrl }) => {
   const page = await context.newPage();
   await page.goto(extensionUrl('popup.html'));
-  await expect(page.getByText('Breaks today: 0 of 6')).toBeVisible();
+  await expect(page.getByText(/^Next break around /)).toBeVisible();
 
   await page.getByRole('button', { name: 'Pause for today' }).click();
   await expect(page.getByText('Reminders paused until tomorrow.')).toBeVisible();
@@ -59,6 +59,6 @@ test('the popup pauses reminders for the day and turns on discreet mode', async 
   await expect(page.getByText('Reminders paused until tomorrow.')).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Discreet for 2 h' }).click();
-  await expect(page.getByText(/^Discreet mode until /)).toBeVisible();
+  await expect(page.getByText(/Discreet mode until /)).toBeVisible();
   await expect(page.getByRole('button', { name: 'Discreet for 2 h' })).toBeDisabled();
 });

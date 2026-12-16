@@ -7,7 +7,6 @@
   },
   "preferences": {
     "title": "Aspetto e lingua",
-    "description": "Queste scelte valgono per tutte le pagine di Deskercise.",
     "theme": {
       "label": "Tema",
       "system": "Come il mio sistema",
@@ -69,7 +68,6 @@
     "safety": "Questi esercizi sono dolci e a basso impatto. Fermati se senti dolore e, se hai una condizione medica o un infortunio, chiedi prima il parere di un professionista sanitario.",
     "continue": "Continua",
     "workdayTitle": "La tua giornata lavorativa",
-    "workdayDescription": "I promemoria arrivano solo in questi orari. Potrai cambiare tutto più tardi nelle Impostazioni.",
     "backupTitle": "Backup",
     "backupDescription": "Una volta alla settimana, Deskercise salva un file di backup della tua cronologia nella cartella dei download. Nulla viene inviato altrove.",
     "restore": "Usi già Deskercise su un altro computer?"
@@ -210,7 +208,8 @@
     "programs": "Programmi",
     "exercises": "Esercizi",
     "share": "Condividi",
-    "settings": "Impostazioni"
+    "settings": "Impostazioni",
+    "profile": "Profilo"
   },
   "library": {
     "loading": "Caricamento…",
@@ -228,7 +227,6 @@
     "builtinNotice": "Questo elemento è incluso nell'app. Dopo averlo modificato, gli aggiornamenti non lo cambieranno più.",
     "programs": {
       "title": "Programmi",
-      "description": "Crea, modifica e condividi i tuoi programmi. Scegli quello dei promemoria nella scheda Home.",
       "new": "Nuovo programma",
       "summary_one": "{{count}} esercizio · circa {{length}}",
       "summary_many": "{{count}} esercizi · circa {{length}}",
@@ -236,7 +234,6 @@
     },
     "exercises": {
       "title": "Esercizi",
-      "description": "Tutti gli esercizi che puoi usare in un programma.",
       "new": "Nuovo esercizio",
       "count_one": "{{count}} esercizio",
       "count_many": "{{count}} esercizi",
@@ -363,10 +360,8 @@
   },
   "share": {
     "title": "Condividi",
-    "intro": "Scambia esercizi e programmi come piccoli file di testo. Non viene inviato nulla: decidi tu dove va ogni file.",
     "import": {
       "title": "Importa un file",
-      "description": "Aggiungi esercizi o programmi che qualcuno ha condiviso con te. Scegli cosa tenere prima che cambi qualcosa.",
       "file": "Scegli un file",
       "drop": "oppure trascina un file .json in un punto qualsiasi di questa scheda",
       "paste": "Oppure incolla il testo di un file",
@@ -387,7 +382,6 @@
     },
     "export": {
       "title": "Esporta",
-      "description": "Crea un file da inviare a qualcuno. Contiene solo ciò che selezioni.",
       "what": "Cosa esportare",
       "selected_one": "{{count}} selezionato",
       "selected_many": "{{count}} selezionati",
@@ -469,12 +463,8 @@
   },
   "home": {
     "title": "Il tuo programma",
-    "description": "I promemoria ti propongono gli esercizi del programma che scegli qui. Puoi cambiarlo quando vuoi.",
     "current": "Programma attuale",
-    "manage": "Crea o modifica programmi",
-    "more_one": "+{{count}} altro",
-    "more_many": "+{{count}} altri",
-    "more_other": "+{{count}} altri"
+    "start": "Avvia {{name}}"
   },
   "reminder": {
     "title": "È ora di una breve pausa",
@@ -484,7 +474,6 @@
   },
   "schedule": {
     "title": "Giornata lavorativa e promemoria",
-    "description": "I promemoria arrivano solo nei giorni lavorativi, in questi orari, mai durante la pausa pranzo.",
     "days": "Giorni lavorativi",
     "start": "Inizio",
     "end": "Fine",
@@ -661,5 +650,15 @@
     "firstShare": "Badge sbloccato: Prima condivisione!",
     "failed": "Non ha funzionato. Prova in un altro modo.",
     "levelLabel": "livello · {{title}}"
+  },
+  "profile": {
+    "streak": "Giorni di fila",
+    "best": "Record",
+    "breaks": "Pause",
+    "exercises": "Esercizi",
+    "activeTime": "Tempo attivo",
+    "xp": "XP",
+    "lifetime": "Dall'inizio",
+    "freezes": "Protezioni della serie"
   }
 }

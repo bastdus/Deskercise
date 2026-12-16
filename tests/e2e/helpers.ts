@@ -17,6 +17,14 @@ export async function badgeText(context: BrowserContext): Promise<string> {
   return worker.evaluate(() => chrome.action.getBadgeText({}));
 }
 
+/** A number on the Profile tab, by its label ("Day streak"). */
+export function stat(page: Page, label: string) {
+  return page
+    .locator('dl > div')
+    .filter({ has: page.getByRole('term').getByText(label, { exact: true }) })
+    .getByRole('definition');
+}
+
 /** A whole break started by hand, done with the keyboard. */
 export async function doBreak(page: Page, url: string) {
   await page.goto(url);

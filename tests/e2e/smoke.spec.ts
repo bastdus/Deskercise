@@ -16,9 +16,9 @@ test.describe('first run', () => {
     expect(context.pages().filter((page) => page !== popup && page.url() !== 'about:blank')).toEqual([]);
 
     await popup.getByRole('button', { name: 'Continue' }).click();
-    await expect(popup.getByRole('heading', { level: 1 })).toHaveText('Today');
+    await expect(popup.getByRole('heading', { level: 1 })).toHaveText('Home');
     await popup.reload();
-    await expect(popup.getByRole('heading', { level: 1 })).toHaveText('Today');
+    await expect(popup.getByRole('heading', { level: 1 })).toHaveText('Home');
   });
 
   test('a tab shows the app, to restore a backup before the welcome', async ({ context, extensionUrl }) => {
@@ -37,7 +37,8 @@ test('the popup holds the whole app, one tab at a time', async ({ context, exten
   // The size Chrome gives the popup, which grows to fit its content.
   await page.setViewportSize({ width: 400, height: 600 });
   await page.goto(extensionUrl('popup.html'));
-  await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Home' })).toBeAttached();
+  await expect(page.getByRole('button', { name: 'Start Full Body' })).toBeVisible();
   // Home also holds the program reminders use.
   await expect(page.getByRole('radio', { name: /^Full Body/ })).toBeChecked();
   const tabs = page.getByRole('navigation', { name: 'Sections' });
@@ -45,6 +46,7 @@ test('the popup holds the whole app, one tab at a time', async ({ context, exten
     ['Programs', 'Programs'],
     ['Exercises', 'Exercises'],
     ['Share', 'Share'],
+    ['Profile', 'Profile'],
     ['Settings', 'Settings'],
   ] as const) {
     await tabs.getByRole('link', { name: tab }).click();
@@ -72,7 +74,7 @@ test('language and theme can be changed and are shared across pages', async ({ c
 
   const popup = await context.newPage();
   await popup.goto(extensionUrl('popup.html'));
-  await expect(popup.getByRole('heading', { level: 1 })).toHaveText("Aujourd'hui");
+  await expect(popup.getByRole('heading', { level: 1 })).toHaveText('Accueil');
   await expect(popup.locator('html')).toHaveClass(/dark/);
 });
 

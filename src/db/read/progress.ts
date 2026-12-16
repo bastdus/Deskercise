@@ -24,6 +24,8 @@ export interface ProgressView {
   recentMisses: LocalDate[];
   workdays: number[];
   timeOff: { from: LocalDate; to: LocalDate }[];
+  /** Counted breaks, exercises done and active seconds, over every device (the Profile tab). */
+  lifetime: { breaks: number; exercises: number; activeSeconds: number };
 }
 
 const count = (value: unknown) => (typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : 0);
@@ -36,6 +38,18 @@ const dates = (value: unknown): LocalDate[] =>
 async function aggregate(store: ReadStore, key: string): Promise<Record<string, unknown>> {
   const row = await store.get<{ key: string; value: unknown }>('aggregates', key);
   return record(row?.value);
+}
+
+/** Lifetime counters, summed over the devices this history came from. */
+export function lifetimeOf(totals: Record<string, unknown>): ProgressView['lifetime'] {
+  const lifetime = { breaks: 0, exercises: 0, activeSeconds: 0 };
+  for (const device of Object.values(record(totals.devices))) {
+    const counters = record(device);
+    lifetime.breaks += count(counters.countedBreaks);
+    lifetime.exercises += count(counters.exercises);
+    lifetime.activeSeconds += count(counters.activeSeconds);
+  }
+  return lifetime;
 }
 
 /** Lifetime XP: per device, the higher of the local count and what a restore carried over. */
@@ -97,5 +111,6 @@ export async function readProgress(
     recentMisses: recentMisses(streak, today, options.retroDays).filter((date) => isWorkday(date, calendar)),
     workdays: settings.workday.days,
     timeOff,
+    lifetime: lifetimeOf(totals),
   };
 }

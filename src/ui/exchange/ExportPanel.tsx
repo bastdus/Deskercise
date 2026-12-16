@@ -7,7 +7,7 @@ import { filterExercises, NO_FILTERS } from '@/core/library/filter';
 import { TEXT_LIMITS } from '@/core/schemas/vocabulary';
 import { appVersion } from '@/platform/runtime';
 import { Button } from '@/ui/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/ui/components/ui/card';
 import { Checkbox, Field, Input } from '@/ui/components/ui/field';
 import { useCommand } from '@/ui/hooks/use-command';
 import { downloadText } from '@/ui/lib/download';
@@ -125,7 +125,6 @@ export function ExportPanel({
     <Card aria-labelledby="export-title">
       <CardHeader>
         <CardTitle id="export-title">{t('share.export.title')}</CardTitle>
-        <CardDescription>{t('share.export.description')}</CardDescription>
       </CardHeader>
       <CardContent className="gap-4">
         <fieldset className="flex flex-wrap gap-4">

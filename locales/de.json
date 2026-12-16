@@ -7,7 +7,6 @@
   },
   "preferences": {
     "title": "Darstellung und Sprache",
-    "description": "Diese Einstellungen gelten für alle Deskercise-Seiten.",
     "theme": {
       "label": "Design",
       "system": "Wie mein System",
@@ -68,7 +67,6 @@
     "safety": "Diese Übungen sind sanft und gelenkschonend. Hör auf, wenn etwas schmerzt, und sprich vorher mit medizinischem Fachpersonal, wenn du eine Erkrankung oder Verletzung hast.",
     "continue": "Weiter",
     "workdayTitle": "Dein Arbeitstag",
-    "workdayDescription": "Erinnerungen kommen nur in diesen Zeiten. Du kannst alles später in den Einstellungen ändern.",
     "backupTitle": "Sicherungen",
     "backupDescription": "Einmal pro Woche speichert Deskercise eine Sicherungsdatei deines Verlaufs in deinen Downloads. Nichts wird irgendwohin gesendet.",
     "restore": "Du nutzt Deskercise schon auf einem anderen Computer?"
@@ -207,7 +205,8 @@
     "programs": "Programme",
     "exercises": "Übungen",
     "share": "Teilen",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "profile": "Profil"
   },
   "library": {
     "loading": "Wird geladen…",
@@ -225,14 +224,12 @@
     "builtinNotice": "Dieses Element ist in der App enthalten. Sobald du es änderst, ändern Updates es nicht mehr.",
     "programs": {
       "title": "Programme",
-      "description": "Erstelle, bearbeite und teile deine Programme. Das Programm für deine Erinnerungen wählst du im Tab Start.",
       "new": "Neues Programm",
       "summary_one": "{{count}} Übung · etwa {{length}}",
       "summary_other": "{{count}} Übungen · etwa {{length}}"
     },
     "exercises": {
       "title": "Übungen",
-      "description": "Alle Übungen, die du in einem Programm verwenden kannst.",
       "new": "Neue Übung",
       "count_one": "{{count}} Übung",
       "count_other": "{{count}} Übungen"
@@ -354,10 +351,8 @@
   },
   "share": {
     "title": "Teilen",
-    "intro": "Tausche Übungen und Programme als kleine Textdateien aus. Nichts wird irgendwohin gesendet: Du entscheidest, wohin jede Datei geht.",
     "import": {
       "title": "Datei importieren",
-      "description": "Füge Übungen oder Programme hinzu, die jemand mit dir geteilt hat. Du wählst aus, was du behältst, bevor sich etwas ändert.",
       "file": "Datei auswählen",
       "drop": "oder ziehe eine .json-Datei irgendwo auf diese Karte",
       "paste": "Oder füge den Text einer Datei ein",
@@ -376,7 +371,6 @@
     },
     "export": {
       "title": "Exportieren",
-      "description": "Erstelle eine Datei, die du jemandem schicken kannst. Sie enthält nur, was du auswählst.",
       "what": "Was exportiert wird",
       "selected_one": "{{count}} ausgewählt",
       "selected_other": "{{count}} ausgewählt",
@@ -457,11 +451,8 @@
   },
   "home": {
     "title": "Dein Programm",
-    "description": "Die Erinnerungen schlagen dir die Übungen des Programms vor, das du hier wählst. Du kannst es jederzeit ändern.",
     "current": "Aktuelles Programm",
-    "more_one": "+{{count}} weitere",
-    "more_other": "+{{count}} weitere",
-    "manage": "Programme erstellen oder bearbeiten"
+    "start": "{{name}} starten"
   },
   "reminder": {
     "title": "Zeit für eine kurze Pause",
@@ -471,7 +462,6 @@
   },
   "schedule": {
     "title": "Arbeitstag und Erinnerungen",
-    "description": "Erinnerungen kommen nur an deinen Arbeitstagen, in diesen Zeiten, nie in der Mittagspause.",
     "days": "Arbeitstage",
     "start": "Beginn",
     "end": "Ende",
@@ -632,5 +622,15 @@
     "firstShare": "Abzeichen freigeschaltet: Erstes Teilen!",
     "failed": "Das hat nicht geklappt. Versuche es anders.",
     "levelLabel": "Level · {{title}}"
+  },
+  "profile": {
+    "streak": "Tage in Folge",
+    "best": "Rekord",
+    "breaks": "Pausen",
+    "exercises": "Übungen",
+    "activeTime": "Aktive Zeit",
+    "xp": "XP",
+    "lifetime": "Seit Beginn",
+    "freezes": "Serienschutz"
   }
 }

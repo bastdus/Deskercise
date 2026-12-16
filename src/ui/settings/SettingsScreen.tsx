@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { BackupCard } from '@/ui/backup/BackupCard';
 import { PreferencesForm } from '@/ui/components/PreferencesForm';
 import { StorageCard } from '@/ui/components/StorageCard';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/ui/components/ui/card';
 import { ScheduleForm } from '@/ui/schedule/ScheduleForm';
 import { TimeOffCard } from '@/ui/schedule/TimeOffCard';
 
@@ -21,7 +21,6 @@ export function SettingsScreen({ section }: { section?: 'backup' }) {
       <Card>
         <CardHeader>
           <CardTitle>{t('schedule.title')}</CardTitle>
-          <CardDescription>{t('schedule.description')}</CardDescription>
         </CardHeader>
         <CardContent>
           <ScheduleForm />
@@ -31,7 +30,6 @@ export function SettingsScreen({ section }: { section?: 'backup' }) {
       <Card>
         <CardHeader>
           <CardTitle>{t('preferences.title')}</CardTitle>
-          <CardDescription>{t('preferences.description')}</CardDescription>
         </CardHeader>
         <CardContent>
           <PreferencesForm />
@@ -39,6 +37,7 @@ export function SettingsScreen({ section }: { section?: 'backup' }) {
       </Card>
       <BackupCard />
       <StorageCard />
+      <p className="text-muted-foreground text-xs">{t('common.privacy')}</p>
     </div>
   );
 }

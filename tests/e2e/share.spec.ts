@@ -50,5 +50,7 @@ test('export a program, then import a changed copy of the file', async ({ contex
   await expect(page.getByRole('alert')).toContainText('This is not a Deskercise share file.');
 
   await page.getByRole('link', { name: 'Programs', exact: true }).click();
-  await expect(page.getByRole('listitem').filter({ hasText: 'Friday Mix' })).toContainText('Imported');
+  const imported = page.getByRole('listitem').filter({ hasText: 'Friday Mix' });
+  await imported.getByRole('button', { name: 'Friday Mix', exact: true }).click();
+  await expect(imported).toContainText('Imported');
 });

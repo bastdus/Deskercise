@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 import { BackupFileSchema } from '../../src/core/schemas/envelope';
 import { expect, extensionUrlOf, launchProfile, test } from './fixtures';
-import { command, doBreak } from './helpers';
+import { command, doBreak, stat } from './helpers';
 
 /** Inside extension pages and the worker, the extension API is the `chrome` global. */
 declare const chrome: typeof import('wxt/browser').browser;
@@ -78,9 +78,9 @@ test('restore a backup on another browser, after refusing a share file', async (
     await expect(restore.getByText(/^Backup merged\. New: \d+ · Updated: 0$/)).toBeVisible();
 
     const popup = await other.newPage();
-    await popup.goto(url('popup.html'));
+    await popup.goto(url('popup.html#/profile'));
     await expect(popup.getByRole('img', { name: '1 of 6 breaks today' })).toBeVisible();
-    await expect(popup.getByText('1-day streak')).toBeVisible();
+    await expect(stat(popup, 'Day streak')).toHaveText('1');
   } finally {
     await other.close();
   }
@@ -119,7 +119,7 @@ test('replace everything with a backup, after a safety backup', async ({ context
   ).toBeVisible();
 
   const popup = await context.newPage();
-  await popup.goto(extensionUrl('popup.html'));
+  await popup.goto(extensionUrl('popup.html#/profile'));
   await expect(popup.getByRole('img', { name: '1 of 6 breaks today' })).toBeVisible();
 });
 
