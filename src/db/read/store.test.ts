@@ -1,9 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { DailySummary } from '@/core/schemas/summary';
+import { addDays } from '@/core/time/local-date';
+import { isoWeekday } from '@/core/time/zoned';
 import { NOW } from '../../../tests/fixtures/durability';
 import { createDatabase, type DeskerciseDb } from '../schema';
 import { initializeDatabase } from '../write/initialize';
 import { runWriteUnit } from '../write/unit';
+import { readProgress } from './progress';
 import { readSettings } from './settings';
 import { openReadStore, type ReadStore } from './store';
 
@@ -117,5 +120,33 @@ describe('page read store', () => {
       upgrade.onerror = () => reject(upgrade.error);
     });
     expect(onVersionChange).toHaveBeenCalledOnce();
+  });
+});
+
+describe('progress view', () => {
+  it('reads a long goal streak page by page, and stops at a missed workday', async () => {
+    const db = await writer();
+    // The goal reached on 300 workdays in a row (Monday to Friday), up to today.
+    const goals: string[] = [];
+    for (let day = '2026-12-15'; goals.length < 300; day = addDays(day, -1)) {
+      if (isoWeekday(day) <= 5) {
+        goals.push(day);
+      }
+    }
+    // Older goals, after a missed workday, must not count.
+    const older = [addDays(goals.at(-1) ?? '', -8), addDays(goals.at(-1) ?? '', -15)];
+    await db.xpEvents.bulkPut(
+      [...goals, ...older].map((localDate) => ({
+        id: `goal:${localDate}`,
+        kind: 'goal' as const,
+        amount: 25,
+        localDate,
+        deviceId: '0199a8e0-0000-7000-8000-00000000aaaa',
+        at: NOW,
+      })),
+    );
+    expect((await readProgress(await reader(db), '2026-12-15'))?.streak).toBe(300);
+    // Today's goal not reached yet: the run up to yesterday still shows.
+    expect((await readProgress(await reader(db), '2026-12-16'))?.streak).toBe(300);
   });
 });

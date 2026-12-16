@@ -58,11 +58,30 @@ export function totalXpOf(totals: Record<string, unknown>, carryOver: Record<str
   return total;
 }
 
+/**
+ * The streak from the latest goal events only: a first page, and more only while every workday
+ * goal read so far is part of the run (D75). Long histories hold thousands of goal events.
+ */
+async function readStreak(store: ReadStore, today: LocalDate, isWorkdayOn: (date: LocalDate) => boolean) {
+  for (let limit = 64; ; limit *= 4) {
+    const rows = await store.getAll<{ id: unknown }>('xpEvents', {
+      range: IDBKeyRange.bound('goal:', 'goal:\uffff'),
+      direction: 'prev',
+      limit,
+    });
+    const dates = goalDates(rows.map((row) => row.id));
+    const streak = goalStreak(today, streakFacts(dates, isWorkdayOn));
+    if (rows.length < limit || streak < dates.filter(isWorkdayOn).length) {
+      return streak;
+    }
+  }
+}
+
 /** Days looked back for the last active one (the mascot gets sleepy after a few quiet workdays). */
 const LOOK_BACK_DAYS = 60;
 
 export async function readProgress(store: ReadStore, today: LocalDate): Promise<ProgressView | undefined> {
-  const [settings, totals, carryOver, restoredRow, summaries, goals] = await Promise.all([
+  const [settings, totals, carryOver, restoredRow, summaries] = await Promise.all([
     readSettings(store),
     aggregate(store, 'totals'),
     aggregate(store, 'carryOver'),
@@ -71,7 +90,6 @@ export async function readProgress(store: ReadStore, today: LocalDate): Promise<
       index: 'localDate',
       range: IDBKeyRange.bound(addDays(today, -LOOK_BACK_DAYS), today),
     }),
-    store.getAll<{ id: unknown }>('xpEvents', { range: IDBKeyRange.bound('goal:', 'goal:\uffff') }),
   ]);
   if (!settings) {
     return undefined;
@@ -95,10 +113,7 @@ export async function readProgress(store: ReadStore, today: LocalDate): Promise<
     countedToday,
     goal,
     workday: isWorkday(today, calendar),
-    streak: goalStreak(
-      today,
-      streakFacts(goalDates(goals.map((row) => row.id)), (date) => isWorkday(date, calendar)),
-    ),
+    streak: await readStreak(store, today, (date) => isWorkday(date, calendar)),
     lastActiveDate: activeDates.sort().at(-1),
     workdays: settings.workday.days,
     lifetime: lifetimeOf(totals),
