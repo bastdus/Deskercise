@@ -1,4 +1,4 @@
-import { ChevronDown, Play } from 'lucide-react';
+import { ChevronDown, CircleCheck, Play } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { localizeTexts } from '@/core/i18n/content';
@@ -11,12 +11,13 @@ import { cn } from '@/ui/lib/cn';
 import { ACCENT_CLASSES } from '@/ui/library/format';
 import { ProgramDetails } from '@/ui/library/ProgramDetails';
 import { useLibrary } from '@/ui/library/use-library';
+import { useToggleSet } from '@/ui/library/use-toggle-set';
 import { closeIfPopup } from '@/ui/surface';
 import { ReminderControls } from './ReminderControls';
 
 /**
  * Home: start the program now, the next reminder, and the program reminders use (D31). The
- * programs are a radio group: choosing one unfolds its description and exercises.
+ * programs are a radio group; each one's arrow unfolds its description and exercises.
  */
 export function HomeScreen() {
   const { t, i18n } = useTranslation();
@@ -24,6 +25,7 @@ export function HomeScreen() {
   const data = useLibrary();
   const openIn = useDbQuery(['settings'], async (store) => (await readSettings(store))?.reminders.openIn, []);
   const { run, error } = useCommand();
+  const [open, toggle] = useToggleSet();
   // The card moves at once; the database read that follows the write confirms it.
   const [chosen, setChosen] = useState<string>();
   const activeIds = data?.activeIds;
@@ -68,38 +70,52 @@ export function HomeScreen() {
           {programs.map((program) => {
             const isSelected = program.id === selected;
             const detailsId = `program-${program.id}-details`;
+            const isOpen = open.has(program.id);
+            const name = localizeTexts(program, locale).name;
             return (
-              <label
+              <div
                 key={program.id}
                 className={cn(
-                  'flex cursor-pointer overflow-hidden rounded-xl border bg-card shadow-sm transition-colors hover:bg-accent/40',
-                  'has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50',
+                  'flex overflow-hidden rounded-xl border bg-card shadow-sm',
                   isSelected && 'border-primary ring-1 ring-primary',
                 )}
               >
-                <input
-                  type="radio"
-                  name="current-program"
-                  className="sr-only"
-                  checked={isSelected}
-                  aria-describedby={isSelected ? detailsId : undefined}
-                  onChange={() => void select(program.id)}
-                />
                 <span aria-hidden="true" className={cn('w-1.5 shrink-0', ACCENT_CLASSES[program.accent])} />
-                <span className="flex min-w-0 flex-1 flex-col gap-2 px-4 py-3">
-                  <span className="flex items-center justify-between gap-2">
-                    <span className="truncate font-medium">{localizeTexts(program, locale).name}</span>
-                    <ChevronDown
-                      aria-hidden="true"
-                      className={cn(
-                        'size-4 shrink-0 text-muted-foreground transition-transform',
-                        isSelected && 'rotate-180',
-                      )}
-                    />
-                  </span>
-                  {isSelected ? <ProgramDetails id={detailsId} program={program} data={data} /> : null}
-                </span>
-              </label>
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <div className="flex items-center gap-1 pr-1">
+                    <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-md px-3 py-3 hover:bg-accent/40 has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50">
+                      <input
+                        type="radio"
+                        name="current-program"
+                        className="sr-only"
+                        checked={isSelected}
+                        onChange={() => void select(program.id)}
+                      />
+                      <span className="truncate font-medium">{name}</span>
+                      {isSelected ? <CircleCheck aria-hidden="true" className="size-4 shrink-0 text-primary" /> : null}
+                    </label>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-expanded={isOpen}
+                      aria-controls={detailsId}
+                      aria-label={t('library.detailsNamed', { name })}
+                      title={t('library.detailsNamed', { name })}
+                      onClick={() => toggle(program.id)}
+                    >
+                      <ChevronDown
+                        aria-hidden="true"
+                        className={cn('size-4 text-muted-foreground transition-transform', isOpen && 'rotate-180')}
+                      />
+                    </Button>
+                  </div>
+                  {isOpen ? (
+                    <div className="px-3 pb-3">
+                      <ProgramDetails id={detailsId} program={program} data={data} />
+                    </div>
+                  ) : null}
+                </div>
+              </div>
             );
           })}
         </fieldset>

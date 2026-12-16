@@ -347,7 +347,8 @@
     "shareNamed": "Share {{name}}",
     "backToPrograms": "Back to programs",
     "backToExercises": "Back to exercises",
-    "draftRestored": "Your unsaved changes were kept."
+    "draftRestored": "Your unsaved changes were kept.",
+    "detailsNamed": "Details: {{name}}"
   },
   "share": {
     "title": "Share",

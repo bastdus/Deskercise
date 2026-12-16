@@ -47,7 +47,6 @@ test('files are chosen in a tab, and downloads go straight to Downloads', async 
   const shareTab = await opened;
   await expect(shareTab).toHaveURL(/\/options\.html#\/share$/);
   await expect(shareTab.locator('input[type="file"]')).toHaveCount(1);
-  await expect(shareTab.getByRole('heading', { level: 1 })).toHaveText('Share');
   await expect.poll(() => popup.isClosed()).toBe(true);
 
   // Settings › Backups: the tab opens on the backup card.

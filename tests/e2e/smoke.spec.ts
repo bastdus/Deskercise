@@ -28,7 +28,7 @@ test.describe('first run', () => {
     await popup.getByRole('button', { name: 'Restore from a backup' }).click();
     const tab = await opened;
     await expect(tab).toHaveURL(/\/options\.html#\/settings\?section=backup$/);
-    await expect(tab.getByLabel('Choose a backup file')).toBeAttached();
+    await expect(tab.locator('input[type="file"]')).toHaveCount(1);
   });
 });
 

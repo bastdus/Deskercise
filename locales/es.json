@@ -356,7 +356,8 @@
     "shareNamed": "Compartir {{name}}",
     "backToPrograms": "Volver a los programas",
     "backToExercises": "Volver a los ejercicios",
-    "draftRestored": "Se han conservado tus cambios sin guardar."
+    "draftRestored": "Se han conservado tus cambios sin guardar.",
+    "detailsNamed": "Detalles: {{name}}"
   },
   "share": {
     "title": "Compartir",

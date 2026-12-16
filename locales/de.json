@@ -347,7 +347,8 @@
     "shareNamed": "{{name}} teilen",
     "backToPrograms": "Zurück zu den Programmen",
     "backToExercises": "Zurück zu den Übungen",
-    "draftRestored": "Deine ungespeicherten Änderungen wurden behalten."
+    "draftRestored": "Deine ungespeicherten Änderungen wurden behalten.",
+    "detailsNamed": "Details: {{name}}"
   },
   "share": {
     "title": "Teilen",

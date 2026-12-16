@@ -10,8 +10,16 @@ test('the tabs are in order and Home selects the program reminders use', async (
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Home');
   await expect(page.getByRole('button', { name: 'Start Full Body' })).toBeVisible();
   await expect(page.getByRole('group', { name: 'Your program' })).toBeVisible();
-  // Only the chosen program shows its exercises.
-  await expect(page.getByRole('group', { name: 'Your program' }).getByRole('listitem')).toHaveCount(8);
+  // Each program opens and closes on its own, whether chosen or not.
+  const steps = page.getByRole('group', { name: 'Your program' }).getByRole('listitem');
+  await expect(steps).toHaveCount(0);
+  await page.getByRole('button', { name: 'Details: Full Body' }).click();
+  await expect(steps).toHaveCount(8);
+  await page.getByRole('button', { name: 'Details: Lower Body' }).click();
+  await expect(steps).not.toHaveCount(8);
+  await page.getByRole('button', { name: 'Details: Full Body' }).click();
+  await page.getByRole('button', { name: 'Details: Lower Body' }).click();
+  await expect(steps).toHaveCount(0);
   await expect(page.getByRole('radio', { name: /^Full Body/ })).toBeChecked();
   await expect(page.getByRole('radio')).toHaveCount(5);
 

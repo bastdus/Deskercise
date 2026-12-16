@@ -1,5 +1,4 @@
 import { Check, ChevronDown, Copy, Pencil, Plus, Share2, Trash2 } from 'lucide-react';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { localizeTexts } from '@/core/i18n/content';
 import { ConfirmButton } from '@/ui/components/ConfirmButton';
@@ -10,6 +9,7 @@ import { navigate, routeHash } from '@/ui/router';
 import { ACCENT_CLASSES } from './format';
 import { ProgramDetails } from './ProgramDetails';
 import { useLibrary } from './use-library';
+import { useToggleSet } from './use-toggle-set';
 
 /** Create, edit, duplicate, share and delete programs. Choosing one for reminders is on Home. */
 export function ProgramsScreen() {
@@ -17,15 +17,7 @@ export function ProgramsScreen() {
   const data = useLibrary();
   const { run, pending, error } = useCommand();
   // Unfolded programs: their description and every exercise.
-  const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
-  const toggle = (id: string) =>
-    setOpen((current) => {
-      const next = new Set(current);
-      if (!next.delete(id)) {
-        next.add(id);
-      }
-      return next;
-    });
+  const [open, toggle] = useToggleSet();
   if (!data) {
     return <p className="text-muted-foreground text-sm">{t('library.loading')}</p>;
   }

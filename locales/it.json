@@ -356,7 +356,8 @@
     "shareNamed": "Condividi {{name}}",
     "backToPrograms": "Torna ai programmi",
     "backToExercises": "Torna agli esercizi",
-    "draftRestored": "Le modifiche non salvate sono state conservate."
+    "draftRestored": "Le modifiche non salvate sono state conservate.",
+    "detailsNamed": "Dettagli: {{name}}"
   },
   "share": {
     "title": "Condividi",

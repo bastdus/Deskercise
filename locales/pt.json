@@ -356,7 +356,8 @@
     "shareNamed": "Compartilhar {{name}}",
     "backToPrograms": "Voltar aos programas",
     "backToExercises": "Voltar aos exercícios",
-    "draftRestored": "As alterações que ainda não tinham sido guardadas foram mantidas."
+    "draftRestored": "As alterações que ainda não tinham sido guardadas foram mantidas.",
+    "detailsNamed": "Detalhes: {{name}}"
   },
   "share": {
     "title": "Compartilhar",

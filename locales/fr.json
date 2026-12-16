@@ -356,7 +356,8 @@
     "shareNamed": "Partager {{name}}",
     "backToPrograms": "Retour aux programmes",
     "backToExercises": "Retour aux exercices",
-    "draftRestored": "Vos modifications non enregistrées ont été conservées."
+    "draftRestored": "Vos modifications non enregistrées ont été conservées.",
+    "detailsNamed": "Détails : {{name}}"
   },
   "share": {
     "title": "Partager",
