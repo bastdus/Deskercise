@@ -23,8 +23,6 @@ export function criticalState(overrides: Partial<CriticalState> = {}): CriticalS
       activeSeconds: { [DEVICE_A]: 7200 },
     },
     recentActivity: { anchor: '2026-12-15', bits: '6' },
-    badges: ['first-break', 'early-bird'],
-    milestones: ['first-share'],
     settings: createDefaultSettings(NOW - 1000, [PROGRAM_ID]),
     ...overrides,
   };
@@ -35,8 +33,6 @@ export function emptyLocalState(overrides: Partial<LocalDurableState> = {}): Loc
     deviceId: undefined,
     totals: EMPTY_TOTALS,
     carryOver: {},
-    badgeIds: [],
-    milestoneIds: [],
     settings: undefined,
     restoredActivity: [],
     ...overrides,

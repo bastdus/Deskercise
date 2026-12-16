@@ -53,7 +53,6 @@ describe('automatic backups', () => {
     expect(file.data.kind).toBe('full');
     expect(file.data.history.sessions).toHaveLength(1);
     expect(await getMeta(db, 'lastBackupAt')).toBeDefined();
-    expect(await db.achievements.get('first-backup')).toBeDefined();
     // Not due again for a week.
     expect(await app.autoBackup.run()).toBe('not-due');
   });

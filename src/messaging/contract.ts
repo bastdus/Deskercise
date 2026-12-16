@@ -3,16 +3,8 @@ import type { Diagnosis } from '@/core/durability/consistency';
 import { SHARE_MAX_BYTES } from '@/core/exchange/limits';
 import { ExerciseDraftSchema, ProgramDraftSchema } from '@/core/library/save';
 import { CarryOverMapSchema } from '@/core/schemas/aggregates';
-import {
-  AchievementUnlockSchema,
-  ExerciseLogSchema,
-  MilestoneSchema,
-  QuestInstanceSchema,
-  type Session,
-  SessionSchema,
-  XpEventSchema,
-} from '@/core/schemas/history';
-import { ChallengeSchema, ExerciseSchema, ProgramSchema } from '@/core/schemas/library';
+import { ExerciseLogSchema, type Session, SessionSchema, XpEventSchema } from '@/core/schemas/history';
+import { ExerciseSchema, ProgramSchema } from '@/core/schemas/library';
 import { InstantSchema, MeasureSchema, UuidSchema } from '@/core/schemas/primitives';
 import { SETTINGS_SECTIONS, SettingsSchema } from '@/core/schemas/settings';
 import { DailySummarySchema } from '@/core/schemas/summary';
@@ -50,14 +42,10 @@ const ImportBatchPayload = z
       .object({
         exercises: batchRows(ExerciseSchema),
         programs: batchRows(ProgramSchema),
-        challenges: batchRows(ChallengeSchema),
         sessions: batchRows(SessionSchema),
         exerciseLogs: batchRows(ExerciseLogSchema),
         dailySummaries: batchRows(DailySummarySchema),
         xpEvents: batchRows(XpEventSchema),
-        achievements: batchRows(AchievementUnlockSchema),
-        milestones: batchRows(MilestoneSchema),
-        quests: batchRows(QuestInstanceSchema),
       })
       .partial()
       .strict(),
@@ -175,7 +163,7 @@ export interface AppStatus {
 export interface CommandResults {
   'app.status': AppStatus;
   'settings.update': { writeSeq: number };
-  'recovery.restoreFromMirror': { writeSeq: number; badgesRestored: number };
+  'recovery.restoreFromMirror': { writeSeq: number };
   'recovery.dismissNotice': { writeSeq: number };
   'onboarding.finish': { writeSeq: number };
   'recovery.resetDatabase': AppStatus;
@@ -193,12 +181,12 @@ export interface CommandResults {
   'schedule.resume': Record<string, never>;
   'schedule.discreetFor': { until: number };
   'dev.remindNow': Record<string, never>;
-  'backup.recorded': { firstBackup: boolean; lastBackupAt: number; writeSeq: number };
+  'backup.recorded': { lastBackupAt: number; writeSeq: number };
   'backup.reminder': { writeSeq: number };
   'dev.autoBackup': { outcome: 'saved' | 'not-due' | 'away' | 'failed' | 'busy' };
   'import.begin': { jobId: string; writeSeq: number };
   'import.batch': { done: number; total: number; writeSeq: number };
-  /** Items added and updated by the whole import (sessions, library, badges, bonus XP). */
+  /** Items added and updated by the whole import (sessions, library, bonus XP). */
   'import.commit': { added: number; updated: number; writeSeq: number };
   'import.cancel': { added: number; updated: number; writeSeq: number };
   'exchange.import': {

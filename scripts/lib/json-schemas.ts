@@ -10,14 +10,7 @@ import {
   SCHEMA_VERSION,
   schemaUrl,
 } from '../../src/core/schemas/envelope';
-import {
-  AchievementUnlockWire,
-  ExerciseLogSchema,
-  MilestoneWire,
-  QuestInstanceWire,
-  SessionWire,
-  XpEventWire,
-} from '../../src/core/schemas/history';
+import { ExerciseLogSchema, SessionWire, XpEventWire } from '../../src/core/schemas/history';
 import {
   ChallengeGoalSchema,
   ChallengeWire,
@@ -49,9 +42,6 @@ function definitions() {
     [ExerciseLogSchema, 'ExerciseLog', 'One exercise done or skipped during a break.'],
     [DailySummaryWire, 'DailySummary', 'Totals of one day on one device.'],
     [XpEventWire, 'XpEvent', 'A bonus, keyed by the fact it rewards.'],
-    [AchievementUnlockWire, 'AchievementUnlock', 'A badge unlock.'],
-    [MilestoneWire, 'Milestone', 'A one-time milestone such as the first share.'],
-    [QuestInstanceWire, 'QuestInstance', 'A daily, weekly, challenge or event quest.'],
   ];
   for (const [schema, id, description] of named) {
     registry.add(schema, { id, description });

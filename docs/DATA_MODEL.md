@@ -19,7 +19,7 @@
   UTC strings in exchange files. A Zod codec converts between them.
 - **Local calendar**: `LocalDate` = `YYYY-MM-DD` in the user's time zone _at the time of the
   event_, stored on every history row together with `tz`.
-- **Soft delete**: user-deletable entities (exercises, programs, challenges) get
+- **Soft delete**: user-deletable entities (exercises and programs) get
   `deletedAt` and a bumped `updatedAt`, so deletions travel in incremental backups and history keeps
   showing the names of deleted exercises.
 - **Devices**: each install has a `deviceId`. History rows and daily summaries carry it, which
@@ -35,14 +35,10 @@ const Instant = z.number().int().nonnegative(); // DB; files use isoInstant (cod
 const LocalDate = z.iso.date(); // "2026-12-15"
 const TimeOfDay = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/); // "09:30"
 const Locale = z.string().regex(/^[a-z]{2,3}(-[A-Z]{2})?$/); // "fr", "pt-BR"
-const Tag = z
-  .string()
-  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
-  .max(30);
 const ContentId = z
   .string()
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
-  .max(60); // badges, quests, cosmetics, milestones
+  .max(60); // cosmetics, sound sets
 const Hostname = z.string().regex(/^(?=.{1,253}$)([a-z0-9-]{1,63}\.)+[a-z]{2,63}$/i); // Mastodon instance
 const BodyZone = z.enum([
   'neck',
@@ -213,7 +209,7 @@ const Session = z.object({
   id: Uuid, // idempotency key for every session command
   deviceId: Uuid,
   programId: Uuid.nullable(),
-  trigger: z.enum(['reminder', 'manual', 'quest']),
+  trigger: z.enum(['reminder', 'manual']),
   status: z.enum(['pending', 'in-progress', 'completed', 'partial', 'skipped', 'missed', 'abandoned']),
   remindedAt: Instant.optional(),
   snoozeCount: z.int().default(0),
@@ -252,11 +248,11 @@ const ExerciseLog = z.object({
   measure: Measure,
   activeSeconds: z.int(),
   xp: z.int(),
-  zone: BodyZone,
-  tags: z.array(Tag),
-  discreet: z.boolean(), // snapshot at completion time
 });
 ```
+
+Logs written before D78 also hold `zone`, `tags` and `discreet` snapshots: nothing reads them,
+backups leave them out and validation drops them.
 
 ### Bonus XP events (fact-keyed)
 
@@ -265,8 +261,8 @@ once even if two devices both record them:
 
 ```ts
 const XpEvent = z.object({
-  id: z.string(), // "goal:2026-12-15" | "perfect:2026-12-15" | "quest:<questId>" | "badge:<badgeId>"
-  kind: z.enum(['goal', 'perfect-day', 'quest', 'badge', 'challenge', 'event']),
+  id: z.string(), // "goal:2026-12-15" | "streak:2026-12-15" | "perfect:2026-12-15" (older histories)
+  kind: z.enum(['goal', 'streak', 'perfect-day']),
   amount: z.int().min(0).max(1000),
   localDate: LocalDate,
   deviceId: Uuid,
@@ -276,47 +272,11 @@ const XpEvent = z.object({
 
 ### Progress
 
-```ts
-const AchievementUnlock = z.object({
-  id: z.string() /* badge id */,
-  unlockedAt: Instant,
-  localDate: LocalDate,
-  deviceId: Uuid,
-});
-const Milestone = z.object({
-  // Known ids: first-share, first-export, first-import, first-backup, program-shared,
-  // friend-program-imported, auto-backup-enabled. Stored as an open kebab-case id so backups
-  // from newer versions still import.
-  id: ContentId,
-  at: Instant,
-});
-const QuestInstance = z.object({
-  id: z.string(), // "daily:<defId>:2026-12-15" | "weekly:<defId>:2026-W51" | "challenge:<uuid>" | "event:<eventId>:<defId>"
-  kind: z.enum(['daily', 'weekly', 'challenge', 'event']),
-  defId: z.string(),
-  from: LocalDate,
-  to: LocalDate,
-  target: z.int(),
-  progress: z.int(),
-  status: z.enum(['active', 'completed', 'expired']),
-  completedAt: Instant.optional(),
-  rewardXp: z.int(),
-});
-const Challenge = z.object({
-  // imported from a "challenge" file
-  id: Uuid,
-  name: PlainText(80),
-  description: PlainText(500).optional(),
-  programId: Uuid,
-  goal: ChallengeGoal,
-  startsOn: LocalDate.optional(),
-  endsOn: LocalDate.optional(),
-  authorNickname: PlainText(40).optional(),
-  createdAt: Instant,
-  updatedAt: Instant,
-  deletedAt: Instant.optional(),
-});
-```
+There are no badges, milestones, quests or challenges (D78): progress is the XP of sessions and
+bonus XP events, the level derived from it, and the streak derived from `goal:<date>` events.
+Databases from before D78 lose their `achievements`, `milestones`, `quests` and `challenges`
+tables (Dexie version 4); backups and mirrors that still hold them load without them. A
+`challenge` share file is still recognised by the importer and refused (JSON_FORMAT §2).
 
 ## 6. Aggregates
 
@@ -326,8 +286,6 @@ The durable, merge-safe aggregate. Built incrementally at each write; recomputab
 detailed rows while they exist; authoritative once those rows are rolled up.
 
 ```ts
-const ZoneStat = z.object({ count: z.int(), seconds: z.int() });
-const ExerciseStat = z.object({ count: z.int(), reps: z.int(), seconds: z.int(), bestRepsInSession: z.int() });
 const DailySummary = z.object({
   localDate: LocalDate,
   deviceId: Uuid,
@@ -341,15 +299,6 @@ const DailySummary = z.object({
   exercisesDone: z.int(),
   activeSeconds: z.int(),
   sessionXp: z.int(), // bonuses live in xpEvents (fact-keyed)
-  quickReflexes: z.int(),
-  maxCombo: z.int(),
-  discreetBreaks: z.int(),
-  firstStartMinute: z.int().optional(),
-  lastStartMinute: z.int().optional(),
-  byZone: z.partialRecord(BodyZone, ZoneStat), // Zod 4: z.record with an enum key requires every key
-  byExercise: z.record(Uuid, ExerciseStat),
-  byProgram: z.record(Uuid, z.int()),
-  byTag: z.record(Tag, z.object({ count: z.int(), reps: z.int() })),
   goalSnapshot: z.int(),
   workdaySnapshot: z.boolean(),
   detail: z.enum(['live', 'rolled-up']),
@@ -358,19 +307,21 @@ const DailySummary = z.object({
 });
 ```
 
+Summaries keep only what the goal, the streak, the totals and the rollup read. Summaries written
+before D78 also hold `discreetBreaks`, `firstStartMinute`, `lastStartMinute`, `byZone`,
+`byExercise`, `byProgram` and `byTag`: nothing reads them, a rebuild with the same counts does not
+rewrite them only to drop those fields, backups leave them out and validation drops them.
+
 ### Aggregate cache — `aggregates` table, keyed by string
 
 A derived cache, updated in the same transaction as each write and fully rebuildable from
-`dailySummaries` + `xpEvents` + `achievements` (a rebuild runs after imports and merges).
+`dailySummaries` + `xpEvents` (a rebuild runs after imports and merges).
 
-| Key                                                            | Content                                                                                                                                                 |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `totals`                                                       | breaks, counted breaks, exercises, active seconds, session XP, bonus XP, total XP, perfect days, goal days, quick reflexes, discreet breaks             |
-| `exercise:<id>` · `zone:<zone>` · `program:<id>` · `tag:<tag>` | count, reps, seconds, last done date                                                                                                                    |
-| `records`                                                      | most breaks in a day, most active minutes in a day, most XP in a day, longest combo, longest streak, best reps per exercise in one session (with dates) |
-| `days`                                                         | counts of days matching named predicates (early bird, afternoon slump, night owl, all zones covered…) used by badges                                    |
-| `carryOver`                                                    | per-device XP and totals restored from the mirror/sync when the detailed history is missing                                                             |
-| `restoredActivity`                                             | active days restored from the mirror's 120-day bitmap (their summaries are gone)                                                                        |
+| Key                | Content                                                                                     |
+| ------------------ | ------------------------------------------------------------------------------------------- |
+| `totals`           | per device: breaks, counted breaks, exercises, active seconds, session XP, bonus XP         |
+| `carryOver`        | per-device XP and totals restored from the mirror/sync when the detailed history is missing |
+| `restoredActivity` | active days restored from the mirror's 120-day bitmap (their summaries are gone)            |
 
 `totals` is stored per device (`{ devices: { [deviceId]: { breaks, countedBreaks, exercises,
 activeSeconds, sessionXp, bonusXp } } }`), so the grow-only counters can be derived:
@@ -401,10 +352,11 @@ const Job = z.object({
 });
 ```
 
-## 8. Dexie schema (version 1)
+## 8. Dexie schema
 
 ```ts
-db.version(1).stores({
+// The tables as of version 4 (src/db/schema.ts)
+db.version(4).stores({
   meta: 'key',
   settings: 'id', // single row "settings"
   exercises: 'id, updatedAt', // version 2 (D72); version 1 also indexed bodyZone and *tags
@@ -414,13 +366,12 @@ db.version(1).stores({
   dailySummaries: '[localDate+deviceId], localDate, updatedAt',
   aggregates: 'key',
   xpEvents: 'id, localDate',
-  achievements: 'id, unlockedAt',
-  milestones: 'id',
-  quests: 'id, status, [kind+from]',
-  challenges: 'id, updatedAt',
   jobs: 'id, state',
 });
 ```
+
+Version 1 also had `timeOff` (dropped in version 3, D73) and `achievements`, `milestones`,
+`quests` and `challenges` (dropped in version 4, D78).
 
 Every queried field is indexed: history pages use `sessions.localDate` (keyset pagination),
 heatmaps use `dailySummaries.localDate`, per-exercise drill-downs use
@@ -443,31 +394,26 @@ const CriticalState = z.object({
     activeSeconds: z.record(Uuid, z.int()),
   }),
   recentActivity: z.object({ anchor: LocalDate, bits: z.string() }), // last 120 days, 1 bit per day (hex)
-  badges: z.array(z.string()), // unlocked ids (G-set)
-  milestones: z.array(z.string()),
   settings: Settings,
   lastBackupAt: Instant.optional(),
 });
 ```
 
-Typical size: ~4 KB. In `storage.sync` it is split into items (`c.progress`, `c.streak`,
-`c.badges`, `c.settings.*`, `c.meta`) that each stay well under the 8 KB per-item quota.
+Typical size: ~4 KB. Mirrors written before D78 also hold `badges` and `milestones`: parsing drops
+them. In `storage.sync` it is split into items (`c.progress`, `c.settings.*`, `c.meta`) that each
+stay well under the 8 KB per-item quota.
 
 ## 10. Content files (`data/`)
 
-| File                                    | Schema                                 | Notes                                                      |
-| --------------------------------------- | -------------------------------------- | ---------------------------------------------------------- |
-| `data/exercises/*.json`                 | `exercise` envelope                    | Fixed UUIDv7 ids committed once (`pnpm data:new exercise`) |
-| `data/programs/*.json`                  | `program` envelope without `exercises` | Steps reference built-in exercise ids                      |
-| `data/achievements/*.json`              | `AchievementDef[]`                     | Declarative conditions over named metrics                  |
-| `data/quests/daily.json`, `weekly.json` | `QuestDef[]`                           | Same condition language, scoped to a period                |
-| `data/events/*.json`                    | `SeasonalEvent`                        | Date range + quests + badges + cosmetics                   |
-| `data/levels.json`                      | `LevelTitle[]`                         | Title every 5 levels, translated                           |
-| `data/cosmetics.json`                   | `Cosmetic[]`                           | Unlock by level or badge                                   |
-| `data/rules/*.json`                     | `GamificationRules`, `SchedulerRules`  | Every tunable number                                       |
+| File                    | Schema                                 | Notes                                                      |
+| ----------------------- | -------------------------------------- | ---------------------------------------------------------- |
+| `data/exercises/*.json` | `exercise` envelope                    | Fixed UUIDv7 ids committed once (`pnpm data:new exercise`) |
+| `data/programs/*.json`  | `program` envelope without `exercises` | Steps reference built-in exercise ids                      |
+| `data/levels.json`      | `LevelTitle[]`                         | Title every 5 levels, translated                           |
+| `data/cosmetics.json`   | `Cosmetic[]`                           | Unlock by level                                            |
+| `data/rules/*.json`     | `GamificationRules`, `SchedulerRules`  | Every tunable number                                       |
 
 `pnpm check:data` (CI) checks, beyond schema validation: unknown fields, unique ids across files,
 file names matching the English name, complete translations in the six interface languages, every
-program step references an existing exercise, every metric id referenced by an achievement or quest exists, every cosmetic
-unlock references an existing badge, every translation key exists in `en`, and no locale has
-placeholders that differ from `en`.
+program step references an existing exercise, every translation key exists in `en`, and no locale
+has placeholders that differ from `en`.

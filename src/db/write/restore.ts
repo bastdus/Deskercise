@@ -6,11 +6,10 @@ import { getMeta, type RecoveryNotice, setMeta } from '../meta';
 import type { DeskerciseDb, TableName } from '../schema';
 import { readDurableState } from './durable-state';
 
-export const RESTORE_TABLES: readonly TableName[] = ['meta', 'settings', 'aggregates', 'achievements', 'milestones'];
+export const RESTORE_TABLES: readonly TableName[] = ['meta', 'settings', 'aggregates'];
 
 export interface RestoreContext {
   now: number;
-  timeZone: string;
   newDeviceId: () => string;
   notice: RecoveryNotice['kind'] | undefined;
 }
@@ -18,7 +17,6 @@ export interface RestoreContext {
 export interface RestoreResult {
   deviceId: string;
   newEpoch: boolean;
-  badgesRestored: number;
 }
 
 /**
@@ -31,7 +29,7 @@ export async function restoreFromMirror(
   context: RestoreContext,
 ): Promise<RestoreResult> {
   const local = await readDurableState(db);
-  const plan = planMirrorMerge(local, mirror, context.timeZone);
+  const plan = planMirrorMerge(local, mirror);
 
   let deviceId = local.deviceId;
   if (plan.newEpoch || deviceId === undefined) {
@@ -51,8 +49,6 @@ export async function restoreFromMirror(
 
   await setAggregate(db, 'carryOver', plan.carryOver);
   await setAggregate(db, 'restoredActivity', plan.restoredActivity);
-  await db.achievements.bulkPut(plan.achievements);
-  await db.milestones.bulkPut(plan.milestones);
   await db.settings.put({ id: SETTINGS_ROW_ID, ...plan.settings });
 
   // The sequence carries on from the mirror, so the next startup sees the database as current.
@@ -65,5 +61,5 @@ export async function restoreFromMirror(
   if (context.notice) {
     await setMeta(db, 'recoveryNotice', { kind: context.notice, at: context.now });
   }
-  return { deviceId, newEpoch: plan.newEpoch, badgesRestored: plan.achievements.length };
+  return { deviceId, newEpoch: plan.newEpoch };
 }

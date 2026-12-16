@@ -9,14 +9,10 @@ export const USER_DATA_TABLES = [
   'settings',
   'exercises',
   'programs',
-  'challenges',
   'sessions',
   'exerciseLogs',
   'dailySummaries',
   'xpEvents',
-  'achievements',
-  'milestones',
-  'quests',
   'aggregates',
 ] as const satisfies readonly TableName[];
 

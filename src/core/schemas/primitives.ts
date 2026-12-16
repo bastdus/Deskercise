@@ -37,13 +37,7 @@ export const TimeZoneSchema = z
 /** A language tag such as `fr` or `pt-BR`. */
 export const LocaleSchema = z.string().regex(/^[a-z]{2,3}(-[A-Z]{2})?$/);
 
-/** A kebab-case tag such as `squat` or `upper-body`. */
-export const TagSchema = z
-  .string()
-  .max(30)
-  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
-
-/** A kebab-case identifier for built-in definitions: badges, quests, cosmetics, events, milestones. */
+/** A kebab-case identifier for built-in definitions such as cosmetics and sound sets. */
 export const ContentIdSchema = z
   .string()
   .max(60)

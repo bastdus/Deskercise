@@ -111,7 +111,6 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
       if (restore && mirror) {
         await restoreFromMirror(db, mirror, {
           now: clock.now(),
-          timeZone: clock.timeZone(),
           newDeviceId: deps.newId,
           notice: diagnosis,
         });
@@ -215,20 +214,17 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
       if (!mirror) {
         throw new CommandFailure({ code: 'unavailable', messageKey: 'errors.noMirror' });
       }
-      const { result, writeSeq } = await commit(
+      const { writeSeq } = await commit(
         SETUP_TABLES,
-        async () => {
-          const restored = await restoreFromMirror(db, mirror, {
+        () =>
+          restoreFromMirror(db, mirror, {
             now: clock.now(),
-            timeZone: clock.timeZone(),
             newDeviceId: deps.newId,
             notice: undefined,
-          });
-          return { badgesRestored: restored.badgesRestored };
-        },
+          }),
         opId,
       );
-      return { writeSeq, badgesRestored: result.badgesRestored };
+      return { writeSeq };
     },
 
     'recovery.resetDatabase': async () => {

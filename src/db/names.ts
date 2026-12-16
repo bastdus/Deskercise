@@ -22,10 +22,6 @@ export const TABLE_NAMES = [
   'dailySummaries',
   'aggregates',
   'xpEvents',
-  'achievements',
-  'milestones',
-  'quests',
-  'challenges',
   'jobs',
 ] as const;
 

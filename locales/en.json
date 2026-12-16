@@ -149,7 +149,7 @@
       "fullFrom": "Full backup from {{date}}",
       "changesFrom": "Changes saved on {{date}}",
       "rescueFrom": "Rescue file from {{date}}",
-      "counts": "Sessions: {{breaks}} · Days: {{days}} · Exercises and programs: {{items}} · Badges: {{badges}}",
+      "counts": "Sessions: {{breaks}} · Days: {{days}} · Exercises and programs: {{items}}",
       "skipped": "Damaged rows left out: {{rows}}",
       "mergeHint": "Everything here stays. When the file and this browser have the same item, the most recent version wins.",
       "merge": "Merge into my data",

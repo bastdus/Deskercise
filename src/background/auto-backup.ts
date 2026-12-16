@@ -16,33 +16,20 @@ export const AUTO_BACKUP_FOLDER = 'Deskercise';
 /** The user counts as at the computer if active within this many seconds. */
 const ACTIVE_SECONDS = 5 * 60;
 
-export const RECORD_BACKUP_TABLES = ['meta', 'milestones', 'achievements'] as const;
+export const RECORD_BACKUP_TABLES = ['meta'] as const;
 
 /**
  * A backup file was saved, covering data up to `until`: remember when (never in the future,
- * never backwards), and unlock the one-time "First backup" badge (0 XP). Runs inside a write
- * unit holding `RECORD_BACKUP_TABLES`.
+ * never backwards). Runs inside a write unit holding `RECORD_BACKUP_TABLES`.
  */
 export async function recordBackup(
   db: DeskerciseDb,
-  { until, now, timeZone }: { until: number; now: number; timeZone: string },
-): Promise<{ firstBackup: boolean; lastBackupAt: number }> {
+  { until, now }: { until: number; now: number },
+): Promise<{ lastBackupAt: number }> {
   const previous = (await getMeta(db, 'lastBackupAt')) ?? 0;
   const lastBackupAt = Math.max(previous, Math.min(until, now));
   await setMeta(db, 'lastBackupAt', lastBackupAt);
-  if (await db.milestones.get('first-backup')) {
-    return { firstBackup: false, lastBackupAt };
-  }
-  await db.milestones.put({ id: 'first-backup', at: now });
-  if (!(await db.achievements.get('first-backup'))) {
-    await db.achievements.put({
-      id: 'first-backup',
-      unlockedAt: now,
-      localDate: localDateOf(now, timeZone),
-      deviceId: (await getMeta(db, 'deviceId')) ?? '',
-    });
-  }
-  return { firstBackup: true, lastBackupAt };
+  return { lastBackupAt };
 }
 
 export type AutoBackupOutcome = 'saved' | 'not-due' | 'away' | 'failed' | 'busy';
@@ -109,7 +96,7 @@ export function createAutoBackup({ db, clock, commit, writable }: BackgroundCont
         return 'failed';
       }
       const { result: removed } = await commit(RECORD_BACKUP_TABLES, async () => {
-        await recordBackup(db, { until: saved.at, now: clock.now(), timeZone: clock.timeZone() });
+        await recordBackup(db, { until: saved.at, now: clock.now() });
         await db.meta.delete('autoBackupFailedAt');
         const files = pruneAutoBackups([...((await getMeta(db, 'autoBackups')) ?? []), saved], settings.keep);
         await setMeta(db, 'autoBackups', files.kept);

@@ -1,4 +1,4 @@
-import { ContentIdSchema, CountSchema, InstantSchema, LocalDateSchema, UuidSchema } from './primitives';
+import { CountSchema, InstantSchema, LocalDateSchema, UuidSchema } from './primitives';
 import { SettingsSchema } from './settings';
 import { z } from './zod';
 
@@ -29,9 +29,7 @@ export const CriticalStateSchema = z.object({
     anchor: LocalDateSchema,
     bits: z.string().regex(/^[0-9a-f]{0,30}$/),
   }),
-  /** Unlocked badge ids (a grow-only set). */
-  badges: z.array(ContentIdSchema).max(500),
-  milestones: z.array(ContentIdSchema).max(100),
+  // Mirrors written before D78 also hold `badges` and `milestones`: parsing drops them.
   settings: SettingsSchema,
   lastBackupAt: InstantSchema.optional(),
 });

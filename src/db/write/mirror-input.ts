@@ -15,48 +15,38 @@ export async function readMirrorInput(
   now: number,
   today: LocalDate,
 ): Promise<CriticalStateInput | undefined> {
-  return db.transaction(
-    'r',
-    ['meta', 'settings', 'aggregates', 'dailySummaries', 'achievements', 'milestones'],
-    async () => {
-      const [meta, settingsRow, totals, carryOver, restoredActivity, summaries, badges, milestones] = await Promise.all(
-        [
-          getMetaValues(db, ['deviceId', 'writeSeq', 'lastBackupAt']),
-          db.settings.get(SETTINGS_ROW_ID),
-          getTotals(db),
-          getCarryOver(db),
-          getAggregate(db, 'restoredActivity'),
-          db.dailySummaries
-            .where('localDate')
-            .between(addDays(today, 1 - ACTIVITY_DAYS), today, true, true)
-            .toArray(),
-          db.achievements.toCollection().primaryKeys(),
-          db.milestones.toCollection().primaryKeys(),
-        ],
-      );
-      if (meta.deviceId === undefined || !settingsRow) {
-        return undefined;
+  return db.transaction('r', ['meta', 'settings', 'aggregates', 'dailySummaries'], async () => {
+    const [meta, settingsRow, totals, carryOver, restoredActivity, summaries] = await Promise.all([
+      getMetaValues(db, ['deviceId', 'writeSeq', 'lastBackupAt']),
+      db.settings.get(SETTINGS_ROW_ID),
+      getTotals(db),
+      getCarryOver(db),
+      getAggregate(db, 'restoredActivity'),
+      db.dailySummaries
+        .where('localDate')
+        .between(addDays(today, 1 - ACTIVITY_DAYS), today, true, true)
+        .toArray(),
+    ]);
+    if (meta.deviceId === undefined || !settingsRow) {
+      return undefined;
+    }
+    const { id: _id, ...settings } = settingsRow;
+    const activeDates = new Set(restoredActivity ?? []);
+    for (const summary of summaries) {
+      if (summary.counted > 0) {
+        activeDates.add(summary.localDate);
       }
-      const { id: _id, ...settings } = settingsRow;
-      const activeDates = new Set(restoredActivity ?? []);
-      for (const summary of summaries) {
-        if (summary.counted > 0) {
-          activeDates.add(summary.localDate);
-        }
-      }
-      return {
-        deviceId: meta.deviceId,
-        writeSeq: meta.writeSeq ?? 0,
-        now,
-        today,
-        totals,
-        carryOver,
-        activeDates,
-        badges,
-        milestones,
-        settings,
-        lastBackupAt: meta.lastBackupAt,
-      };
-    },
-  );
+    }
+    return {
+      deviceId: meta.deviceId,
+      writeSeq: meta.writeSeq ?? 0,
+      now,
+      today,
+      totals,
+      carryOver,
+      activeDates,
+      settings,
+      lastBackupAt: meta.lastBackupAt,
+    };
+  });
 }

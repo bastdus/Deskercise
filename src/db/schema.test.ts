@@ -62,3 +62,38 @@ describe('weekly streaks (D73)', () => {
     db.close();
   });
 });
+
+describe('no badges, quests or challenges (D78)', () => {
+  it('drops their tables and keeps the rest', async () => {
+    const old = new Dexie(NAME);
+    old.version(3).stores({
+      meta: 'key',
+      sessions: 'id, localDate, [status+localDate], programId, updatedAt',
+      achievements: 'id, unlockedAt',
+      milestones: 'id',
+      quests: 'id, status, [kind+from]',
+      challenges: 'id, updatedAt',
+    });
+    await old.table('meta').add({ key: 'lastBackupAt', value: 1000 });
+    await old.table('achievements').add({ id: 'first-backup', unlockedAt: 1000, localDate: '2026-12-15' });
+    await old.table('milestones').add({ id: 'first-backup', at: 1000 });
+    await old.table('quests').add({ id: 'daily:neck:2026-12-15', status: 'active', kind: 'daily', from: '2026-12-15' });
+    await old.table('challenges').add({ id: 'c', updatedAt: 1000 });
+    old.close();
+
+    const db = createDatabase(NAME);
+    await db.open();
+    const tables = db.tables.map((table) => table.name);
+    for (const name of ['achievements', 'milestones', 'quests', 'challenges']) {
+      expect(tables).not.toContain(name);
+    }
+    expect(db.verno).toBe(4);
+    expect(await db.meta.get('lastBackupAt')).toEqual({ key: 'lastBackupAt', value: 1000 });
+    db.close();
+
+    const raw = new Dexie(NAME);
+    await raw.open();
+    expect(raw.tables.map((table) => table.name)).not.toContain('achievements');
+    raw.close();
+  });
+});

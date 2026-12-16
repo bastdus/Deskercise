@@ -1,8 +1,7 @@
-import type { AchievementUnlock, ExerciseLog, Milestone, QuestInstance, Session, XpEvent } from '../schemas/history';
-import type { Challenge } from '../schemas/library';
+import { type ExerciseLog, LEGACY_LOG_FIELDS, type Session, type XpEvent } from '../schemas/history';
 import type { ExerciseRow, ProgramRow } from '../schemas/rows';
 import type { Settings } from '../schemas/settings';
-import type { DailySummary } from '../schemas/summary';
+import { type DailySummary, LEGACY_SUMMARY_FIELDS } from '../schemas/summary';
 import { instantToIso } from '../time/instant';
 import type { LocalDate } from '../time/local-date';
 
@@ -25,6 +24,17 @@ function isoFields(row: object, fields: readonly string[]): Row {
   return out;
 }
 
+/**
+ * The row without the fields older rows may still hold (D78). Rows written since are returned as
+ * they are, without a copy: a backup holds up to two million of them.
+ */
+function withoutLegacy(row: object, fields: readonly string[]): Row {
+  if (!fields.some((field) => field in row)) {
+    return row as Row;
+  }
+  return Object.fromEntries(Object.entries(row).filter(([key]) => !fields.includes(key)));
+}
+
 const ITEM_INSTANTS = ['createdAt', 'updatedAt', 'deletedAt'] as const;
 const SESSION_INSTANTS = ['remindedAt', 'startedAt', 'endedAt', 'createdAt', 'updatedAt'] as const;
 
@@ -37,14 +47,10 @@ function libraryItem(row: ExerciseRow | ProgramRow): Row {
 export const encodeBackupRow = {
   exercises: (row: ExerciseRow) => libraryItem(row),
   programs: (row: ProgramRow) => libraryItem(row),
-  challenges: (row: Challenge) => isoFields(row, ITEM_INSTANTS),
   sessions: (row: Session) => isoFields(row, SESSION_INSTANTS),
-  exerciseLogs: (row: ExerciseLog): Row => row,
-  dailySummaries: (row: DailySummary) => isoFields(row, ['updatedAt']),
+  exerciseLogs: (row: ExerciseLog) => withoutLegacy(row, LEGACY_LOG_FIELDS),
+  dailySummaries: (row: DailySummary) => isoFields(withoutLegacy(row, LEGACY_SUMMARY_FIELDS), ['updatedAt']),
   xpEvents: (row: XpEvent) => isoFields(row, ['at']),
-  achievements: (row: AchievementUnlock) => isoFields(row, ['unlockedAt']),
-  milestones: (row: Milestone) => isoFields(row, ['at']),
-  quests: (row: QuestInstance) => isoFields(row, ['completedAt']),
 } as const;
 
 export function encodeBackupSettings(settings: Settings): Row {

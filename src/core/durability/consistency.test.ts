@@ -14,8 +14,6 @@ function mirror(writeSeq: number, deviceId = DEVICE): CriticalState {
     updatedAt: 0,
     progress: { xp: {}, breaks: {}, activeSeconds: {} },
     recentActivity: { anchor: '2026-12-15', bits: '' },
-    badges: [],
-    milestones: [],
     settings: createDefaultSettings(0, [DEVICE]),
   };
 }

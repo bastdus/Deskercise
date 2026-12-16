@@ -149,7 +149,7 @@
       "fullFrom": "Vollständige Sicherung vom {{date}}",
       "changesFrom": "Änderungen, gespeichert am {{date}}",
       "rescueFrom": "Rettungsdatei vom {{date}}",
-      "counts": "Einheiten: {{breaks}} · Tage: {{days}} · Übungen und Programme: {{items}} · Abzeichen: {{badges}}",
+      "counts": "Einheiten: {{breaks}} · Tage: {{days}} · Übungen und Programme: {{items}}",
       "skipped": "Ausgelassene beschädigte Zeilen: {{rows}}",
       "mergeHint": "Alles hier bleibt erhalten. Haben die Datei und dieser Browser dasselbe Element, gewinnt die neueste Version.",
       "merge": "Mit meinen Daten zusammenführen",

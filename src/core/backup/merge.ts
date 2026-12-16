@@ -1,5 +1,4 @@
 import type { CarryOverMap } from '../schemas/aggregates';
-import type { QuestInstance } from '../schemas/history';
 import type { Settings } from '../schemas/settings';
 import type { DailySummary } from '../schemas/summary';
 
@@ -13,11 +12,6 @@ export function newerRow<T extends { updatedAt: number }>(local: T | undefined, 
   return !local || incoming.updatedAt > local.updatedAt ? incoming : undefined;
 }
 
-/** Bonus XP events, badges, milestones: one row per fact, the earliest date wins. */
-export function earlierRow<T>(local: T | undefined, incoming: T, at: (row: T) => number): T | undefined {
-  return !local || at(incoming) < at(local) ? incoming : undefined;
-}
-
 /**
  * A day's summary when neither side has the detailed rows here (the caller recomputes the
  * others): the higher `revision` wins. Without its rows, the summary is the record: it is kept
@@ -28,24 +22,6 @@ export function keptSummary(local: DailySummary | undefined, incoming: DailySumm
     return undefined;
   }
   return { ...incoming, detail: 'rolled-up' };
-}
-
-/** Quests: `completed` is never undone, progress never goes back. */
-export function mergeQuest(local: QuestInstance | undefined, incoming: QuestInstance): QuestInstance | undefined {
-  if (!local) {
-    return incoming;
-  }
-  const completed = local.status === 'completed' || incoming.status === 'completed';
-  const next: QuestInstance = {
-    ...local,
-    progress: Math.max(local.progress, incoming.progress),
-    status: completed ? 'completed' : local.status,
-  };
-  const completedAt = [local.completedAt, incoming.completedAt].filter((at): at is number => at !== undefined);
-  if (completedAt.length > 0) {
-    next.completedAt = Math.min(...completedAt);
-  }
-  return JSON.stringify(next) === JSON.stringify(local) ? undefined : next;
 }
 
 /**

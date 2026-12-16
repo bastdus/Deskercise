@@ -74,11 +74,11 @@ describe('page read store', () => {
       createdAt: 1,
       updatedAt: 100 + Math.floor(index / 5),
     }));
-    await db.challenges.bulkPut(rows as never[]);
+    await db.programs.bulkPut(rows as never[]);
     const store = await reader(db);
     const collect = async (query: Parameters<ReadStore['scan']>[1], pageSize: number) => {
       const pages: string[][] = [];
-      for await (const page of store.scan<{ id: string }>('challenges', query, pageSize)) {
+      for await (const page of store.scan<{ id: string }>('programs', query, pageSize)) {
         pages.push(page.map((row) => row.id));
       }
       return pages;

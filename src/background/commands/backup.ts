@@ -18,7 +18,7 @@ import type { BackgroundContext } from '../context';
 
 /**
  * A page saved a backup file: remember when (the next incremental backup starts there, Settings
- * shows "Last backup: …"), and unlock the one-time "First backup" badge (0 XP).
+ * shows "Last backup: …").
  */
 export function backupHandlers(
   { db, clock, commit, writable }: BackgroundContext,
@@ -56,7 +56,7 @@ export function backupHandlers(
       await writable();
       const { result, writeSeq } = await commit(
         RECORD_BACKUP_TABLES,
-        () => recordBackup(db, { until, now: clock.now(), timeZone: clock.timeZone() }),
+        () => recordBackup(db, { until, now: clock.now() }),
         opId,
       );
       return { ...result, writeSeq };

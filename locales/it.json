@@ -150,7 +150,7 @@
       "fullFrom": "Backup completo del {{date}}",
       "changesFrom": "Modifiche salvate il {{date}}",
       "rescueFrom": "File di recupero del {{date}}",
-      "counts": "Sessioni: {{breaks}} · Giorni: {{days}} · Esercizi e programmi: {{items}} · Badge: {{badges}}",
+      "counts": "Sessioni: {{breaks}} · Giorni: {{days}} · Esercizi e programmi: {{items}}",
       "skipped": "Righe danneggiate escluse: {{rows}}",
       "mergeHint": "Tutto ciò che c'è qui resta. Quando il file e questo browser hanno lo stesso elemento, vince la versione più recente.",
       "merge": "Unisci ai miei dati",

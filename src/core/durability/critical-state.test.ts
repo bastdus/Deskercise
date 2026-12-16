@@ -70,8 +70,6 @@ describe('critical state', () => {
     },
     carryOver: { '0199a8e0-0000-7000-8000-00000000bbbb': { xp: 1000, breaks: 30, activeSeconds: 5000 } },
     activeDates: [TODAY, addDays(TODAY, -1)],
-    badges: ['first-break', 'early-bird', 'first-break'],
-    milestones: ['first-share'],
     settings: createDefaultSettings(0, [DEVICE]),
   };
 
@@ -79,7 +77,7 @@ describe('critical state', () => {
     const state = buildCriticalState(input);
     expect(CriticalStateSchema.safeParse(state).success).toBe(true);
     expect(state.progress.xp).toEqual({ [DEVICE]: 350, '0199a8e0-0000-7000-8000-00000000bbbb': 1000 });
-    expect(state.badges).toEqual(['early-bird', 'first-break']);
+    expect(state).not.toHaveProperty('badges');
     expect(state.recentActivity.bits).toBe('3');
     expect(state.lastBackupAt).toBeUndefined();
     expect(JSON.stringify(state).length).toBeLessThan(8 * 1024);
@@ -94,5 +92,10 @@ describe('critical state', () => {
     expect(parseCriticalState({ v: 2 })).toBeUndefined();
     const state = buildCriticalState(input);
     expect(parseCriticalState(JSON.parse(JSON.stringify(state)))).toEqual(state);
+  });
+
+  it('reads a mirror written before D78, without its badges and milestones', () => {
+    const state = buildCriticalState(input);
+    expect(parseCriticalState({ ...state, badges: ['first-break'], milestones: ['first-backup'] })).toEqual(state);
   });
 });

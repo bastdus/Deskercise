@@ -70,7 +70,7 @@ describe('durability', () => {
     expect(profile.mirror()?.writeSeq).toBe(2);
   });
 
-  it('restores progress, streak, badges and settings after an eviction', async () => {
+  it('restores progress, streak and settings after an eviction', async () => {
     const profile = createProfile();
     const first = profile.start();
     await first.app.ensureReady();
@@ -84,7 +84,9 @@ describe('durability', () => {
     profile.setMirror({
       ...mirror,
       progress: { xp: { [oldDevice]: 4200 }, breaks: { [oldDevice]: 180 }, activeSeconds: { [oldDevice]: 20_000 } },
+      // A mirror written before D78 still lists badges and milestones: they are ignored.
       badges: ['first-break'],
+      milestones: ['first-backup'],
     });
     await first.db.delete();
 
@@ -99,7 +101,7 @@ describe('durability', () => {
       [oldDevice]: { xp: 4200, breaks: 180, activeSeconds: 20_000 },
     });
     expect((await db.settings.get('settings'))?.goal.dailyBreaks).toBe(9);
-    expect(await db.achievements.get('first-break')).toBeDefined();
+    expect(db.tables.map((table) => table.name)).not.toContain('achievements');
     expect(await getMeta(db, 'recoveryNotice')).toEqual({ kind: 'evicted', at: NOW + 60_000 });
     expect(await db.exercises.count()).toBe(loadBuiltins().exercises.length);
 

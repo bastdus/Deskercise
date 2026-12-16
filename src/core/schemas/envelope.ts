@@ -1,11 +1,4 @@
-import {
-  AchievementUnlockWire,
-  ExerciseLogSchema,
-  MilestoneWire,
-  QuestInstanceWire,
-  SessionWire,
-  XpEventWire,
-} from './history';
+import { ExerciseLogSchema, SessionWire, XpEventWire } from './history';
 import { ChallengeWire, ExerciseWire, MAX_PROGRAM_STEPS, ProgramWire, TEXT_LIMITS } from './library';
 import { InstantCodec, SemverSchema, UuidSchema } from './primitives';
 import { SettingsWire } from './settings';
@@ -33,7 +26,6 @@ export const SHARE_LIMITS = { exercises: 200, programs: 50 } as const;
 export const BACKUP_LIMITS = {
   exercises: 10_000,
   programs: 2_000,
-  challenges: 1_000,
   historyRows: 2_000_000,
 } as const;
 
@@ -154,10 +146,10 @@ export const BackupDataSchema = z
     until: InstantCodec,
     device: z.object({ deviceId: UuidSchema }),
     settings: SettingsWire,
+    /** Files written before D78 also hold `library.challenges`: dropped, like any unknown field. */
     library: z.object({
       exercises: z.array(ExerciseWire).max(BACKUP_LIMITS.exercises),
       programs: z.array(ProgramWire).max(BACKUP_LIMITS.programs),
-      challenges: z.array(ChallengeWire).max(BACKUP_LIMITS.challenges),
     }),
     history: z.object({
       sessions: rows(SessionWire),
@@ -165,10 +157,8 @@ export const BackupDataSchema = z
       dailySummaries: rows(DailySummaryWire),
       xpEvents: rows(XpEventWire),
     }),
+    /** Files written before D78 also hold `achievements`, `milestones` and `quests`: dropped. */
     progress: z.object({
-      achievements: z.array(AchievementUnlockWire).max(1_000),
-      milestones: z.array(MilestoneWire).max(100),
-      quests: z.array(QuestInstanceWire).max(100_000),
       carryOver: z.record(UuidSchema, CarryOverSchema),
     }),
   })

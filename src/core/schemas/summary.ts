@@ -1,25 +1,19 @@
-import {
-  BodyZoneSchema,
-  CountSchema,
-  InstantCodec,
-  type InstantKind,
-  InstantSchema,
-  LocalDateSchema,
-  TagSchema,
-  UuidSchema,
-} from './primitives';
+import { CountSchema, InstantCodec, type InstantKind, InstantSchema, LocalDateSchema, UuidSchema } from './primitives';
 import { z } from './zod';
 
-export const ZoneStatSchema = z.object({ count: CountSchema, seconds: CountSchema });
-
-export const ExerciseStatSchema = z.object({
-  count: CountSchema,
-  reps: CountSchema,
-  seconds: CountSchema,
-  bestRepsInSession: CountSchema,
-});
-
-export const TagStatSchema = z.object({ count: CountSchema, reps: CountSchema });
+/**
+ * Detail fields of summaries written before D78. Nothing reads them: backups leave them out and
+ * validation drops them.
+ */
+export const LEGACY_SUMMARY_FIELDS = [
+  'discreetBreaks',
+  'firstStartMinute',
+  'lastStartMinute',
+  'byZone',
+  'byExercise',
+  'byProgram',
+  'byTag',
+] as const;
 
 /**
  * One row per `(localDate, deviceId)`: the durable, merge-safe aggregate. Built at each write,
@@ -41,13 +35,6 @@ function dailySummarySchema<I extends InstantKind>(instant: I) {
     activeSeconds: CountSchema,
     /** XP earned in sessions. Bonuses live in fact-keyed XP events. */
     sessionXp: CountSchema,
-    discreetBreaks: CountSchema,
-    firstStartMinute: z.int().min(0).max(1439).optional(),
-    lastStartMinute: z.int().min(0).max(1439).optional(),
-    byZone: z.partialRecord(BodyZoneSchema, ZoneStatSchema),
-    byExercise: z.record(UuidSchema, ExerciseStatSchema),
-    byProgram: z.record(UuidSchema, CountSchema),
-    byTag: z.record(TagSchema, TagStatSchema),
     goalSnapshot: z.int().min(1).max(16),
     workdaySnapshot: z.boolean(),
     detail: z.enum(['live', 'rolled-up']),

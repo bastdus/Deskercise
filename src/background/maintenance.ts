@@ -36,7 +36,7 @@ export function createMaintenance(
 
   /**
    * Roll up the oldest dates before the cutoff: check each day's summary against its rows (and
-   * fix it), delete the sessions and logs, mark the summary rolled up. Totals, streak, badges and
+   * fix it), delete the sessions and logs, mark the summary rolled up. Totals, the streak and
    * every statistic read summaries, so nothing the user sees changes.
    */
   async function rollupChunk(): Promise<RollupChunk> {
