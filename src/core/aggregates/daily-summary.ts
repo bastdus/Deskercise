@@ -8,7 +8,7 @@ export interface SummaryInput {
   sessions: readonly Session[];
   /** The exercise logs of those sessions. */
   logs: readonly ExerciseLog[];
-  /** Today's goal and day type, kept from the first counted break (docs/GAMIFICATION.md §6.1). */
+  /** Today's goal and day type, kept from the first counted session (docs/GAMIFICATION.md §5.1). */
   goal: number;
   workday: boolean;
   previous: DailySummary | undefined;

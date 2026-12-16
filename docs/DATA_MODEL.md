@@ -35,11 +35,6 @@ const Instant = z.number().int().nonnegative(); // DB; files use isoInstant (cod
 const LocalDate = z.iso.date(); // "2026-12-15"
 const TimeOfDay = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/); // "09:30"
 const Locale = z.string().regex(/^[a-z]{2,3}(-[A-Z]{2})?$/); // "fr", "pt-BR"
-const ContentId = z
-  .string()
-  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
-  .max(60); // cosmetics, sound sets
-const Hostname = z.string().regex(/^(?=.{1,253}$)([a-z0-9-]{1,63}\.)+[a-z]{2,63}$/i); // Mastodon instance
 const BodyZone = z.enum([
   'neck',
   'shoulders',
@@ -55,8 +50,6 @@ const BodyZone = z.enum([
   'eyes',
   'full-body',
 ]);
-const Difficulty = z.union([z.literal(1), z.literal(2), z.literal(3)]); // easy, medium, hard
-const Equipment = z.enum(['chair', 'desk', 'wall']); // office furniture only in v1; [] = none
 const Measure = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('duration'), seconds: z.int().min(5).max(600) }),
   z.object({
@@ -109,16 +102,14 @@ for imports, `importedAt`.
 
 ## 4. Settings (singleton)
 
-Settings are split into sections. Each section has its own `updatedAt`, so browser sync and backup
-merges resolve conflicts per section (last writer wins) instead of overwriting everything.
+Settings are split into sections. Each section has its own `updatedAt`, so backup merges resolve
+conflicts per section (last writer wins) instead of overwriting everything.
 
 ```ts
 const Settings = z.object({
   general: z.object({
     language: z.union([z.literal('auto'), Locale]), // unknown languages fall back to English
     theme: z.enum(['system', 'light', 'dark']),
-    motion: z.enum(['system', 'reduced', 'full']),
-    sounds: z.boolean(),
     updatedAt: Instant,
   }),
   workday: z.object({
@@ -128,74 +119,32 @@ const Settings = z.object({
     lunch: z.object({ start: TimeOfDay, end: TimeOfDay }).nullable(), // default 12:30–13:30
     updatedAt: Instant,
   }),
-  reminders: z.object({
-    maxPerDay: z.int().min(1).max(24), // default 10
-    snoozeMinutes: z.int().min(5).max(60), // default 10
-    skipWhenIdle: z.boolean(),
-    idleThresholdMinutes: z.int().min(1).max(60),
-    openIn: z.enum(['window', 'tab']),
-    requireInteraction: z.boolean(),
-    endOfDayRecap: z.boolean(), // default false
-    updatedAt: Instant,
-  }),
+  reminders: z.object({ skipWhenIdle: z.boolean(), updatedAt: Instant }), // default true
   programs: z.object({
     activeIds: z.array(Uuid).min(1).max(10), // one id today: the program chosen on Home (D31)
-    rotation: z.enum(['sequential', 'random', 'balanced']),
     updatedAt: Instant,
   }),
   goal: z.object({ dailyBreaks: z.int().min(1).max(16), updatedAt: Instant }), // default 6; also spaces reminders (D76)
-  share: z.object({
-    nickname: PlainText(40).optional(),
-    showNickname: z.boolean(),
-    mastodonInstance: Hostname.optional(),
-    defaultFormat: z.enum(['square', 'story', 'landscape']),
-    updatedAt: Instant,
-  }),
-  cosmetics: z.object({
-    pot: z.string(),
-    accessory: z.string().nullable(),
-    cardTheme: z.string(),
-    confetti: z.string(),
-    soundSet: z.string(),
-    updatedAt: Instant,
-  }),
-  backup: z.object({
-    auto: z.boolean(),
-    everyDays: z.int().min(1).max(30),
-    keep: z.int().min(1).max(20),
-    compress: z.boolean(),
-    updatedAt: Instant,
-  }),
-  sync: z.object({ enabled: z.boolean(), updatedAt: Instant }), // default false
-  retention: z.object({ detailMonths: z.union([z.int().min(3).max(120), z.literal('forever')]), updatedAt: Instant }),
+  backup: z.object({ auto: z.boolean(), updatedAt: Instant }), // default true
 });
 ```
 
-Volatile runtime state (paused until, discreet-mode until, vacation flag, next due reminder,
-last reminder, `lastSeenNow`) lives in `storage.local` under `runtime`, not in Settings.
+The other reminder and backup options are fixed values, not settings (D79,
+`core/schedule/options.ts`): "remind me in" 10 min, idle after 5 min, at most 24 reminders a
+day, sessions open in a small window, notifications close on their own; automatic backups once a
+week, the last 5 files kept, gzipped. Detailed history is kept 12 months. Settings and backups
+written before D79 still load: their extra fields are dropped.
 
-`TimeOff` (vacation, holiday, sick day, rest day) is a table because the streak engine needs its
-history:
-
-```ts
-const TimeOff = z.object({
-  id: Uuid,
-  from: LocalDate,
-  to: LocalDate,
-  kind: z.enum(['vacation', 'holiday', 'sick', 'rest']),
-  note: PlainText(80).optional(),
-  createdAt: Instant,
-  updatedAt: Instant,
-  deletedAt: Instant.optional(),
-});
-```
+Volatile runtime state (paused until, pending session, snoozed until, next due reminder, last
+reminder, last session end, `lastSeenNow`) lives in `storage.local` under `runtime`, not in
+Settings.
 
 ## 5. History
 
-### Sessions (one row per break or reminder outcome)
+### Sessions (one row per session or reminder outcome)
 
 A reminder creates a `pending` session; the user's answer moves it to its final state. Manual
-breaks start directly as `in-progress`. Idle-skipped reminders create no row.
+sessions start directly as `in-progress`. Idle-skipped reminders create no row.
 
 ```
 pending ──start──► in-progress ──complete──► completed | partial
@@ -221,18 +170,8 @@ const Session = z.object({
   stepsTotal: z.int(),
   stepsDone: z.int(),
   activeSeconds: z.int(),
-  counted: z.boolean(), // completed, or partial with ≥ 50 % of steps → counts for goal/streak/combo
-  xp: z
-    .object({
-      exercises: z.int(),
-      completion: z.int(),
-      reflex: z.int(),
-      combo: z.int(),
-      paceFactor: z.number(),
-      total: z.int(),
-    })
-    .nullable(),
-  comboIndex: z.int().optional(),
+  counted: z.boolean(), // completed, or partial with ≥ 50 % of steps → counts for goal/streak
+  xp: z.object({ exercises: z.int(), total: z.int() }).nullable(), // the exercises' shares (D77)
   createdAt: Instant,
   updatedAt: Instant,
 });
@@ -261,8 +200,8 @@ once even if two devices both record them:
 
 ```ts
 const XpEvent = z.object({
-  id: z.string(), // "goal:2026-12-15" | "streak:2026-12-15" | "perfect:2026-12-15" (older histories)
-  kind: z.enum(['goal', 'streak', 'perfect-day']),
+  id: z.string(), // "goal:2026-12-15" | "streak:2026-12-15"
+  kind: z.enum(['goal', 'streak', 'perfect-day']), // 'perfect-day': older histories only (D77)
   amount: z.int().min(0).max(1000),
   localDate: LocalDate,
   deviceId: Uuid,
@@ -273,7 +212,7 @@ const XpEvent = z.object({
 ### Progress
 
 There are no badges, milestones, quests or challenges (D78): progress is the XP of sessions and
-bonus XP events, the level derived from it, and the streak derived from `goal:<date>` events.
+bonus XP events (D77), the level derived from it, and the streak derived from `goal:<date>` events.
 Databases from before D78 lose their `achievements`, `milestones`, `quests` and `challenges`
 tables (Dexie version 4); backups and mirrors that still hold them load without them. A
 `challenge` share file is still recognised by the importer and refused (JSON_FORMAT §2).
@@ -295,7 +234,7 @@ const DailySummary = z.object({
   skipped: z.int(),
   missed: z.int(),
   manual: z.int(),
-  counted: z.int(), // breaks that count for goal / streak
+  counted: z.int(), // sessions that count for goal / streak
   exercisesDone: z.int(),
   activeSeconds: z.int(),
   sessionXp: z.int(), // bonuses live in xpEvents (fact-keyed)
@@ -317,11 +256,11 @@ rewrite them only to drop those fields, backups leave them out and validation dr
 A derived cache, updated in the same transaction as each write and fully rebuildable from
 `dailySummaries` + `xpEvents` (a rebuild runs after imports and merges).
 
-| Key                | Content                                                                                     |
-| ------------------ | ------------------------------------------------------------------------------------------- |
-| `totals`           | per device: breaks, counted breaks, exercises, active seconds, session XP, bonus XP         |
-| `carryOver`        | per-device XP and totals restored from the mirror/sync when the detailed history is missing |
-| `restoredActivity` | active days restored from the mirror's 120-day bitmap (their summaries are gone)            |
+| Key                | Content                                                                                |
+| ------------------ | -------------------------------------------------------------------------------------- |
+| `totals`           | per device: breaks, counted breaks, exercises, active seconds, session XP, bonus XP    |
+| `carryOver`        | per-device XP and totals restored from the mirror when the detailed history is missing |
+| `restoredActivity` | active days restored from the mirror's 120-day bitmap (their summaries are gone)       |
 
 `totals` is stored per device (`{ devices: { [deviceId]: { breaks, countedBreaks, exercises,
 activeSeconds, sessionXp, bonusXp } } }`), so the grow-only counters can be derived:
@@ -400,8 +339,7 @@ const CriticalState = z.object({
 ```
 
 Typical size: ~4 KB. Mirrors written before D78 also hold `badges` and `milestones`: parsing drops
-them. In `storage.sync` it is split into items (`c.progress`, `c.settings.*`, `c.meta`) that each
-stay well under the 8 KB per-item quota.
+them.
 
 ## 10. Content files (`data/`)
 
@@ -410,7 +348,6 @@ stay well under the 8 KB per-item quota.
 | `data/exercises/*.json` | `exercise` envelope                    | Fixed UUIDv7 ids committed once (`pnpm data:new exercise`) |
 | `data/programs/*.json`  | `program` envelope without `exercises` | Steps reference built-in exercise ids                      |
 | `data/levels.json`      | `LevelTitle[]`                         | Title every 5 levels, translated                           |
-| `data/cosmetics.json`   | `Cosmetic[]`                           | Unlock by level                                            |
 | `data/rules/*.json`     | `GamificationRules`, `SchedulerRules`  | Every tunable number                                       |
 
 `pnpm check:data` (CI) checks, beyond schema validation: unknown fields, unique ids across files,

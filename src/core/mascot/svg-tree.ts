@@ -1,6 +1,6 @@
 import type { MascotMood, MascotStage } from '../gamification/mascot';
 
-/** A tiny SVG element tree: rendered by React in pages, serialised to a string for share cards. */
+/** A tiny SVG element tree, rendered by React (ui/gamification/Mascot.tsx). */
 export interface SvgNode {
   tag: 'svg' | 'g' | 'path' | 'ellipse' | 'circle' | 'rect' | 'text';
   attrs: Record<string, string | number>;

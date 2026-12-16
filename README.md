@@ -5,7 +5,7 @@
 # Deskercise
 
 **Small breaks, big difference.**
-A free, open-source browser extension that reminds you to take short, fun exercise breaks during
+A free, open-source browser extension that reminds you to do short, fun exercise sessions during
 your workday — with no account, no tracking, and everything stored on your device.
 
 [![CI](https://github.com/bastdus/Deskercise/actions/workflows/ci.yml/badge.svg)](https://github.com/bastdus/Deskercise/actions/workflows/ci.yml)
@@ -26,24 +26,24 @@ open-plan office without anyone noticing.
 - **100 % free**: no premium tier, no ads, no payments. MIT licensed.
 - **Private by design**: no account, no server, no analytics. The extension makes no network
   requests; your data leaves your device only when you export or share it.
-- **Fun, not guilt**: XP, levels, a daily goal, workday streaks that weekends and vacations never
-  break, quests, badges, and a little desk plant that grows with you — and only ever gets sleepy.
-- **Share as data**: exercises, programs and challenges are plain, documented JSON files you can
-  send to a friend or a colleague ([format](docs/JSON_FORMAT.md)).
+- **Fun, not guilt**: XP, levels, a daily goal, a workday streak that days off never break, and a
+  little desk plant that grows with you — and only ever gets sleepy.
+- **Share as data**: exercises and programs are plain, documented JSON files you can send to a
+  friend or a colleague ([format](docs/JSON_FORMAT.md)).
 - **Available in** English, Français, Español, Italiano, Deutsch and Português.
 
 ## Features
 
-| Feature                                                                              | Status                                  |
-| ------------------------------------------------------------------------------------ | --------------------------------------- |
-| Smart reminders that respect work hours, lunch, idle time and vacations              | Planned for v0.1                        |
-| Guided breaks: timer, step-by-step text instructions, done / skip / snooze           | Planned for v0.1                        |
-| Exercise library (34 safe, office-friendly exercises) and 5 programs, in 6 languages | Content ready; screens planned for v0.1 |
-| Import / export exercises and programs as JSON                                       | Planned for v0.1                        |
-| XP, levels, daily goal, streaks                                                      | Planned for v0.1                        |
-| "Today's wins" share card (square, story, landscape)                                 | Planned for v0.1                        |
-| Backups, optional browser sync, history and heatmap, badges, quests, mascot          | Planned for v0.2–v0.4                   |
-| Challenges, seasonal events, store releases                                          | Planned for v1.0                        |
+| Feature                                                                              | Status                |
+| ------------------------------------------------------------------------------------ | --------------------- |
+| Smart reminders that respect work hours, lunch, days off and idle time               | Built                 |
+| Guided sessions: timer, step-by-step text instructions, done / skip / snooze         | Built                 |
+| Exercise library (34 safe, office-friendly exercises) and 5 programs, in 6 languages | Built                 |
+| Share exercises and programs as JSON files                                           | Built                 |
+| XP, levels, daily goal, streak, mascot                                               | Built                 |
+| Backups: manual, and automatic every week                                            | Built                 |
+| Optional browser sync, history and heatmap                                           | Planned for v0.2–v0.4 |
+| Store releases                                                                       | Planned for v1.0      |
 
 Screenshots will be added with v0.1.
 
@@ -61,10 +61,10 @@ websites you visit).
 
 | Permission         | Why                                                                                                                                                 |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `storage`          | Keep a small copy of your progress and settings that survives database problems, and (only if you turn it on) sync it through your browser account  |
+| `storage`          | Keep a small copy of your progress and settings that survives database problems                                                                     |
 | `unlimitedStorage` | Keep years of history on your device without running out of space                                                                                   |
 | `alarms`           | Schedule reminders reliably, even when the browser puts the extension to sleep                                                                      |
-| `notifications`    | Show break reminders                                                                                                                                |
+| `notifications`    | Show session reminders                                                                                                                              |
 | `idle`             | Skip reminders when you are away or your screen is locked                                                                                           |
 | `downloads`        | Save automatic backups to `Downloads/Deskercise/` and keep only the latest ones; save files from the popup, where a "Save as" dialog would close it |
 
@@ -105,7 +105,7 @@ src/background/   the service worker: reminders, alarms, the only writer to the 
 src/platform/     thin wrappers around browser APIs
 src/i18n/         translations setup (shared by pages and the background)
 src/ui/           shared React components, theme, preferences
-src/entrypoints/  popup (the app), options (the app in a tab), session, share, background
+src/entrypoints/  popup (the app), options (the app in a tab), session, background
 locales/          interface translations (one JSON file per language)
 data/             built-in exercises, programs, level titles and rules (plain JSON, in 6 languages)
 schemas/v1/       public JSON Schemas of the exchange format (generated)

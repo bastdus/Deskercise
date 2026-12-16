@@ -1,61 +1,48 @@
 # Deskercise — Gamification rules
 
-> **Status: validated design (2026-12-15).** Every number below lives in
-> `data/rules/gamification.json` (validated by a Zod schema), so rebalancing is a data-only change.
-> Rule changes never rewrite XP already earned.
+> **Status: validated design (2026-12-15), simplified in D75 and D77.** Every number below lives
+> in `data/rules/gamification.json` (validated by a Zod schema), so rebalancing is a data-only
+> change. Rule changes never rewrite XP already earned.
 
 ## 1. Ethics first
 
-- **No guilt, no punishment**: XP, levels and badges are never taken away. Missing a day is never
-  called a failure. The mascot gets _sleepy_, never sad, sick or dead.
-- **Pausing is safe**: days off never break a streak (§6.3).
+- **No guilt, no punishment**: XP and levels are never taken away. Missing a day is never called
+  a failure. The mascot gets _sleepy_, never sad, sick or dead.
+- **Pausing is safe**: days off never break the streak (§5).
 - **No dark patterns**: no "streak at risk" alarms, no countdown pressure, no FOMO copy, no
-  notifications other than the reminders the user configured (plus an opt-in end-of-day recap).
-- **Health over grind**: breaks too close together earn less, and there is a daily XP cap (§3).
-- **Sharing is never rewarded with repeatable XP**: only a one-time "First share" badge worth 0 XP.
+  notifications other than the reminders.
+- **Health over grind**: there is a daily XP cap (§3).
 - Copy guidelines for contributors (tone, words to avoid) live in `docs/CONTENT_GUIDE.md`.
 
-## 2. Counted breaks
+## 2. Counted sessions
 
-A break **counts** (for the daily goal, streaks, combos and quests) if it is `completed`, or
-`partial` with at least 50 % of its steps done. Skipped steps earn nothing but never cost anything.
+A session **counts** (for the daily goal and the streak) if it is `completed`, or `partial` with
+at least 50 % of its steps done (`xp.countedThreshold`).
 
-## 3. XP
+## 3. Three sources of XP (D77)
 
-A session is worth the same whatever its exercises (D75): what counts is doing it.
+| Source         | Rule                                                                                                                       | XP                             |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| **Session**    | `xp.perSession` split evenly between the session's exercises; a skipped exercise loses its share (a skipped rest does not) | 50 when every exercise is done |
+| **Daily goal** | Today's counted sessions reach the goal (once per day, XP event `goal:<date>`)                                             | +25 (`bonuses.dailyGoal`)      |
+| **Streak**     | The goal reached on the n-th workday in a row, n ≥ 3 (once per day, XP event `streak:<date>`, §5)                          | +10 × (n − 2), at most +100    |
 
 ```
-sessionXp           = 50, split evenly between the session's exercises (shares add up to 50 exactly)
 exerciseXp(i of n)  = floor(50 × (i + 1) / n) − floor(50 × i / n) when done, 0 when skipped
-                      (skipping a rest between two exercises changes nothing)
-completionBonus     = +10 when every exercise is done
-paceFactor          = 0.5 if the session starts < 10 min after the previous counted one, else 1
-breakXp             = round((Σ exerciseXp + completionBonus) × paceFactor)
-daily cap           = after 24 XP-earning sessions in a day, sessions still count for stats but earn 0 XP
+sessionXp           = Σ exerciseXp (the shares add up to 50 exactly)
+daily cap           = after 24 XP-earning sessions in a day, sessions still count but earn 0 XP
 ```
 
-| Example                                    | XP                   |
-| ------------------------------------------ | -------------------- |
-| 5 exercises, all done                      | 50 + 10 = 60         |
-| 5 exercises, 1 skipped                     | 40                   |
-| 3 exercises, all done, 5 min after another | (50 + 10) × 0.5 = 30 |
+| Example                                      | XP                |
+| -------------------------------------------- | ----------------- |
+| 5 exercises, all done                        | 50                |
+| 5 exercises, 1 skipped                       | 40                |
+| 6th session of the day, goal 6, 4-day streak | 50 + 25 + 20 = 95 |
 
-## 4. Bonuses
+Bonuses are granted once and never taken back. Older histories may also hold `perfect-day` XP
+events from before D77: they are still read and keep their XP, but no new ones are granted.
 
-| Bonus            | Rule                                                                                                       | XP                            |
-| ---------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------- |
-| **Quick reflex** | Break started ≤ 2 min after the reminder appeared (not after a snooze)                                     | +10                           |
-| **Combo**        | n-th consecutive answered reminder today with no skipped/missed one in between (manual breaks are neutral) | +5 × min(n − 1, 4) → +5 … +20 |
-| **Daily goal**   | Today's counted breaks reach the goal (once per day, fact `goal:<date>`)                                   | +25                           |
-| **Streak**       | The goal reached on the n-th workday in a row, n ≥ 3 (once per day, fact `streak:<date>`, §6.3)            | +10 × (n − 2), at most +100   |
-| **Perfect day**  | Goal reached with no skipped or missed reminder before it that day (fact `perfect:<date>`)                 | +25                           |
-| **Quests**       | Daily / weekly / challenge (§7)                                                                            | 30 / 120 / computed           |
-| **Badges**       | By rarity: common / uncommon / rare / epic / legendary                                                     | 20 / 40 / 80 / 150 / 300      |
-
-Bonuses are granted immediately and never revoked (a reminder skipped _after_ the perfect-day
-bonus doesn't take it back).
-
-## 5. Levels and titles
+## 4. Levels and titles
 
 ```
 xpForLevel(L) = round(100 × (L − 1)^2.2),  L ∈ [1, 100]
@@ -71,10 +58,10 @@ xpForLevel(L) = round(100 × (L − 1)^2.2),  L ∈ [1, 100]
 |    20 |   65,052 |     |    90 | 1,943,829 |
 |    25 |  108,759 |     |   100 | 2,456,956 |
 
-Pacing (simulated): a typical user (~450 XP per active day, 220 days a year) reaches level 2 on
-day 1, level 5 in the first week, level 8 after a month, then 23 after 1 year, 48 after 5 years
-and 66 after 10 years. A power user (~1,100 XP per day, 300 days) reaches 40 after 1 year and 100
-after about 10 years. Beyond level 100, XP keeps counting and earns a ★ every 250,000 XP.
+Pacing: a typical user (6 sessions, goal and streak reached: ~425 XP per day, 220 days a year)
+reaches level 5 in the first week, 8 after a month, 23 after a year, 47 after 5 years and 64 after
+10. A power user (16 sessions: ~925 XP per day, 300 days a year) reaches 37 after a year and 100
+after about 9 years. Beyond level 100, XP keeps counting and earns a ★ every 250,000 XP.
 
 Titles, one every 5 levels (in `data/levels.json`, translated):
 
@@ -88,191 +75,79 @@ Titles, one every 5 levels (in `data/levels.json`, translated):
 |  25 | Posture Pro          |  60 | Standing-Desk Sage |  95 | Desk Legend              |
 |  30 | Coffee-Break Athlete |  65 | Corridor Champion  | 100 | Legend of the Open Space |
 
-## 6. Daily goal and streaks
+## 5. Daily goal and streak
 
-### 6.1 Daily goal
+### 5.1 Daily goal
 
-- Default **6 counted breaks**, configurable 1–16 (never above the daily reminder cap).
-- Popup: progress ring + "3 of 6". Toolbar badge: `3/6`, then `✓` once reached.
-- Today's target is frozen at the first counted break of the day; a new value applies from the
+- "Sessions per day", default **6**, 1–16, chosen in the welcome and in Settings. It also spaces
+  the reminders out (D76).
+- Home and Profile show a progress ring with "3 of 6"; the toolbar badge shows `3/6`, then `✓`
+  once reached.
+- Today's target is frozen at the first counted session of the day; a new value applies from the
   next day, so lowering it mid-day can't trigger the bonus.
 
-### 6.2 Day types
-
-| Day type    | Definition                                      |
-| ----------- | ----------------------------------------------- |
-| **Workday** | One of the working weekdays set in the settings |
-| **Day off** | Any other day                                   |
-
-Working weekdays are each user's own (Monday to Friday, Wednesday to Monday…): nothing is tied
-to calendar weeks. Vacations are not recorded.
-
-### 6.3 Streak (D75)
+### 5.2 Streak (D75)
 
 - **Streak**: workdays in a row with the daily goal reached, counted back from today (or from
-  yesterday while today's goal is not reached yet: today never breaks it). Days off are skipped,
-  whatever was done on them; a workday without the goal resets it to 0.
+  yesterday while today's goal is not reached yet: today never breaks it). Workdays are the
+  working weekdays set in the settings; other days are skipped, whatever was done on them. A
+  workday without the goal resets it to 0. Vacations are not recorded.
 - **Bonus**: reaching the goal on the n-th workday in a row earns `streak.xpPerDay × (n −
   streak.fromDay + 1)` XP from `streak.fromDay` on, at most `streak.maxXp` a day: day 3 +10,
-  day 5 +30, day 10 +80, day 12 and later +100. It is the XP event `streak:<date>`, once a day.
+  day 5 +30, day 10 +80, day 12 and later +100.
 - Nothing is stored: the streak is derived from the `goal:<date>` XP events and the working
   weekdays, so it survives rollups and merges, and changing the goal never rewrites the past.
 
-### 6.4 Time edge cases (all unit-tested)
+### 5.3 Time edge cases (all unit-tested)
 
 | Case                           | Rule                                                                                                           |
 | ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
 | DST spring forward / fall back | Reminders are computed on instants; wall times in a gap move forward; no duplicate reminder in a repeated hour |
-| Time zone change (travel)      | Each break keeps the `localDate` where it happened                                                             |
+| Time zone change (travel)      | Each session keeps the `localDate` where it happened                                                           |
 | Rollups                        | The streak reads XP events, which rollups keep: same result before and after                                   |
 | Merging overlapping backups    | Goal and streak events merge by id                                                                             |
 
-## 7. Quests
+## 6. The mascot: "Sprout"
 
-- **Daily**: 3 quests per workday, picked from `data/quests/daily.json` with a PRNG seeded by the
-  date, filtered by eligibility (e.g. zones present in the active programs), never repeating
-  yesterday's. Everyone gets the same quests on the same day ("today's quest" is shareable),
-  and the user's devices agree. One free reroll per day.
-- **Weekly**: 2 quests per ISO week, seeded by the week.
-- Progress is a pure function of the period's daily summaries, so it survives rollups and merges.
-- Rewards: daily 30 XP, weekly 120 XP. Expired quests quietly disappear: no penalty, no "failed".
-- **Challenges** (imported files) become quests from acceptance until `endsOn` or completion.
-  Reward = min(300, 20 × goal count) XP, computed by the app, never read from the file.
+A little desk plant in a pot, drawn as a pure SVG tree (`core/mascot/svg-tree.ts`) and rendered
+by React (`ui/gamification/Mascot.tsx`). It grows with the level and shows today's mood
+(`core/gamification/mascot.ts`).
 
-Examples:
+| Growth stage | Levels |     | Mood    | Rule                                                                             |
+| ------------ | ------ | --- | ------- | -------------------------------------------------------------------------------- |
+| Seed         | 1–4    |     | Radiant | Goal reached today                                                               |
+| Sprout       | 5–14   |     | Happy   | At least one counted session today                                               |
+| Seedling     | 15–29  |     | Calm    | No session yet today (default)                                                   |
+| Young plant  | 30–49  |     | Sleepy  | No counted session on the last 2 workdays (`mascot.sleepyAfterInactiveWorkdays`) |
+| Bushy        | 50–74  |     |         | Never sad, wilted or dead                                                        |
+| Blooming     | 75–99  |     |         |                                                                                  |
+| Grand        | 100    |     |         |                                                                                  |
 
-| Daily                                        | Weekly                                       |
-| -------------------------------------------- | -------------------------------------------- |
-| Do 6 lower-body exercises                    | Reach your goal on 4 days                    |
-| Answer 3 reminders within 2 minutes          | Move 30 minutes in total                     |
-| Take a discreet break before 11:00           | Cover 6 different body zones                 |
-| Do 30 squats                                 | Try a program someone shared with you        |
-| Reach your daily goal                        | Take a break after 14:00 on 3 different days |
-| Try an exercise you haven't done for 30 days | Complete 2 quests every day for 3 days       |
-| Give your eyes 2 breaks                      | Do the Stretch & Posture program 3 times     |
+The plant sways gently, except with reduced motion.
 
-### Condition language (shared by quests and achievements)
+## 7. Feedback
 
-```json
-{ "metric": "breaks.counted", "gte": 100 }
-{ "metric": "tag.reps", "tag": "squat", "gte": 100 }
-{ "metric": "zone.exercises", "zones": ["legs", "hips", "ankles-feet"], "gte": 6 }
-{ "metric": "days.matching", "predicate": "early-bird", "gte": 5 }
-{ "metric": "streak.current", "gte": 30 }
-{ "metric": "milestone", "id": "first-share" }
-{ "all": [ { "...": "..." } ] }
-```
+- The completion screen shows the XP earned (one line per source when there is more than one),
+  the level bar, the goal ring and the streak. Reaching the goal or a new level brings a short
+  burst of confetti (none with reduced motion).
+- Profile has a folded "How it works" panel (`ui/profile/GamificationHelp.tsx`) that explains XP,
+  the daily goal, the streak and levels in four lines, with the numbers read from the rules file.
 
-Achievements evaluate conditions over lifetime aggregates; quests over their period. Metrics are
-a typed registry in `core/gamification/metrics.ts`: a new badge or quest that uses existing
-metrics is a **data-only pull request**.
-
-## 8. Achievements (58 badges)
-
-Rarity tiers: common, uncommon, rare, epic, legendary. Hidden badges show as "???" until
-unlocked. Visuals: a medal shape drawn in SVG, coloured by rarity, with a lucide icon.
-
-| Group             | Badges (rarity)                                                                                                                                                                                                                   |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Getting started   | First break (C) · Goal getter: first goal (C) · Flawless: first perfect day (C) · First week: 5 active workdays (C) · All the way: a ≥ 6-step break with no skip (C)                                                              |
-| Consistency       | Streak 3 (C) · 7 (U) · 30 (R) · 100 (E) · 365 (L) · Goal days 20 (U) · 100 (R) · 250 (E) · Perfect days 10 (U) · 50 (R)                                                                                                           |
-| Volume            | Breaks 10 (C) · 100 (U) · 500 (R) · 1,000 (E) · 5,000 (L) · Moved 1 h (C) · 10 h (R) · 50 h (E)                                                                                                                                   |
-| Body              | 100 squats (U) · 1,000 squats (R) · 200 stretches (R) · Eye care: 50 eye exercises (U) · Wrist guardian: 100 (U) · Neck saver: 100 (U) · Well-rounded: every zone in one week (R) · Leg day: 10 lower-body exercises in a day (U) |
-| Discreet          | Office ninja: 7 discreet breaks (C) · Shadow master: 100 (R)                                                                                                                                                                      |
-| Timing            | Early bird: before 9:00 on 5 days (U) · Afternoon-slump hero: 14:00–16:00 on 10 days (U) · Friday finisher: after 16:00 on a Friday (C, hidden) · Night owl: after 21:00 (C, hidden)                                              |
-| Reflex & combos   | Quick reflex ×10 (C) · ×100 (R) · Combo 5 (U) · Combo 8 (E)                                                                                                                                                                       |
-| Library & sharing | Creator: your own exercise (C) · Architect: your own program (C) · Generous: export a program (C) · Friendship: import a friend's program (C) · Challenge accepted (C) · Challenge completed (U) · First share (C, **0 XP**)      |
-| Durability        | First backup (C) · Safety net: automatic backups on (C)                                                                                                                                                                           |
-| Levels            | Level 10 (U) · 25 (R) · 50 (E) · 100 (L)                                                                                                                                                                                          |
-| Hidden extras     | Welcome back: active again after 14 quiet days (U) · New-year mover: a break on the first workday of the year (U) · Explorer: 25 different exercises (U) · Quester: 50 quests (R)                                                 |
-
-## 9. The mascot: "Sprout" (name open to discussion)
-
-A little desk plant in a pot, drawn as a pure SVG tree (`core/mascot/svg-tree.ts`), rendered by
-React in the UI and serialised into share cards.
-
-| Growth stage | Levels |     | Mood    | Rule                                                                         |
-| ------------ | ------ | --- | ------- | ---------------------------------------------------------------------------- |
-| Seed         | 1–4    |     | Radiant | Goal reached today (sparkles, leaves up)                                     |
-| Sprout       | 5–14   |     | Happy   | At least one counted break today                                             |
-| Seedling     | 15–29  |     | Calm    | No break yet today (default)                                                 |
-| Young plant  | 30–49  |     | Sleepy  | No counted break on the last 2 workdays (closed eyes, "z z", relaxed leaves) |
-| Bushy        | 50–74  |     |         | Never sad, wilted or dead                                                    |
-| Blooming     | 75–99  |     |         |                                                                              |
-| Grand        | 100    |     |         |                                                                              |
-
-Gentle idle animations (sway, blink) are disabled with reduced motion. Clicking the mascot makes
-it wiggle and say a short, kind tip.
-
-## 10. Cosmetics
-
-Unlocked by level or badge (`data/cosmetics.json`); equipped in Settings → Appearance.
-Accessibility features (dark mode, high contrast, reduced motion) are never gated.
-
-| Kind                     | Examples (unlock)                                                                                                        |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| Pots                     | Terracotta (default) · Coffee mug (L5) · Blue ceramic (L15) · Golden pot (L100)                                          |
-| Accessories              | Cap (L10) · Headband (First week) · Tiny glasses (Eye care) · Sunglasses (Streak 30) · Bow tie (L25) · Crown (Level 100) |
-| Share-card themes        | Classic (default) · Sunrise (L8) · Paper (Generous) · Forest (Streak 30) · Neon (L40) · Night (Night owl)                |
-| Confetti                 | Classic · Leaves (L20) · Stars (Combo 5)                                                                                 |
-| Sound sets (synthesised) | Chime (default) · Wood (L12) · Bubbles (L30)                                                                             |
-
-## 11. Feedback and delight
-
-- Ring fill and XP tick-up animations; level-up and goal celebrations with confetti (static
-  celebration with reduced motion).
-- Optional synthesised sounds (off by default).
-- Completion screen: XP breakdown lines appearing one by one, goal ring, streak, mascot reaction,
-  then **"Share today's wins"** when the goal is reached or after the last break of the day.
-
-## 12. Seasonal events
-
-`data/events/<yyyy>-<slug>.json`: a local-date range plus quests, limited badges and cosmetics,
-all translated. Events ship with releases (no remote config, by design), are evaluated in the
-user's local time, and missing one has no consequence. Limited badges stay forever once earned.
-Example: `2027-new-year-reset.json` (Jan 1–31: two weekly quests, the "New-year mover" badge, a
-party-hat accessory).
-
-## 13. Ethical share nudges
-
-A small, dismissible prompt may appear after a perfect day, a rare-or-better badge, a level-up, a
-streak milestone or a completed challenge — at most once a day, and never again if the user
-turns suggestions off.
-
-## 14. Configuration (`data/rules/gamification.json`)
+## 8. Configuration (`data/rules/gamification.json`)
 
 ```json
 {
   "version": 1,
   "xp": {
     "perSession": 50,
-    "completionBonus": 10,
     "countedThreshold": 0.5,
-    "pace": { "minGapMinutes": 10, "factor": 0.5 },
     "maxXpBreaksPerDay": 24
   },
   "bonuses": {
-    "quickReflex": { "withinSeconds": 120, "xp": 10, "afterSnooze": false },
-    "combo": { "xpPerStep": 5, "maxSteps": 4 },
-    "dailyGoal": 25,
-    "perfectDay": 25
+    "dailyGoal": 25
   },
   "levels": { "base": 100, "exponent": 2.2, "max": 100, "starEveryXp": 250000 },
   "streak": { "fromDay": 3, "xpPerDay": 10, "maxXp": 100 },
-  "quests": {
-    "dailyCount": 3,
-    "weeklyCount": 2,
-    "dailyXp": 30,
-    "weeklyXp": 120,
-    "rerollsPerDay": 1
-  },
-  "challenges": { "xpPerUnit": 20, "maxXp": 300 },
-  "badgeXp": { "common": 20, "uncommon": 40, "rare": 80, "epic": 150, "legendary": 300 },
-  "dayPredicates": {
-    "early-bird": { "startBefore": "09:00" },
-    "afternoon-hero": { "startBetween": ["14:00", "16:00"] },
-    "night-owl": { "startAfter": "21:00" }
-  },
   "mascot": { "sleepyAfterInactiveWorkdays": 2 }
 }
 ```

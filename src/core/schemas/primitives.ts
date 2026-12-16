@@ -37,12 +37,6 @@ export const TimeZoneSchema = z
 /** A language tag such as `fr` or `pt-BR`. */
 export const LocaleSchema = z.string().regex(/^[a-z]{2,3}(-[A-Z]{2})?$/);
 
-/** A kebab-case identifier for built-in definitions such as cosmetics and sound sets. */
-export const ContentIdSchema = z
-  .string()
-  .max(60)
-  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
-
 export const SemverSchema = z.string().regex(/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$/);
 
 /** A non-negative counter. */

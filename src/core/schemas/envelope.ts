@@ -37,7 +37,7 @@ const header = {
   exportedAt: InstantCodec,
   /** `0.0.0` for files made by other tools. */
   appVersion: SemverSchema,
-  /** The nickname is only included when the user opts in. */
+  /** Deskercise never writes a nickname; files made elsewhere may carry one, shown on import. */
   author: z.object({ nickname: plainText(TEXT_LIMITS.nickname).optional() }).default({}),
 };
 

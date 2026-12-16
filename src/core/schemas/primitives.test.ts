@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-  ContentIdSchema,
   InstantCodec,
   LocaleSchema,
   MeasureSchema,
@@ -17,12 +16,9 @@ describe('primitives', () => {
   it('validates identifiers', () => {
     expect(valid(UuidSchema, '0199a8e0-0000-7000-8000-000000000022')).toBe(true);
     expect(valid(UuidSchema, 'not-a-uuid')).toBe(false);
-    expect(valid(ContentIdSchema, 'upper-body')).toBe(true);
-    expect(valid(ContentIdSchema, 'Upper Body')).toBe(false);
-    expect(valid(ContentIdSchema, '__proto__')).toBe(false);
   });
 
-  it('validates locales, times, time zones and host names', () => {
+  it('validates locales, times and time zones', () => {
     expect(['fr', 'pt-BR', 'yue'].every((locale) => valid(LocaleSchema, locale))).toBe(true);
     expect(['FR', 'pt_BR', 'pt-br', '__proto__'].some((locale) => valid(LocaleSchema, locale))).toBe(false);
     expect(valid(TimeOfDaySchema, '09:30')).toBe(true);
@@ -49,9 +45,9 @@ describe('primitives', () => {
   });
 
   it('builds set-like lists without duplicates', () => {
-    const ids = setOf(ContentIdSchema, 2);
+    const ids = setOf(LocaleSchema, 2);
     expect(ids.parse(undefined)).toEqual([]);
-    expect(valid(ids, ['a', 'a'])).toBe(false);
-    expect(valid(ids, ['a', 'b', 'c'])).toBe(false);
+    expect(valid(ids, ['fr', 'fr'])).toBe(false);
+    expect(valid(ids, ['fr', 'de', 'it'])).toBe(false);
   });
 });

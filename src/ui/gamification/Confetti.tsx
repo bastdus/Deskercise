@@ -3,12 +3,9 @@ import { useEffect, useState } from 'react';
 const COLORS = ['#16a34a', '#f59e0b', '#ec4899', '#3b82f6', '#a855f7'];
 const PIECES = 36;
 
-/** True when the system or the Deskercise setting asks for reduced motion. */
+/** True when the system asks for reduced motion. */
 function prefersReducedMotion(): boolean {
-  return (
-    document.documentElement.classList.contains('reduce-motion') ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 /**

@@ -9,21 +9,21 @@
 
 ## 1. Principles
 
-| Principle                   | What it means in the code                                                                                                                             |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Local-first, no backend** | The extension makes **zero network requests**. No accounts, no analytics, no remote config.                                                           |
-| **Single writer**           | Only the background context writes to IndexedDB, through a typed command API. Pages read directly.                                                    |
-| **Pure core**               | All business rules live in `src/core/`: plain TypeScript, no browser API, no DOM, no Dexie, no React. Time is injected (`Clock`).                     |
-| **Content is data**         | Seed exercises, programs, level titles, cosmetics, rules and translations are JSON files validated against the Zod schemas in CI.                     |
-| **Durability first**        | Every write updates a small critical-state mirror; history is aggregated as it is written; rollups never change what the user sees.                   |
-| **Text only**               | No media anywhere in data or exchange files. The only visuals are the UI, the code-drawn mascot, the store icons and share cards rendered on the fly. |
-| **Ethical engagement**      | No guilt, no punishment, no dark patterns. Pausing is always safe.                                                                                    |
+| Principle                   | What it means in the code                                                                                                           |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| **Local-first, no backend** | The extension makes **zero network requests**. No accounts, no analytics, no remote config.                                         |
+| **Single writer**           | Only the background context writes to IndexedDB, through a typed command API. Pages read directly.                                  |
+| **Pure core**               | All business rules live in `src/core/`: plain TypeScript, no browser API, no DOM, no Dexie, no React. Time is injected (`Clock`).   |
+| **Content is data**         | Seed exercises, programs, level titles, rules and translations are JSON files validated against the Zod schemas in CI.              |
+| **Durability first**        | Every write updates a small critical-state mirror; history is aggregated as it is written; rollups never change what the user sees. |
+| **Text only**               | No media anywhere in data or exchange files. The only visuals are the UI, the code-drawn mascot and the store icons.                |
+| **Ethical engagement**      | No guilt, no punishment, no dark patterns. Pausing is always safe.                                                                  |
 
 ## 2. Runtime contexts
 
 ```
  ┌──────────────────────── Extension pages (React 19) ────────────────────────┐
- │  popup ("the app", welcome)   options (same app in a tab)   session, share  │
+ │  popup ("the app", welcome)   options (same app in a tab)   session         │
  │    │  read-only Dexie + useLiveQuery          │  commands (typed RPC)       │
  └────┼──────────────────────────────────────────┼─────────────────────────────┘
       │ reads                                    │ runtime.sendMessage
@@ -34,20 +34,20 @@
  └──────────────┘                  │  • command handlers → core → write units   │
                                    │  • alarms: reminder, tick, maintenance…    │
  ┌──────────────────────────┐      │  • notifications, idle, toolbar badge      │
- │ storage.local  (mirror,  │◄─────│  • critical-state mirror (+ opt-in sync)   │
+ │ storage.local  (mirror,  │◄─────│  • critical-state mirror                   │
  │ scheduler runtime state) │      │  • resumable jobs (rollup, migrations,     │
- ├──────────────────────────┤      │    imports, recomputes)                    │
- │ storage.sync (opt-in)    │◄─────│  • automatic backups → Downloads/Deskercise│
- └──────────────────────────┘      └───────────────────────────────────────────┘
+ └──────────────────────────┘      │    imports, recomputes)                    │
+                                   │  • automatic backups → Downloads/Deskercise│
+                                   └───────────────────────────────────────────┘
 ```
 
-| Context           | Role                                                                                                                                                                                                                                                                    | DB access    |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| `background`      | Single writer, scheduler, notifications, idle detection, toolbar badge, mirror, backups, jobs                                                                                                                                                                           | read + write |
-| `popup` (the app) | The welcome after a fresh install (D68), then the whole app in 400 × 600 (D63): Home (start the program, next reminder, pause / discreet, program choice), Programs, Exercises, Share, Profile (today's ring, level, mascot, streaks, lifetime counters, D69), Settings | read-only    |
-| `options`         | The same screens (`ui/app/AppShell.tsx`) in a tab: file imports, "replace everything", and people who prefer a full page                                                                                                                                                | read-only    |
-| `session`         | Guided break: timer, steps, done / skip / snooze, completion screen                                                                                                                                                                                                     | read-only    |
-| Recovery screen   | Rendered by any page when the DB check fails (see STORAGE §7)                                                                                                                                                                                                           | via commands |
+| Context           | Role                                                                                                                                                                                                                                                                                                         | DB access    |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
+| `background`      | Single writer, scheduler, notifications, idle detection, toolbar badge, mirror, backups, jobs                                                                                                                                                                                                                | read + write |
+| `popup` (the app) | The welcome after a fresh install (D68, D79), then the whole app in 400 × 600 (D63) with four tabs (D80): Home (start the program, next reminder, pause, program choice), Programs (with the exercises and the file import), Profile (today's ring, level, mascot, streak, lifetime counters, D69), Settings | read-only    |
+| `options`         | The same screens (`ui/app/AppShell.tsx`) in a tab: file imports, "replace everything", and people who prefer a full page                                                                                                                                                                                     | read-only    |
+| `session`         | Guided session: timer, steps, done / skip / snooze, completion screen                                                                                                                                                                                                                                        | read-only    |
+| Recovery screen   | Rendered by any page when the DB check fails (see STORAGE §7)                                                                                                                                                                                                                                                | via commands |
 
 **Read path.** Pages open Dexie through a read-only facade (only `get`/`where`/`toArray`/… are
 exposed) and use `useLiveQuery`. Dexie notifies other same-origin contexts when a transaction
@@ -71,7 +71,7 @@ src/
   messaging/    command contract (Zod) + typed client (pages) / server (background)
   background/   composition root of the background: handlers, reminders, jobs, mirror
   i18n/         i18next setup shared by pages and the background (language bundles load on demand)
-  ui/           shared React: shadcn components, hooks, theme, preferences, mascot, charts, share composer
+  ui/           shared React: shadcn components, hooks, theme, preferences, the app's screens, mascot
   entrypoints/  WXT entrypoints, thin shells that mount ui/ or start background/
 ```
 
@@ -102,7 +102,7 @@ deskercise/
 ├── data/                                   # community content, plain JSON, validated in CI
 │   ├── exercises/<slug>.json               # one "exercise" envelope per file (same format as shares)
 │   ├── programs/<slug>.json                # one "program" envelope per file (steps → data/exercises)
-│   ├── levels.json · cosmetics.json
+│   ├── levels.json
 │   └── rules/gamification.json · scheduler.json
 ├── locales/  en · fr · es · it · de · pt (.json)   # UI strings (i18next JSON v4)
 ├── schemas/v1/*.schema.json                # GENERATED from Zod, committed, published on Pages
@@ -120,42 +120,42 @@ deskercise/
 │   └── gen-icons.ts                        # store PNG icons from the SVG source (via Playwright's Chromium)
 ├── src/
 │   ├── core/
-│   │   ├── time/          clock.ts · instant.ts · local-date.ts · temporal.ts
+│   │   ├── time/          clock.ts · instant.ts · local-date.ts · zoned.ts
 │   │   ├── ids/           uuid.ts (UUIDv7 from the clock)
 │   │   ├── i18n/          languages.ts · content.ts (localised texts of exercises and programs)
-│   │   ├── schemas/       zod (jitless) · primitives · text · library · settings · history · summary
-│   │   │                  · critical-state · rules · envelope (all file types) · content (built-ins)
-│   │   ├── scheduler/     next-reminder.ts · decide.ts · pick-program.ts
-│   │   ├── session/       outcome.ts · xp.ts
-│   │   ├── gamification/  levels · streak · bonuses · rng · cosmetics
-│   │   ├── aggregates/    daily-summary.ts · totals.ts · records.ts · rollup.ts
-│   │   ├── exchange/      filenames · unknown-fields · codec · migrations/ · media-guard · limits
-│   │   │                  · import-plan · merge
-│   │   ├── durability/    critical-state.ts · consistency.ts · crdt.ts
-│   │   ├── backup/        encode (rows → backup rows) · read (file → rows) · merge (rules) · batches
-│   │   ├── stats/         heatmap.ts · overview.ts · history.ts
-│   │   ├── share/         moments.ts · layout.ts · intents.ts (phrasings are locale strings)
-│   │   └── mascot/        stage.ts · mood.ts · svg-tree.ts
-│   ├── db/                names.ts · schema.ts · meta.ts · aggregates.ts · read/ (store, settings, backup…)
-│   │                      · write/ (unit, initialize, seed, settings, restore, reset, probe…) · jobs/
+│   │   ├── schemas/       zod (jitless) · primitives · text · vocabulary · library · settings · history
+│   │   │                  · summary · aggregates · critical-state · runtime · rules · rows · keys
+│   │   │                  · envelope (all file types) · content (built-ins)
+│   │   ├── content/       seed.ts
+│   │   ├── library/       save · filter · duration · legacy (pre-D72 shapes)
+│   │   ├── schedule/      next-reminder.ts · options.ts (fixed reminder and backup values, D79)
+│   │   ├── session/       plan.ts · lifecycle.ts
+│   │   ├── gamification/  xp · levels · streak · days · mascot
+│   │   ├── aggregates/    daily-summary.ts · totals.ts · rollup.ts
+│   │   ├── exchange/      parse · export · filenames · unknown-fields · media-guard · limits · import-plan
+│   │   ├── durability/    critical-state.ts · consistency.ts · crdt.ts · restore.ts · diagnostics.ts
+│   │   ├── backup/        encode (rows → backup rows) · read (file → rows) · merge (rules) · batches · auto
+│   │   └── mascot/        svg-tree.ts
+│   ├── db/                names.ts · schema.ts · meta.ts · aggregates.ts
+│   │                      · read/ (store, settings, library, progress, backup)
+│   │                      · write/ (unit, initialize, seed, settings, restore, reset, probe…)
 │   ├── messaging/         contract.ts · client.ts · server.ts
-│   ├── platform/          alarms · notifications · idle · storage · downloads · action · tabs
-│   │                      · windows · clipboard · web-share · canvas · persist · files · fakes/
-│   ├── background/        index.ts · app.ts (startup check, commands) · builtins.ts · reminders.ts
+│   ├── platform/          reminders (alarms, notifications, idle, toolbar badge) · storage · downloads
+│   │                      · runtime · persist · files
+│   ├── background/        index.ts · app.ts (startup check, commands) · commands/ · context.ts · rules.ts
+│   │                      · builtins.ts · reminders.ts · progress.ts (XP, goal, streak)
 │   │                      · backup-import.ts (merge a backup batch by batch) · auto-backup.ts
 │   │                      · maintenance.ts
-│   │                      · day-rollover.ts
-│   │                      · toolbar.ts · mirror.ts · jobs.ts
 │   ├── i18n/              index.ts (createI18n, setLanguage) · i18next.d.ts (typed keys)
 │   ├── ui/                components/ui (shadcn) · components/ · hooks/ · theme/ · preferences
-│   │                      · router.ts · app/ (AppShell: the tabs, shared by popup and options)
-│   │                      · home/ · profile/ · library/ · exchange/ · settings/ · onboarding/ · share/ · backup/
+│   │                      · router.ts · app/ (AppShell: the four tabs, shared by popup and options)
+│   │                      · home/ · library/ · exchange/ · profile/ · settings/ · schedule/
+│   │                      · onboarding/ · session/ · gamification/ · backup/ · recovery/
 │   └── entrypoints/
 │       ├── background.ts
 │       ├── popup/         index.html · main.tsx (the app, D63)
 │       ├── options/       index.html · main.tsx (the same app in a tab)
-│       ├── session/       index.html · main.tsx
-│       └── share/         index.html · main.tsx ("Today's wins" composer, shown in the session window)
+│       └── session/       index.html · main.tsx
 ├── tests/   e2e/ · perf/ · fixtures/
 ├── assets/icon.svg                         # source of the store icons
 ├── public/icon/16.png … 128.png            # generated; the only image files in the repo
@@ -200,26 +200,26 @@ Rules every contributor must follow:
 6. `setTimeout`/`setInterval` are banned in `src/background` (lint rule) except for sub-second UI
    debounce that is safe to lose.
 
-| Alarm         | Schedule                                                              | Work                                                                                              |
-| ------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `reminder`    | one-shot at the next due time (recomputed after every relevant event) | decide → idle check → create pending session → notify                                             |
-| `tick`        | every 5 min                                                           | day rollover (streak evaluation, end-of-day recap flag), re-arm `reminder`, refresh toolbar badge |
-| `maintenance` | every 6 h + 1 min after startup                                       | rollup chunks, pending jobs, integrity check                                                      |
-| `backup`      | every hour, first run 2 min after start                               | automatic backup if due and the user is active, delete files beyond the last N                    |
-| `sync-flush`  | 1 min after a dirty mark (phase 2)                                    | push critical state to `storage.sync` within quotas                                               |
+| Alarm         | Schedule                                                              | Work                                                                           |
+| ------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `reminder`    | one-shot at the next due time (recomputed after every relevant event) | decide → idle check → create pending session → notify                          |
+| `tick`        | every 5 min                                                           | day rollover, re-arm `reminder`, refresh toolbar badge                         |
+| `maintenance` | every 6 h + 1 min after startup                                       | rollup chunks, pending jobs, integrity check                                   |
+| `backup`      | every hour, first run 2 min after start                               | automatic backup if due and the user is active, delete files beyond the last N |
+| `sync-flush`  | 1 min after a dirty mark (phase 2)                                    | push critical state to `storage.sync` within quotas                            |
 
 ### Reminder pipeline
 
 1. `reminder` fires → `decide(now, settings, runtimeState)` (pure) returns
-   `notify | skip(outside-hours | lunch | paused | vacation | time-off | cap-reached | idle)` and
+   `notify | skip(before-hours | after-hours | lunch | paused | day-off | cap-reached | idle)` and
    the next due time.
 2. **Idle**: `idle.queryState(threshold)`; if `idle` or `locked`, nothing is recorded (it is not a
    missed reminder) and the next reminder is scheduled one interval after `idle.onStateChanged →
    active`.
 3. **Notify**: insert a `sessions` row `{ status: "pending", trigger: "reminder", remindedAt }`.
    A previous unanswered pending session becomes `missed`. The notification id is the session id.
-   Chromium shows **Start** and **Snooze** buttons; Firefox (no buttons) opens the session page on
-   click, where snooze is available.
+   Chromium shows **Start** and **Snooze** (10 min) buttons and the notification closes on its
+   own; Firefox (no buttons) opens the session page on click, where snooze is available.
 4. **Next reminder** (`core/schedule/next-reminder.ts`) = one interval after the latest of the
    last reminder, the last break's end, and the browser start or return from idle; also at least
    one interval into each working segment (morning, afternoon). The interval is not a setting: it
@@ -229,8 +229,9 @@ Rules every contributor must follow:
    snooze, as the same pending session. Scheduler state (`RuntimeState`) lives in `storage.local`
    under `runtime`; the logic is in `background/reminders.ts`, the browser calls behind
    `platform/reminders.ts`.
-5. The session page opens in a focused popup window (`windows.create({ type: "popup" })`,
-   configurable to "tab").
+5. The session page opens in a focused popup window (`windows.create({ type: "popup" })`). The
+   snooze length, idle threshold (5 min), daily cap (24) and window are fixed values in
+   `core/schedule/options.ts` (D79).
 6. **Tick** closes what was left open: a pending session from an earlier day becomes `missed`, a
    break in progress for over 2 hours becomes `abandoned` (or `partial` if half was done).
 
@@ -241,16 +242,16 @@ Rules every contributor must follow:
 { cmd: "session.complete", opId, payload }   { ok: true, result } | { ok: false, error: { code, messageKey, details? } }
 ```
 
-| Group      | Commands                                                                                                                                                                          |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| settings   | `settings.update` (partial, per section; an empty text clears an optional text field)                                                                                             |
-| library    | `exercise.save` · `exercise.delete` · `program.save` · `program.delete` (refused for the current program) · `program.select` (duplicating opens the editor on a copy, then saves) |
-| session    | `session.start` · `session.complete` · `session.skip` · `session.snooze` · `session.abandon`                                                                                      |
-| schedule   | `schedule.pauseToday` · `schedule.resume` · `schedule.discreetFor`                                                                                                                |
-| exchange   | `exchange.import` (file text + choices; the background parses and plans again) · `exchange.recordExport` · `share.recorded` (a card was shared: "First share")                    |
-| backup     | `backup.recorded` (a page saved a backup file: `lastBackupAt`)                                                                                                                    |
-| dev        | `dev.remindNow`: development and E2E builds only (`wxt build --mode e2e`), refused in release builds                                                                              |
-| durability | `recovery.restoreFromMirror` · `import.begin` / `import.batch` / `import.commit` / `import.cancel` (merge a backup, batch by batch) · `backup.recorded` · `backup.reminder`       |
+| Group      | Commands                                                                                                                                                                                                                     |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| settings   | `settings.update` (partial, per section) · `onboarding.finish` (the welcome's Continue)                                                                                                                                      |
+| library    | `exercise.save` · `exercise.delete` · `program.save` · `program.delete` (refused for the current program) · `program.select` (duplicating opens the editor on a copy, then saves)                                            |
+| session    | `session.start` · `session.complete` · `session.skip` · `session.snooze` · `session.abandon`                                                                                                                                 |
+| schedule   | `schedule.pauseToday` · `schedule.resume`                                                                                                                                                                                    |
+| exchange   | `exchange.import` (file text + choices; the background parses and plans again)                                                                                                                                               |
+| backup     | `backup.recorded` (a page saved a backup file: `lastBackupAt`)                                                                                                                                                               |
+| dev        | `dev.remindNow` · `dev.autoBackup`: development and E2E builds only (`wxt build --mode e2e`), refused in release builds                                                                                                      |
+| durability | `app.status` · `recovery.restoreFromMirror` · `recovery.resetDatabase` · `recovery.dismissNotice` · `import.begin` / `import.batch` / `import.commit` / `import.cancel` (merge a backup, batch by batch) · `backup.reminder` |
 
 - Payloads are validated with the same Zod schemas as the data model.
 - `session.complete` is idempotent by `sessionId`: completing twice returns the stored result,
@@ -262,18 +263,20 @@ Rules every contributor must follow:
 
 - React 19, Tailwind CSS 4, shadcn/ui (Radix primitives), lucide icons. Design tokens as CSS
   variables; light / dark / system themes.
-- Routing: a tiny typed hash router in `ui/router.ts` (no dependency needed for ~12 routes).
-  Options tabs, in order: Home `#/` (pick the program reminders use), Programs `#/programs`
-  (editor `#/programs/<id|new>[?copy=<id>]`), Exercises `#/exercises` (editor
-  `#/exercises/<id|new>[?copy=<id>]`), Share `#/share[?program=<id>|?exercise=<id>]`, Settings
-  `#/settings`. Unknown or malformed hashes fall back to Home. Only Home is in the initial
-  bundle; the other screens load on first visit.
-- Share files: the share screen parses and plans an import in the page to show a preview (status
-  and allowed actions per item, unknown fields, problems naming the item and field), then sends
-  the file text and the choices to `exchange.import`; the background parses and plans again and
-  writes everything in one unit. Export runs in the page and offers download or copy. This screen
-  is the only page chunk that carries Zod; the native file button is hidden behind a translated
-  label so the picker never shows the system's language.
+- Routing: a tiny typed hash router in `ui/router.ts` (no dependency needed for ~10 routes).
+  Four tabs, in order (D80): Home `#/` (pick the program reminders use), Programs `#/programs`
+  (editor `#/programs/<id|new>[?copy=<id>]`; a button opens the exercises, `#/exercises`, editor
+  `#/exercises/<id|new>[?copy=<id>]`; "Import a file" opens `#/import`), Profile `#/profile`,
+  Settings `#/settings[?section=backup]`. Unknown or malformed hashes fall back to Home. Only Home
+  is in the initial bundle; the other screens load on first visit.
+- Share files: "Share" in a row's ⋮ menu builds the file in the page and downloads it at once.
+  The import screen (in a tab when opened from the popup, where the file picker works) parses and
+  plans an import in the page to show a preview (status and allowed actions per item, unknown
+  fields, problems naming the item and field), then sends the file text and the choices to
+  `exchange.import`; the background parses and plans again and writes everything in one unit.
+  Files only: no pasted or copied text. This screen is the only page chunk that carries Zod; the
+  native file button is hidden behind a translated label so the picker never shows the system's
+  language.
 - Library editing: editors show the texts of the displayed language and save them back there
   (D28). Forms use native controls with HTML limits taken from `core/schemas/vocabulary.ts`
   (Zod-free), and the background validates every draft again with the schemas. Steps are
@@ -295,7 +298,7 @@ Rules every contributor must follow:
 - **Accessibility (WCAG AA)**: Radix primitives, visible focus, every control labelled, colour is
   never the only signal, `aria-live="polite"` for step changes and timer milestones (not every
   second), session shortcuts (Space pause/resume, Enter done, S skip, Esc close),
-  `prefers-reduced-motion` honoured plus a manual override, axe scans in E2E.
+  `prefers-reduced-motion` honoured, axe scans in E2E.
 - **Performance**: popup JS budget ≤ 120 KB gzip, checked in CI by `pnpm check:bundle`; it
   covers Home, and every other tab of the app is lazy-loaded on first visit. Pages read IndexedDB through a
   small plain-IndexedDB store (`db/read/store.ts`) and never bundle Dexie (~33 KB gzip), which
@@ -304,51 +307,24 @@ Rules every contributor must follow:
   `useDbQuery` re-reads. Pages open the existing database without upgrading it and reload on
   `versionchange`.
 
-## 9. Sharing pipeline
-
-1. `core/share/moments.ts` builds a `ShareMoment` from aggregates: today's wins, level-up, new
-   badge, streak milestone (7, 30, 100, 365…), weekly recap, challenge completed.
-2. `core/share/layout.ts` is pure: `(moment, format, theme, options, strings) → DrawOp[]`
-   (rects, rounded rects, fitted text, progress ring, mascot SVG, confetti dots). Snapshot-tested.
-3. `platform/canvas.ts` executes the ops on a canvas and returns a PNG `Blob`. **Never stored.**
-4. The mascot comes from the same pure SVG tree as the UI (`core/mascot/svg-tree.ts`), serialised
-   to an SVG string and drawn with `drawImage`.
-
-Formats: square 1080×1080, story 1080×1920, landscape 1200×627. Card themes are cosmetics.
-
-Targets, in order of preference:
-
-| Target             | How                                                                                                                                                                                                                                                  |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Native share sheet | `navigator.canShare({ files })` → `navigator.share({ files, text })`                                                                                                                                                                                 |
-| Copy image         | `navigator.clipboard.write([new ClipboardItem({ "image/png": blob })])`                                                                                                                                                                              |
-| Download PNG       | `<a download>` from the page (Instagram: "download for story" uses the story format)                                                                                                                                                                 |
-| Intents            | LinkedIn, X, Bluesky, Threads, Facebook, WhatsApp, Reddit, Mastodon (user's instance) opened with `tabs.create`. Intents cannot attach images, so the flow is "image copied → paste it in your post". URL templates live in `core/share/intents.ts`. |
-
-Text: localized templates per moment (several variants each), editable before sharing, always
-containing `#Deskercise` and the project link. The preview is always shown; every stat can be
-toggled; the nickname is off by default. Nothing is ever shared automatically.
-
-## 10. Permissions
+## 9. Permissions
 
 | Permission         | Why                                                                           |
 | ------------------ | ----------------------------------------------------------------------------- |
-| `storage`          | Critical-state mirror, scheduler runtime state, optional browser sync         |
+| `storage`          | Critical-state mirror, scheduler runtime state                                |
 | `unlimitedStorage` | Years of history in IndexedDB without quota errors                            |
 | `alarms`           | Reminders and background jobs that survive the service worker being stopped   |
-| `notifications`    | Break reminders                                                               |
+| `notifications`    | Session reminders                                                             |
 | `idle`             | Skip reminders when you are away or your screen is locked                     |
 | `downloads`        | Automatic backups into `Downloads/Deskercise/`, keeping only the last N files |
 
-- `clipboardWrite` is **not requested**: every copy is user-initiated from an extension page.
-  It will be added only if a target browser turns out to require it.
 - `offscreen` is **not requested**: the phase-2 spike showed that `data:` URL downloads work for
   backups far larger than a ten-year history (see DECISIONS, D12).
 - No host permissions, no content scripts, no `externally_connectable`, no remote code.
 - CSP: MV3 default (`script-src 'self'; object-src 'self'`), no `unsafe-eval`. Zod is configured
   with `z.config({ jitless: true })` so it never tries `new Function`.
 
-## 11. Security
+## 10. Security
 
 - Every imported file is untrusted: size caps **before** parsing, streamed decompression with a
   byte cap (zip-bomb safe), `JSON.parse` of backups inside a Web Worker, strict Zod validation,
@@ -359,20 +335,20 @@ toggled; the nickname is off by default. Nothing is ever shared automatically.
   (`pnpm licenses list --prod`: MIT, Apache-2.0, BSD, ISC only) in CI, GitHub Actions pinned by
   SHA, release artifacts with build provenance.
 
-## 12. Testing strategy
+## 11. Testing strategy
 
 | Level          | Tool                                                              | Scope                                                                                             |
 | -------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Unit           | Vitest (Node) + `manualClock`                                     | All of `core`: scheduler, XP, levels, streak, bonuses, codec, migrations, merges, mirror          |
+| Unit           | Vitest (Node) + `manualClock`                                     | All of `core`: scheduler, XP, levels, streak, codec, migrations, merges, mirror                   |
 | Property       | fast-check                                                        | Merge is commutative and idempotent, rollup invariance                                            |
 | DB integration | Vitest + fake-indexeddb                                           | Write units, aggregate consistency, idempotency, migrations, jobs resuming after a simulated kill |
 | Performance    | Vitest browser mode (Chromium via Playwright), **real IndexedDB** | Budgets on the synthetic 10-year dataset (STORAGE §10)                                            |
-| E2E            | Playwright with the built extension (Chromium)                    | Onboarding, reminder → session → XP, import/export, share card, recovery screen, axe scans        |
+| E2E            | Playwright with the built extension (Chromium)                    | Welcome, reminder → session → XP, import/export, backups, recovery screen, axe scans              |
 | Firefox        | `web-ext lint` + build smoke test                                 | Manifest and API compatibility                                                                    |
 
 Coverage threshold: 80 % lines and branches on `src/core` (enforced by Vitest).
 
-## 13. Tooling, CI and releases
+## 12. Tooling, CI and releases
 
 - pnpm 10, Node ≥ 22.12 (`.nvmrc` → 24 LTS). One-command setup: `pnpm i && pnpm dev`.
 - Scripts: `dev`, `dev:firefox`, `build`, `zip` (Chrome, Edge, Firefox + sources zip for AMO),
@@ -391,7 +367,7 @@ Coverage threshold: 80 % lines and branches on `src/core` (enforced by Vitest).
 - Store submission is manual at first; later `wxt submit` with store credentials stored as GitHub
   environment secrets (never in the repo).
 
-## 14. Browser support
+## 13. Browser support
 
 | Browser | Minimum   | Notes                                                                            |
 | ------- | --------- | -------------------------------------------------------------------------------- |
@@ -399,7 +375,7 @@ Coverage threshold: 80 % lines and branches on `src/core` (enforced by Vitest).
 | Edge    | 144       | Same build as Chrome                                                             |
 | Firefox | 140 (ESR) | MV3 event page; no notification buttons; blob downloads from the background page |
 
-## 15. Tech stack and licences
+## 14. Tech stack and licences
 
 | Area                   | Choice                                                                               | Licence                                   |
 | ---------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------- |
@@ -410,10 +386,9 @@ Coverage threshold: 80 % lines and branches on `src/core` (enforced by Vitest).
 | i18n                   | i18next + react-i18next                                                              | MIT                                       |
 | IDs                    | uuid (v7)                                                                            | MIT                                       |
 | Lists                  | @tanstack/react-virtual                                                              | MIT                                       |
-| Confetti               | canvas-confetti                                                                      | ISC                                       |
 | Dev: lint/format/types | Biome 2, TypeScript 7, dependency-cruiser                                            | MIT·Apache / Apache-2.0 / MIT             |
 | Dev: tests             | Vitest 5 (+ browser mode), Playwright, fake-indexeddb, fast-check, temporal-polyfill | MIT / Apache-2.0 / Apache-2.0 / MIT / MIT |
 | Dev: a11y, Firefox     | @axe-core/playwright, web-ext                                                        | MPL-2.0 (dev only, never bundled)         |
 
-No charting library: the heatmap and the few bar charts are small hand-written SVG components.
-Sounds are synthesised with WebAudio (no audio files).
+No charting or confetti library: the goal ring, the mascot and the confetti are small
+hand-written components.

@@ -3,8 +3,8 @@
 > **Status: validated design (2026-12-15).** Once released, `schemaVersion: 1` is frozen and
 > supported forever.
 
-Every exchange — sharing exercises, programs and challenges, and moving data between devices
-through backups — uses one documented, versioned, **text-only** JSON format. Anyone can create,
+Every exchange — sharing exercises and programs, and moving data between devices through
+backups — uses one documented, versioned, **text-only** JSON format. Anyone can create,
 edit or generate Deskercise files with other tools using the public JSON Schemas (§10).
 
 ## 1. Envelope
@@ -30,7 +30,7 @@ edit or generate Deskercise files with other tools using the public JSON Schemas
 | `type`            | `exercise` · `exercises` · `program` · `programs` · `challenge` · `backup` | Required.                                                   |
 | `exportedAt`      | ISO 8601 UTC                                                               | Required.                                                   |
 | `appVersion`      | semver                                                                     | Required (`"0.0.0"` for files made by other tools).         |
-| `author.nickname` | string ≤ 40                                                                | Optional; omitted unless the user opts in.                  |
+| `author.nickname` | string ≤ 40                                                                | Optional. The app never writes it; the preview shows it.    |
 | `data`            | object                                                                     | Shape depends on `type` (§2).                               |
 
 All instants are ISO 8601 UTC strings with milliseconds (`2026-12-15T16:42:07.000Z`); local
@@ -103,7 +103,7 @@ refused with a clear message: Deskercise has no challenges, quests or badges (D7
   "type": "program",
   "exportedAt": "2026-12-15T16:42:07.000Z",
   "appVersion": "1.0.0",
-  "author": { "nickname": "Camille" },
+  "author": {},
   "data": {
     "program": {
       "id": "019b2183-5a3e-7c41-9d2f-3b8e6a0c1d22",
@@ -171,8 +171,8 @@ Challenge goals (v1):
 | `program-days`     | `count` 1–30, `consecutiveWorkdays` boolean | Complete the program on `count` distinct days (consecutive workdays if set; weekends never break it) |
 | `program-sessions` | `count` 1–50, `withinDays` 1–60             | Complete the program `count` times within `withinDays` days of accepting                             |
 
-The **XP reward is never read from the file**: the app computes it from the goal
-(see GAMIFICATION §7), so a shared file can't inflate anyone's progress.
+Deskercise recognises `challenge` files and refuses them (§2); the format stays documented so
+that such files keep validating.
 
 ## 4. Identity and conflicts
 
@@ -252,8 +252,8 @@ a newer version of the same program later updates it.
 - Each batch leaves the data consistent: the days it touches are rebuilt from their rows (or
   keep the summary with the higher revision when neither side has the rows), totals move with
   them, bonus XP is added once per fact. Finishing (`import.commit`, `import.cancel`, or an
-  import abandoned for 30 minutes, closed by the `maintenance` alarm) folds the streak again over
-  the whole history; the best streak never decreases. Stopping keeps what was merged, and
+  import abandoned for 30 minutes, closed by the `maintenance` alarm) closes the job; the streak
+  follows the merged goal events (D75). Stopping keeps what was merged, and
   merging the same file again changes nothing, so an interrupted import is resumed by importing
   the file again.
 - What merging does in detail:
@@ -269,18 +269,17 @@ a newer version of the same program later updates it.
 
 ## 6. Export options
 
-|                   | Shares (`exercise(s)`, `program(s)`, `challenge`) | Backups                                           |
-| ----------------- | ------------------------------------------------- | ------------------------------------------------- |
-| Download file     | `deskercise-program-leg-burner.json`              | `deskercise-backup-2026-12-15.deskercise.json.gz` |
-| Copy to clipboard | Yes (pretty-printed, 2 spaces)                    | Never                                             |
-| Pretty-printed    | Yes, readable and hand-editable                   | No (compact)                                      |
-| Author nickname   | Opt-in per export                                 | Not included                                      |
+|                 | Shares (`exercise(s)`, `program(s)`) | Backups                                           |
+| --------------- | ------------------------------------ | ------------------------------------------------- |
+| Download file   | `deskercise-program-leg-burner.json` | `deskercise-backup-2026-12-15.deskercise.json.gz` |
+| Pretty-printed  | Yes, readable and hand-editable      | No (compact)                                      |
+| Author nickname | Never written                        | Never written                                     |
 
 File names: ASCII kebab-case slug of the name (diacritics stripped, ≤ 40 chars), falling back to
-the type. Share exports are built in the options page. Manual backups are too: the page reads
-its read-only connection a page of rows at a time (`ReadStore.scan`), writes compact JSON pieces
-(`db/read/backup.ts`) through `CompressionStream` into a blob, and downloads it; then
-`backup.recorded` stores `lastBackupAt`. Automatic backups reuse the same writer in the
+the type. Share exports are built in the page: "Share" in a row's menu downloads the file at once
+(D80). Manual backups are too: the page reads its read-only connection a page of rows at a time
+(`ReadStore.scan`), writes compact JSON pieces (`db/read/backup.ts`) through `CompressionStream`
+into a blob, and downloads it; then `backup.recorded` stores `lastBackupAt`. Automatic backups reuse the same writer in the
 background (see STORAGE §11).
 
 What a backup leaves out or narrows down:
@@ -293,8 +292,8 @@ What a backup leaves out or narrows down:
 
 ## 7. Import options
 
-- **Shares**: file picker, drag & drop, or paste JSON text.
-- **Backups**: file picker or drag & drop only (pasting a backup is refused with an explanation).
+- **Shares**: file picker or drag & drop on the import screen ("Import a file" in Programs, D80).
+- **Backups**: file picker or drag & drop in Settings › Backups.
 - Flow: read (size cap) → gunzip if the first bytes are `1f 8b` (byte-capped stream) → parse →
   envelope check → version migration → media guard + strict validation → import plan →
   **preview** (counts, per-item status and action) → apply.
@@ -314,8 +313,7 @@ Every file is untrusted.
 | Translations         | ≤ 20 locales per item | same                                                                 |
 | JSON nesting depth   | ≤ 12                  | ≤ 12                                                                 |
 
-A 10-year power user with the default 12-month retention produces a ~20 MB backup; with
-"forever" retention, ~70 MB per device.
+A 10-year power user (12 months of detail, D79) produces a ~20 MB backup.
 
 ### Text rules
 

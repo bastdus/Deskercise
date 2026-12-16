@@ -27,7 +27,7 @@ function render(node: SvgNode, key?: number): ReactNode {
 
 /**
  * Sprout, the desk plant: it grows with the level and shows today's mood. Never sad: at worst
- * sleepy. The same tree is drawn on share cards (core/mascot/svg-tree.ts).
+ * sleepy. The tree itself is built in core/mascot/svg-tree.ts.
  */
 export function Mascot({
   stage,

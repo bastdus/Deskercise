@@ -15,7 +15,7 @@ const STAGE_LEVELS: readonly [number, MascotStage][] = [
   [1, 'seed'],
 ];
 
-/** The plant grows with the level (docs/GAMIFICATION.md §9). */
+/** The plant grows with the level (docs/GAMIFICATION.md §6). */
 export function mascotStage(level: number): MascotStage {
   return STAGE_LEVELS.find(([min]) => level >= min)?.[1] ?? 'seed';
 }

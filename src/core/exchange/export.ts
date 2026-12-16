@@ -6,7 +6,6 @@ import { shareFileName } from './filenames';
 export interface ExportOptions {
   appVersion: string;
   now: number;
-  /** Only when the user opts in for this export. */
 }
 
 export interface ShareExport {

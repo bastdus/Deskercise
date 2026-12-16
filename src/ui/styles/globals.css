@@ -99,7 +99,7 @@ html body {
   line-height: 1.5rem;
 }
 
-/* Honour reduced motion everywhere (the user can also force it in Settings → `.reduce-motion`). */
+/* Honour the system's reduced motion everywhere. */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
@@ -109,15 +109,6 @@ html body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-.reduce-motion *,
-.reduce-motion ::before,
-.reduce-motion ::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
-  scroll-behavior: auto !important;
 }
 
 /* Gamification: the mascot's sway and the confetti fall (both off with reduced motion). */

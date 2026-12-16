@@ -19,7 +19,7 @@ simulates **two devices** (work + home), which gives **~700k rows before rollup*
 safety margin.
 
 Approximate sizes: ~7 MB of IndexedDB per power-user year before rollup, ~25 MB in steady state
-after 10 years. A full backup with default retention is ~20 MB of JSON (~2–3 MB gzipped).
+after 10 years. A full backup (12 months of detail) is ~20 MB of JSON (~2–3 MB gzipped).
 
 ## 2. Storage tiers
 
@@ -27,8 +27,8 @@ after 10 years. A full backup with default retention is ~20 MB of JSON (~2–3 M
 | -------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------- |
 | **IndexedDB** (Dexie)            | Source of truth: library, settings, history, aggregates, progress, jobs            | Until evicted (rare) or uninstall                 |
 | **`storage.local` → `critical`** | ~4 KB mirror: XP per device, recent active days, settings, last backup, `writeSeq` | Survives IndexedDB eviction; cleared on uninstall |
-| **`storage.local` → `runtime`**  | Scheduler state: next due, pause/discreet-until, pending session id, `lastSeenNow` | Volatile but persistent                           |
-| **`storage.sync`** (opt-in)      | The critical state, split into items                                               | Follows the browser account, survives reinstall   |
+| **`storage.local` → `runtime`**  | Scheduler state: next due, paused until, pending session id, `lastSeenNow`         | Volatile but persistent                           |
+| **`storage.sync`** (planned, §9) | The critical state, split into items                                               | Follows the browser account, survives reinstall   |
 | **`Downloads/Deskercise/`**      | Automatic and manual backups (`.deskercise.json.gz`)                               | User-owned files                                  |
 
 ## 3. Write path: write units
@@ -78,16 +78,15 @@ even for days whose detailed rows were already rolled up on one side.
 | Exercises, programs            | By id, newest `updatedAt` wins (soft deletes are updates)                                                     |
 | Settings                       | Per section, newest `updatedAt` wins                                                                          |
 
-After a merge, the aggregate cache is rebuilt from summaries (≈ 3,000 × devices rows) and the
-streak is re-folded from the earliest affected date, as a background job with a progress bar.
+After a merge, the aggregate cache is rebuilt from summaries (≈ 3,000 × devices rows). The
+streak needs no rebuild: it is derived from the merged `goal:<date>` events (D75).
 
 Properties tested with fast-check: `merge(A, B) = merge(B, A)`, `merge(A, A) = A`,
-`merge(merge(A, B), B) = merge(A, B)`, and total XP and best streak never decrease.
+`merge(merge(A, B), B) = merge(A, B)`, and total XP never decreases.
 
 ## 6. Retention and rollup
 
-- Detailed sessions and exercise logs are kept for **12 months** by default (3–120 months or
-  "forever").
+- Detailed sessions and exercise logs are kept for **12 months** (a fixed value, D79).
 - A `rollup` job (from the `maintenance` alarm) walks local dates older than the cutoff in
   ascending order, in chunks of ≤ 500 sessions (250 today, `ROLLUP_CHUNK_SESSIONS`: deleting rows and their
   index entries dominates a chunk):
@@ -107,9 +106,9 @@ Properties tested with fast-check: `merge(A, B) = merge(B, A)`, `merge(A, A) = A
 
 ### 7.1 Persistent storage
 
-The welcome in the popup calls `navigator.storage.persist()` when the user continues (a Window-only API, so it
-runs in a page). Settings shows `persisted()` and the `estimate()` usage, with a button to ask
-again. The `unlimitedStorage` permission already protects extension data in Chromium.
+The welcome in the popup calls `navigator.storage.persist()` when the user continues (a
+Window-only API, so it runs in a page). The `unlimitedStorage` permission already protects
+extension data in Chromium.
 
 ### 7.2 Critical-state mirror
 
@@ -124,7 +123,7 @@ Runs in the background on start and in each page before its first render.
 | ---------------------------------------------- | ----------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | `writeSeq` = mirror                            | Same device | Healthy                                | —                                                                                                                         |
 | `writeSeq` > mirror, or no mirror              | —           | Killed between commit and mirror write | Refresh the mirror                                                                                                        |
-| Empty                                          | Absent      | Fresh install                          | Onboarding, with "restore from a backup" and, if sync data exists, "welcome back"                                         |
+| Empty                                          | Absent      | Fresh install                          | Welcome, with a link to restore a backup                                                                                  |
 | Empty                                          | Present     | **Eviction / data loss**               | Restore critical state, start a new device epoch (§7.5), banner: "import your latest backup to recover your full history" |
 | `writeSeq` < mirror (or = from another device) | Present     | Partial loss                           | Merge the mirror into aggregates (never decrease), new epoch if the mirror knew more about this device, same banner       |
 | Fails to open / corrupted                      | —           | Broken database                        | Recovery screen; background in **safe mode**                                                                              |
@@ -174,9 +173,8 @@ to the old id, and `max(local, carryOver)` per device prevents double counting.
 
 - **XP, breaks, active time**: one grow-only counter per device (a G-counter CRDT). The displayed
   total is `Σ_device max(localValue[d], carryOver[d])`.
-- **Streak**: derived from active days, so merging means uniting active days and re-folding.
-  The mirror keeps a 120-day activity bitmap so a fresh install can rebuild a recent streak. For
-  longer streaks, the checkpoint with the later `evaluatedThrough` wins (tie → higher `current`).
+- **Streak**: derived from the `goal:<date>` XP events and the working weekdays (D75), so merging
+  the events is enough. The mirror keeps a 120-day activity bitmap of active days.
 - **Known limitation**: if two devices that don't sync both earn the same fact bonus (for example
   the daily goal on the same day), merging their backups deduplicates the event, but counters that
   were already synced keep the higher value. The total never decreases, so it can be a few XP
@@ -225,11 +223,11 @@ to the old id, and `max(local, carryOver)` per device prevents double counting.
 
 ## 11. Automatic backups
 
-- Default: **on, weekly**, keep the last **5** files, gzip on. Onboarding explains it and lets the
-  user turn it off; Settings › Backups offers every day / week / 2 weeks / month and 3–20 files.
+- **On** by default, turned on or off in Settings › Backups. Once a week, the last **5** files
+  kept, gzipped: fixed values (`BACKUP_OPTIONS` in `core/schedule/options.ts`, D79).
 - The `backup` alarm checks every hour (`background/auto-backup.ts`, rules in
   `core/backup/auto.ts`). A backup is due when automatic backups are on, some history exists, and
-  the latest backup of any kind (a manual one counts) is at least the interval old. It is written
+  the latest backup of any kind (a manual one counts) is at least a week old. It is written
   only while the user is at the computer (idle state `active` within 5 minutes), so a download
   never pops up on a locked screen.
 - The background writes a full backup with the options page's writer (`db/read/backup.ts` on its

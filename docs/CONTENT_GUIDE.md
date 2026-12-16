@@ -30,7 +30,7 @@ Fill in the `TODO`s. Each field:
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `name`         | ≤ 80 characters, sentence case ("Seated spinal twist"). The file name is its slug.                                                                                                                                                                                                  |
 | `instructions` | ≤ 1,000 characters, 2–4 short lines separated by `\n`. Start with the position, then the movement, then how to finish. End with a safety line, usually "Stop if it hurts."                                                                                                          |
-| `measure`      | `{ "kind": "duration", "seconds": 5–600 }` or `{ "kind": "reps", "reps": 1–100, "secondsPerRep": 1–20 }` (`secondsPerRep` is used for timing and XP).                                                                                                                               |
+| `measure`      | `{ "kind": "duration", "seconds": 5–600 }` or `{ "kind": "reps", "reps": 1–100, "secondsPerRep": 1–20 }` (`secondsPerRep` is used for timing).                                                                                                                                      |
 | `zones`        | 1 to 4 zones, the main one first: `neck`, `shoulders`, `upper-back`, `lower-back`, `chest`, `arms`, `wrists-hands`, `core`, `hips`, `legs`, `ankles-feet`, `eyes`, `full-body`. A move done on each side gives the time for both sides and says "switch sides" in its instructions. |
 | `discreet`     | See §1.                                                                                                                                                                                                                                                                             |
 | `translations` | One entry per supported language other than English (see §4).                                                                                                                                                                                                                       |
@@ -83,10 +83,10 @@ pnpm check:data
 
 It validates every file against the schemas and also reports unknown fields (typos), duplicate
 ids, file names that don't match the English name, program steps that point nowhere, and missing
-translations. Then run `pnpm dev`, open the library and try your exercise with the timer.
+translations. Then run `pnpm dev`, open Programs › Exercises and try your exercise with the timer.
 
 ## 6. Rules files
 
 `data/rules/gamification.json` and `data/rules/scheduler.json` hold every tunable number (XP,
-levels, streaks, alarms). Changing them changes the game balance for everyone: open an issue
+levels, the streak, alarms). Changing them changes the game balance for everyone: open an issue
 first to discuss it. See [GAMIFICATION](GAMIFICATION.md).

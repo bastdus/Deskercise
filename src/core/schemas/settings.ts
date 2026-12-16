@@ -9,8 +9,9 @@ const TimeRangeSchema = z
   .refine((range) => range.start < range.end, { error: 'time.endBeforeStart', path: ['end'] });
 
 /**
- * Settings are split into sections. Each section has its own `updatedAt`, so browser sync and
- * backup merges resolve conflicts per section (last writer wins) instead of overwriting everything.
+ * Settings are split into sections. Each section has its own `updatedAt`, so backup merges (and
+ * browser sync, planned) resolve conflicts per section (last writer wins) instead of overwriting
+ * everything.
  */
 function settingsSchema<I extends InstantKind>(instant: I) {
   return z.object({
