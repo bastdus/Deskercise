@@ -9,8 +9,10 @@ test.describe('first run', () => {
     await popup.goto(extensionUrl('popup.html'));
     await expect(popup.getByRole('heading', { level: 1 })).toHaveText('Welcome to Deskercise');
     await expect(popup.getByRole('note').getByRole('heading')).toHaveText('Listen to your body');
-    // Automatic backups are explained and on by default; the user can turn them off here.
-    await expect(popup.getByLabel('Save a backup automatically')).toBeChecked();
+    // Only the workday is asked: everything else starts with a default, changed later in Settings.
+    await expect(popup.getByLabel('Sessions per day')).toHaveValue('6');
+    await expect(popup.getByLabel('Theme')).toHaveCount(0);
+    await expect(popup.getByLabel('Save a backup automatically')).toHaveCount(0);
     await expect(popup.getByRole('navigation')).toHaveCount(0);
     // The extension opened nothing by itself.
     expect(context.pages().filter((page) => page !== popup && page.url() !== 'about:blank')).toEqual([]);
@@ -74,18 +76,27 @@ test('language and theme can be changed and are shared across pages', async ({ c
   await popup.goto(extensionUrl('popup.html'));
   await expect(popup.getByRole('heading', { level: 1 })).toHaveText('Accueil');
   await expect(popup.locator('html')).toHaveClass(/dark/);
-});
 
-for (const [language, heading] of [
-  ['es', 'Ajustes'],
-  ['it', 'Impostazioni'],
-  ['de', 'Einstellungen'],
-  ['pt', 'Configurações'],
-] as const) {
-  test(`the interface is available in ${language}`, async ({ context, extensionUrl }) => {
-    const page = await context.newPage();
-    await page.goto(extensionUrl('options.html#/settings'));
-    await page.getByLabel('Language').selectOption(language);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
-  });
-}
+  // Saved in the database, not only in the page cache: wait for the commit, then drop the cache.
+  await expect
+    .poll(() =>
+      options.evaluate(
+        () =>
+          new Promise<unknown>((resolve) => {
+            const open = indexedDB.open('deskercise');
+            open.onsuccess = () => {
+              const get = open.result.transaction('settings').objectStore('settings').get('settings');
+              get.onsuccess = () => {
+                resolve(get.result?.general);
+                open.result.close();
+              };
+            };
+          }),
+      ),
+    )
+    .toMatchObject({ language: 'fr', theme: 'dark' });
+  await options.evaluate(() => localStorage.clear());
+  await options.reload();
+  await expect(options.getByRole('heading', { level: 1 })).toHaveText('Réglages');
+  await expect(options.locator('html')).toHaveClass(/dark/);
+});

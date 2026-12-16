@@ -20,7 +20,7 @@ describe('share export', () => {
 
   it('round-trips a program with every exercise it uses', () => {
     const local = programs.map((program) => ({ ...program, origin: 'user', userModified: false, importedAt: 5 }));
-    const exported = exportPrograms(local, library, { ...options, nickname: 'Camille' });
+    const exported = exportPrograms(local, library, options);
     expect(exported.fileName).toBe('deskercise-program-leg-burner.json');
     expect(exported.text.endsWith('}\n')).toBe(true);
     expect(exported.text).toContain('\n  "format": "deskercise"');
@@ -29,7 +29,7 @@ describe('share export', () => {
       $schema: 'https://bastdus.github.io/Deskercise/schemas/v1/program.schema.json',
       type: 'program',
       exportedAt: '2026-12-15T16:42:07.000Z',
-      author: { nickname: 'Camille' },
+      author: {},
     });
     expect(raw.data.program).not.toHaveProperty('origin');
     const reread = parseShareText(exported.text);
@@ -38,7 +38,7 @@ describe('share export', () => {
     expect(reread.ok && reread.unknownFields).toEqual([]);
   });
 
-  it('exports one or several exercises without the nickname unless asked', () => {
+  it('exports one or several exercises', () => {
     const one = exportExercises(exercises.slice(0, 1), options);
     expect(one.fileName).toBe('deskercise-exercise-chair-squats.json');
     expect(JSON.parse(one.text).author).toEqual({});

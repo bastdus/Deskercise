@@ -7,7 +7,6 @@ export interface ExportOptions {
   appVersion: string;
   now: number;
   /** Only when the user opts in for this export. */
-  nickname?: string | undefined;
 }
 
 export interface ShareExport {
@@ -41,7 +40,7 @@ function header(type: 'exercise' | 'exercises' | 'program' | 'programs', options
     type,
     exportedAt: options.now,
     appVersion: options.appVersion,
-    author: options.nickname ? { nickname: options.nickname } : {},
+    author: {},
   };
 }
 

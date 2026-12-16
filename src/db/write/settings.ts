@@ -3,11 +3,11 @@ import { type Settings, SettingsSchema, type SettingsSection } from '@/core/sche
 import type { DeskerciseDb } from '../schema';
 
 /**
- * Fields to change, section by section; `''` clears an optional text field (no setting accepts an
- * empty text; `null` is a value for some fields, such as no lunch break). `updatedAt` is set by the write.
+ * Fields to change, section by section (`null` is a value for some fields, such as no lunch
+ * break). `updatedAt` is set by the write.
  */
 export type SettingsPatch = {
-  [S in SettingsSection]?: { [F in keyof Omit<Settings[S], 'updatedAt'>]?: Settings[S][F] | '' };
+  [S in SettingsSection]?: { [F in keyof Omit<Settings[S], 'updatedAt'>]?: Settings[S][F] };
 };
 
 export class SettingsNotFoundError extends Error {
@@ -28,14 +28,7 @@ export async function updateSettings(db: DeskerciseDb, patch: SettingsPatch, now
   const next: Record<string, unknown> = { ...current };
   for (const [section, fields] of Object.entries(patch)) {
     if (fields && section in current) {
-      const merged: Record<string, unknown> = { ...current[section as SettingsSection], ...fields, updatedAt: now };
-      // An empty text clears an optional field (a nickname, a Mastodon instance).
-      for (const [field, value] of Object.entries(fields)) {
-        if (value === '') {
-          delete merged[field];
-        }
-      }
-      next[section] = merged;
+      next[section] = { ...current[section as SettingsSection], ...fields, updatedAt: now };
     }
   }
   const settings = SettingsSchema.parse(next);

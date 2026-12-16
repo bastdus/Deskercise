@@ -147,17 +147,3 @@ export function mascotTree(stage: MascotStage, mood: MascotMood): SvgNode {
     children: [{ tag: 'g', attrs: { 'data-part': 'plant' }, children: plant(stage, mood) }, ...pot(mood)],
   };
 }
-
-const escapeXml = (value: string) =>
-  value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-/** The tree as SVG markup (share cards draw it as an image). */
-export function svgString(node: SvgNode, size?: number): string {
-  const attrs = { ...node.attrs, ...(node.tag === 'svg' && size ? { width: size, height: size } : {}) };
-  const attributes = Object.entries(attrs)
-    .map(([key, value]) => ` ${key}="${escapeXml(String(value))}"`)
-    .join('');
-  const inner =
-    (node.children ?? []).map((child) => svgString(child)).join('') + (node.text ? escapeXml(node.text) : '');
-  return `<${node.tag}${attributes}>${inner}</${node.tag}>`;
-}
