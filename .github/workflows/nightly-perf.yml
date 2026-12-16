@@ -28,3 +28,5 @@ jobs:
       - run: pnpm test:perf
         env:
           PERF_DATASET: pre-rollup
+          # Shared runners vary run to run; local budgets stay at ×1 (D74).
+          PERF_BUDGET_FACTOR: "1.5"

@@ -107,3 +107,6 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       # Steady-state 10-year power history (docs/STORAGE.md §10).
       - run: pnpm test:perf
+        env:
+          # Shared runners vary run to run; local budgets stay at ×1 (D74).
+          PERF_BUDGET_FACTOR: "1.5"

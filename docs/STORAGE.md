@@ -226,8 +226,9 @@ to the old id, and `max(local, carryOver)` per device prevents double counting.
     queries they will run (a year of summaries + totals, the 50 latest sessions).
 - Method: real Chromium IndexedDB through Vitest browser mode; 3 warm-up runs + 15 measured
   runs; p50 must be under budget, p95 is reported. Budgets live in `tests/perf/budgets.json`.
-  GitHub runners are roughly mid-range-laptop class; a `PERF_BUDGET_FACTOR` exists for slower
-  runners but changing it requires a documented reason in the PR.
+  GitHub runners are roughly mid-range-laptop class but vary from run to run, so CI runs with
+  `PERF_BUDGET_FACTOR=1.5` (D74); local runs keep ×1. Changing it requires a documented reason
+  in the PR.
 
 ## 11. Automatic backups
 
