@@ -183,19 +183,6 @@ describe('commands', () => {
     expect(profile.mirror()?.settings.general.theme).toBe('dark');
   });
 
-  it('clear an optional text setting with an empty text', async () => {
-    const { app, db } = createProfile().start();
-    await command(app, 'settings.update', { share: { nickname: 'Sam', mastodonInstance: 'mastodon.social' } });
-    expect((await db.settings.get('settings'))?.share).toMatchObject({
-      nickname: 'Sam',
-      mastodonInstance: 'mastodon.social',
-    });
-    expect(await command(app, 'settings.update', { share: { nickname: '' } })).toMatchObject({ ok: true });
-    const share = (await db.settings.get('settings'))?.share;
-    expect(share).not.toHaveProperty('nickname');
-    expect(share?.mastodonInstance).toBe('mastodon.social');
-  });
-
   it('reject invalid requests and values', async () => {
     const { app } = createProfile().start();
     expect(await dispatchCommand(app.handlers, { kind: 'deskercise/command', cmd: 'nope', opId: 'x' })).toMatchObject({

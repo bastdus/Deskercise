@@ -1,4 +1,4 @@
-import { ChevronDown, EyeOff, type LucideIcon, PersonStanding, Plus, Search } from 'lucide-react';
+import { ArrowLeft, ChevronDown, EyeOff, type LucideIcon, PersonStanding, Plus, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { localizeTexts } from '@/core/i18n/content';
@@ -7,8 +7,9 @@ import type { ExerciseRow } from '@/core/schemas/rows';
 import { BODY_ZONES } from '@/core/schemas/vocabulary';
 import { Button } from '@/ui/components/ui/button';
 import { Input, Select } from '@/ui/components/ui/field';
+import { useShareFile } from '@/ui/exchange/use-share-file';
 import { useCommand } from '@/ui/hooks/use-command';
-import { navigate } from '@/ui/router';
+import { navigate, routeHash } from '@/ui/router';
 import { ExerciseDetails } from './ExerciseDetails';
 import { LibraryRow } from './LibraryRow';
 import { useLibrary } from './use-library';
@@ -69,6 +70,7 @@ export function ExercisesScreen() {
 function ExerciseList({ exercises }: { exercises: ExerciseRow[] }) {
   const { t, i18n } = useTranslation();
   const { run, pending, error } = useCommand();
+  const { share, notice } = useShareFile();
   const [open, toggle] = useToggleSet();
   const [filters, setFilters] = useState<ExerciseFilters>(NO_FILTERS);
   const update = (patch: Partial<ExerciseFilters>) => setFilters((current) => ({ ...current, ...patch }));
@@ -83,6 +85,13 @@ function ExerciseList({ exercises }: { exercises: ExerciseRow[] }) {
 
   return (
     <section aria-labelledby="exercises-title" className="flex flex-col gap-4">
+      <a
+        href={routeHash({ screen: 'programs' })}
+        className="inline-flex items-center gap-1 text-muted-foreground text-sm hover:underline"
+      >
+        <ArrowLeft aria-hidden="true" className="size-4" />
+        {t('library.backToPrograms')}
+      </a>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
           <h1 id="exercises-title" className="font-semibold text-2xl tracking-tight">
@@ -120,14 +129,13 @@ function ExerciseList({ exercises }: { exercises: ExerciseRow[] }) {
           />
           <Button
             variant={filters.discreetOnly ? 'secondary' : 'outline'}
-            size="icon"
-            className="size-9 shrink-0"
+            className="h-9 shrink-0"
             aria-pressed={filters.discreetOnly}
-            aria-label={t('library.filters.discreetOnly')}
             title={t('library.filters.discreetOnly')}
             onClick={() => update({ discreetOnly: !filters.discreetOnly })}
           >
             <EyeOff aria-hidden="true" />
+            {t('library.filters.discreet')}
           </Button>
         </div>
       </search>
@@ -135,6 +143,7 @@ function ExerciseList({ exercises }: { exercises: ExerciseRow[] }) {
       <p aria-live="polite" className="text-muted-foreground text-sm">
         {t('library.exercises.count', { count: shown.length })}
       </p>
+      {notice}
       {error ? (
         <p role="alert" className="text-destructive text-sm">
           {error}
@@ -151,7 +160,7 @@ function ExerciseList({ exercises }: { exercises: ExerciseRow[] }) {
             actions={{
               edit: { screen: 'exercise', id: exercise.id },
               duplicate: { screen: 'exercise', id: 'new', copyOf: exercise.id },
-              share: { screen: 'share', exercise: exercise.id },
+              onShare: () => share({ exercise }),
               onDelete: () => void run('exercise.delete', { id: exercise.id }),
               deleting: pending,
             }}

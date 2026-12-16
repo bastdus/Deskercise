@@ -51,12 +51,6 @@ export const ContentIdSchema = z
 
 export const SemverSchema = z.string().regex(/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$/);
 
-/** A host name such as `mastodon.social` (no scheme, no path). */
-export const HostnameSchema = z
-  .string()
-  .max(253)
-  .regex(/^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i);
-
 /** A non-negative counter. */
 export const CountSchema = z.int().nonnegative();
 

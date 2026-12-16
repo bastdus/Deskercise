@@ -203,7 +203,6 @@
     "home": "Accueil",
     "programs": "Programmes",
     "exercises": "Exercices",
-    "share": "Partager",
     "settings": "Réglages",
     "profile": "Profil"
   },
@@ -239,7 +238,8 @@
       "search": "Rechercher",
       "searchPlaceholder": "Nom",
       "discreetOnly": "Discrets uniquement",
-      "zone": "Zone"
+      "zone": "Zone",
+      "discreet": "Discrets"
     },
     "fields": {
       "name": "Nom",
@@ -333,13 +333,10 @@
     "actions": "Actions"
   },
   "share": {
-    "title": "Partager",
     "import": {
       "title": "Importer un fichier",
       "file": "Choisir un fichier",
       "drop": "ou déposez un fichier .json n'importe où sur cette carte",
-      "paste": "Ou collez le texte d'un fichier",
-      "check": "Aperçu",
       "invalid": "Ce fichier ne peut pas être importé :",
       "previewTitle": "Contenu du fichier",
       "from": "Partagé par {{nickname}}",
@@ -352,23 +349,12 @@
       "confirm_many": "Importer {{count}} éléments",
       "confirm_other": "Importer {{count}} éléments",
       "nothingToDo": "Tout le contenu de ce fichier est déjà dans votre bibliothèque.",
-      "done": "Terminé : {{added}} ajoutés, {{updated}} mis à jour, {{restored}} restaurés, {{copied}} copiés, {{skipped}} ignorés."
+      "done": "Terminé : {{added}} ajoutés, {{updated}} mis à jour, {{restored}} restaurés, {{copied}} copiés, {{skipped}} ignorés.",
+      "open": "Importer un fichier"
     },
     "export": {
-      "title": "Exporter",
-      "what": "Quoi exporter",
-      "selected_one": "{{count}} sélectionné",
-      "selected_many": "{{count}} sélectionnés",
-      "selected_other": "{{count}} sélectionnés",
-      "includeNickname": "Inclure mon pseudo",
-      "nickname": "Pseudo",
-      "download": "Télécharger le fichier",
-      "copy": "Copier le texte",
       "downloaded": "Enregistré sous {{fileName}} dans vos téléchargements.",
-      "copied": "Copié. Collez-le dans un message ou un e-mail.",
-      "copyFailed": "Le texte n'a pas pu être copié. Téléchargez plutôt le fichier.",
-      "failed": "Cette sélection ne peut pas être exportée : un programme utilise un exercice qui n'existe plus.",
-      "privacy": "Votre progression, vos statistiques et vos réglages ne sont jamais inclus."
+      "failed": "Impossible de créer ce fichier : un exercice qu’il utilise n’existe plus."
     },
     "status": {
       "new": "Nouveau",

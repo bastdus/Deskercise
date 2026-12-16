@@ -16,7 +16,8 @@ import { navigate, type Route } from '@/ui/router';
 export interface RowActions {
   edit: Route;
   duplicate: Route;
-  share: Route;
+  /** Saves a share file at once. */
+  onShare: () => void;
   onDelete: () => void;
   deleting: boolean;
 }
@@ -46,7 +47,7 @@ function RowMenu({ name, actions }: { name: string; actions: RowActions }) {
           <Copy aria-hidden="true" />
           {t('library.duplicate')}
         </DropdownMenuItem>
-        <DropdownMenuItem onSelect={() => navigate(actions.share)}>
+        <DropdownMenuItem onSelect={actions.onShare}>
           <Share2 aria-hidden="true" />
           {t('library.share')}
         </DropdownMenuItem>

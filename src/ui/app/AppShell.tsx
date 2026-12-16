@@ -1,4 +1,4 @@
-import { CircleUser, Dumbbell, House, ListChecks, type LucideIcon, Settings, Share2 } from 'lucide-react';
+import { CircleUser, House, ListChecks, type LucideIcon, Settings } from 'lucide-react';
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackupReminder } from '@/ui/backup/BackupReminder';
@@ -20,7 +20,7 @@ const ExerciseEditorScreen = lazy(() =>
 const ProgramEditorScreen = lazy(() =>
   import('@/ui/library/ProgramEditor').then((m) => ({ default: m.ProgramEditorScreen })),
 );
-const ShareScreen = lazy(() => import('@/ui/exchange/ShareScreen').then((m) => ({ default: m.ShareScreen })));
+const ImportScreen = lazy(() => import('@/ui/exchange/ImportScreen').then((m) => ({ default: m.ImportScreen })));
 // Shown once, after a fresh install (D68).
 const OnboardingScreen = lazy(() =>
   import('@/ui/onboarding/OnboardingScreen').then((m) => ({ default: m.OnboardingScreen })),
@@ -31,15 +31,16 @@ const SettingsScreen = lazy(() => import('@/ui/settings/SettingsScreen').then((m
 const TABS = [
   { route: { screen: 'home' }, key: 'nav.home', icon: House },
   { route: { screen: 'programs' }, key: 'nav.programs', icon: ListChecks },
-  { route: { screen: 'exercises' }, key: 'nav.exercises', icon: Dumbbell },
-  { route: { screen: 'share' }, key: 'nav.share', icon: Share2 },
   { route: { screen: 'profile' }, key: 'nav.profile', icon: CircleUser },
   { route: { screen: 'settings' }, key: 'nav.settings', icon: Settings },
 ] as const satisfies readonly { route: Route; key: string; icon: LucideIcon }[];
 
+// Exercises, the editors and the import live under Programs.
 const PARENT_TABS: Partial<Record<Route['screen'], Route['screen']>> = {
   program: 'programs',
-  exercise: 'exercises',
+  exercises: 'programs',
+  exercise: 'programs',
+  import: 'programs',
 };
 
 function tabOf(route: Route): Route['screen'] {
@@ -56,8 +57,8 @@ function Screen({ route }: { route: Route }) {
       return <ProgramEditorScreen id={route.id} copyOf={route.copyOf} />;
     case 'exercise':
       return <ExerciseEditorScreen id={route.id} copyOf={route.copyOf} />;
-    case 'share':
-      return <ShareScreen program={route.program} exercise={route.exercise} />;
+    case 'import':
+      return <ImportScreen />;
     case 'settings':
       return <SettingsScreen section={route.section} />;
     case 'profile':
@@ -73,7 +74,7 @@ const TAB_LINK = cn(
 );
 
 /**
- * The whole app: Home, Programs, Exercises, Share and Settings. The toolbar popup is its main
+ * The whole app: Home, Programs (with the exercises), Profile and Settings. The toolbar popup is its main
  * home (D63), with the tabs along the bottom; the options page shows the same screens in a tab,
  * with the tabs across the top.
  */
@@ -134,7 +135,7 @@ export function AppShell({ surface }: { surface: 'popup' | 'page' }) {
           {content}
         </main>
         <nav aria-label={t('nav.label')} className="border-t bg-card">
-          <ul className="grid grid-cols-6">
+          <ul className="grid grid-cols-4">
             {TABS.map(({ key, route: target, icon: Icon }) => (
               <li key={key}>
                 <a

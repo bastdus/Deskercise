@@ -7,7 +7,7 @@ export type Route =
   | { screen: 'exercises' }
   | { screen: 'program'; id: string | 'new'; copyOf?: string }
   | { screen: 'exercise'; id: string | 'new'; copyOf?: string }
-  | { screen: 'share'; program?: string; exercise?: string }
+  | { screen: 'import' }
   | { screen: 'profile' }
   | { screen: 'settings'; section?: 'backup' };
 
@@ -32,11 +32,8 @@ export function parseRoute(hash: string): Route {
       const copyOf = id === 'new' ? idParam('copy') : undefined;
       return copyOf ? { screen: EDITORS[first], id, copyOf } : { screen: EDITORS[first], id };
     }
-    case 'share': {
-      const program = idParam('program');
-      const exercise = idParam('exercise');
-      return program ? { screen: 'share', program } : exercise ? { screen: 'share', exercise } : { screen: 'share' };
-    }
+    case 'import':
+      return { screen: 'import' };
     case 'settings':
       return params.get('section') === 'backup' ? { screen: 'settings', section: 'backup' } : { screen: 'settings' };
     case 'profile':
@@ -56,12 +53,8 @@ export function routeHash(route: Route): string {
       return `#/${route.screen}`;
     case 'settings':
       return route.section ? `#/settings?section=${route.section}` : '#/settings';
-    case 'share':
-      return route.program
-        ? `#/share?program=${route.program}`
-        : route.exercise
-          ? `#/share?exercise=${route.exercise}`
-          : '#/share';
+    case 'import':
+      return '#/import';
     default:
       return `#/${route.screen}s/${route.id}${route.copyOf ? `?copy=${route.copyOf}` : ''}`;
   }

@@ -1,8 +1,6 @@
 import type { Instant } from '../time/instant';
-import { TEXT_LIMITS } from './library';
 import {
   ContentIdSchema,
-  HostnameSchema,
   InstantCodec,
   type InstantKind,
   InstantSchema,
@@ -10,11 +8,7 @@ import {
   TimeOfDaySchema,
   UuidSchema,
 } from './primitives';
-import { plainText } from './text';
-import { SHARE_FORMATS } from './vocabulary';
 import { z } from './zod';
-
-export { SHARE_FORMATS };
 
 export const THEMES = ['system', 'light', 'dark'] as const;
 export const MOTION_PREFERENCES = ['system', 'reduced', 'full'] as const;
@@ -72,13 +66,6 @@ function settingsSchema<I extends InstantKind>(instant: I) {
       dailyBreaks: z.int().min(1).max(16),
       updatedAt: instant,
     }),
-    share: z.object({
-      nickname: plainText(TEXT_LIMITS.nickname).optional(),
-      showNickname: z.boolean(),
-      mastodonInstance: HostnameSchema.optional(),
-      defaultFormat: z.enum(SHARE_FORMATS),
-      updatedAt: instant,
-    }),
     cosmetics: z.object({
       pot: ContentIdSchema,
       accessory: ContentIdSchema.nullable(),
@@ -132,7 +119,6 @@ export function createDefaultSettings(now: Instant, activeProgramIds: readonly s
     },
     programs: { activeIds: [...activeProgramIds], rotation: 'balanced', updatedAt: now },
     goal: { dailyBreaks: 6, updatedAt: now },
-    share: { showNickname: false, defaultFormat: 'square', updatedAt: now },
     cosmetics: {
       pot: 'terracotta',
       accessory: null,

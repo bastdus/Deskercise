@@ -39,15 +39,14 @@ test('files are chosen in a tab, and downloads go straight to Downloads', async 
     return page;
   };
 
-  // Share › Import: the file is chosen in the app's tab, where the native picker is; the popup
+  // Programs › Import: the file is chosen in the app's tab, where the native picker is; the popup
   // closes itself, as it would anyway when the tab takes the focus.
-  let popup = await openPopup('#/share');
-  await expect(popup.getByText('Opens Deskercise in a tab to choose the file.')).toBeVisible();
+  let popup = await openPopup('#/programs');
   let opened = context.waitForEvent('page');
-  await popup.getByRole('button', { name: 'Choose a file' }).click();
-  const shareTab = await opened;
-  await expect(shareTab).toHaveURL(/\/options\.html#\/share$/);
-  await expect(shareTab.locator('input[type="file"]')).toHaveCount(1);
+  await popup.getByRole('button', { name: 'Import a file' }).click();
+  const importTab = await opened;
+  await expect(importTab).toHaveURL(/\/options\.html#\/import$/);
+  await expect(importTab.locator('input[type="file"]')).toHaveCount(1);
   await expect.poll(() => popup.isClosed()).toBe(true);
 
   // Settings › Backups: the tab opens on the backup card.
@@ -59,12 +58,8 @@ test('files are chosen in a tab, and downloads go straight to Downloads', async 
   await expect(backupTab.locator('#backup')).toBeInViewport();
 
   // Exporting from the popup saves without a dialog that would close it.
-  popup = await openPopup('#/share');
-  await popup.getByLabel('🏋 Full Body').check();
-  const [download] = await Promise.all([
-    popup.waitForEvent('download'),
-    popup.getByRole('button', { name: 'Download the file' }).click(),
-  ]);
+  popup = await openPopup('#/programs');
+  const [download] = await Promise.all([popup.waitForEvent('download'), rowAction(popup, '🏋 Full Body', 'Share')]);
   // Playwright keeps intercepted downloads under random names, so the name the API was given
   // cannot be read back here; the status line shows it.
   expect(download.suggestedFilename()).toMatch(/\.json$/);

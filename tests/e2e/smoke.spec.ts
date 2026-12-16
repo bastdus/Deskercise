@@ -44,8 +44,6 @@ test('the popup holds the whole app, one tab at a time', async ({ context, exten
   const tabs = page.getByRole('navigation', { name: 'Sections' });
   for (const [tab, heading] of [
     ['Programs', 'Programs'],
-    ['Exercises', 'Exercises'],
-    ['Share', 'Share'],
     ['Profile', 'Profile'],
     ['Settings', 'Settings'],
   ] as const) {

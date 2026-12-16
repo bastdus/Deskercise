@@ -5,7 +5,7 @@ test('the tabs are in order and Home selects the program reminders use', async (
   const page = await context.newPage();
   await page.goto(extensionUrl('options.html'));
   const nav = page.getByRole('navigation', { name: 'Sections' });
-  await expect(nav.getByRole('link')).toHaveText(['Home', 'Programs', 'Exercises', 'Share', 'Profile', 'Settings']);
+  await expect(nav.getByRole('link')).toHaveText(['Home', 'Programs', 'Profile', 'Settings']);
   await expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Home');
@@ -84,7 +84,7 @@ test('create an exercise and a program, reorder steps by keyboard, and protect u
   expect(nameBox && menuBox && menuBox.x > nameBox.x + nameBox.width - 1).toBe(true);
 
   // A program using it, with the steps reordered from the keyboard.
-  await page.getByRole('link', { name: 'Programs' }).click();
+  await page.getByRole('link', { name: 'Programs', exact: true }).click();
   await page.getByRole('button', { name: 'New program' }).click();
   await page.getByLabel('Name').fill('Quick wrists');
   const add = page.getByLabel('Add an exercise');
@@ -107,14 +107,15 @@ test('create an exercise and a program, reorder steps by keyboard, and protect u
   await expect(card).toContainText('Yours');
 
   // An exercise used by a program cannot be deleted.
-  await page.getByRole('link', { name: 'Exercises' }).click();
+  // The exercises are one tap away from the programs.
+  await page.getByRole('button', { name: 'Exercises', exact: true }).click();
   await rowAction(page, 'Pen twirls', 'Delete');
   await expect(page.getByRole('alert')).toHaveText(
     'This exercise is used by a program. Remove it from the program first.',
   );
 
   // Editor links survive a reload, and go back to their own tab.
-  await page.getByRole('link', { name: 'Programs' }).click();
+  await page.getByRole('link', { name: 'Programs', exact: true }).click();
   await rowAction(page, 'Quick wrists', 'Edit');
   await page.reload();
   await expect(page.getByLabel('Name')).toHaveValue('Quick wrists');

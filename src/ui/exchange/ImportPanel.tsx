@@ -13,8 +13,8 @@ import { SHARE_MAX_BYTES } from '@/core/exchange/limits';
 import { type ParseResult, parseShareText } from '@/core/exchange/parse';
 import { localizeTexts } from '@/core/i18n/content';
 import { Button, buttonVariants } from '@/ui/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/ui/components/ui/card';
-import { Field, Select, Textarea } from '@/ui/components/ui/field';
+import { Card, CardContent } from '@/ui/components/ui/card';
+import { Select } from '@/ui/components/ui/field';
 import { useCommand } from '@/ui/hooks/use-command';
 import { cn } from '@/ui/lib/cn';
 import type { LibraryData } from '@/ui/library/use-library';
@@ -30,10 +30,9 @@ const tooLarge: ParseResult = {
 
 export function ImportPanel({ data }: { data: LibraryData }) {
   const { t } = useTranslation();
-  const ids = { file: useId(), paste: useId() };
+  const ids = { file: useId() };
   const [text, setText] = useState<string>();
   const [rejected, setRejected] = useState<ParseResult>();
-  const [pasted, setPasted] = useState('');
   const [dragging, setDragging] = useState(false);
   const [done, setDone] = useState<Counts>();
 
@@ -60,7 +59,7 @@ export function ImportPanel({ data }: { data: LibraryData }) {
 
   return (
     <Card
-      aria-labelledby="import-title"
+      aria-label={t('share.import.title')}
       className={cn(dragging && 'ring-[3px] ring-ring/50')}
       onDragOver={(event) => {
         event.preventDefault();
@@ -73,15 +72,12 @@ export function ImportPanel({ data }: { data: LibraryData }) {
         void readFile(event.dataTransfer.files[0]);
       }}
     >
-      <CardHeader>
-        <CardTitle id="import-title">{t('share.import.title')}</CardTitle>
-      </CardHeader>
-      <CardContent className="gap-4">
+      <CardContent className="gap-4 pt-6">
         {isPopup() ? (
           // A file picker would close the popup (D63): the file is chosen in a tab.
           <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed p-4 text-center">
             <FileUp aria-hidden="true" className="size-6 text-muted-foreground" />
-            <Button variant="outline" onClick={() => void openInTab({ screen: 'share' })}>
+            <Button variant="outline" onClick={() => void openInTab({ screen: 'import' })}>
               {t('share.import.file')}
             </Button>
             <p className="text-muted-foreground text-xs">{t('common.fileInTab')}</p>
@@ -113,21 +109,6 @@ export function ImportPanel({ data }: { data: LibraryData }) {
             <p className="text-muted-foreground text-xs">{t('share.import.drop')}</p>
           </div>
         )}
-        <Field id={ids.paste} label={t('share.import.paste')}>
-          <Textarea
-            id={ids.paste}
-            className="min-h-20 font-mono text-xs"
-            value={pasted}
-            spellCheck={false}
-            onChange={(event) => setPasted(event.target.value)}
-          />
-        </Field>
-        <div>
-          <Button variant="outline" disabled={pasted.trim() === ''} onClick={() => load(pasted)}>
-            {t('share.import.check')}
-          </Button>
-        </div>
-
         {done ? (
           <p role="status" className="rounded-md bg-secondary px-3 py-2 text-secondary-foreground text-sm">
             {t('share.import.done', done)}
@@ -144,7 +125,6 @@ export function ImportPanel({ data }: { data: LibraryData }) {
               onDone={(counts) => {
                 setDone(counts);
                 setText(undefined);
-                setPasted('');
               }}
             />
           ) : (

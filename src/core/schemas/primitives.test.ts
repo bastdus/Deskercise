@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   ContentIdSchema,
-  HostnameSchema,
   InstantCodec,
   LocaleSchema,
   MeasureSchema,
@@ -37,10 +36,6 @@ describe('primitives', () => {
       ),
     ).toBe(true);
     expect(valid(TimeZoneSchema, '../etc')).toBe(false);
-    expect(valid(HostnameSchema, 'mastodon.social')).toBe(true);
-    expect(['https://mastodon.social', 'localhost', 'a..b', '-a.org'].some((host) => valid(HostnameSchema, host))).toBe(
-      false,
-    );
   });
 
   it('decodes ISO instants and encodes them back', () => {

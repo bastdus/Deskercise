@@ -200,7 +200,6 @@
     "home": "Start",
     "programs": "Programme",
     "exercises": "Übungen",
-    "share": "Teilen",
     "settings": "Einstellungen",
     "profile": "Profil"
   },
@@ -234,7 +233,8 @@
       "search": "Suchen",
       "searchPlaceholder": "Name",
       "discreetOnly": "Nur unauffällige",
-      "zone": "Bereich"
+      "zone": "Bereich",
+      "discreet": "Diskret"
     },
     "fields": {
       "name": "Name",
@@ -324,13 +324,10 @@
     "actions": "Aktionen"
   },
   "share": {
-    "title": "Teilen",
     "import": {
       "title": "Datei importieren",
       "file": "Datei auswählen",
       "drop": "oder ziehe eine .json-Datei irgendwo auf diese Karte",
-      "paste": "Oder füge den Text einer Datei ein",
-      "check": "Vorschau",
       "invalid": "Diese Datei kann nicht importiert werden:",
       "previewTitle": "Inhalt der Datei",
       "from": "Geteilt von {{nickname}}",
@@ -341,22 +338,12 @@
       "confirm_one": "{{count}} Element importieren",
       "confirm_other": "{{count}} Elemente importieren",
       "nothingToDo": "Alles aus dieser Datei ist schon in deiner Bibliothek.",
-      "done": "Fertig: {{added}} hinzugefügt, {{updated}} aktualisiert, {{restored}} wiederhergestellt, {{copied}} kopiert, {{skipped}} übersprungen."
+      "done": "Fertig: {{added}} hinzugefügt, {{updated}} aktualisiert, {{restored}} wiederhergestellt, {{copied}} kopiert, {{skipped}} übersprungen.",
+      "open": "Datei importieren"
     },
     "export": {
-      "title": "Exportieren",
-      "what": "Was exportiert wird",
-      "selected_one": "{{count}} ausgewählt",
-      "selected_other": "{{count}} ausgewählt",
-      "includeNickname": "Meinen Spitznamen hinzufügen",
-      "nickname": "Spitzname",
-      "download": "Datei herunterladen",
-      "copy": "Text kopieren",
       "downloaded": "Als {{fileName}} in deinen Downloads gespeichert.",
-      "copied": "Kopiert. Füge ihn in eine Nachricht oder E-Mail ein.",
-      "copyFailed": "Der Text konnte nicht kopiert werden. Lade stattdessen die Datei herunter.",
-      "failed": "Diese Auswahl kann nicht exportiert werden: Ein Programm verwendet eine Übung, die es nicht mehr gibt.",
-      "privacy": "Dein Fortschritt, deine Statistiken und Einstellungen werden nie mitgeschickt."
+      "failed": "Diese Datei konnte nicht erstellt werden: Eine Übung darin gibt es nicht mehr."
     },
     "status": {
       "new": "Neu",

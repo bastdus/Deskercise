@@ -200,7 +200,6 @@
     "home": "Home",
     "programs": "Programs",
     "exercises": "Exercises",
-    "share": "Share",
     "settings": "Settings",
     "profile": "Profile"
   },
@@ -234,7 +233,8 @@
       "search": "Search",
       "searchPlaceholder": "Name",
       "discreetOnly": "Discreet only",
-      "zone": "Zone"
+      "zone": "Zone",
+      "discreet": "Discreet"
     },
     "fields": {
       "name": "Name",
@@ -324,13 +324,10 @@
     "actions": "Actions"
   },
   "share": {
-    "title": "Share",
     "import": {
       "title": "Import a file",
       "file": "Choose a file",
       "drop": "or drop a .json file anywhere on this card",
-      "paste": "Or paste the text of a file",
-      "check": "Preview",
       "invalid": "This file cannot be imported:",
       "previewTitle": "What this file contains",
       "from": "Shared by {{nickname}}",
@@ -341,22 +338,12 @@
       "confirm_one": "Import {{count}} item",
       "confirm_other": "Import {{count}} items",
       "nothingToDo": "Everything in this file is already in your library.",
-      "done": "Done: {{added}} added, {{updated}} updated, {{restored}} restored, {{copied}} copied, {{skipped}} skipped."
+      "done": "Done: {{added}} added, {{updated}} updated, {{restored}} restored, {{copied}} copied, {{skipped}} skipped.",
+      "open": "Import a file"
     },
     "export": {
-      "title": "Export",
-      "what": "What to export",
-      "selected_one": "{{count}} selected",
-      "selected_other": "{{count}} selected",
-      "includeNickname": "Include my nickname",
-      "nickname": "Nickname",
-      "download": "Download the file",
-      "copy": "Copy the text",
       "downloaded": "Saved as {{fileName}} in your downloads.",
-      "copied": "Copied. Paste it into a message or an email.",
-      "copyFailed": "The text could not be copied. Download the file instead.",
-      "failed": "This selection cannot be exported: a program uses an exercise that no longer exists.",
-      "privacy": "Your progress, statistics and settings are never included."
+      "failed": "This file could not be created: an exercise it uses no longer exists."
     },
     "status": {
       "new": "New",

@@ -42,6 +42,3 @@ export const MEASURE_LIMITS = {
   secondsPerRep: { min: 1, max: 20 },
 } as const;
 export const REST_SECONDS = { min: 0, max: 60 } as const;
-
-export const SHARE_FORMATS = ['square', 'story', 'landscape'] as const;
-export type ShareFormat = (typeof SHARE_FORMATS)[number];
