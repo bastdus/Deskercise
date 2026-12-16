@@ -242,8 +242,9 @@
     "filters": {
       "search": "Buscar",
       "searchPlaceholder": "Nombre o etiqueta",
-      "all": "Todos",
-      "discreetOnly": "Solo discretos"
+      "discreetOnly": "Solo discretos",
+      "zone": "Zona",
+      "level": "Nivel"
     },
     "fields": {
       "name": "Nombre",
@@ -357,7 +358,9 @@
     "backToPrograms": "Volver a los programas",
     "backToExercises": "Volver a los ejercicios",
     "draftRestored": "Se han conservado tus cambios sin guardar.",
-    "detailsNamed": "Detalles: {{name}}"
+    "detailsNamed": "Detalles: {{name}}",
+    "actionsNamed": "Acciones: {{name}}",
+    "actions": "Acciones"
   },
   "share": {
     "title": "Compartir",
@@ -465,7 +468,8 @@
   "home": {
     "title": "Tu programa",
     "current": "Programa actual",
-    "start": "Empezar {{name}}"
+    "start": "Empezar {{name}}",
+    "startShort": "Empezar"
   },
   "reminder": {
     "title": "Es hora de una pausa corta",

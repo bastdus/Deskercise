@@ -237,8 +237,9 @@
     "filters": {
       "search": "Suchen",
       "searchPlaceholder": "Name oder Schlagwort",
-      "all": "Alle",
-      "discreetOnly": "Nur unauffällige"
+      "discreetOnly": "Nur unauffällige",
+      "zone": "Bereich",
+      "level": "Stufe"
     },
     "fields": {
       "name": "Name",
@@ -348,7 +349,9 @@
     "backToPrograms": "Zurück zu den Programmen",
     "backToExercises": "Zurück zu den Übungen",
     "draftRestored": "Deine ungespeicherten Änderungen wurden behalten.",
-    "detailsNamed": "Details: {{name}}"
+    "detailsNamed": "Details: {{name}}",
+    "actionsNamed": "Aktionen: {{name}}",
+    "actions": "Aktionen"
   },
   "share": {
     "title": "Teilen",
@@ -453,7 +456,8 @@
   "home": {
     "title": "Dein Programm",
     "current": "Aktuelles Programm",
-    "start": "{{name}} starten"
+    "start": "{{name}} starten",
+    "startShort": "Starten"
   },
   "reminder": {
     "title": "Zeit für eine kurze Pause",

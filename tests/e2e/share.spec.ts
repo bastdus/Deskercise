@@ -1,10 +1,11 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from './fixtures';
+import { rowAction } from './helpers';
 
 test('export a program, then import a changed copy of the file', async ({ context, extensionUrl }) => {
   const page = await context.newPage();
   await page.goto(extensionUrl('options.html#/programs'));
-  await page.getByRole('link', { name: 'Share Full Body' }).click();
+  await rowAction(page, 'Full Body', 'Share');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Share');
   await expect(page.getByLabel('Full Body')).toBeChecked();
 

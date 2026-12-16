@@ -237,8 +237,9 @@
     "filters": {
       "search": "Search",
       "searchPlaceholder": "Name or tag",
-      "all": "All",
-      "discreetOnly": "Discreet only"
+      "discreetOnly": "Discreet only",
+      "zone": "Zone",
+      "level": "Level"
     },
     "fields": {
       "name": "Name",
@@ -348,7 +349,9 @@
     "backToPrograms": "Back to programs",
     "backToExercises": "Back to exercises",
     "draftRestored": "Your unsaved changes were kept.",
-    "detailsNamed": "Details: {{name}}"
+    "detailsNamed": "Details: {{name}}",
+    "actionsNamed": "Actions: {{name}}",
+    "actions": "Actions"
   },
   "share": {
     "title": "Share",
@@ -453,7 +456,8 @@
   "home": {
     "title": "Your program",
     "current": "Current program",
-    "start": "Start {{name}}"
+    "start": "Start {{name}}",
+    "startShort": "Start"
   },
   "reminder": {
     "title": "Time for a short break",

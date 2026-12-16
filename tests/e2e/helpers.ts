@@ -17,6 +17,15 @@ export async function badgeText(context: BrowserContext): Promise<string> {
   return worker.evaluate(() => chrome.action.getBadgeText({}));
 }
 
+/** Pick an action in a library row's menu; "Delete" is confirmed in the same menu. */
+export async function rowAction(page: Page, name: string, action: 'Edit' | 'Duplicate' | 'Share' | 'Delete') {
+  await page.getByRole('button', { name: `Actions: ${name}` }).click();
+  await page.getByRole('menuitem', { name: action }).click();
+  if (action === 'Delete') {
+    await page.getByRole('menuitem', { name: 'Confirm deletion' }).click();
+  }
+}
+
 /** A number on the Profile tab, by its label ("Day streak"). */
 export function stat(page: Page, label: string) {
   return page

@@ -242,8 +242,9 @@
     "filters": {
       "search": "Rechercher",
       "searchPlaceholder": "Nom ou étiquette",
-      "all": "Tous",
-      "discreetOnly": "Discrets uniquement"
+      "discreetOnly": "Discrets uniquement",
+      "zone": "Zone",
+      "level": "Niveau"
     },
     "fields": {
       "name": "Nom",
@@ -357,7 +358,9 @@
     "backToPrograms": "Retour aux programmes",
     "backToExercises": "Retour aux exercices",
     "draftRestored": "Vos modifications non enregistrées ont été conservées.",
-    "detailsNamed": "Détails : {{name}}"
+    "detailsNamed": "Détails : {{name}}",
+    "actionsNamed": "Actions : {{name}}",
+    "actions": "Actions"
   },
   "share": {
     "title": "Partager",
@@ -465,7 +468,8 @@
   "home": {
     "title": "Votre programme",
     "current": "Programme actuel",
-    "start": "Lancer {{name}}"
+    "start": "Lancer {{name}}",
+    "startShort": "Lancer"
   },
   "reminder": {
     "title": "C'est l'heure d'une petite pause",

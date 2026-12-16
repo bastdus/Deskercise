@@ -13,11 +13,12 @@ import { ProgramDetails } from '@/ui/library/ProgramDetails';
 import { useLibrary } from '@/ui/library/use-library';
 import { useToggleSet } from '@/ui/library/use-toggle-set';
 import { closeIfPopup } from '@/ui/surface';
+import { ProfileSummary } from './ProfileSummary';
 import { ReminderControls } from './ReminderControls';
 
 /**
- * Home: start the program now, the next reminder, and the program reminders use (D31). The
- * programs are a radio group; each one's arrow unfolds its description and exercises.
+ * Home: today at a glance, the next reminder, and the program reminders use (D31), with a
+ * button to start it now. The programs are a radio group; each one's arrow unfolds it.
  */
 export function HomeScreen() {
   const { t, i18n } = useTranslation();
@@ -33,7 +34,6 @@ export function HomeScreen() {
   useEffect(() => setChosen(undefined), [activeIds]);
 
   const selected = chosen ?? data?.activeIds[0];
-  const current = data?.programs.find((program) => program.id === selected);
   const programs = [...(data?.programs ?? [])].sort((a, b) =>
     localizeTexts(a, locale).name.localeCompare(localizeTexts(b, locale).name),
   );
@@ -47,17 +47,7 @@ export function HomeScreen() {
   return (
     <div className="flex flex-col gap-5">
       <h1 className="sr-only">{t('nav.home')}</h1>
-      <Button
-        size="lg"
-        className="h-12 text-base"
-        disabled={!current}
-        onClick={() => void openSessionPage(undefined, openIn ?? 'window').then(closeIfPopup)}
-      >
-        <Play aria-hidden="true" className="size-5" />
-        <span className="truncate">
-          {current ? t('home.start', { name: localizeTexts(current, locale).name }) : t('popup.breakNow')}
-        </span>
-      </Button>
+      <ProfileSummary />
       <ReminderControls />
       {data ? (
         <fieldset className="flex flex-col gap-2">
@@ -94,6 +84,16 @@ export function HomeScreen() {
                       <span className="truncate font-medium">{name}</span>
                       {isSelected ? <CircleCheck aria-hidden="true" className="size-4 shrink-0 text-primary" /> : null}
                     </label>
+                    {isSelected ? (
+                      <Button
+                        size="sm"
+                        aria-label={t('home.start', { name })}
+                        onClick={() => void openSessionPage(undefined, openIn ?? 'window').then(closeIfPopup)}
+                      >
+                        <Play aria-hidden="true" />
+                        {t('home.startShort')}
+                      </Button>
+                    ) : null}
                     <Button
                       variant="ghost"
                       size="icon"
