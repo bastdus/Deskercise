@@ -241,9 +241,15 @@ a newer version of the same program later updates it.
 - Import modes:
   - **Merge** (default): by id, newest `updatedAt` wins; summaries, events and progress follow the
     CRDT rules in [STORAGE](STORAGE.md) §5.
-  - **Replace everything**: an automatic safety backup is downloaded first
-    (`deskercise-safety-backup-….deskercise.json.gz`), then a double confirmation. Cancel is
-    possible until the clear step; after that the job is resumable, not cancellable.
+  - **Replace everything** (full backups and rescue files only): a button, then a checkbox and a
+    destructive button; a full safety backup of the current data is downloaded
+    (`deskercise-safety-backup-….deskercise.json.gz`) and nothing is emptied if that fails.
+    `import.begin` with `mode: "replace"` then empties the user's data in the same write unit,
+    back to a fresh install that keeps the device id and install date (so every settings section
+    gives way to the backup), and the batches are merged into it. Cancel is possible until then;
+    after that there is no Stop button. A replacement that does not finish is marked as such
+    (`jobs.state: "failed"`, `error: "interrupted"`) and the restore panel says so until the same
+    file, or the safety backup, has been imported again.
 - Large imports: a Web Worker of the options page (`ui/backup/import.worker.ts`) reads the file
   within the caps (gzip detected by its first bytes, decompressed size counted while streaming),
   parses and validates it (`core/backup/read.ts`), shows a preview, then hands out batches

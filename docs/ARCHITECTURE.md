@@ -142,7 +142,7 @@ deskercise/
 │   │   ├── share/         moments.ts · layout.ts · intents.ts (phrasings are locale strings)
 │   │   └── mascot/        stage.ts · mood.ts · svg-tree.ts
 │   ├── db/                names.ts · schema.ts · meta.ts · aggregates.ts · read/ (store, settings, backup…)
-│   │                      · write/ (unit, initialize, seed, settings, restore, probe…) · jobs/
+│   │                      · write/ (unit, initialize, seed, settings, restore, reset, probe…) · jobs/
 │   ├── messaging/         contract.ts · client.ts · server.ts
 │   ├── platform/          alarms · notifications · idle · storage · downloads · action · tabs
 │   │                      · windows · clipboard · web-share · canvas · persist · files · fakes/

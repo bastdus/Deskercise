@@ -94,7 +94,7 @@
     "safeMode": "Bis dahin funktionieren die Erinnerungen mit deinen gespeicherten Einstellungen weiter, aber Pausen werden nicht aufgezeichnet.",
     "rescue": {
       "title": "1. Sichern, was noch lesbar ist",
-      "description": "Lädt eine Datei mit allem herunter, was Deskercise noch lesen kann. Bewahre sie auf: Eine spätere Version kann sie importieren.",
+      "description": "Lädt eine Datei mit allem herunter, was Deskercise noch lesen kann. Bewahre sie auf: Nach der Reparatur kannst du sie unter Einstellungen › Sicherungen importieren.",
       "button": "Rettungsdatei herunterladen",
       "done": "Die Rettungsdatei liegt in deinen Downloads."
     },
@@ -144,7 +144,7 @@
     "failed": "Die Sicherung konnte nicht erstellt werden. Bitte versuche es erneut.",
     "restore": {
       "title": "Sicherung wiederherstellen",
-      "description": "Führt eine Sicherungsdatei mit dem zusammen, was hier ist: Nichts von deinen Daten wird gelöscht.",
+      "description": "Führe eine Sicherungsdatei mit dem zusammen, was hier ist, oder ersetze alles durch ihren Inhalt.",
       "choose": "Sicherungsdatei auswählen",
       "drop": "oder hier ablegen",
       "reading": "Datei wird gelesen …",
@@ -162,6 +162,18 @@
       "stopped": "Import angehalten. Was bereits zusammengeführt wurde, bleibt erhalten.",
       "merged": "Sicherung zusammengeführt. Neu: {{added}} · Aktualisiert: {{updated}}",
       "failed": "Der Import wurde wegen eines Fehlers angehalten. Was bereits zusammengeführt wurde, bleibt erhalten, und du kannst dieselbe Datei erneut importieren."
+    },
+    "replace": {
+      "button": "Alles ersetzen…",
+      "warning": "Alles in diesem Browser wird durch die Sicherung ersetzt: Pausen, Fortschritt, Abzeichen, Einstellungen und deine Übungen. Vorher wird eine Sicherheitskopie des aktuellen Stands heruntergeladen.",
+      "understand": "Ich verstehe, dass der aktuelle Stand ersetzt wird.",
+      "confirm": "Alles ersetzen",
+      "safety": "Sicherheitskopie des aktuellen Stands wird heruntergeladen…",
+      "safetyFailed": "Die Sicherheitskopie konnte nicht erstellt werden, daher wurde nichts ersetzt.",
+      "replacing": "Deine Daten werden durch die Sicherung ersetzt…",
+      "noStop": "Lass diese Seite bis zum Ende geöffnet.",
+      "done": "Deine Daten wurden durch die Sicherung ersetzt. Die Sicherheitskopie liegt in deinen Downloads.",
+      "interrupted": "Das Ersetzen deiner Daten wurde nicht abgeschlossen: Nur ein Teil der Sicherung ist hier. Importiere dieselbe Datei erneut, um es abzuschließen, oder stelle die Sicherheitskopie aus deinen Downloads wieder her."
     }
   },
   "nav": {

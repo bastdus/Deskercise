@@ -80,7 +80,8 @@ test('shows the recovery screen for an unusable database and repairs it', async 
 
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Rettungsdatei herunterladen' }).click();
-  expect((await download).suggestedFilename()).toMatch(/^deskercise-rescue-\d{4}-\d{2}-\d{2}\.json$/);
+  const rescue = await download;
+  expect(rescue.suggestedFilename()).toMatch(/^deskercise-rescue-\d{4}-\d{2}-\d{2}\.json$/);
   await expect(page.getByText('Die Rettungsdatei liegt in deinen Downloads.')).toBeVisible();
 
   await page.getByRole('button', { name: 'Reparieren …' }).click();
@@ -91,4 +92,10 @@ test('shows the recovery screen for an unusable database and repairs it', async 
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Einstellungen');
   await expect(page.getByRole('heading', { name: 'Dein Fortschritt wurde wiederhergestellt' })).toBeVisible();
+
+  // Repaired, the page is on Settings › Backups: the rescue file can be merged right away.
+  await page.getByLabel('Sicherungsdatei auswählen').setInputFiles((await rescue.path()) ?? '');
+  await expect(page.getByText(/^Rettungsdatei vom /)).toBeVisible();
+  await page.getByRole('button', { name: 'Mit meinen Daten zusammenführen' }).click();
+  await expect(page.getByText(/^Sicherung zusammengeführt\. Neu: \d+ · Aktualisiert: \d+$/)).toBeVisible();
 });

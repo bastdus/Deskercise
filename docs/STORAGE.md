@@ -152,14 +152,16 @@ the page shows the recovery screen instead (`ui/recovery/`, loaded on demand). I
 
 1. **Rescue export**: read what is still readable, table by table, into a
    `deskercise-rescue-<date>.json` file (`{ format: "deskercise-rescue", version: 1, tables,
-   unreadable }`). Backup import (phase 2) will accept it.
+   unreadable }`). Settings › Backups imports it like a backup, row by row (JSON_FORMAT §5).
 2. **Repair**: `recovery.resetDatabase` deletes the database and runs the startup check again.
    With a mirror, the essentials (level, XP, streak, badges, settings) come back at once ("Repair
    and restore your progress"); without one, the app starts again with the built-in content.
    Double confirmation: a button, then a checkbox and a destructive button.
 3. **Copy diagnostic info**: version, browser name and major version, diagnosis, error name,
    persistence and usage rounded to MB. No messages (they may contain paths), no personal data.
-4. **Import a backup file** joins this screen with the backup import in phase 2.
+4. **Import a backup file**: once repaired, the page opens Settings › Backups, where the rescue
+   file or the latest backup is merged (or replaces everything). Importing needs a working
+   database, so it comes after the repair rather than on this screen.
 
 After a restore, pages show a notice once ("Your progress was restored"), stored as
 `meta.recoveryNotice` until dismissed.

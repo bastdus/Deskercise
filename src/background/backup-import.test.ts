@@ -58,9 +58,9 @@ function dataOf(text: string) {
 }
 
 /** What the options page does: begin, every batch, commit. */
-async function importText(app: BackgroundApp, text: string, maxRows = 500) {
+async function importText(app: BackgroundApp, text: string, maxRows = 500, mode: 'merge' | 'replace' = 'merge') {
   const data = dataOf(text);
-  const begun = await command(app, 'import.begin', { source: data.source, kind: data.kind, total: 1 });
+  const begun = await command(app, 'import.begin', { source: data.source, kind: data.kind, mode, total: 1 });
   if (!begun.ok) {
     throw new Error(JSON.stringify(begun));
   }
@@ -169,7 +169,12 @@ describe('merging a backup', { timeout: 30_000 }, () => {
     const text = await backupOf(source.db);
     const target = await profile();
     const data = dataOf(text);
-    const begun = await command(target.app, 'import.begin', { source: 'backup', kind: 'full', total: 1 });
+    const begun = await command(target.app, 'import.begin', {
+      source: 'backup',
+      kind: 'full',
+      mode: 'merge',
+      total: 1,
+    });
     const jobId = begun.ok ? begun.result.jobId : '';
     const [first] = [...importBatches(data)];
     expect(await command(target.app, 'import.batch', { jobId, ...first })).toMatchObject({ ok: true });
@@ -188,7 +193,12 @@ describe('merging a backup', { timeout: 30_000 }, () => {
 
   it('finishes an import its page abandoned', async () => {
     const target = await profile();
-    const begun = await command(target.app, 'import.begin', { source: 'backup', kind: 'full', total: 10 });
+    const begun = await command(target.app, 'import.begin', {
+      source: 'backup',
+      kind: 'full',
+      mode: 'merge',
+      total: 10,
+    });
     const jobId = begun.ok ? begun.result.jobId : '';
     target.clock.advance(STALE_IMPORT_MS + 1);
     await target.app.maintenance.run();
@@ -216,5 +226,57 @@ describe('merging a backup', { timeout: 30_000 }, () => {
     expect(await getTotals(target.db)).toEqual(
       totalsFromHistory(await target.db.dailySummaries.toArray(), await target.db.xpEvents.toArray()),
     );
+  });
+
+  it('replaces everything with a backup, keeping this device and its install date', async () => {
+    const source = await profile(14);
+    const text = await backupOf(source.db);
+    const target = await profile(15);
+    const [deviceId, installedAt] = await Promise.all([
+      target.db.meta.get('deviceId'),
+      target.db.meta.get('installedAt'),
+    ]);
+    const before = new Set((await target.db.sessions.toArray()).map((session) => session.id));
+
+    await importText(target.app, text, 500, 'replace');
+
+    for (const table of ['sessions', 'exerciseLogs', 'dailySummaries', 'xpEvents', 'timeOff'] as const) {
+      expect(await target.db.table(table).count(), table).toBe(await source.db.table(table).count());
+    }
+    expect((await target.db.sessions.toArray()).some((session) => before.has(session.id))).toBe(false);
+    expect((await getTotals(target.db)).devices).toEqual((await getTotals(source.db)).devices);
+    expect(await target.db.settings.toArray()).toEqual(await source.db.settings.toArray());
+    expect(await target.db.meta.get('deviceId')).toEqual(deviceId);
+    expect(await target.db.meta.get('installedAt')).toEqual(installedAt);
+    // Built-in content is back, ready for the next seed check.
+    expect(await target.db.exercises.count()).toBe(await source.db.exercises.count());
+  });
+
+  it('marks a stopped replacement as unfinished, and importing the file again completes it', async () => {
+    const source = await profile(16);
+    const text = await backupOf(source.db);
+    const target = await profile(17);
+    const begun = await command(target.app, 'import.begin', {
+      source: 'backup',
+      kind: 'full',
+      mode: 'replace',
+      total: 1,
+    });
+    const jobId = begun.ok ? begun.result.jobId : '';
+    const [first] = importBatches(dataOf(text), 500);
+    await command(target.app, 'import.batch', { jobId, ...first });
+    await command(target.app, 'import.cancel', { jobId });
+    expect(await target.db.jobs.get(jobId)).toMatchObject({ state: 'failed', error: 'interrupted' });
+
+    await importText(target.app, text, 500, 'replace');
+    expect(await target.db.sessions.count()).toBe(await source.db.sessions.count());
+
+    const incremental = await command(target.app, 'import.begin', {
+      source: 'backup',
+      kind: 'incremental',
+      mode: 'replace',
+      total: 1,
+    });
+    expect(incremental.ok).toBe(false);
   });
 });

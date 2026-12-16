@@ -101,7 +101,7 @@ export async function importHistory(
     skipped: 0,
   };
   const total = Object.values(rows).reduce((sum, list) => sum + list.length, 0);
-  const begun = await command(app, 'import.begin', { source: 'backup', kind: 'full', total });
+  const begun = await command(app, 'import.begin', { source: 'backup', kind: 'full', mode: 'merge', total });
   if (!begun.ok) {
     throw new Error(JSON.stringify(begun));
   }

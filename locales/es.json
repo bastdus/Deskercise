@@ -95,7 +95,7 @@
     "safeMode": "Mientras tanto, los recordatorios siguen funcionando con tus ajustes guardados, pero las pausas no se registran.",
     "rescue": {
       "title": "1. Guarda lo que todavía se puede leer",
-      "description": "Descarga un archivo con todo lo que Deskercise todavía puede leer. Consérvalo: una versión futura podrá importarlo.",
+      "description": "Descarga un archivo con todo lo que Deskercise todavía puede leer. Consérvalo: después de la reparación, podrás importarlo en Ajustes › Copias de seguridad.",
       "button": "Descargar un archivo de rescate",
       "done": "El archivo de rescate está en tus descargas."
     },
@@ -145,7 +145,7 @@
     "failed": "No se pudo crear la copia. Inténtalo de nuevo.",
     "restore": {
       "title": "Restaurar una copia de seguridad",
-      "description": "Fusiona un archivo de copia de seguridad con lo que hay aquí: no se borra nada de lo que tienes.",
+      "description": "Fusiona un archivo de copia de seguridad con lo que hay aquí, o reemplázalo todo por su contenido.",
       "choose": "Elegir un archivo de copia",
       "drop": "o suéltalo aquí",
       "reading": "Leyendo el archivo…",
@@ -163,6 +163,18 @@
       "stopped": "Importación detenida. Lo que ya se fusionó se conserva.",
       "merged": "Copia fusionada. Nuevos: {{added}} · Actualizados: {{updated}}",
       "failed": "La importación se detuvo por un error. Lo que ya se fusionó se conserva y puedes volver a importar el mismo archivo."
+    },
+    "replace": {
+      "button": "Reemplazarlo todo…",
+      "warning": "Todo lo que hay en este navegador se reemplazará por la copia de seguridad: pausas, progreso, insignias, ajustes y tus ejercicios. Antes se descarga una copia de seguridad de lo que hay aquí ahora.",
+      "understand": "Entiendo que lo que hay aquí ahora se reemplazará.",
+      "confirm": "Reemplazarlo todo",
+      "safety": "Descargando una copia de seguridad de lo que hay aquí ahora…",
+      "safetyFailed": "No se pudo crear la copia de seguridad previa, así que no se reemplazó nada.",
+      "replacing": "Reemplazando tus datos por la copia de seguridad…",
+      "noStop": "Mantén esta página abierta hasta el final.",
+      "done": "Tus datos se reemplazaron por la copia de seguridad. La copia previa está en tus descargas.",
+      "interrupted": "El reemplazo de tus datos no terminó: solo hay aquí una parte de la copia de seguridad. Vuelve a importar el mismo archivo para completarlo, o restaura la copia previa desde tus descargas."
     }
   },
   "nav": {

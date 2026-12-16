@@ -94,7 +94,7 @@
     "safeMode": "In the meantime, reminders keep working with your saved settings, but breaks are not recorded.",
     "rescue": {
       "title": "1. Save what can still be read",
-      "description": "Downloads a file with everything Deskercise can still read. Keep it: a later version will be able to import it.",
+      "description": "Downloads a file with everything Deskercise can still read. Keep it: after the repair, you can import it in Settings › Backups.",
       "button": "Download a rescue file",
       "done": "The rescue file is in your downloads."
     },
@@ -144,7 +144,7 @@
     "failed": "The backup could not be created. Please try again.",
     "restore": {
       "title": "Restore from a backup",
-      "description": "Merge a backup file into what is here: nothing you have is deleted.",
+      "description": "Merge a backup file into what is here, or replace everything with it.",
       "choose": "Choose a backup file",
       "drop": "or drop it here",
       "reading": "Reading the file…",
@@ -162,6 +162,18 @@
       "stopped": "Import stopped. What was already merged is kept.",
       "merged": "Backup merged. New: {{added}} · Updated: {{updated}}",
       "failed": "The import stopped on an error. What was already merged is kept, and you can import the same file again."
+    },
+    "replace": {
+      "button": "Replace everything…",
+      "warning": "Everything in this browser will be replaced by the backup: breaks, progress, badges, settings and your exercises. A safety backup of what is here now is downloaded first.",
+      "understand": "I understand that what is here now will be replaced.",
+      "confirm": "Replace everything",
+      "safety": "Downloading a safety backup of what is here now…",
+      "safetyFailed": "The safety backup could not be created, so nothing was replaced.",
+      "replacing": "Replacing your data with the backup…",
+      "noStop": "Keep this page open until the end.",
+      "done": "Your data was replaced by the backup. The safety backup is in your downloads.",
+      "interrupted": "Replacing your data did not finish: only part of the backup is here. Import the same file again to complete it, or restore the safety backup from your downloads."
     }
   },
   "nav": {

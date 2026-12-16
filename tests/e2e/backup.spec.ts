@@ -82,3 +82,40 @@ test('restore a backup on another browser, after refusing a share file', async (
     await other.close();
   }
 });
+
+test('replace everything with a backup, after a safety backup', async ({ context, extensionUrl }) => {
+  const page = await context.newPage();
+  await doBreak(page, extensionUrl('session.html'));
+  await page.goto(extensionUrl('options.html#/settings'));
+  const [backup] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Download a backup' }).click(),
+  ]);
+  const file = await readFile((await backup.path()) ?? '');
+
+  // A second break after the backup: replacing must take it away.
+  await doBreak(page, extensionUrl('session.html'));
+  await page.goto(extensionUrl('options.html#/settings'));
+  await page.getByLabel('Choose a backup file').setInputFiles({
+    name: backup.suggestedFilename(),
+    mimeType: 'application/gzip',
+    buffer: file,
+  });
+  await page.getByRole('button', { name: 'Replace everything…' }).click();
+  const confirm = page.getByRole('button', { name: 'Replace everything', exact: true });
+  await expect(confirm).toBeDisabled();
+  await page.getByLabel('I understand that what is here now will be replaced.').check();
+  const [safety] = await Promise.all([page.waitForEvent('download'), confirm.click()]);
+  expect(safety.suggestedFilename()).toMatch(/^deskercise-safety-backup-\d{4}-\d{2}-\d{2}\.deskercise\.json\.gz$/);
+  const saved = BackupFileSchema.parse(
+    JSON.parse(gunzipSync(await readFile((await safety.path()) ?? '')).toString('utf8')),
+  );
+  expect(saved.data.history.sessions).toHaveLength(2);
+  await expect(
+    page.getByText('Your data was replaced by the backup. The safety backup is in your downloads.'),
+  ).toBeVisible();
+
+  const popup = await context.newPage();
+  await popup.goto(extensionUrl('popup.html'));
+  await expect(popup.getByRole('img', { name: '1 of 6 breaks today' })).toBeVisible();
+});

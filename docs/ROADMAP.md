@@ -36,8 +36,8 @@ Architecture, data model, storage strategy, JSON format, gamification rules, roa
   - **9b** Import (merge): Web Worker parsing with caps, preview, batched background import job
     with progress and cancel, aggregates rebuilt; rescue files accepted; the nightly perf run
     seeds through it.
-  - **9c** Replace everything: safety backup first, double confirmation, resumable clear;
-    "Import a backup file" on the recovery screen.
+  - **9c** Replace everything: safety backup first, double confirmation, clear then merge,
+    finished by importing again if interrupted; the repaired recovery screen leads to the import.
   - **9d** Automatic backups: `backup` alarm, `data:` URL spike, keep last N, reminder banner.
 - **Optional browser sync** with the CRDT merge rules.
 - **Achievements** (58 badges) and **quests** (daily, weekly, reroll).

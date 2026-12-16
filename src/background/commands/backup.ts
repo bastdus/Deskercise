@@ -11,6 +11,7 @@ import type { BackgroundContext } from '../context';
 export function backupHandlers(
   { db, clock, commit, writable }: BackgroundContext,
   imports: BackupImport,
+  afterImport: () => Promise<void>,
 ): Pick<CommandHandlers, 'backup.recorded' | 'import.begin' | 'import.batch' | 'import.commit' | 'import.cancel'> {
   return {
     'import.begin': async (payload, { opId }) => {
@@ -26,11 +27,13 @@ export function backupHandlers(
     'import.commit': async ({ jobId }, { opId }) => {
       await writable();
       const { result, writeSeq } = await imports.finish(jobId, 'done', opId);
+      await afterImport();
       return { ...result, writeSeq };
     },
     'import.cancel': async ({ jobId }, { opId }) => {
       await writable();
       const { result, writeSeq } = await imports.finish(jobId, 'cancelled', opId);
+      await afterImport();
       return { ...result, writeSeq };
     },
     'backup.recorded': async ({ until }, { opId }) => {

@@ -95,7 +95,7 @@
     "safeMode": "Nel frattempo i promemoria continuano a funzionare con le impostazioni salvate, ma le pause non vengono registrate.",
     "rescue": {
       "title": "1. Salva ciò che si può ancora leggere",
-      "description": "Scarica un file con tutto ciò che Deskercise riesce ancora a leggere. Conservalo: una versione futura potrà importarlo.",
+      "description": "Scarica un file con tutto ciò che Deskercise riesce ancora a leggere. Conservalo: dopo la riparazione potrai importarlo in Impostazioni › Backup.",
       "button": "Scarica un file di recupero",
       "done": "Il file di recupero è nei tuoi download."
     },
@@ -145,7 +145,7 @@
     "failed": "Impossibile creare il backup. Riprova.",
     "restore": {
       "title": "Ripristina un backup",
-      "description": "Unisce un file di backup a ciò che c'è qui: non viene eliminato nulla di ciò che hai.",
+      "description": "Unisci un file di backup a ciò che c’è qui, oppure sostituisci tutto con il suo contenuto.",
       "choose": "Scegli un file di backup",
       "drop": "oppure trascinalo qui",
       "reading": "Lettura del file…",
@@ -163,6 +163,18 @@
       "stopped": "Importazione interrotta. Ciò che è già stato unito resta.",
       "merged": "Backup unito. Nuovi: {{added}} · Aggiornati: {{updated}}",
       "failed": "L'importazione si è interrotta per un errore. Ciò che è già stato unito resta e puoi importare di nuovo lo stesso file."
+    },
+    "replace": {
+      "button": "Sostituisci tutto…",
+      "warning": "Tutto ciò che c’è in questo browser sarà sostituito dal backup: pause, progressi, badge, impostazioni e i tuoi esercizi. Prima viene scaricato un backup di sicurezza di ciò che c’è qui ora.",
+      "understand": "Ho capito che ciò che c’è qui ora sarà sostituito.",
+      "confirm": "Sostituisci tutto",
+      "safety": "Download di un backup di sicurezza di ciò che c’è qui ora…",
+      "safetyFailed": "Non è stato possibile creare il backup di sicurezza, quindi non è stato sostituito nulla.",
+      "replacing": "Sostituzione dei tuoi dati con il backup…",
+      "noStop": "Tieni aperta questa pagina fino alla fine.",
+      "done": "I tuoi dati sono stati sostituiti dal backup. Il backup di sicurezza è nei tuoi download.",
+      "interrupted": "La sostituzione dei tuoi dati non è terminata: qui c’è solo una parte del backup. Importa di nuovo lo stesso file per completarla, oppure ripristina il backup di sicurezza dai tuoi download."
     }
   },
   "nav": {

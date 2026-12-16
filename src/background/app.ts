@@ -9,6 +9,7 @@ import type { DeskerciseDb, TableName } from '@/db/schema';
 import { INITIALIZE_TABLES, initializeDatabase } from '@/db/write/initialize';
 import { readMirrorInput } from '@/db/write/mirror-input';
 import { probeDatabase } from '@/db/write/probe';
+import { resetUserData } from '@/db/write/reset';
 import { RESTORE_TABLES, restoreFromMirror } from '@/db/write/restore';
 import { type Builtins, seedBuiltins } from '@/db/write/seed';
 import { type SettingsPatch, updateSettings } from '@/db/write/settings';
@@ -158,7 +159,9 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
 
   const context: BackgroundContext = { db, clock, newId: deps.newId, commit, writable, rules: loadRules() };
   const reminders = createReminderService(context, deps.platform);
-  const imports = createBackupImport(context, reminders.progress);
+  const imports = createBackupImport(context, reminders.progress, () =>
+    resetUserData(db, { now: clock.now(), today: today(), newDeviceId: deps.newId, builtins: deps.builtins() }),
+  );
   const maintenance = createMaintenance(context, reminders.progress, imports);
 
   const handlers: CommandHandlers = {
@@ -167,7 +170,8 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
     ...sessionHandlers(context, reminders, { devCommands: deps.devCommands }),
     ...scheduleHandlers(context, reminders),
     ...shareHandlers(context),
-    ...backupHandlers(context, imports),
+    // Settings may have changed: work hours, interval, the program in use.
+    ...backupHandlers(context, imports, () => reminders.reschedule()),
 
     'app.status': () => ensureReady(),
 

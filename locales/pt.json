@@ -95,7 +95,7 @@
     "safeMode": "Enquanto isso, os lembretes seguem ativos com as suas configurações guardadas, mas as pausas não ficam guardadas.",
     "rescue": {
       "title": "1. Guarde o que ainda pode ser lido",
-      "description": "Cria um arquivo com tudo o que o Deskercise ainda consegue ler. Guarde-o: uma versão futura vai poder importá-lo.",
+      "description": "Cria um arquivo com tudo o que o Deskercise ainda consegue ler. Guarde-o: depois do reparo, você pode importá-lo em Configurações › Backups.",
       "button": "Guardar um arquivo de recuperação",
       "done": "O arquivo de recuperação está na sua pasta de downloads."
     },
@@ -145,7 +145,7 @@
     "failed": "Não foi possível criar o backup. Tente novamente.",
     "restore": {
       "title": "Restaurar um backup",
-      "description": "Junta um arquivo de backup ao que já está aqui: nada do que você tem é apagado.",
+      "description": "Junte um arquivo de backup ao que já está aqui, ou substitua tudo pelo conteúdo dele.",
       "choose": "Escolher um arquivo de backup",
       "drop": "ou solte-o aqui",
       "reading": "Leitura do arquivo…",
@@ -163,6 +163,18 @@
       "stopped": "Importação parada. O que já foi juntado é mantido.",
       "merged": "Backup juntado. Novos: {{added}} · Atualizados: {{updated}}",
       "failed": "A importação parou por causa de um erro. O que já foi juntado é mantido, e é possível importar o mesmo arquivo de novo."
+    },
+    "replace": {
+      "button": "Substituir tudo…",
+      "warning": "Tudo o que está neste navegador vai ser substituído pelo backup: pausas, progresso, medalhas, configurações e os seus exercícios. Antes, é criado um backup de segurança do que está aqui agora.",
+      "understand": "Entendo que o que está aqui agora vai ser substituído.",
+      "confirm": "Substituir tudo",
+      "safety": "Criando um backup de segurança do que está aqui agora…",
+      "safetyFailed": "Não foi possível criar o backup de segurança, então nada foi substituído.",
+      "replacing": "Substituindo os seus dados pelo backup…",
+      "noStop": "Mantenha esta página aberta até o fim.",
+      "done": "Os seus dados foram substituídos pelo backup. O backup de segurança está nos seus downloads.",
+      "interrupted": "A substituição dos seus dados não terminou: só uma parte do backup está aqui. Importe o mesmo arquivo de novo para concluir, ou restaure o backup de segurança a partir dos seus downloads."
     }
   },
   "nav": {

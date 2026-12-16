@@ -10,6 +10,7 @@ import { type LocalDate, localDateOf } from '@/core/time/local-date';
 import { getCarryOver, getTotals, setAggregate } from '@/db/aggregates';
 import { getMeta } from '@/db/meta';
 import type { JobRow, TableName } from '@/db/schema';
+import { RESET_TABLES } from '@/db/write/reset';
 import { CommandFailure } from '@/messaging/server';
 import type { BackgroundContext } from './context';
 import { PROGRESS_TABLES, type Progress } from './progress';
@@ -35,9 +36,20 @@ export interface ImportTally {
   updated: number;
 }
 
-interface ImportCursor extends ImportTally {
+export type ImportMode = 'merge' | 'replace';
+
+/** What an import job row keeps in `cursor` (pages read it to warn about an unfinished replace). */
+export interface ImportCursor extends ImportTally {
   source: 'backup' | 'rescue';
   kind: 'full' | 'incremental';
+  mode: ImportMode;
+}
+
+export interface ImportBegin {
+  source: ImportCursor['source'];
+  kind: ImportCursor['kind'];
+  mode: ImportMode;
+  total: number;
 }
 
 /** What `mergeById` needs from a Dexie table. */
@@ -54,7 +66,12 @@ const dayKey = (row: { localDate: LocalDate; deviceId: string }) => `${row.local
  * loses nothing: merging is idempotent, the same file can simply be imported again. Finishing
  * (done, cancelled, or abandoned) folds the streak again over the whole history.
  */
-export function createBackupImport({ db, clock, newId, commit }: BackgroundContext, progress: Progress) {
+export function createBackupImport(
+  { db, clock, newId, commit }: BackgroundContext,
+  progress: Progress,
+  /** Back to a fresh install, inside the current write unit (`RESET_TABLES`). */
+  resetUserData: () => Promise<void>,
+) {
   const today = () => localDateOf(clock.now(), clock.timeZone());
 
   async function runningJob(jobId: string): Promise<JobRow> {
@@ -65,12 +82,14 @@ export function createBackupImport({ db, clock, newId, commit }: BackgroundConte
     return job;
   }
 
-  async function begin(
-    input: { source: ImportCursor['source']; kind: ImportCursor['kind']; total: number },
-    opId?: string,
-  ) {
+  /**
+   * Start an import. "Replace everything" empties the user's data here, in the same write unit
+   * (the page downloaded a safety backup first): from then on the import can be resumed by
+   * importing the file again, not cancelled.
+   */
+  async function begin(input: ImportBegin, opId?: string) {
     return commit(
-      ['jobs'],
+      input.mode === 'replace' ? [...RESET_TABLES, 'jobs'] : ['jobs'],
       async () => {
         const now = clock.now();
         // An import left running by a closed page is superseded; this one folds the streak at the end.
@@ -80,7 +99,10 @@ export function createBackupImport({ db, clock, newId, commit }: BackgroundConte
           .filter((job) => job.kind === 'import')
           .toArray();
         await db.jobs.bulkPut(stale.map((job) => ({ ...job, state: 'cancelled' as const, updatedAt: now })));
-        const cursor: ImportCursor = { source: input.source, kind: input.kind, added: 0, updated: 0 };
+        if (input.mode === 'replace') {
+          await resetUserData();
+        }
+        const cursor: ImportCursor = { source: input.source, kind: input.kind, mode: input.mode, added: 0, updated: 0 };
         const job: JobRow = {
           id: `import:${newId()}`,
           kind: 'import',
@@ -279,10 +301,17 @@ export function createBackupImport({ db, clock, newId, commit }: BackgroundConte
         if (job?.kind !== 'import') {
           throw new CommandFailure({ code: 'invalid', messageKey: 'errors.importStopped' });
         }
-        const { added, updated } = job.cursor as ImportCursor;
+        const { added, updated, mode } = job.cursor as ImportCursor;
         if (job.state === 'running') {
           await progress.rebuildStreak(today());
-          await db.jobs.put({ ...job, state, updatedAt: clock.now() });
+          // A replacement stopped half-way left only part of the backup: pages offer to finish it.
+          const interrupted = mode === 'replace' && state === 'cancelled';
+          await db.jobs.put({
+            ...job,
+            state: interrupted ? 'failed' : state,
+            ...(interrupted ? { error: 'interrupted' } : {}),
+            updatedAt: clock.now(),
+          });
         }
         return { added, updated };
       },

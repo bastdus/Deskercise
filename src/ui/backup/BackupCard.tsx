@@ -1,28 +1,22 @@
 import { Archive } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { backupFileName } from '@/core/backup/encode';
 import { daysBetween, localDateOf } from '@/core/time/local-date';
-import { backupChunks } from '@/db/read/backup';
 import { readSettings } from '@/db/read/settings';
-import { textToFile } from '@/platform/files';
-import { appVersion } from '@/platform/runtime';
 import { Button } from '@/ui/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui/components/ui/card';
-import { pageStore } from '@/ui/database';
 import { useCommand } from '@/ui/hooks/use-command';
 import { useDbQuery } from '@/ui/hooks/use-db-query';
 import { downloadBlob } from '@/ui/lib/download';
+import { buildBackupFile, pageTimeZone } from './backup-file';
 import { RestoreSection } from './RestoreSection';
 
 type Kind = 'full' | 'incremental';
 type Status = { tone: 'busy' | 'ok' | 'error'; text: string };
 
-const timeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
-
 /** "today", "yesterday", "3 days ago", "2 months ago". */
 function ago(instant: number, locale: string): string {
-  const days = daysBetween(localDateOf(instant, timeZone()), localDateOf(Date.now(), timeZone()));
+  const days = daysBetween(localDateOf(instant, pageTimeZone()), localDateOf(Date.now(), pageTimeZone()));
   const format = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
   return days < 60 ? format.format(-days, 'day') : format.format(-Math.round(days / 30), 'month');
 }
@@ -60,13 +54,10 @@ export function BackupCard() {
     }
     setStatus({ tone: 'busy', text: t('backup.preparing') });
     try {
-      const now = Date.now();
       const since = kind === 'incremental' ? (data.lastBackupAt ?? null) : null;
-      const chunks = backupChunks(await pageStore(), { kind, since, now, appVersion: appVersion() });
-      const file = await textToFile(chunks, { gzip: data.compress });
-      const fileName = backupFileName(localDateOf(now, timeZone()), data.compress);
+      const { file, fileName, until } = await buildBackupFile({ kind, since, compress: data.compress });
       downloadBlob(fileName, file);
-      await run('backup.recorded', { kind, until: now });
+      await run('backup.recorded', { kind, until });
       setStatus({ tone: 'ok', text: t('backup.saved', { fileName, size: megabytes(file.size, i18n.language) }) });
     } catch (error) {
       console.error('Deskercise: backup failed', error);

@@ -60,7 +60,14 @@ export function RecoveryScreen({ health }: { health: Extract<PageHealth, { ok: f
     setBusy(true);
     try {
       await sendCommand('recovery.resetDatabase', { confirm: true });
-      window.location.reload();
+      // Repaired: open Settings › Backups, where the rescue file or a backup can be imported.
+      const target = new URL('/options.html#/settings', window.location.href);
+      if (target.pathname === window.location.pathname) {
+        window.location.hash = target.hash;
+        window.location.reload();
+      } else {
+        window.location.assign(target);
+      }
     } catch {
       setBusy(false);
       setFeedback({ tone: 'error', text: t('recovery.reset.failed') });

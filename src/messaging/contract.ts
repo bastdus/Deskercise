@@ -161,9 +161,13 @@ export const COMMAND_PAYLOADS = {
     .object({
       source: z.enum(['backup', 'rescue']),
       kind: z.enum(['full', 'incremental']),
+      /** `replace` empties the user's data first: the page downloads a safety backup before. */
+      mode: z.enum(['merge', 'replace']),
       total: z.int().min(0).max(10_000_000),
     })
-    .strict(),
+    .strict()
+    // Only a full backup stands for everything: changes alone would leave the rest empty.
+    .refine((payload) => payload.mode === 'merge' || payload.kind === 'full', { path: ['mode'] }),
   'import.batch': ImportBatchPayload,
   'import.commit': ImportJobPayload,
   'import.cancel': ImportJobPayload,

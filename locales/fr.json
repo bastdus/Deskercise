@@ -95,7 +95,7 @@
     "safeMode": "En attendant, les rappels continuent avec vos réglages enregistrés, mais les pauses ne sont pas enregistrées.",
     "rescue": {
       "title": "1. Sauvegarder ce qui peut encore être lu",
-      "description": "Télécharge un fichier avec tout ce que Deskercise peut encore lire. Gardez-le : une prochaine version pourra l'importer.",
+      "description": "Télécharge un fichier avec tout ce que Deskercise peut encore lire. Gardez-le : après la réparation, vous pourrez l'importer dans Réglages › Sauvegardes.",
       "button": "Télécharger un fichier de secours",
       "done": "Le fichier de secours est dans vos téléchargements."
     },
@@ -145,7 +145,7 @@
     "failed": "La sauvegarde n'a pas pu être créée. Réessayez.",
     "restore": {
       "title": "Restaurer une sauvegarde",
-      "description": "Fusionne un fichier de sauvegarde avec ce qui est ici : rien de ce que vous avez n'est supprimé.",
+      "description": "Fusionnez un fichier de sauvegarde avec ce qui est ici, ou remplacez tout par son contenu.",
       "choose": "Choisir un fichier de sauvegarde",
       "drop": "ou déposez-le ici",
       "reading": "Lecture du fichier…",
@@ -163,6 +163,18 @@
       "stopped": "Import arrêté. Ce qui a déjà été fusionné est conservé.",
       "merged": "Sauvegarde fusionnée. Nouveaux : {{added}} · Mis à jour : {{updated}}",
       "failed": "L'import s'est arrêté sur une erreur. Ce qui a déjà été fusionné est conservé, et vous pouvez réimporter le même fichier."
+    },
+    "replace": {
+      "button": "Tout remplacer…",
+      "warning": "Tout ce qui est dans ce navigateur sera remplacé par la sauvegarde : pauses, progression, badges, réglages et vos exercices. Une sauvegarde de sécurité de ce qui est ici est d’abord téléchargée.",
+      "understand": "Je comprends que ce qui est ici sera remplacé.",
+      "confirm": "Tout remplacer",
+      "safety": "Téléchargement d’une sauvegarde de sécurité de ce qui est ici…",
+      "safetyFailed": "La sauvegarde de sécurité n’a pas pu être créée : rien n’a été remplacé.",
+      "replacing": "Remplacement de vos données par la sauvegarde…",
+      "noStop": "Gardez cette page ouverte jusqu’à la fin.",
+      "done": "Vos données ont été remplacées par la sauvegarde. La sauvegarde de sécurité est dans vos téléchargements.",
+      "interrupted": "Le remplacement de vos données ne s’est pas terminé : seule une partie de la sauvegarde est ici. Importez à nouveau le même fichier pour le terminer, ou restaurez la sauvegarde de sécurité depuis vos téléchargements."
     }
   },
   "nav": {
