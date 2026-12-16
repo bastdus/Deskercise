@@ -196,17 +196,6 @@ describe('commands', () => {
     expect(share?.mastodonInstance).toBe('mastodon.social');
   });
 
-  it('unlock "First share" once, with no XP', async () => {
-    const profile = createProfile();
-    const { app, db } = profile.start();
-    expect(await command(app, 'share.recorded', {})).toMatchObject({ ok: true, result: { firstShare: true } });
-    expect(await command(app, 'share.recorded', {})).toMatchObject({ ok: true, result: { firstShare: false } });
-    expect(await db.achievements.toArray()).toEqual([expect.objectContaining({ id: 'first-share', unlockedAt: NOW })]);
-    expect(await db.milestones.toArray()).toEqual([{ id: 'first-share', at: NOW }]);
-    expect(await db.xpEvents.count()).toBe(0);
-    expect(profile.mirror()?.milestones).toEqual(['first-share']);
-  });
-
   it('reject invalid requests and values', async () => {
     const { app } = createProfile().start();
     expect(await dispatchCommand(app.handlers, { kind: 'deskercise/command', cmd: 'nope', opId: 'x' })).toMatchObject({

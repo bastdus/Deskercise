@@ -24,7 +24,6 @@ import { exchangeHandlers } from './commands/exchange';
 import { libraryHandlers } from './commands/library';
 import { scheduleHandlers } from './commands/schedule';
 import { sessionHandlers } from './commands/session';
-import { shareHandlers } from './commands/share';
 import type { BackgroundContext } from './context';
 import { createMaintenance, type Maintenance } from './maintenance';
 import { createReminderService, type ReminderPlatform, type ReminderService } from './reminders';
@@ -186,7 +185,6 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
     ...exchangeHandlers(context),
     ...sessionHandlers(context, reminders, { devCommands: deps.devCommands }),
     ...scheduleHandlers(context, reminders),
-    ...shareHandlers(context),
     // Settings may have changed: work hours, interval, the program in use.
     ...backupHandlers(
       context,

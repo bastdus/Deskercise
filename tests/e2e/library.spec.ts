@@ -9,26 +9,26 @@ test('the tabs are in order and Home selects the program reminders use', async (
   await expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Home');
-  await expect(page.getByRole('button', { name: 'Start ⚡ Full Body' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Start 🏋 Full Body' })).toBeVisible();
   await expect(page.getByRole('group', { name: 'Your program' })).toBeVisible();
   // Each program opens and closes on its own, whether chosen or not.
   const steps = page.getByRole('group', { name: 'Your program' }).getByRole('listitem');
   await expect(steps).toHaveCount(0);
-  await page.getByRole('button', { name: 'Details: ⚡ Full Body' }).click();
+  await page.getByRole('button', { name: 'Details: 🏋 Full Body' }).click();
   await expect(steps).toHaveCount(8);
   await page.getByRole('button', { name: 'Details: 🦵 Lower Body' }).click();
   await expect(steps).not.toHaveCount(8);
-  await page.getByRole('button', { name: 'Details: ⚡ Full Body' }).click();
+  await page.getByRole('button', { name: 'Details: 🏋 Full Body' }).click();
   await page.getByRole('button', { name: 'Details: 🦵 Lower Body' }).click();
   await expect(steps).toHaveCount(0);
-  await expect(page.getByRole('radio', { name: /^⚡ Full Body/ })).toBeChecked();
+  await expect(page.getByRole('radio', { name: /^🏋 Full Body/ })).toBeChecked();
   await expect(page.getByRole('radio')).toHaveCount(5);
 
   // Choose by keyboard: arrows move the choice inside the radio group.
-  await page.getByRole('radio', { name: /^⚡ Full Body/ }).focus();
+  await page.getByRole('radio', { name: /^🏋 Full Body/ }).focus();
   await page.keyboard.press('ArrowDown');
   await expect(page.getByRole('radio', { name: /^🦵 Lower Body/ })).toBeChecked();
-  await expect(page.getByRole('radio', { name: /^⚡ Full Body/ })).not.toBeChecked();
+  await expect(page.getByRole('radio', { name: /^🏋 Full Body/ })).not.toBeChecked();
 
   // The choice is saved: it survives a reload and shows in the Programs tab.
   await page.reload();

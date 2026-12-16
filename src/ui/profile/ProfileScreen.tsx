@@ -1,16 +1,13 @@
-import { Share2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { levelOf } from '@/core/gamification/levels';
 import { mascotMood, mascotStage } from '@/core/gamification/mascot';
 import { localDateOf } from '@/core/time/local-date';
 import { readProgress } from '@/db/read/progress';
-import { Button } from '@/ui/components/ui/button';
 import { LEVEL_RULES, SLEEPY_AFTER } from '@/ui/gamification/data';
 import { GoalRing } from '@/ui/gamification/GoalRing';
 import { LevelProgress } from '@/ui/gamification/LevelProgress';
 import { Mascot } from '@/ui/gamification/Mascot';
 import { useDbQuery } from '@/ui/hooks/use-db-query';
-import { navigate } from '@/ui/router';
 import { GamificationHelp } from './GamificationHelp';
 
 const TABLES = ['dailySummaries', 'aggregates', 'settings', 'xpEvents'] as const;
@@ -80,12 +77,6 @@ export function ProfileScreen() {
         </dl>
       </section>
       <GamificationHelp />
-      {progress.countedToday > 0 ? (
-        <Button variant="outline" onClick={() => navigate({ screen: 'wins' })}>
-          <Share2 aria-hidden />
-          {t('shareCard.open')}
-        </Button>
-      ) : null}
     </div>
   );
 }

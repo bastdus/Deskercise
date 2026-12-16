@@ -26,7 +26,6 @@ const OnboardingScreen = lazy(() =>
   import('@/ui/onboarding/OnboardingScreen').then((m) => ({ default: m.OnboardingScreen })),
 );
 const ProfileScreen = lazy(() => import('@/ui/profile/ProfileScreen').then((m) => ({ default: m.ProfileScreen })));
-const WinsScreen = lazy(() => import('@/ui/share/WinsScreen').then((m) => ({ default: m.WinsScreen })));
 const SettingsScreen = lazy(() => import('@/ui/settings/SettingsScreen').then((m) => ({ default: m.SettingsScreen })));
 
 const TABS = [
@@ -41,7 +40,6 @@ const TABS = [
 const PARENT_TABS: Partial<Record<Route['screen'], Route['screen']>> = {
   program: 'programs',
   exercise: 'exercises',
-  wins: 'profile',
 };
 
 function tabOf(route: Route): Route['screen'] {
@@ -62,8 +60,6 @@ function Screen({ route }: { route: Route }) {
       return <ShareScreen program={route.program} exercise={route.exercise} />;
     case 'settings':
       return <SettingsScreen section={route.section} />;
-    case 'wins':
-      return <WinsScreen />;
     case 'profile':
       return <ProfileScreen />;
     default:

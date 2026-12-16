@@ -7,7 +7,6 @@ import { instantAt } from '@/core/time/zoned';
 import { backupChunks } from '@/db/read/backup';
 import { readProgress } from '@/db/read/progress';
 import { openReadStore, type ReadStore } from '@/db/read/store';
-import { readTodayWins } from '@/db/read/wins';
 import type { DeskerciseDb } from '@/db/schema';
 import { textToFile } from '@/platform/files';
 import { command, createProfile, deleteProfiles } from '../fixtures/background';
@@ -93,16 +92,6 @@ describe(`budgets on the ${dataset} history`, () => {
 
   it('popup data', async () => {
     const result = await measure('popup data (progress)', budget('popupData'), () => readProgress(store, TODAY));
-    results.push(result);
-    expect(result.p50).toBeLessThanOrEqual(result.budget);
-  });
-
-  it('share data', async () => {
-    const result = await measure("share data (today's wins)", budget('shareData'), () =>
-      readTodayWins(store, addDays(TODAY, -1), {
-        levels: rules.levels,
-      }),
-    );
     results.push(result);
     expect(result.p50).toBeLessThanOrEqual(result.budget);
   });

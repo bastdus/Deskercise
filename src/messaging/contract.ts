@@ -134,8 +134,6 @@ export const COMMAND_PAYLOADS = {
   'schedule.discreetFor': z.object({ minutes: z.int().min(15).max(480) }).strict(),
   /** Development and E2E builds only: show a reminder now. Refused in release builds. */
   'dev.remindNow': EmptyPayload,
-  /** A share card left the page (shared, copied, saved or posted): unlocks "First share" once. */
-  'share.recorded': EmptyPayload,
   /** A backup file was saved; `until` is the instant it covers up to (its `data.until`). */
   'backup.recorded': z.object({ kind: z.enum(['full', 'incremental']), until: InstantSchema }).strict(),
   /** The answer to "automatic backups are off": ask again in a week, or never. */
@@ -195,7 +193,6 @@ export interface CommandResults {
   'schedule.resume': Record<string, never>;
   'schedule.discreetFor': { until: number };
   'dev.remindNow': Record<string, never>;
-  'share.recorded': { firstShare: boolean; writeSeq: number };
   'backup.recorded': { firstBackup: boolean; lastBackupAt: number; writeSeq: number };
   'backup.reminder': { writeSeq: number };
   'dev.autoBackup': { outcome: 'saved' | 'not-due' | 'away' | 'failed' | 'busy' };

@@ -11,7 +11,6 @@ describe('options routes', () => {
       { screen: 'exercises' },
       { screen: 'settings' },
       { screen: 'settings', section: 'backup' },
-      { screen: 'wins' },
       { screen: 'profile' },
       { screen: 'share' },
       { screen: 'share', program: ID },

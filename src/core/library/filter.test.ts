@@ -47,9 +47,9 @@ describe('exercise filters', () => {
 
 describe('name order', () => {
   it('ignores a leading emoji', () => {
-    expect(['🦵 Lower Body', '⚡ Full Body', 'Arms'].sort((a, b) => compareNames(a, b, 'en'))).toEqual([
+    expect(['🦵 Lower Body', '🏋 Full Body', 'Arms'].sort((a, b) => compareNames(a, b, 'en'))).toEqual([
       'Arms',
-      '⚡ Full Body',
+      '🏋 Full Body',
       '🦵 Lower Body',
     ]);
   });

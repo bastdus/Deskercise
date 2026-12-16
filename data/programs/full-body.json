@@ -10,7 +10,7 @@
       "id": "0199a8e0-0000-7000-8000-100000000001",
       "createdAt": "2026-12-15T00:00:00.000Z",
       "updatedAt": "2026-12-15T00:00:00.000Z",
-      "name": "⚡ Full Body",
+      "name": "🏋 Full Body",
       "steps": [
         {
           "exerciseId": "0199a8e0-0000-7000-8000-000000000032"
@@ -41,19 +41,19 @@
       "accent": "green",
       "translations": {
         "fr": {
-          "name": "⚡ Corps entier"
+          "name": "🏋 Corps entier"
         },
         "es": {
-          "name": "⚡ Cuerpo completo"
+          "name": "🏋 Cuerpo completo"
         },
         "it": {
-          "name": "⚡ Corpo intero"
+          "name": "🏋 Corpo intero"
         },
         "de": {
-          "name": "⚡ Ganzkörper"
+          "name": "🏋 Ganzkörper"
         },
         "pt": {
-          "name": "⚡ Corpo inteiro"
+          "name": "🏋 Corpo inteiro"
         }
       }
     }

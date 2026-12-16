@@ -5,9 +5,9 @@ import { rowAction } from './helpers';
 test('export a program, then import a changed copy of the file', async ({ context, extensionUrl }) => {
   const page = await context.newPage();
   await page.goto(extensionUrl('options.html#/programs'));
-  await rowAction(page, '⚡ Full Body', 'Share');
+  await rowAction(page, '🏋 Full Body', 'Share');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Share');
-  await expect(page.getByLabel('⚡ Full Body')).toBeChecked();
+  await expect(page.getByLabel('🏋 Full Body')).toBeChecked();
 
   // Export with a nickname.
   await page.getByLabel('Include my nickname').check();

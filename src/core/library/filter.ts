@@ -50,7 +50,7 @@ export function filterExercises<T extends Exercise>(
   });
 }
 
-/** Compare names for display, ignoring a leading emoji or symbol ("⚡ Full Body" sorts as "Full Body"). */
+/** Compare names for display, ignoring a leading emoji or symbol ("🏋 Full Body" sorts as "Full Body"). */
 export function compareNames(a: string, b: string, locale?: string): number {
   const key = (name: string) => name.replace(/^[^\p{L}\p{N}]+/u, '');
   return key(a).localeCompare(key(b), locale);

@@ -46,7 +46,7 @@ pnpm data:new program "Morning wake-up"   # → data/programs/morning-wake-up.js
 
 A program is 1–30 `steps`, each pointing to a built-in exercise by `exerciseId` (copy the ids from
 `data/exercises/`). A step may override the exercise's `measure`. Start the name with
-one emoji ("⚡ Full Body"), and add an `accent` colour (`green`, `blue`, `violet`, `amber`, `rose`, `slate`) and
+one emoji ("🏋 Full Body"), and add an `accent` colour (`green`, `blue`, `violet`, `amber`, `rose`, `slate`) and
 `restSeconds` between steps (0–60, default 5).
 
 Built-in program files leave out the `exercises` list that shared program files carry: the

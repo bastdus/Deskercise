@@ -27,7 +27,7 @@ test('a reminder leads to a guided break, done with the keyboard', async ({ cont
 
   await page.goto(extensionUrl(`session.html?session=${id}`));
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Session time');
-  await expect(page.getByText(/^⚡ Full Body · 8 exercises, about \d+ min$/)).toBeVisible();
+  await expect(page.getByText(/^🏋 Full Body · 8 exercises, about \d+ min$/)).toBeVisible();
   await expect(page.getByText(/Stop if anything hurts/)).toBeVisible();
   await expect(page.getByRole('button', { name: 'Remind me in 10 min' })).toBeVisible();
   await page.getByRole('button', { name: 'Start' }).click();
