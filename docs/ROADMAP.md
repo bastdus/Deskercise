@@ -36,14 +36,16 @@ Architecture, data model, storage strategy, JSON format, gamification rules, roa
   - **9b** Import (merge): Web Worker parsing with caps, preview, batched background import job
     with progress and cancel, aggregates rebuilt; rescue files accepted; the nightly perf run
     seeds through it.
-  - **9c** Replace everything: safety backup first, double confirmation, resumable clear.
+  - **9c** Replace everything: safety backup first, double confirmation, resumable clear;
+    "Import a backup file" on the recovery screen.
   - **9d** Automatic backups: `backup` alarm, `data:` URL spike, keep last N, reminder banner.
 - **Optional browser sync** with the CRDT merge rules.
 - **Achievements** (58 badges) and **quests** (daily, weekly, reroll).
 - **Mascot** moods and animations, **cosmetics** and the appearance screen.
 - **History and stats**: yearly heatmap, personal records, zone breakdown, virtualised history.
 - More share moments: level-up, new badge, streak milestones.
-- Nightly E2E performance run on the 700k-row pre-rollup dataset (import + rollup + budgets).
+- Nightly E2E performance run on the 700k-row pre-rollup dataset (import + rollup + budgets):
+  the import and rollup part runs since 9b, the page-level E2E timings come with the views.
 
 ## Phase 3 — Community and launch (v1.0)
 

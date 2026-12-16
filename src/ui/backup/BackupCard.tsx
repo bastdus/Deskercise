@@ -13,6 +13,7 @@ import { pageStore } from '@/ui/database';
 import { useCommand } from '@/ui/hooks/use-command';
 import { useDbQuery } from '@/ui/hooks/use-db-query';
 import { downloadBlob } from '@/ui/lib/download';
+import { RestoreSection } from './RestoreSection';
 
 type Kind = 'full' | 'incremental';
 type Status = { tone: 'busy' | 'ok' | 'error'; text: string };
@@ -104,6 +105,7 @@ export function BackupCard() {
         >
           {status?.text}
         </p>
+        <RestoreSection />
       </CardContent>
     </Card>
   );

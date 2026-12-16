@@ -86,7 +86,8 @@
     "sessionNotFound": "Esta pausa ya no existe.",
     "sessionAlreadyAnswered": "Esta pausa ya tiene respuesta.",
     "timeOffNotFound": "Este día libre ya no existe.",
-    "awayDatesOutOfRange": "Solo se pueden marcar como ausencia días recientes anteriores a hoy."
+    "awayDatesOutOfRange": "Solo se pueden marcar como ausencia días recientes anteriores a hoy.",
+    "importStopped": "Esta importación se detuvo. Vuelve a empezarla desde el archivo."
   },
   "recovery": {
     "title": "Deskercise necesita una reparación",
@@ -141,7 +142,28 @@
     "downloadChanges": "Solo los cambios desde la última",
     "preparing": "Preparando la copia…",
     "saved": "Copia guardada: {{fileName}} ({{size}}).",
-    "failed": "No se pudo crear la copia. Inténtalo de nuevo."
+    "failed": "No se pudo crear la copia. Inténtalo de nuevo.",
+    "restore": {
+      "title": "Restaurar una copia de seguridad",
+      "description": "Fusiona un archivo de copia de seguridad con lo que hay aquí: no se borra nada de lo que tienes.",
+      "choose": "Elegir un archivo de copia",
+      "drop": "o suéltalo aquí",
+      "reading": "Leyendo el archivo…",
+      "rejected": "Este archivo no se puede importar:",
+      "fullFrom": "Copia completa del {{date}}",
+      "changesFrom": "Cambios guardados el {{date}}",
+      "rescueFrom": "Archivo de rescate del {{date}}",
+      "counts": "Pausas: {{breaks}} · Días: {{days}} · Ejercicios y programas: {{items}} · Insignias: {{badges}}",
+      "skipped": "Filas dañadas omitidas: {{rows}}",
+      "mergeHint": "Todo lo que hay aquí se conserva. Cuando el archivo y este navegador tienen el mismo elemento, gana la versión más reciente.",
+      "merge": "Fusionar con mis datos",
+      "cancel": "Cancelar",
+      "merging": "Fusionando la copia…",
+      "stop": "Detener",
+      "stopped": "Importación detenida. Lo que ya se fusionó se conserva.",
+      "merged": "Copia fusionada. Nuevos: {{added}} · Actualizados: {{updated}}",
+      "failed": "La importación se detuvo por un error. Lo que ya se fusionó se conserva y puedes volver a importar el mismo archivo."
+    }
   },
   "nav": {
     "label": "Secciones",
@@ -366,11 +388,14 @@
           "notJson": "Este archivo no es JSON válido.",
           "notDeskercise": "No es un archivo para compartir de Deskercise.",
           "newerVersion": "Este archivo se creó con una versión más reciente de Deskercise (formato {{version}}). Actualiza la extensión para importarlo.",
-          "backupNotSupported": "Las copias de seguridad aún no se pueden importar aquí.",
+          "backupNotSupported": "Es una copia de seguridad: restáurala desde Ajustes › Copias de seguridad.",
           "challengeNotSupported": "Los retos aún no se pueden importar.",
           "unknownType": "Este tipo de archivo de Deskercise no es compatible.",
           "tooDeep": "Este archivo está demasiado anidado (más de {{max}} niveles).",
-          "media": "No se permiten imágenes, sonidos, vídeos ni enlaces a contenido multimedia ({{path}})."
+          "media": "No se permiten imágenes, sonidos, vídeos ni enlaces a contenido multimedia ({{path}}).",
+          "notBackup": "No es una copia de seguridad de Deskercise.",
+          "shareFile": "Es un archivo para compartir, no una copia de seguridad: impórtalo desde la pestaña Compartir.",
+          "backupTooLarge": "Este archivo es demasiado grande (las copias están limitadas a {{maxMb}} MB comprimidos, 100 MB de texto)."
         },
         "text": {
           "empty": "está vacío",

@@ -137,7 +137,7 @@ deskercise/
 │   │   ├── exchange/      filenames · unknown-fields · codec · migrations/ · media-guard · limits
 │   │   │                  · import-plan · merge
 │   │   ├── durability/    critical-state.ts · consistency.ts · crdt.ts
-│   │   ├── backup/        encode.ts (rows → backup rows, file names)
+│   │   ├── backup/        encode (rows → backup rows) · read (file → rows) · merge (rules) · batches
 │   │   ├── stats/         heatmap.ts · overview.ts · history.ts
 │   │   ├── share/         moments.ts · layout.ts · intents.ts (phrasings are locale strings)
 │   │   └── mascot/        stage.ts · mood.ts · svg-tree.ts
@@ -147,6 +147,7 @@ deskercise/
 │   ├── platform/          alarms · notifications · idle · storage · downloads · action · tabs
 │   │                      · windows · clipboard · web-share · canvas · persist · files · fakes/
 │   ├── background/        index.ts · app.ts (startup check, commands) · builtins.ts · reminders.ts
+│   │                      · backup-import.ts (merge a backup batch by batch) · maintenance.ts
 │   │                      · day-rollover.ts
 │   │                      · toolbar.ts · mirror.ts · jobs.ts
 │   ├── i18n/              index.ts (createI18n, setLanguage) · i18next.d.ts (typed keys)
@@ -252,7 +253,7 @@ Rules every contributor must follow:
 | backup     | `backup.recorded` (a page saved a backup file: `lastBackupAt`, "First backup")                                                                                                    |
 | dev        | `dev.remindNow`: development and E2E builds only (`wxt build --mode e2e`), refused in release builds                                                                              |
 | quests     | `quest.reroll`                                                                                                                                                                    |
-| durability | `recovery.restoreFromMirror` · `backup.run` · `import.begin` / `import.batch` / `import.commit` / `import.cancel` (phase 2)                                                       |
+| durability | `recovery.restoreFromMirror` · `import.begin` / `import.batch` / `import.commit` / `import.cancel` (merge a backup, batch by batch) · `backup.run` (9d)                           |
 
 - Payloads are validated with the same Zod schemas as the data model.
 - `session.complete` is idempotent by `sessionId`: completing twice returns the stored result,

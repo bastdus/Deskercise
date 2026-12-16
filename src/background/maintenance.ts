@@ -2,6 +2,7 @@ import { datesToRollUp, ROLLUP_CHUNK_SESSIONS, rollupCutoff } from '@/core/aggre
 import { SETTINGS_ROW_ID } from '@/core/schemas/keys';
 import { type LocalDate, localDateOf } from '@/core/time/local-date';
 import type { JobRow } from '@/db/schema';
+import type { BackupImport } from './backup-import';
 import type { BackgroundContext } from './context';
 import { PROGRESS_TABLES, type Progress } from './progress';
 
@@ -20,7 +21,11 @@ export interface RollupChunk {
  * Each chunk is one write unit, so a stopped service worker loses at most the chunk in progress;
  * what is left is found again from the dates, the job row only reports progress.
  */
-export function createMaintenance({ db, clock, commit, writable }: BackgroundContext, progress: Progress) {
+export function createMaintenance(
+  { db, clock, commit, writable }: BackgroundContext,
+  progress: Progress,
+  imports?: Pick<BackupImport, 'finishStale'>,
+) {
   async function cutoff(): Promise<LocalDate | undefined> {
     const settings = await db.settings.get(SETTINGS_ROW_ID);
     if (!settings) {
@@ -108,6 +113,8 @@ export function createMaintenance({ db, clock, commit, writable }: BackgroundCon
     if (!status) {
       return 0;
     }
+    // A backup import whose page was closed: finish it so the streak is folded again.
+    await imports?.finishStale();
     const start = performance.now();
     let rolled = 0;
     for (;;) {

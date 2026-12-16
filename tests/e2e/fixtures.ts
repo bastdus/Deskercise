@@ -10,15 +10,26 @@ interface ExtensionFixtures {
   extensionUrl: (path: string) => string;
 }
 
-/** A fresh browser profile with the built extension loaded. */
+/** A fresh browser profile with the built extension loaded (a second one for device-to-device tests). */
+export function launchProfile(): Promise<BrowserContext> {
+  return chromium.launchPersistentContext('', {
+    channel: 'chromium',
+    locale: 'en-US',
+    args: [`--disable-extensions-except=${EXTENSION_PATH}`, `--load-extension=${EXTENSION_PATH}`],
+  });
+}
+
+/** The extension pages of a profile: `chrome-extension://<id>/<path>`. */
+export async function extensionUrlOf(context: BrowserContext): Promise<(path: string) => string> {
+  const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent('serviceworker'));
+  const id = new URL(worker.url()).host;
+  return (path: string) => `chrome-extension://${id}/${path.replace(/^\//, '')}`;
+}
+
 export const test = base.extend<ExtensionFixtures>({
   // biome-ignore lint/correctness/noEmptyPattern: Playwright fixtures require an object pattern.
   context: async ({}, use) => {
-    const context = await chromium.launchPersistentContext('', {
-      channel: 'chromium',
-      locale: 'en-US',
-      args: [`--disable-extensions-except=${EXTENSION_PATH}`, `--load-extension=${EXTENSION_PATH}`],
-    });
+    const context = await launchProfile();
     await use(context);
     await context.close();
   },

@@ -1,10 +1,28 @@
+import { IMPORT_BATCH_ROWS } from '@/core/backup/batches';
 import type { Diagnosis } from '@/core/durability/consistency';
 import { SHARE_MAX_BYTES } from '@/core/exchange/limits';
 import { ExerciseDraftSchema, ProgramDraftSchema } from '@/core/library/save';
-import type { Session } from '@/core/schemas/history';
-import { TEXT_LIMITS, TIME_OFF_KINDS } from '@/core/schemas/library';
+import { CarryOverMapSchema } from '@/core/schemas/aggregates';
+import {
+  AchievementUnlockSchema,
+  ExerciseLogSchema,
+  MilestoneSchema,
+  QuestInstanceSchema,
+  type Session,
+  SessionSchema,
+  XpEventSchema,
+} from '@/core/schemas/history';
+import {
+  ChallengeSchema,
+  ExerciseSchema,
+  ProgramSchema,
+  TEXT_LIMITS,
+  TIME_OFF_KINDS,
+  TimeOffSchema,
+} from '@/core/schemas/library';
 import { InstantSchema, LocalDateSchema, MeasureSchema, UuidSchema } from '@/core/schemas/primitives';
-import { SETTINGS_SECTIONS } from '@/core/schemas/settings';
+import { SETTINGS_SECTIONS, SettingsSchema } from '@/core/schemas/settings';
+import { DailySummarySchema } from '@/core/schemas/summary';
 import { plainText } from '@/core/schemas/text';
 import { z } from '@/core/schemas/zod';
 import type { SessionPlan } from '@/core/session/plan';
@@ -26,6 +44,42 @@ export interface BreakReward {
  */
 
 const EmptyPayload = z.object({}).strict();
+
+const batchRows = <T extends z.ZodType>(row: T) => z.array(row).max(IMPORT_BATCH_ROWS * 2);
+
+/**
+ * One batch of a backup being merged, rows as the database stores them. The page validated the
+ * file already; the background checks every row again before writing it.
+ */
+const ImportBatchPayload = z
+  .object({
+    jobId: z.string().max(80),
+    rows: z
+      .object({
+        exercises: batchRows(ExerciseSchema),
+        programs: batchRows(ProgramSchema),
+        timeOff: batchRows(TimeOffSchema),
+        challenges: batchRows(ChallengeSchema),
+        sessions: batchRows(SessionSchema),
+        exerciseLogs: batchRows(ExerciseLogSchema),
+        dailySummaries: batchRows(DailySummarySchema),
+        xpEvents: batchRows(XpEventSchema),
+        achievements: batchRows(AchievementUnlockSchema),
+        milestones: batchRows(MilestoneSchema),
+        quests: batchRows(QuestInstanceSchema),
+      })
+      .partial()
+      .strict(),
+    settings: SettingsSchema.optional(),
+    carryOver: CarryOverMapSchema.optional(),
+  })
+  .strict()
+  // A batch holds whole days, so one very busy day may go a little over the usual size.
+  .refine((batch) => Object.values(batch.rows).reduce((sum, rows) => sum + rows.length, 0) <= IMPORT_BATCH_ROWS * 2, {
+    error: 'import.batchTooLarge',
+  });
+
+const ImportJobPayload = z.object({ jobId: z.string().max(80) }).strict();
 
 /** Partial sections; the merged settings are validated as a whole by the write. */
 const SettingsPatchPayload = z.partialRecord(z.enum(SETTINGS_SECTIONS), z.record(z.string(), z.unknown()));
@@ -103,6 +157,16 @@ export const COMMAND_PAYLOADS = {
   'share.recorded': EmptyPayload,
   /** A backup file was saved; `until` is the instant it covers up to (its `data.until`). */
   'backup.recorded': z.object({ kind: z.enum(['full', 'incremental']), until: InstantSchema }).strict(),
+  'import.begin': z
+    .object({
+      source: z.enum(['backup', 'rescue']),
+      kind: z.enum(['full', 'incremental']),
+      total: z.int().min(0).max(10_000_000),
+    })
+    .strict(),
+  'import.batch': ImportBatchPayload,
+  'import.commit': ImportJobPayload,
+  'import.cancel': ImportJobPayload,
   'exchange.import': z
     .object({
       text: z.string().max(SHARE_MAX_BYTES),
@@ -146,6 +210,11 @@ export interface CommandResults {
   'dev.remindNow': Record<string, never>;
   'share.recorded': { firstShare: boolean; writeSeq: number };
   'backup.recorded': { firstBackup: boolean; lastBackupAt: number; writeSeq: number };
+  'import.begin': { jobId: string; writeSeq: number };
+  'import.batch': { done: number; total: number; writeSeq: number };
+  /** Items added and updated by the whole import (sessions, library, badges, bonus XP). */
+  'import.commit': { added: number; updated: number; writeSeq: number };
+  'import.cancel': { added: number; updated: number; writeSeq: number };
   'exchange.import': {
     writeSeq: number;
     counts: Record<'added' | 'updated' | 'restored' | 'copied' | 'skipped', number>;

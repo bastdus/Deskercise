@@ -85,7 +85,8 @@
     "sessionNotFound": "This break no longer exists.",
     "sessionAlreadyAnswered": "This break has already been answered.",
     "timeOffNotFound": "This time off no longer exists.",
-    "awayDatesOutOfRange": "Only recent days before today can be marked as away."
+    "awayDatesOutOfRange": "Only recent days before today can be marked as away.",
+    "importStopped": "This import was stopped. Start it again from the file."
   },
   "recovery": {
     "title": "Deskercise needs a repair",
@@ -140,7 +141,28 @@
     "downloadChanges": "Only the changes since the last one",
     "preparing": "Preparing the backup…",
     "saved": "Backup saved: {{fileName}} ({{size}}).",
-    "failed": "The backup could not be created. Please try again."
+    "failed": "The backup could not be created. Please try again.",
+    "restore": {
+      "title": "Restore from a backup",
+      "description": "Merge a backup file into what is here: nothing you have is deleted.",
+      "choose": "Choose a backup file",
+      "drop": "or drop it here",
+      "reading": "Reading the file…",
+      "rejected": "This file cannot be imported:",
+      "fullFrom": "Full backup from {{date}}",
+      "changesFrom": "Changes saved on {{date}}",
+      "rescueFrom": "Rescue file from {{date}}",
+      "counts": "Breaks: {{breaks}} · Days: {{days}} · Exercises and programs: {{items}} · Badges: {{badges}}",
+      "skipped": "Damaged rows left out: {{rows}}",
+      "mergeHint": "Everything here stays. When the file and this browser have the same item, the most recent version wins.",
+      "merge": "Merge into my data",
+      "cancel": "Cancel",
+      "merging": "Merging the backup…",
+      "stop": "Stop",
+      "stopped": "Import stopped. What was already merged is kept.",
+      "merged": "Backup merged. New: {{added}} · Updated: {{updated}}",
+      "failed": "The import stopped on an error. What was already merged is kept, and you can import the same file again."
+    }
   },
   "nav": {
     "label": "Sections",
@@ -356,11 +378,14 @@
           "notJson": "This file is not valid JSON.",
           "notDeskercise": "This is not a Deskercise share file.",
           "newerVersion": "This file was made by a newer version of Deskercise (format {{version}}). Update the extension to import it.",
-          "backupNotSupported": "Backups cannot be imported here yet.",
+          "backupNotSupported": "This is a backup: restore it from Settings › Backups.",
           "challengeNotSupported": "Challenges cannot be imported yet.",
           "unknownType": "This kind of Deskercise file is not supported.",
           "tooDeep": "This file is nested too deeply (more than {{max}} levels).",
-          "media": "Images, sounds, videos and media links are not allowed ({{path}})."
+          "media": "Images, sounds, videos and media links are not allowed ({{path}}).",
+          "notBackup": "This is not a Deskercise backup.",
+          "shareFile": "This is a share file, not a backup: import it from the Share tab.",
+          "backupTooLarge": "This file is too large (backups are limited to {{maxMb}} MB compressed, 100 MB of text)."
         },
         "text": {
           "empty": "is empty",

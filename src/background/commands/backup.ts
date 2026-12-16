@@ -1,19 +1,38 @@
 import { localDateOf } from '@/core/time/local-date';
 import { getMeta, setMeta } from '@/db/meta';
 import type { CommandHandlers } from '@/messaging/server';
+import type { BackupImport } from '../backup-import';
 import type { BackgroundContext } from '../context';
 
 /**
  * A page saved a backup file: remember when (the next incremental backup starts there, Settings
  * shows "Last backup: …"), and unlock the one-time "First backup" badge (0 XP).
  */
-export function backupHandlers({
-  db,
-  clock,
-  commit,
-  writable,
-}: BackgroundContext): Pick<CommandHandlers, 'backup.recorded'> {
+export function backupHandlers(
+  { db, clock, commit, writable }: BackgroundContext,
+  imports: BackupImport,
+): Pick<CommandHandlers, 'backup.recorded' | 'import.begin' | 'import.batch' | 'import.commit' | 'import.cancel'> {
   return {
+    'import.begin': async (payload, { opId }) => {
+      await writable();
+      const { result, writeSeq } = await imports.begin(payload, opId);
+      return { jobId: result, writeSeq };
+    },
+    'import.batch': async ({ jobId, ...batch }, { opId }) => {
+      await writable();
+      const { result, writeSeq } = await imports.mergeBatch(jobId, batch, opId);
+      return { ...result, writeSeq };
+    },
+    'import.commit': async ({ jobId }, { opId }) => {
+      await writable();
+      const { result, writeSeq } = await imports.finish(jobId, 'done', opId);
+      return { ...result, writeSeq };
+    },
+    'import.cancel': async ({ jobId }, { opId }) => {
+      await writable();
+      const { result, writeSeq } = await imports.finish(jobId, 'cancelled', opId);
+      return { ...result, writeSeq };
+    },
     'backup.recorded': async ({ until }, { opId }) => {
       await writable();
       const now = clock.now();

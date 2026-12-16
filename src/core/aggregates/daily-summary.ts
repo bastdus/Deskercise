@@ -22,6 +22,20 @@ const FINISHED = new Set<Session['status']>(['completed', 'partial', 'abandoned'
  * The daily summary, rebuilt from the day's detailed rows (a few dozen at most): the same rows
  * always give the same counts, so writing twice is harmless.
  */
+/** The same record with its keys sorted: a summary's JSON must not depend on the order of its rows. */
+function sorted<T>(record: Record<string, T>): Record<string, T> {
+  return Object.fromEntries(Object.entries(record).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+}
+
+/** JSON with object keys sorted at every level. */
+function canonical(value: unknown): string {
+  return JSON.stringify(value, (_key, inner: unknown) =>
+    inner !== null && typeof inner === 'object' && !Array.isArray(inner)
+      ? sorted(inner as Record<string, unknown>)
+      : inner,
+  );
+}
+
 export function buildDailySummary(input: SummaryInput): DailySummary {
   const { sessions, logs, previous } = input;
   const done = logs.filter((log) => log.status === 'done');
@@ -82,10 +96,10 @@ export function buildDailySummary(input: SummaryInput): DailySummary {
       return sessionLogs.length > 0 && sessionLogs.every((log) => log.discreet);
     }).length,
     ...(started.length > 0 ? { firstStartMinute: Math.min(...started), lastStartMinute: Math.max(...started) } : {}),
-    byZone,
-    byExercise,
-    byProgram,
-    byTag,
+    byZone: sorted(byZone),
+    byExercise: sorted(byExercise),
+    byProgram: sorted(byProgram),
+    byTag: sorted(byTag),
     goalSnapshot: keepSnapshot ? previous.goalSnapshot : Math.min(16, Math.max(1, input.goal)),
     workdaySnapshot: previous?.workdaySnapshot ?? input.workday,
     detail: 'live',
@@ -94,8 +108,11 @@ export function buildDailySummary(input: SummaryInput): DailySummary {
   };
 }
 
-/** True when nothing a summary counts has changed (so the write can be skipped). */
+/**
+ * True when nothing a summary counts has changed (so the write can be skipped), whatever the
+ * order of the keys in its records.
+ */
 export function sameCounts(a: DailySummary, b: DailySummary): boolean {
-  const strip = ({ revision: _r, updatedAt: _u, ...rest }: DailySummary) => JSON.stringify(rest);
+  const strip = ({ revision: _r, updatedAt: _u, ...rest }: DailySummary) => canonical(rest);
   return strip(a) === strip(b);
 }

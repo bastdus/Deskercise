@@ -15,6 +15,7 @@ import { type SettingsPatch, updateSettings } from '@/db/write/settings';
 import { runWriteUnit, type WriteUnitOutcome } from '@/db/write/unit';
 import type { AppStatus } from '@/messaging/contract';
 import { CommandFailure, type CommandHandlers } from '@/messaging/server';
+import { createBackupImport } from './backup-import';
 import { backupHandlers } from './commands/backup';
 import { exchangeHandlers } from './commands/exchange';
 import { libraryHandlers } from './commands/library';
@@ -157,7 +158,8 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
 
   const context: BackgroundContext = { db, clock, newId: deps.newId, commit, writable, rules: loadRules() };
   const reminders = createReminderService(context, deps.platform);
-  const maintenance = createMaintenance(context, reminders.progress);
+  const imports = createBackupImport(context, reminders.progress);
+  const maintenance = createMaintenance(context, reminders.progress, imports);
 
   const handlers: CommandHandlers = {
     ...libraryHandlers(context),
@@ -165,7 +167,7 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
     ...sessionHandlers(context, reminders, { devCommands: deps.devCommands }),
     ...scheduleHandlers(context, reminders),
     ...shareHandlers(context),
-    ...backupHandlers(context),
+    ...backupHandlers(context, imports),
 
     'app.status': () => ensureReady(),
 

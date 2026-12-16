@@ -11,7 +11,7 @@ import { readTodayWins } from '@/db/read/wins';
 import type { DeskerciseDb } from '@/db/schema';
 import { textToFile } from '@/platform/files';
 import { command, createProfile, deleteProfiles } from '../fixtures/background';
-import { seedHistory } from '../fixtures/history';
+import { importHistory, seedHistory } from '../fixtures/history';
 import budgets from './budgets.json';
 import { type Measurement, measure, report } from './measure';
 
@@ -38,7 +38,7 @@ beforeAll(async () => {
   const response = await command(app, 'settings.update', { workday: { days: [1, 2, 3, 4, 5, 6] } });
   expect(response.ok).toBe(true);
   const started = performance.now();
-  const end = await seedHistory(db, {
+  const history = {
     profile: 'power',
     years: 10,
     devices: 2,
@@ -47,12 +47,19 @@ beforeAll(async () => {
     // The steady state keeps 12 months of detail; a few more months give the rollup work to do.
     detailMonths: dataset === 'pre-rollup' ? 'all' : 24,
     timeZone: TZ,
-  });
+  } as const;
+  // Pre-rollup: through the backup import, as a restored ten-year backup (docs/STORAGE.md §10).
+  const seeded =
+    dataset === 'pre-rollup'
+      ? await importHistory(app, db, history)
+      : {
+          rows: Object.values((await seedHistory(db, history)).counts).reduce((sum, count) => sum + count, 0),
+          batches: 0,
+        };
   dbName = db.name;
   store = await openReadStore(dbName, () => undefined);
-  const total = Object.values(end.counts).reduce((sum, count) => sum + count, 0);
   console.log(
-    `Seeded ${dataset} history: ${total.toLocaleString('en')} rows in ${((performance.now() - started) / 1000).toFixed(1)} s`,
+    `Seeded ${dataset} history: ${seeded.rows.toLocaleString('en')} rows in ${((performance.now() - started) / 1000).toFixed(1)} s${seeded.batches > 0 ? ` (backup import, ${seeded.batches} batches)` : ''}`,
   );
 });
 

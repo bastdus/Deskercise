@@ -216,9 +216,9 @@ to the old id, and `max(local, carryOver)` per device prevents double counting.
 
 - Dataset: `pnpm gen:dataset --profile power --years 10 --devices 2 --seed 42` (deterministic).
   - **Steady state** (12 months of detail + 10 years of summaries): seeded directly, used on every PR.
-  - **Pre-rollup** (~700k rows): nightly (`nightly-perf.yml`, `PERF_DATASET=pre-rollup`); the
-    rollup job runs to the end, then the budgets are measured again. Rows are written directly
-    for now; phase 2 seeds them through the real backup import.
+  - **Pre-rollup** (~700k rows): nightly (`nightly-perf.yml`, `PERF_DATASET=pre-rollup`), merged
+    through the backup import commands like a restored backup (about 140 batches, ~30 s on a
+    laptop); the rollup job runs to the end, then the budgets are measured again.
   - The steady-state run keeps 24 months of detail so the rollup chunk has work to measure.
   - Stats, history and options views come in phase 2: until then their budgets measure the
     queries they will run (a year of summaries + totals, the 50 latest sessions).

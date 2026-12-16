@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 import { BackupFileSchema } from '../../src/core/schemas/envelope';
-import { expect, test } from './fixtures';
+import { expect, extensionUrlOf, launchProfile, test } from './fixtures';
 import { doBreak } from './helpers';
 
 test('download a full backup, then only what changed since', async ({ context, extensionUrl }) => {
@@ -41,4 +41,44 @@ test('download a full backup, then only what changed since', async ({ context, e
   expect(incremental.data).toMatchObject({ kind: 'incremental', since: file.data.until });
   expect(incremental.data.history.sessions).toEqual([]);
   expect(incremental.data.progress.achievements.map((badge) => badge.id)).toEqual(['first-backup']);
+});
+
+test('restore a backup on another browser, after refusing a share file', async ({ context, extensionUrl }) => {
+  const page = await context.newPage();
+  await doBreak(page, extensionUrl('session.html'));
+  await page.goto(extensionUrl('options.html#/settings'));
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Download a backup' }).click(),
+  ]);
+  const file = await readFile((await download.path()) ?? '');
+
+  const other = await launchProfile();
+  try {
+    const url = await extensionUrlOf(other);
+    const restore = await other.newPage();
+    await restore.goto(url('options.html#/settings'));
+    const picker = restore.getByLabel('Choose a backup file');
+
+    await picker.setInputFiles({
+      name: 'deskercise-program-x.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify({ format: 'deskercise', schemaVersion: 1, type: 'program' })),
+    });
+    await expect(restore.getByText('This file cannot be imported:')).toBeVisible();
+    await expect(restore.getByText('This is a share file, not a backup: import it from the Share tab.')).toBeVisible();
+
+    await picker.setInputFiles({ name: download.suggestedFilename(), mimeType: 'application/gzip', buffer: file });
+    await expect(restore.getByText(/^Full backup from /)).toBeVisible();
+    await expect(restore.getByText('Breaks: 1 · Days: 1 · Exercises and programs: 0 · Badges: 0')).toBeVisible();
+    await restore.getByRole('button', { name: 'Merge into my data' }).click();
+    await expect(restore.getByText(/^Backup merged\. New: \d+ · Updated: 0$/)).toBeVisible();
+
+    const popup = await other.newPage();
+    await popup.goto(url('popup.html'));
+    await expect(popup.getByRole('img', { name: '1 of 6 breaks today' })).toBeVisible();
+    await expect(popup.getByText('1-day streak')).toBeVisible();
+  } finally {
+    await other.close();
+  }
 });

@@ -244,11 +244,31 @@ a newer version of the same program later updates it.
   - **Replace everything**: an automatic safety backup is downloaded first
     (`deskercise-safety-backup-….deskercise.json.gz`), then a double confirmation. Cancel is
     possible until the clear step; after that the job is resumable, not cancellable.
-- Large imports: the options page decompresses and parses in a Web Worker, then sends batches
-  (≤ 5,000 rows or ≤ 2 MB per message) to the background, which writes each batch with
-  `bulkPut` in its own short transaction. A `jobs` row tracks progress (progress bar, cancel
-  button, resumable). At the end, the affected aggregates are rebuilt, the streak is re-folded and
-  achievements and quests are re-evaluated.
+- Large imports: a Web Worker of the options page (`ui/backup/import.worker.ts`) reads the file
+  within the caps (gzip detected by its first bytes, decompressed size counted while streaming),
+  parses and validates it (`core/backup/read.ts`), shows a preview, then hands out batches
+  (`core/backup/batches.ts`): settings, time off and the library first, then the history in
+  ranges of whole days, ≤ 5,000 rows (about 2 MB) per message; a single very busy day may go
+  over. The page sends each batch to the background (`import.batch`), which validates every row
+  again and merges it in one write unit (`background/backup-import.ts`). A `jobs` row tracks
+  progress for the progress bar.
+- Each batch leaves the data consistent: the days it touches are rebuilt from their rows (or
+  keep the summary with the higher revision when neither side has the rows), totals move with
+  them, bonus XP is added once per fact. Finishing (`import.commit`, `import.cancel`, or an
+  import abandoned for 30 minutes, closed by the `maintenance` alarm) folds the streak again over
+  the whole history; the best streak never decreases. Stopping keeps what was merged, and
+  merging the same file again changes nothing, so an interrupted import is resumed by importing
+  the file again. Achievements and quests are re-evaluated once they exist (phase 2).
+- What merging does in detail:
+  - Settings: per section, the newest `updatedAt` wins, except that a section still holding the
+    defaults written at install gives way, so a backup restored on a new computer brings its
+    settings back.
+  - Library: a built-in the user never touched gives way to the backup's edited copy; local
+    fields (`origin`, `userModified`) stay; new items arrive as the user's own.
+  - A summary kept without its detailed rows is stored as rolled up, so no later rebuild (the
+    rollup's healing) can empty it.
+  - Rescue files (`deskercise-rescue`, from the recovery screen) are accepted: each row is checked
+    on its own, damaged rows are left out and counted in the preview.
 
 ## 6. Export options
 

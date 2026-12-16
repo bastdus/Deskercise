@@ -86,7 +86,8 @@
     "sessionNotFound": "Questa pausa non esiste più.",
     "sessionAlreadyAnswered": "Questa pausa ha già ricevuto una risposta.",
     "timeOffNotFound": "Questo giorno libero non esiste più.",
-    "awayDatesOutOfRange": "Solo i giorni recenti prima di oggi possono essere segnati come assenza."
+    "awayDatesOutOfRange": "Solo i giorni recenti prima di oggi possono essere segnati come assenza.",
+    "importStopped": "Questa importazione è stata interrotta. Riavviala dal file."
   },
   "recovery": {
     "title": "Deskercise ha bisogno di una riparazione",
@@ -141,7 +142,28 @@
     "downloadChanges": "Solo le modifiche dall'ultimo",
     "preparing": "Preparazione del backup…",
     "saved": "Backup salvato: {{fileName}} ({{size}}).",
-    "failed": "Impossibile creare il backup. Riprova."
+    "failed": "Impossibile creare il backup. Riprova.",
+    "restore": {
+      "title": "Ripristina un backup",
+      "description": "Unisce un file di backup a ciò che c'è qui: non viene eliminato nulla di ciò che hai.",
+      "choose": "Scegli un file di backup",
+      "drop": "oppure trascinalo qui",
+      "reading": "Lettura del file…",
+      "rejected": "Questo file non può essere importato:",
+      "fullFrom": "Backup completo del {{date}}",
+      "changesFrom": "Modifiche salvate il {{date}}",
+      "rescueFrom": "File di recupero del {{date}}",
+      "counts": "Pause: {{breaks}} · Giorni: {{days}} · Esercizi e programmi: {{items}} · Badge: {{badges}}",
+      "skipped": "Righe danneggiate escluse: {{rows}}",
+      "mergeHint": "Tutto ciò che c'è qui resta. Quando il file e questo browser hanno lo stesso elemento, vince la versione più recente.",
+      "merge": "Unisci ai miei dati",
+      "cancel": "Annulla",
+      "merging": "Unione del backup…",
+      "stop": "Interrompi",
+      "stopped": "Importazione interrotta. Ciò che è già stato unito resta.",
+      "merged": "Backup unito. Nuovi: {{added}} · Aggiornati: {{updated}}",
+      "failed": "L'importazione si è interrotta per un errore. Ciò che è già stato unito resta e puoi importare di nuovo lo stesso file."
+    }
   },
   "nav": {
     "label": "Sezioni",
@@ -366,11 +388,14 @@
           "notJson": "Questo file non è un JSON valido.",
           "notDeskercise": "Non è un file di condivisione di Deskercise.",
           "newerVersion": "Questo file è stato creato da una versione più recente di Deskercise (formato {{version}}). Aggiorna l'estensione per importarlo.",
-          "backupNotSupported": "I backup non possono ancora essere importati qui.",
+          "backupNotSupported": "È un backup: ripristinalo da Impostazioni › Backup.",
           "challengeNotSupported": "Le sfide non possono ancora essere importate.",
           "unknownType": "Questo tipo di file di Deskercise non è supportato.",
           "tooDeep": "Questo file è troppo annidato (più di {{max}} livelli).",
-          "media": "Immagini, suoni, video e link a contenuti multimediali non sono consentiti ({{path}})."
+          "media": "Immagini, suoni, video e link a contenuti multimediali non sono consentiti ({{path}}).",
+          "notBackup": "Non è un backup di Deskercise.",
+          "shareFile": "È un file di condivisione, non un backup: importalo dalla scheda Condividi.",
+          "backupTooLarge": "Questo file è troppo grande (i backup sono limitati a {{maxMb}} MB compressi, 100 MB di testo)."
         },
         "text": {
           "empty": "è vuoto",

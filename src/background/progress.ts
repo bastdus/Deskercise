@@ -294,6 +294,36 @@ export function createProgress({ db, clock }: BackgroundContext, rules: Rules) {
     return next;
   }
 
+  /**
+   * Fold the whole history again (after a backup was merged): from the first known day to
+   * yesterday. The best streak never decreases, and a longer current streak kept by the mirror
+   * (restored after a data loss) is not cut short by an older backup.
+   */
+  async function rebuildStreak(today: LocalDate): Promise<StreakState> {
+    const [state, first, restored] = await Promise.all([
+      streakState(today),
+      db.dailySummaries.orderBy('localDate').first(),
+      getAggregate(db, 'restoredActivity'),
+    ]);
+    const from = [first?.localDate, ...(restored ?? [])]
+      .filter((date): date is LocalDate => date !== undefined)
+      .sort()[0];
+    const yesterday = addDays(today, -1);
+    if (from === undefined || from > yesterday) {
+      return settleStreak(today);
+    }
+    const folded = advanceStreak(
+      initialStreak(from),
+      yesterday,
+      await dayFacts(from, await settings()),
+      rules.gamification.streak,
+    );
+    const next = folded.current >= state.current ? folded : state;
+    const result = { ...next, best: Math.max(folded.best, state.best) };
+    await setAggregate(db, 'streak', result);
+    return result;
+  }
+
   /** Today at a glance: counted breaks, the goal, the day type and the streak shown. */
   async function today(localDate: LocalDate) {
     const current = await settings();
@@ -311,7 +341,18 @@ export function createProgress({ db, clock }: BackgroundContext, rules: Rules) {
     return { counted, goal, workday: isWorkday(localDate, days), streak: displayedStreak(streak, active) };
   }
 
-  return { refreshDay, healDays, rewardBreak, grantDayBonuses, settleStreak, streakBehind, refold, today, totalXp };
+  return {
+    refreshDay,
+    healDays,
+    rewardBreak,
+    grantDayBonuses,
+    settleStreak,
+    streakBehind,
+    refold,
+    rebuildStreak,
+    today,
+    totalXp,
+  };
 }
 
 export type Progress = ReturnType<typeof createProgress>;

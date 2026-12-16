@@ -77,3 +77,53 @@ export function findMediaProblems(value: unknown, path = ''): MediaProblem[] {
       : findMediaProblems(child, childPath);
   });
 }
+
+/**
+ * The same check for large files (backups): an explicit stack instead of recursion, paths built
+ * only for containers and problems, and it stops after `max` problems. `allowedKeys` are field
+ * names of the format itself that look like media words (`sounds` in settings); their values
+ * are still checked.
+ */
+export function firstMediaProblems(
+  value: unknown,
+  { max = 5, allowedKeys = new Set<string>() }: { max?: number; allowedKeys?: ReadonlySet<string> } = {},
+): MediaProblem[] {
+  const problems: MediaProblem[] = [];
+  const join = (parent: string, key: string | number) =>
+    typeof key === 'number' ? `${parent}[${key}]` : parent ? `${parent}.${key}` : key;
+  // Rows repeat the same few keys: look each one up once.
+  const mediaKeys = new Map<string, boolean>();
+  const isMediaKey = (key: string) => {
+    let media = mediaKeys.get(key);
+    if (media === undefined) {
+      media = !allowedKeys.has(key) && looksLikeMediaKey(key);
+      mediaKeys.set(key, media);
+    }
+    return media;
+  };
+  const stack: [unknown, string, string | number][] = [[value, '', '']];
+  while (stack.length > 0 && problems.length < max) {
+    const [current, parent, key] = stack.pop() as [unknown, string, string | number];
+    if (typeof current === 'string') {
+      if (!isTextOnly(current)) {
+        problems.push({ path: join(parent, key), reason: 'media-text' });
+      }
+    } else if (typeof current === 'object' && current !== null) {
+      const path = key === '' ? parent : join(parent, key);
+      if (Array.isArray(current)) {
+        for (let index = current.length - 1; index >= 0; index--) {
+          stack.push([current[index], path, index]);
+        }
+      } else {
+        for (const [childKey, child] of Object.entries(current)) {
+          if (isMediaKey(childKey)) {
+            problems.push({ path: join(path, childKey), reason: 'media-field' });
+          } else {
+            stack.push([child, path, childKey]);
+          }
+        }
+      }
+    }
+  }
+  return problems.slice(0, max);
+}

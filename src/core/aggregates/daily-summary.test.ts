@@ -104,4 +104,17 @@ describe('daily summary', () => {
     const quiet = buildDailySummary({ ...input, sessions: [], logs: [] });
     expect(buildDailySummary({ ...input, goal: 4, previous: quiet }).goalSnapshot).toBe(4);
   });
+
+  it('gives the same summary whatever the order of the rows', () => {
+    const forward = buildDailySummary(input);
+    const backward = buildDailySummary({
+      ...input,
+      sessions: [...input.sessions].reverse(),
+      logs: [...input.logs].reverse(),
+    });
+    expect(JSON.stringify(backward)).toBe(JSON.stringify(forward));
+    // Summaries written before keys were sorted still compare equal.
+    const shuffled = { ...forward, byZone: { neck: forward.byZone.neck, legs: forward.byZone.legs } };
+    expect(sameCounts(shuffled, forward)).toBe(true);
+  });
 });

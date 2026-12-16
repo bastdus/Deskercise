@@ -86,7 +86,8 @@
     "sessionNotFound": "Cette pause n'existe plus.",
     "sessionAlreadyAnswered": "Cette pause a déjà reçu une réponse.",
     "timeOffNotFound": "Ce congé n'existe plus.",
-    "awayDatesOutOfRange": "Seuls les jours récents avant aujourd'hui peuvent être marqués comme absence."
+    "awayDatesOutOfRange": "Seuls les jours récents avant aujourd'hui peuvent être marqués comme absence.",
+    "importStopped": "Cet import a été arrêté. Relancez-le depuis le fichier."
   },
   "recovery": {
     "title": "Deskercise a besoin d'une réparation",
@@ -141,7 +142,28 @@
     "downloadChanges": "Seulement les changements depuis la dernière",
     "preparing": "Préparation de la sauvegarde…",
     "saved": "Sauvegarde enregistrée : {{fileName}} ({{size}}).",
-    "failed": "La sauvegarde n'a pas pu être créée. Réessayez."
+    "failed": "La sauvegarde n'a pas pu être créée. Réessayez.",
+    "restore": {
+      "title": "Restaurer une sauvegarde",
+      "description": "Fusionne un fichier de sauvegarde avec ce qui est ici : rien de ce que vous avez n'est supprimé.",
+      "choose": "Choisir un fichier de sauvegarde",
+      "drop": "ou déposez-le ici",
+      "reading": "Lecture du fichier…",
+      "rejected": "Ce fichier ne peut pas être importé :",
+      "fullFrom": "Sauvegarde complète du {{date}}",
+      "changesFrom": "Changements enregistrés le {{date}}",
+      "rescueFrom": "Fichier de secours du {{date}}",
+      "counts": "Pauses : {{breaks}} · Jours : {{days}} · Exercices et programmes : {{items}} · Badges : {{badges}}",
+      "skipped": "Lignes abîmées laissées de côté : {{rows}}",
+      "mergeHint": "Tout ce qui est ici est conservé. Quand le fichier et ce navigateur ont le même élément, la version la plus récente l'emporte.",
+      "merge": "Fusionner avec mes données",
+      "cancel": "Annuler",
+      "merging": "Fusion de la sauvegarde…",
+      "stop": "Arrêter",
+      "stopped": "Import arrêté. Ce qui a déjà été fusionné est conservé.",
+      "merged": "Sauvegarde fusionnée. Nouveaux : {{added}} · Mis à jour : {{updated}}",
+      "failed": "L'import s'est arrêté sur une erreur. Ce qui a déjà été fusionné est conservé, et vous pouvez réimporter le même fichier."
+    }
   },
   "nav": {
     "label": "Sections",
@@ -366,11 +388,14 @@
           "notJson": "Ce fichier n'est pas du JSON valide.",
           "notDeskercise": "Ce n'est pas un fichier de partage Deskercise.",
           "newerVersion": "Ce fichier vient d'une version plus récente de Deskercise (format {{version}}). Mettez l'extension à jour pour l'importer.",
-          "backupNotSupported": "Les sauvegardes ne peuvent pas encore être importées ici.",
+          "backupNotSupported": "C'est une sauvegarde : restaurez-la depuis Réglages › Sauvegardes.",
           "challengeNotSupported": "Les défis ne peuvent pas encore être importés.",
           "unknownType": "Ce type de fichier Deskercise n'est pas pris en charge.",
           "tooDeep": "Ce fichier est trop imbriqué (plus de {{max}} niveaux).",
-          "media": "Les images, sons, vidéos et liens vers des médias ne sont pas autorisés ({{path}})."
+          "media": "Les images, sons, vidéos et liens vers des médias ne sont pas autorisés ({{path}}).",
+          "notBackup": "Ce n'est pas une sauvegarde Deskercise.",
+          "shareFile": "C'est un fichier de partage, pas une sauvegarde : importez-le depuis l'onglet Partager.",
+          "backupTooLarge": "Ce fichier est trop volumineux (les sauvegardes sont limitées à {{maxMb}} Mo compressés, 100 Mo de texte)."
         },
         "text": {
           "empty": "est vide",

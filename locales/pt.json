@@ -86,7 +86,8 @@
     "sessionNotFound": "Esta pausa já não existe.",
     "sessionAlreadyAnswered": "Esta pausa já foi respondida.",
     "timeOffNotFound": "Este período de folga já não existe.",
-    "awayDatesOutOfRange": "Só é possível marcar como ausência dias recentes anteriores a hoje."
+    "awayDatesOutOfRange": "Só é possível marcar como ausência dias recentes anteriores a hoje.",
+    "importStopped": "Esta importação foi parada. Comece de novo a partir do arquivo."
   },
   "recovery": {
     "title": "O Deskercise precisa de uma reparação",
@@ -133,15 +134,36 @@
     "ask": "Pedir ao navegador que mantenha os dados"
   },
   "backup": {
-    "title": "Cópias de segurança",
-    "description": "Uma cópia de segurança contém o seu histórico, o seu progresso, os seus exercícios, programas e configurações. Guarde uma cópia em lugar seguro, por exemplo em outro disco.",
-    "never": "Ainda não há nenhuma cópia de segurança.",
-    "last": "Última cópia de segurança: {{when}}.",
-    "download": "Guardar uma cópia de segurança",
-    "downloadChanges": "Só as alterações desde a última",
-    "preparing": "Preparação da cópia de segurança…",
-    "saved": "Cópia de segurança guardada: {{fileName}} ({{size}}).",
-    "failed": "Não foi possível criar a cópia de segurança. Tente novamente."
+    "title": "Backups",
+    "description": "Um backup guarda o seu histórico, o seu progresso, os seus exercícios, programas e configurações. Guarde uma cópia em lugar seguro, por exemplo em outro disco.",
+    "never": "Ainda não há nenhum backup.",
+    "last": "Último backup: {{when}}.",
+    "download": "Guardar um backup",
+    "downloadChanges": "Só as alterações desde o último",
+    "preparing": "Preparação do backup…",
+    "saved": "Backup guardado: {{fileName}} ({{size}}).",
+    "failed": "Não foi possível criar o backup. Tente novamente.",
+    "restore": {
+      "title": "Restaurar um backup",
+      "description": "Junta um arquivo de backup ao que já está aqui: nada do que você tem é apagado.",
+      "choose": "Escolher um arquivo de backup",
+      "drop": "ou solte-o aqui",
+      "reading": "Leitura do arquivo…",
+      "rejected": "Este arquivo não pode ser importado:",
+      "fullFrom": "Backup completo de {{date}}",
+      "changesFrom": "Alterações guardadas em {{date}}",
+      "rescueFrom": "Arquivo de recuperação de {{date}}",
+      "counts": "Pausas: {{breaks}} · Dias: {{days}} · Exercícios e programas: {{items}} · Medalhas: {{badges}}",
+      "skipped": "Linhas danificadas deixadas de fora: {{rows}}",
+      "mergeHint": "Tudo o que está aqui é mantido. Quando o arquivo e este navegador têm o mesmo item, vence a versão mais recente.",
+      "merge": "Juntar aos meus dados",
+      "cancel": "Cancelar",
+      "merging": "Junção do backup em curso…",
+      "stop": "Parar",
+      "stopped": "Importação parada. O que já foi juntado é mantido.",
+      "merged": "Backup juntado. Novos: {{added}} · Atualizados: {{updated}}",
+      "failed": "A importação parou por causa de um erro. O que já foi juntado é mantido, e é possível importar o mesmo arquivo de novo."
+    }
   },
   "nav": {
     "label": "Navegação",
@@ -366,11 +388,14 @@
           "notJson": "Este arquivo não é JSON válido.",
           "notDeskercise": "Este não é um arquivo de compartilhamento do Deskercise.",
           "newerVersion": "Este arquivo foi criado por uma versão mais recente do Deskercise (formato {{version}}). Atualize a extensão para o importar.",
-          "backupNotSupported": "Os backups ainda não podem ser importados aqui.",
+          "backupNotSupported": "Isto é um backup: restaure-o em Configurações › Backups.",
           "challengeNotSupported": "Os desafios ainda não podem ser importados.",
           "unknownType": "Este tipo de arquivo do Deskercise não é suportado.",
           "tooDeep": "Este arquivo tem mais de {{max}} níveis de aninhamento.",
-          "media": "Imagens, sons, vídeos e links para eles não são permitidos ({{path}})."
+          "media": "Imagens, sons, vídeos e links para eles não são permitidos ({{path}}).",
+          "notBackup": "Isto não é um backup do Deskercise.",
+          "shareFile": "Este é um arquivo para compartilhar, não um backup: importe-o na aba Compartilhar.",
+          "backupTooLarge": "Este arquivo é grande demais (os backups estão limitados a {{maxMb}} MB comprimidos, 100 MB de texto)."
         },
         "text": {
           "empty": "está vazio",

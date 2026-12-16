@@ -85,7 +85,8 @@
     "sessionNotFound": "Diese Pause gibt es nicht mehr.",
     "sessionAlreadyAnswered": "Diese Pause wurde bereits beantwortet.",
     "timeOffNotFound": "Diese freie Zeit gibt es nicht mehr.",
-    "awayDatesOutOfRange": "Nur kürzlich vergangene Tage vor heute können als abwesend markiert werden."
+    "awayDatesOutOfRange": "Nur kürzlich vergangene Tage vor heute können als abwesend markiert werden.",
+    "importStopped": "Dieser Import wurde angehalten. Starte ihn erneut mit der Datei."
   },
   "recovery": {
     "title": "Deskercise muss repariert werden",
@@ -140,7 +141,28 @@
     "downloadChanges": "Nur die Änderungen seit der letzten",
     "preparing": "Sicherung wird erstellt …",
     "saved": "Sicherung gespeichert: {{fileName}} ({{size}}).",
-    "failed": "Die Sicherung konnte nicht erstellt werden. Bitte versuche es erneut."
+    "failed": "Die Sicherung konnte nicht erstellt werden. Bitte versuche es erneut.",
+    "restore": {
+      "title": "Sicherung wiederherstellen",
+      "description": "Führt eine Sicherungsdatei mit dem zusammen, was hier ist: Nichts von deinen Daten wird gelöscht.",
+      "choose": "Sicherungsdatei auswählen",
+      "drop": "oder hier ablegen",
+      "reading": "Datei wird gelesen …",
+      "rejected": "Diese Datei kann nicht importiert werden:",
+      "fullFrom": "Vollständige Sicherung vom {{date}}",
+      "changesFrom": "Änderungen, gespeichert am {{date}}",
+      "rescueFrom": "Rettungsdatei vom {{date}}",
+      "counts": "Pausen: {{breaks}} · Tage: {{days}} · Übungen und Programme: {{items}} · Abzeichen: {{badges}}",
+      "skipped": "Ausgelassene beschädigte Zeilen: {{rows}}",
+      "mergeHint": "Alles hier bleibt erhalten. Haben die Datei und dieser Browser dasselbe Element, gewinnt die neueste Version.",
+      "merge": "Mit meinen Daten zusammenführen",
+      "cancel": "Abbrechen",
+      "merging": "Sicherung wird zusammengeführt …",
+      "stop": "Anhalten",
+      "stopped": "Import angehalten. Was bereits zusammengeführt wurde, bleibt erhalten.",
+      "merged": "Sicherung zusammengeführt. Neu: {{added}} · Aktualisiert: {{updated}}",
+      "failed": "Der Import wurde wegen eines Fehlers angehalten. Was bereits zusammengeführt wurde, bleibt erhalten, und du kannst dieselbe Datei erneut importieren."
+    }
   },
   "nav": {
     "label": "Bereiche",
@@ -356,11 +378,14 @@
           "notJson": "Diese Datei ist kein gültiges JSON.",
           "notDeskercise": "Das ist keine Deskercise-Datei zum Teilen.",
           "newerVersion": "Diese Datei stammt aus einer neueren Deskercise-Version (Format {{version}}). Aktualisiere die Erweiterung, um sie zu importieren.",
-          "backupNotSupported": "Sicherungen können hier noch nicht importiert werden.",
+          "backupNotSupported": "Das ist eine Sicherung: Stelle sie unter Einstellungen › Sicherungen wieder her.",
           "challengeNotSupported": "Challenges können noch nicht importiert werden.",
           "unknownType": "Diese Art von Deskercise-Datei wird nicht unterstützt.",
           "tooDeep": "Diese Datei ist zu tief verschachtelt (mehr als {{max}} Ebenen).",
-          "media": "Bilder, Töne, Videos und Medienlinks sind nicht erlaubt ({{path}})."
+          "media": "Bilder, Töne, Videos und Medienlinks sind nicht erlaubt ({{path}}).",
+          "notBackup": "Das ist keine Deskercise-Sicherung.",
+          "shareFile": "Das ist eine Datei zum Teilen, keine Sicherung: Importiere sie im Tab „Teilen“.",
+          "backupTooLarge": "Diese Datei ist zu groß (Sicherungen sind auf {{maxMb}} MB komprimiert bzw. 100 MB Text begrenzt)."
         },
         "text": {
           "empty": "ist leer",
