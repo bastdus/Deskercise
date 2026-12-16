@@ -31,7 +31,7 @@ test('download a full backup, then only what changed since', async ({ context, e
   expect(file.data.kind).toBe('full');
   expect(file.data.history.sessions).toHaveLength(1);
   expect(file.data.history.exerciseLogs.length).toBeGreaterThan(0);
-  expect(file.data.progress.achievements).toEqual([]);
+  expect(Object.keys(file.data.progress)).toEqual(['carryOver']);
 
   // Nothing happened since: the incremental file has no history, but carries the settings.
   const [changes] = await Promise.all([
@@ -43,7 +43,6 @@ test('download a full backup, then only what changed since', async ({ context, e
   );
   expect(incremental.data).toMatchObject({ kind: 'incremental', since: file.data.until });
   expect(incremental.data.history.sessions).toEqual([]);
-  expect(incremental.data.progress.achievements.map((badge) => badge.id)).toEqual(['first-backup']);
 });
 
 test('restore a backup on another browser, after refusing a share file', async ({ context, extensionUrl }) => {
@@ -73,7 +72,7 @@ test('restore a backup on another browser, after refusing a share file', async (
 
     await picker.setInputFiles({ name: download.suggestedFilename(), mimeType: 'application/gzip', buffer: file });
     await expect(restore.getByText(/^Full backup from /)).toBeVisible();
-    await expect(restore.getByText('Sessions: 1 · Days: 1 · Exercises and programs: 0 · Badges: 0')).toBeVisible();
+    await expect(restore.getByText('Sessions: 1 · Days: 1 · Exercises and programs: 0')).toBeVisible();
     await restore.getByRole('button', { name: 'Merge into my data' }).click();
     await expect(restore.getByText(/^Backup merged\. New: \d+ · Updated: 0$/)).toBeVisible();
 

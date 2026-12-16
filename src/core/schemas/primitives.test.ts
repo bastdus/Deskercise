@@ -5,7 +5,6 @@ import {
   LocaleSchema,
   MeasureSchema,
   setOf,
-  TagSchema,
   TimeOfDaySchema,
   TimeZoneSchema,
   UuidSchema,
@@ -15,13 +14,11 @@ import { z } from './zod';
 const valid = (schema: z.ZodType, value: unknown) => schema.safeParse(value).success;
 
 describe('primitives', () => {
-  it('validates identifiers and tags', () => {
+  it('validates identifiers', () => {
     expect(valid(UuidSchema, '0199a8e0-0000-7000-8000-000000000022')).toBe(true);
     expect(valid(UuidSchema, 'not-a-uuid')).toBe(false);
-    expect(valid(TagSchema, 'upper-body')).toBe(true);
-    expect(valid(TagSchema, 'Upper Body')).toBe(false);
-    expect(valid(TagSchema, `a${'-b'.repeat(15)}`)).toBe(false);
-    expect(valid(ContentIdSchema, 'first-share')).toBe(true);
+    expect(valid(ContentIdSchema, 'upper-body')).toBe(true);
+    expect(valid(ContentIdSchema, 'Upper Body')).toBe(false);
     expect(valid(ContentIdSchema, '__proto__')).toBe(false);
   });
 
@@ -52,9 +49,9 @@ describe('primitives', () => {
   });
 
   it('builds set-like lists without duplicates', () => {
-    const tags = setOf(TagSchema, 2);
-    expect(tags.parse(undefined)).toEqual([]);
-    expect(valid(tags, ['a', 'a'])).toBe(false);
-    expect(valid(tags, ['a', 'b', 'c'])).toBe(false);
+    const ids = setOf(ContentIdSchema, 2);
+    expect(ids.parse(undefined)).toEqual([]);
+    expect(valid(ids, ['a', 'a'])).toBe(false);
+    expect(valid(ids, ['a', 'b', 'c'])).toBe(false);
   });
 });

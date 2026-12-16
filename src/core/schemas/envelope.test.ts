@@ -99,14 +99,30 @@ describe('backup', () => {
     until: '2026-12-15T16:42:07.000Z',
     device: { deviceId: DEVICE_ID },
     settings: z.encode(SettingsWire, createDefaultSettings(Date.UTC(2026, 11, 1), [PROGRAM_ID])),
-    library: { exercises: [exerciseWire()], programs: [], challenges: [] },
+    library: { exercises: [exerciseWire()], programs: [] },
     history: { sessions: [], exerciseLogs: [], dailySummaries: [], xpEvents: [] },
-    progress: { achievements: [], milestones: [], quests: [], carryOver: {} },
+    progress: { carryOver: {} },
   });
 
   it('parses a full backup', () => {
     const file = DeskerciseFileSchema.parse(envelope('backup', backup(), { author: {} }));
     expect(file.type).toBe('backup');
+  });
+
+  it('still parses a backup written before D78, dropping its badges, quests and challenges', () => {
+    const older = {
+      ...backup(),
+      library: { exercises: [exerciseWire()], programs: [], challenges: [] },
+      progress: {
+        achievements: [],
+        milestones: [{ id: 'first-backup', at: '2026-12-15T16:42:07.000Z' }],
+        quests: [],
+        carryOver: {},
+      },
+    };
+    const file = BackupDataSchema.parse(older);
+    expect(file.library).not.toHaveProperty('challenges');
+    expect(file.progress).toEqual({ carryOver: {} });
   });
 
   it('requires `since` for incremental backups, before `until`', () => {

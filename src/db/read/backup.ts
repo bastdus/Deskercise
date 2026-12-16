@@ -1,6 +1,6 @@
 import { encodeBackupRow, encodeBackupSettings, isBackedUp } from '@/core/backup/encode';
 import { FORMAT, SCHEMA_VERSION, schemaUrl } from '@/core/schemas/envelope';
-import type { ExerciseLog, Milestone, Session, XpEvent } from '@/core/schemas/history';
+import type { ExerciseLog, Session, XpEvent } from '@/core/schemas/history';
 import { SETTINGS_ROW_ID } from '@/core/schemas/keys';
 import type { ExerciseRow, ProgramRow, SettingsRow } from '@/core/schemas/rows';
 import { instantToIso } from '@/core/time/instant';
@@ -9,9 +9,8 @@ import type { TableName } from '../names';
 import type { ReadQuery, ReadStore } from './store';
 
 export const BACKUP_SECTIONS = {
-  library: ['exercises', 'programs', 'challenges'],
+  library: ['exercises', 'programs'],
   history: ['sessions', 'exerciseLogs', 'dailySummaries', 'xpEvents'],
-  progress: ['achievements', 'milestones', 'quests'],
 } as const satisfies Record<string, readonly (keyof typeof encodeBackupRow)[]>;
 
 export type BackupTable = keyof typeof encodeBackupRow;
@@ -101,8 +100,6 @@ export async function* backupChunks(
   yield* array<ExerciseRow>('exercises', changed('updatedAt'), isBackedUp);
   yield ',';
   yield* array<ProgramRow>('programs', changed('updatedAt'), isBackedUp);
-  yield ',';
-  yield* array('challenges', changed('updatedAt'));
 
   // Exercise logs have no `updatedAt`: an incremental backup carries the logs of its sessions.
   const sessionIds = new Set<string>();
@@ -133,12 +130,5 @@ export async function* backupChunks(
   // A few rows a day, and `at` is not indexed: filtered while reading.
   yield* array<XpEvent>('xpEvents', {}, (event) => since === null || event.at > since);
 
-  yield '},"progress":{';
-  yield* array('achievements', changed('unlockedAt'));
-  yield ',';
-  yield* array<Milestone>('milestones', {}, (milestone) => since === null || milestone.at > since);
-  yield ',';
-  // Quests have no change date and stay small: always all of them.
-  yield* array('quests', {});
-  yield `,"carryOver":${json(carryOver?.value ?? {})}}}}`;
+  yield `},"progress":{"carryOver":${json(carryOver?.value ?? {})}}}}`;
 }

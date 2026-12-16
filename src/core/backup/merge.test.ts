@@ -1,9 +1,8 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import type { QuestInstance } from '../schemas/history';
 import { createDefaultSettings } from '../schemas/settings';
 import type { DailySummary } from '../schemas/summary';
-import { earlierRow, keptSummary, mergeCarryOver, mergeQuest, mergeSettings, newerRow } from './merge';
+import { keptSummary, mergeCarryOver, mergeSettings, newerRow } from './merge';
 
 const PROGRAM = '0199a8e0-0000-7000-8000-100000000001';
 const counters = fc.record({ xp: fc.nat(10_000), breaks: fc.nat(1000), activeSeconds: fc.nat(100_000) });
@@ -13,15 +12,13 @@ const sortedKeys = <T>(record: Record<string, T>) =>
 const apply = <T>(local: T, merged: T | undefined) => merged ?? local;
 
 describe('backup merge rules', () => {
-  it('keeps the newest row, and the earliest fact', () => {
+  it('keeps the newest row', () => {
     const old = { id: 'x', updatedAt: 1 };
     const fresh = { id: 'x', updatedAt: 2 };
     expect(newerRow(old, fresh)).toBe(fresh);
     expect(newerRow(fresh, old)).toBeUndefined();
     expect(newerRow(fresh, { ...fresh })).toBeUndefined();
     expect(newerRow(undefined, old)).toBe(old);
-    expect(earlierRow({ at: 5 }, { at: 3 }, (row) => row.at)).toEqual({ at: 3 });
-    expect(earlierRow({ at: 3 }, { at: 5 }, (row) => row.at)).toBeUndefined();
   });
 
   it('merges carried-over counters in any order, any number of times, never lower', () => {
@@ -36,25 +33,6 @@ describe('backup merge rules', () => {
         }
       }),
     );
-  });
-
-  it('never undoes a completed quest', () => {
-    const quest: QuestInstance = {
-      id: 'daily:neck:2026-12-15',
-      kind: 'daily',
-      defId: 'neck',
-      from: '2026-12-15',
-      to: '2026-12-15',
-      target: 3,
-      progress: 3,
-      status: 'completed',
-      completedAt: 50,
-      rewardXp: 20,
-    };
-    const active = { ...quest, progress: 1, status: 'active' as const, completedAt: undefined };
-    expect(mergeQuest(quest, active)).toBeUndefined();
-    expect(mergeQuest(active, quest)).toMatchObject({ status: 'completed', progress: 3, completedAt: 50 });
-    expect(mergeQuest(undefined, active)).toBe(active);
   });
 
   it('keeps the summary with the higher revision, as rolled up', () => {

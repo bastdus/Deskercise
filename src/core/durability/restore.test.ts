@@ -1,12 +1,12 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { criticalState, DEVICE_A, DEVICE_B, emptyLocalState, NOW } from '../../../tests/fixtures/durability';
+import { criticalState, DEVICE_A, DEVICE_B, emptyLocalState } from '../../../tests/fixtures/durability';
 import { displayProgress } from '../aggregates/totals';
 import { createDefaultSettings } from '../schemas/settings';
 import { type LocalDurableState, mergeSettings, planMirrorMerge } from './restore';
 
 describe('mirror merge after an eviction', () => {
-  const plan = planMirrorMerge(emptyLocalState(), criticalState(), 'Europe/Paris');
+  const plan = planMirrorMerge(emptyLocalState(), criticalState());
 
   it('carries every device over and starts a new epoch', () => {
     expect(plan.newEpoch).toBe(true);
@@ -14,12 +14,7 @@ describe('mirror merge after an eviction', () => {
     expect(displayProgress({ devices: {} }, plan.carryOver).xp).toBe(1200);
   });
 
-  it('restores badges, milestones, settings and recent activity', () => {
-    expect(plan.achievements).toEqual([
-      { id: 'first-break', unlockedAt: NOW, localDate: '2026-12-15', deviceId: DEVICE_A },
-      { id: 'early-bird', unlockedAt: NOW, localDate: '2026-12-15', deviceId: DEVICE_A },
-    ]);
-    expect(plan.milestones).toEqual([{ id: 'first-share', at: NOW }]);
+  it('restores settings and recent activity', () => {
     expect(plan.settings).toEqual(criticalState().settings);
     expect(plan.restoredActivity).toEqual(['2026-12-13', '2026-12-14']);
   });
@@ -33,7 +28,7 @@ describe('mirror merge after a partial loss', () => {
   };
 
   it('starts a new epoch when the mirror knew more about this device', () => {
-    const plan = planMirrorMerge(emptyLocalState({ deviceId: DEVICE_A, totals }), criticalState(), 'UTC');
+    const plan = planMirrorMerge(emptyLocalState({ deviceId: DEVICE_A, totals }), criticalState());
     expect(plan.newEpoch).toBe(true);
     expect(plan.carryOver[DEVICE_A]).toEqual({ xp: 1200, breaks: 60, activeSeconds: 7200 });
   });
@@ -43,19 +38,9 @@ describe('mirror merge after a partial loss', () => {
       deviceId: DEVICE_B,
       progress: { xp: { [DEVICE_B]: 300 }, breaks: { [DEVICE_B]: 3 }, activeSeconds: { [DEVICE_B]: 90 } },
     });
-    const plan = planMirrorMerge(emptyLocalState({ deviceId: DEVICE_A, totals }), mirror, 'UTC');
+    const plan = planMirrorMerge(emptyLocalState({ deviceId: DEVICE_A, totals }), mirror);
     expect(plan.newEpoch).toBe(false);
     expect(plan.carryOver).toEqual({ [DEVICE_B]: { xp: 300, breaks: 3, activeSeconds: 90 } });
-  });
-
-  it('does not duplicate known badges and milestones', () => {
-    const plan = planMirrorMerge(
-      emptyLocalState({ deviceId: DEVICE_A, badgeIds: ['first-break'], milestoneIds: ['first-share'] }),
-      criticalState(),
-      'UTC',
-    );
-    expect(plan.achievements.map((badge) => badge.id)).toEqual(['early-bird']);
-    expect(plan.milestones).toEqual([]);
   });
 
   it('never decreases progress and is idempotent', () => {
@@ -65,11 +50,11 @@ describe('mirror merge after a partial loss', () => {
         const mirror = criticalState({ progress: { xp, breaks, activeSeconds: breaks } });
         const local: LocalDurableState = emptyLocalState({ deviceId: DEVICE_A, totals });
         const before = displayProgress(local.totals, local.carryOver);
-        const once = planMirrorMerge(local, mirror, 'UTC');
+        const once = planMirrorMerge(local, mirror);
         const after = displayProgress(local.totals, once.carryOver);
         expect(after.xp).toBeGreaterThanOrEqual(before.xp);
         expect(after.breaks).toBeGreaterThanOrEqual(before.breaks);
-        const twice = planMirrorMerge({ ...local, carryOver: once.carryOver }, mirror, 'UTC');
+        const twice = planMirrorMerge({ ...local, carryOver: once.carryOver }, mirror);
         expect(twice.carryOver).toEqual(once.carryOver);
       }),
     );

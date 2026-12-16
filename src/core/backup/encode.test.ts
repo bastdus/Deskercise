@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { QuestInstance } from '../schemas/history';
-import { MilestoneWire, QuestInstanceWire } from '../schemas/history';
-import type { Challenge } from '../schemas/library';
-import { ChallengeWire } from '../schemas/library';
+import { type ExerciseLog, ExerciseLogSchema, XpEventWire } from '../schemas/history';
+import { type DailySummary, DailySummaryWire } from '../schemas/summary';
 import { z } from '../schemas/zod';
 import { backupFileName, encodeBackupRow } from './encode';
 
@@ -16,31 +14,66 @@ function roundTrip<S extends z.ZodType>(wire: S, row: z.output<S>, encode: (row:
 }
 
 describe('backup row encoding', () => {
-  it('writes instants as ISO strings and decodes back, for every kind of row', () => {
-    const challenge: Challenge = {
-      id: '0199a8e0-0000-7000-8000-000000000c01',
-      createdAt: AT,
-      updatedAt: AT + 1,
-      deletedAt: AT + 2,
-      name: 'Five days',
-      programId: '0199a8e0-0000-7000-8000-000000000a01',
-      goal: { kind: 'program-days', count: 5, consecutiveWorkdays: false },
-    };
-    roundTrip(ChallengeWire, challenge, encodeBackupRow.challenges);
-    const quest: QuestInstance = {
-      id: 'daily:neck:2026-12-15',
-      kind: 'daily',
-      defId: 'neck',
-      from: '2026-12-15',
-      to: '2026-12-15',
-      target: 3,
-      progress: 3,
-      status: 'completed',
-      completedAt: AT,
-      rewardXp: 20,
-    };
-    roundTrip(QuestInstanceWire, quest, encodeBackupRow.quests);
-    roundTrip(MilestoneWire, { id: 'first-backup', at: AT }, encodeBackupRow.milestones);
+  const DEVICE = '0199a8e0-0000-7000-8000-ffffffffffff';
+  const SESSION = '0199a8e0-0000-7000-8000-00000000000a';
+  const summary: DailySummary = {
+    localDate: '2026-12-15',
+    deviceId: DEVICE,
+    reminders: 2,
+    completed: 1,
+    partial: 0,
+    skipped: 1,
+    missed: 0,
+    manual: 0,
+    counted: 1,
+    exercisesDone: 4,
+    activeSeconds: 120,
+    sessionXp: 50,
+    goalSnapshot: 6,
+    workdaySnapshot: true,
+    detail: 'live',
+    revision: 3,
+    updatedAt: AT,
+  };
+  const log: ExerciseLog = {
+    id: `${SESSION}:0`,
+    sessionId: SESSION,
+    deviceId: DEVICE,
+    localDate: '2026-12-15',
+    exerciseId: '0199a8e0-0000-7000-8000-00000000000e',
+    index: 0,
+    status: 'done',
+    measure: { kind: 'reps', reps: 10, secondsPerRep: 3 },
+    activeSeconds: 30,
+    xp: 12,
+  };
+
+  it('writes instants as ISO strings and decodes back', () => {
+    roundTrip(DailySummaryWire, summary, encodeBackupRow.dailySummaries);
+    roundTrip(ExerciseLogSchema, log, encodeBackupRow.exerciseLogs);
+    roundTrip(
+      XpEventWire,
+      { id: 'goal:2026-12-15', kind: 'goal', amount: 25, localDate: '2026-12-15', deviceId: DEVICE, at: AT },
+      encodeBackupRow.xpEvents,
+    );
+    // Current logs are written as they are, without a copy.
+    expect(encodeBackupRow.exerciseLogs(log)).toBe(log);
+  });
+
+  it('leaves out the fields older rows still hold (D78)', () => {
+    const olderLog = { ...log, zone: 'legs', tags: [], discreet: true } as ExerciseLog;
+    expect(encodeBackupRow.exerciseLogs(olderLog)).toEqual(log);
+    const olderSummary = {
+      ...summary,
+      discreetBreaks: 1,
+      firstStartMinute: 600,
+      lastStartMinute: 600,
+      byZone: { legs: { count: 1, seconds: 30 } },
+      byExercise: {},
+      byProgram: {},
+      byTag: {},
+    } as DailySummary;
+    expect(encodeBackupRow.dailySummaries(olderSummary)).toEqual(z.encode(DailySummaryWire, summary));
   });
 
   it('names files after the local date', () => {

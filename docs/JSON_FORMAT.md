@@ -44,7 +44,7 @@ dates are `YYYY-MM-DD`.
 | `exercises` | `{ exercises: Exercise[] }` (1–200)                     | Share several exercises                                           |
 | `program`   | `{ program, exercises: Exercise[] }`                    | Share one program, **self-contained**                             |
 | `programs`  | `{ programs: Program[] (1–50), exercises: Exercise[] }` | Share several programs                                            |
-| `challenge` | `{ challenge, program, exercises: Exercise[] }`         | A program + a goal; becomes a quest when imported                 |
+| `challenge` | `{ challenge, program, exercises: Exercise[] }`         | A program + a goal; recognised, never imported (D78)              |
 | `backup`    | see §5                                                  | Full or incremental copy of everything; device-to-device transfer |
 
 **Self-contained programs**: `exercises` contains **every** exercise referenced by the steps,
@@ -55,9 +55,9 @@ must resolve to an entry of `exercises`, otherwise the file is invalid.
 Entity fields are defined in [DATA_MODEL](DATA_MODEL.md) §3 (Exercise, Program) and below for
 challenges. Local-only fields (`origin`, `userModified`, `importedAt`) are never exported.
 
-The import screen currently accepts `exercise`, `exercises`, `program` and `programs` files.
-`challenge` and `backup` files are recognised and refused with a clear message until their
-increments ship (D30), so nothing is ever half-imported.
+The import screen accepts `exercise`, `exercises`, `program` and `programs` files. A `backup`
+file is refused there with a pointer to Settings › Backups. A `challenge` file is recognised and
+refused with a clear message: Deskercise has no challenges, quests or badges (D78).
 
 ## 3. Examples
 
@@ -211,13 +211,18 @@ a newer version of the same program later updates it.
     "until": "2026-12-15T16:42:07.000Z",
     "device": { "deviceId": "019a0b1c-2d3e-7f40-8152-637485960a1b" },
     "settings": { "…": "all sections, each with updatedAt" },
-    "library": { "exercises": [], "programs": [], "challenges": [] },
+    "library": { "exercises": [], "programs": [] },
     "history": { "sessions": [], "exerciseLogs": [], "dailySummaries": [], "xpEvents": [] },
-    "progress": { "achievements": [], "milestones": [], "quests": [], "carryOver": {} }
+    "progress": { "carryOver": {} }
   }
 }
 ```
 
+- Backups written before D78 also hold `library.challenges` and `progress.achievements`,
+  `milestones` and `quests`, daily summaries with `discreetBreaks`, `firstStartMinute`,
+  `lastStartMinute`, `byZone`, `byExercise`, `byProgram` and `byTag`, and exercise logs with
+  `zone`, `tags` and `discreet`. They still validate and import: those parts are dropped like any
+  unknown field (§8), and `schemaVersion` stays 1 (§9).
 - **Full**: everything. **Incremental**: `kind: "incremental"`, `since` required; contains only
   rows with `updatedAt > since` (deletions travel as soft-deleted rows). Rollup deletions are not
   included and never delete anything on the receiving side.
@@ -250,7 +255,7 @@ a newer version of the same program later updates it.
   import abandoned for 30 minutes, closed by the `maintenance` alarm) folds the streak again over
   the whole history; the best streak never decreases. Stopping keeps what was merged, and
   merging the same file again changes nothing, so an interrupted import is resumed by importing
-  the file again. Achievements and quests are re-evaluated once they exist (phase 2).
+  the file again.
 - What merging does in detail:
   - Settings: per section, the newest `updatedAt` wins, except that a section still holding the
     defaults written at install gives way, so a backup restored on a new computer brings its
@@ -283,8 +288,8 @@ What a backup leaves out or narrows down:
 - Built-in exercises and programs the user never edited or deleted: the seed brings them back.
 - Local-only fields: `origin`, `userModified`, `importedAt`.
 - In an incremental backup, exercise logs have no `updatedAt`: the file carries the logs of the
-  sessions it contains. XP events and milestones are filtered on `at`, achievements on
-  `unlockedAt`; quests, settings and `carryOver` always travel whole.
+  sessions it contains. XP events are filtered on `at`; settings and `carryOver` always travel
+  whole.
 
 ## 7. Import options
 
@@ -292,8 +297,7 @@ What a backup leaves out or narrows down:
 - **Backups**: file picker or drag & drop only (pasting a backup is refused with an explanation).
 - Flow: read (size cap) → gunzip if the first bytes are `1f 8b` (byte-capped stream) → parse →
   envelope check → version migration → media guard + strict validation → import plan →
-  **preview** (counts, per-item status and action) → apply → milestones and badges
-  ("Imported a friend's program", "Challenge accepted").
+  **preview** (counts, per-item status and action) → apply.
 
 ## 8. Validation and security
 
@@ -321,7 +325,6 @@ A 10-year power user with the default 12-month retention produces a ~20 MB backu
 | `instructions` | 1,000 (line breaks allowed) |
 | `description`  | 500                         |
 | `nickname`     | 40                          |
-| `tag`          | 30, `kebab-case`            |
 
 All text is NFC-normalised and trimmed; control characters (except `\n` where allowed) and bidi
 override characters are rejected. URLs inside text are allowed but always displayed as plain text,
@@ -351,7 +354,8 @@ Zod issues are turned into human-readable, localized messages with the item's po
 ## 9. Versioning and migrations
 
 - `schemaVersion` is bumped only for **breaking** changes. New optional fields don't bump it: an
-  older app strips them and says so in the preview.
+  older app strips them and says so in the preview. Until the first release, fields that leave
+  the format don't bump it either: newer apps drop them from older files (D73, D76, D78).
 - Older versions are migrated on import by a chain of pure functions
   (`core/exchange/migrations/v1-to-v2.ts`…), each tested against fixture files kept forever in
   `tests/fixtures/exchange/v<n>/`.

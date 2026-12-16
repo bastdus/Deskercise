@@ -1,6 +1,5 @@
 import type { ExerciseLog, Session } from '../schemas/history';
-import type { BodyZone } from '../schemas/primitives';
-import type { DailySummary } from '../schemas/summary';
+import { type DailySummary, LEGACY_SUMMARY_FIELDS } from '../schemas/summary';
 
 export interface SummaryInput {
   localDate: string;
@@ -18,10 +17,6 @@ export interface SummaryInput {
 
 const FINISHED = new Set<Session['status']>(['completed', 'partial', 'abandoned']);
 
-/**
- * The daily summary, rebuilt from the day's detailed rows (a few dozen at most): the same rows
- * always give the same counts, so writing twice is harmless.
- */
 /** The same record with its keys sorted: a summary's JSON must not depend on the order of its rows. */
 function sorted<T>(record: Record<string, T>): Record<string, T> {
   return Object.fromEntries(Object.entries(record).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
@@ -36,42 +31,14 @@ function canonical(value: unknown): string {
   );
 }
 
+/**
+ * The daily summary, rebuilt from the day's detailed rows (a few dozen at most): the same rows
+ * always give the same counts, so writing twice is harmless.
+ */
 export function buildDailySummary(input: SummaryInput): DailySummary {
   const { sessions, logs, previous } = input;
   const done = logs.filter((log) => log.status === 'done');
   const counted = sessions.filter((session) => session.counted);
-  const started = sessions.flatMap((session) => (session.startMinute === undefined ? [] : [session.startMinute]));
-  const logsBySession = new Map<string, ExerciseLog[]>();
-  for (const log of done) {
-    logsBySession.set(log.sessionId, [...(logsBySession.get(log.sessionId) ?? []), log]);
-  }
-
-  const byZone: DailySummary['byZone'] = {};
-  const byExercise: DailySummary['byExercise'] = {};
-  const byTag: DailySummary['byTag'] = {};
-  for (const log of done) {
-    const reps = log.measure.kind === 'reps' ? log.measure.reps : 0;
-    const zone = byZone[log.zone as BodyZone] ?? { count: 0, seconds: 0 };
-    byZone[log.zone as BodyZone] = { count: zone.count + 1, seconds: zone.seconds + log.activeSeconds };
-    const exercise = byExercise[log.exerciseId] ?? { count: 0, reps: 0, seconds: 0, bestRepsInSession: 0 };
-    byExercise[log.exerciseId] = {
-      count: exercise.count + 1,
-      reps: exercise.reps + reps,
-      seconds: exercise.seconds + log.activeSeconds,
-      bestRepsInSession: Math.max(exercise.bestRepsInSession, reps),
-    };
-    for (const tag of log.tags) {
-      const stat = byTag[tag] ?? { count: 0, reps: 0 };
-      byTag[tag] = { count: stat.count + 1, reps: stat.reps + reps };
-    }
-  }
-  const byProgram: DailySummary['byProgram'] = {};
-  for (const session of counted) {
-    if (session.programId) {
-      byProgram[session.programId] = (byProgram[session.programId] ?? 0) + 1;
-    }
-  }
-
   const keepSnapshot = previous !== undefined && previous.counted > 0;
   return {
     localDate: input.localDate,
@@ -89,15 +56,6 @@ export function buildDailySummary(input: SummaryInput): DailySummary {
       0,
     ),
     sessionXp: sessions.reduce((sum, session) => sum + (session.xp?.total ?? 0), 0),
-    discreetBreaks: counted.filter((session) => {
-      const sessionLogs = logsBySession.get(session.id) ?? [];
-      return sessionLogs.length > 0 && sessionLogs.every((log) => log.discreet);
-    }).length,
-    ...(started.length > 0 ? { firstStartMinute: Math.min(...started), lastStartMinute: Math.max(...started) } : {}),
-    byZone: sorted(byZone),
-    byExercise: sorted(byExercise),
-    byProgram: sorted(byProgram),
-    byTag: sorted(byTag),
     goalSnapshot: keepSnapshot ? previous.goalSnapshot : Math.min(16, Math.max(1, input.goal)),
     workdaySnapshot: previous?.workdaySnapshot ?? input.workday,
     detail: 'live',
@@ -106,11 +64,15 @@ export function buildDailySummary(input: SummaryInput): DailySummary {
   };
 }
 
+/** Not counts: the bookkeeping, and the detail fields older summaries still hold (D78). */
+const NOT_COUNTS = new Set<string>(['revision', 'updatedAt', ...LEGACY_SUMMARY_FIELDS]);
+
 /**
  * True when nothing a summary counts has changed (so the write can be skipped), whatever the
- * order of the keys in its records.
+ * order of its keys. An older summary is not rewritten only to drop its detail fields.
  */
 export function sameCounts(a: DailySummary, b: DailySummary): boolean {
-  const strip = ({ revision: _r, updatedAt: _u, ...rest }: DailySummary) => canonical(rest);
-  return strip(a) === strip(b);
+  const counts = (summary: DailySummary) =>
+    canonical(Object.fromEntries(Object.entries(summary).filter(([key]) => !NOT_COUNTS.has(key))));
+  return counts(a) === counts(b);
 }

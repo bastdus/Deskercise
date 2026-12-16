@@ -216,8 +216,7 @@ export function* generateDataset(options: DatasetOptions): Generator<DayBatch, D
         let activeSeconds = 0;
         for (const step of plan.steps) {
           const done = step.index < stepsDone;
-          const exercise = exercises.get(step.exerciseId);
-          if (!exercise) {
+          if (!exercises.has(step.exerciseId)) {
             continue;
           }
           if (done) {
@@ -235,9 +234,6 @@ export function* generateDataset(options: DatasetOptions): Generator<DayBatch, D
             measure: step.measure,
             activeSeconds: done ? step.seconds : 0,
             xp: done ? exerciseShare(step.index, plan.steps.length, rules) : 0,
-            zone: exercise.zones[0] ?? 'full-body',
-            tags: [],
-            discreet: exercise.discreet,
           });
         }
         const endedAt = startedAt + (activeSeconds + plan.restSeconds * plan.steps.length) * 1000;

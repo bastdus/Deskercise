@@ -104,15 +104,34 @@ describe('backup files', () => {
     await expect(backupText({ kind: 'incremental', since: null })).rejects.toBeInstanceOf(BackupError);
   });
 
-  it('remembers the last backup and unlocks the badge once', async () => {
+  it('remembers the last backup, never in the future and never backwards', async () => {
     const first = await command(app, 'backup.recorded', { kind: 'full', until: NOW - 1000 });
-    expect(first).toMatchObject({ ok: true, result: { firstBackup: true, lastBackupAt: NOW - 1000 } });
+    expect(first).toMatchObject({ ok: true, result: { lastBackupAt: NOW - 1000 } });
     const second = await command(app, 'backup.recorded', { kind: 'incremental', until: NOW + 60_000 });
     // Clamped to now, never in the future.
-    expect(second).toMatchObject({ ok: true, result: { firstBackup: false, lastBackupAt: NOW } });
+    expect(second).toMatchObject({ ok: true, result: { lastBackupAt: NOW } });
     const stale = await command(app, 'backup.recorded', { kind: 'full', until: NOW - 5000 });
     expect(stale).toMatchObject({ ok: true, result: { lastBackupAt: NOW } });
-    expect(await db.achievements.get('first-backup')).toBeDefined();
-    expect(await db.milestones.get('first-backup')).toBeDefined();
+    expect(await db.meta.get('lastBackupAt')).toEqual({ key: 'lastBackupAt', value: NOW });
+  });
+
+  it('leaves out the fields older rows still hold (D78)', async () => {
+    const [log] = await db.exerciseLogs.limit(1).toArray();
+    const [summary] = await db.dailySummaries.limit(1).toArray();
+    if (!log || !summary) {
+      throw new Error('history expected');
+    }
+    await db.exerciseLogs.put({ ...log, zone: 'legs', tags: [], discreet: true } as typeof log);
+    await db.dailySummaries.put({ ...summary, byZone: {}, discreetBreaks: 0 } as typeof summary);
+    const file = JSON.parse(await backupText());
+    expect(file.data.history.exerciseLogs.find((row: { id: string }) => row.id === log.id)).toEqual(log);
+    const written = file.data.history.dailySummaries.find(
+      (row: { localDate: string; deviceId: string }) =>
+        row.localDate === summary.localDate && row.deviceId === summary.deviceId,
+    );
+    expect(written).not.toHaveProperty('byZone');
+    expect(written).not.toHaveProperty('discreetBreaks');
+    expect(Object.keys(file.data.library)).toEqual(['exercises', 'programs']);
+    expect(Object.keys(file.data.progress)).toEqual(['carryOver']);
   });
 });

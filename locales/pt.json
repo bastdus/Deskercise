@@ -138,7 +138,7 @@
       "fullFrom": "Backup completo de {{date}}",
       "changesFrom": "Alterações guardadas em {{date}}",
       "rescueFrom": "Arquivo de recuperação de {{date}}",
-      "counts": "Sessões: {{breaks}} · Dias: {{days}} · Exercícios e programas: {{items}} · Medalhas: {{badges}}",
+      "counts": "Sessões: {{breaks}} · Dias: {{days}} · Exercícios e programas: {{items}}",
       "skipped": "Linhas danificadas deixadas de fora: {{rows}}",
       "mergeHint": "Tudo o que está aqui é mantido. Quando o arquivo e este navegador têm o mesmo item, vence a versão mais recente.",
       "merge": "Juntar aos meus dados",

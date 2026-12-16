@@ -9,15 +9,15 @@
 
 ## 1. Principles
 
-| Principle                   | What it means in the code                                                                                                                                       |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Local-first, no backend** | The extension makes **zero network requests**. No accounts, no analytics, no remote config.                                                                     |
-| **Single writer**           | Only the background context writes to IndexedDB, through a typed command API. Pages read directly.                                                              |
-| **Pure core**               | All business rules live in `src/core/`: plain TypeScript, no browser API, no DOM, no Dexie, no React. Time is injected (`Clock`).                               |
-| **Content is data**         | Seed exercises, programs, achievements, quests, events, level titles, cosmetics, rules and translations are JSON files validated against the Zod schemas in CI. |
-| **Durability first**        | Every write updates a small critical-state mirror; history is aggregated as it is written; rollups never change what the user sees.                             |
-| **Text only**               | No media anywhere in data or exchange files. The only visuals are the UI, the code-drawn mascot, the store icons and share cards rendered on the fly.           |
-| **Ethical engagement**      | No guilt, no punishment, no dark patterns. Pausing is always safe.                                                                                              |
+| Principle                   | What it means in the code                                                                                                                             |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Local-first, no backend** | The extension makes **zero network requests**. No accounts, no analytics, no remote config.                                                           |
+| **Single writer**           | Only the background context writes to IndexedDB, through a typed command API. Pages read directly.                                                    |
+| **Pure core**               | All business rules live in `src/core/`: plain TypeScript, no browser API, no DOM, no Dexie, no React. Time is injected (`Clock`).                     |
+| **Content is data**         | Seed exercises, programs, level titles, cosmetics, rules and translations are JSON files validated against the Zod schemas in CI.                     |
+| **Durability first**        | Every write updates a small critical-state mirror; history is aggregated as it is written; rollups never change what the user sees.                   |
+| **Text only**               | No media anywhere in data or exchange files. The only visuals are the UI, the code-drawn mascot, the store icons and share cards rendered on the fly. |
+| **Ethical engagement**      | No guilt, no punishment, no dark patterns. Pausing is always safe.                                                                                    |
 
 ## 2. Runtime contexts
 
@@ -102,9 +102,6 @@ deskercise/
 ├── data/                                   # community content, plain JSON, validated in CI
 │   ├── exercises/<slug>.json               # one "exercise" envelope per file (same format as shares)
 │   ├── programs/<slug>.json                # one "program" envelope per file (steps → data/exercises)
-│   ├── achievements/<group>.json
-│   ├── quests/daily.json · weekly.json
-│   ├── events/<yyyy>-<slug>.json           # seasonal events (quests, badges, cosmetics)
 │   ├── levels.json · cosmetics.json
 │   └── rules/gamification.json · scheduler.json
 ├── locales/  en · fr · es · it · de · pt (.json)   # UI strings (i18next JSON v4)
@@ -130,8 +127,7 @@ deskercise/
 │   │   │                  · critical-state · rules · envelope (all file types) · content (built-ins)
 │   │   ├── scheduler/     next-reminder.ts · decide.ts · pick-program.ts
 │   │   ├── session/       outcome.ts · xp.ts
-│   │   ├── gamification/  levels · streak · bonuses · metrics · achievements · quests
-│   │   │                  · rng · cosmetics · events
+│   │   ├── gamification/  levels · streak · bonuses · rng · cosmetics
 │   │   ├── aggregates/    daily-summary.ts · totals.ts · records.ts · rollup.ts
 │   │   ├── exchange/      filenames · unknown-fields · codec · migrations/ · media-guard · limits
 │   │   │                  · import-plan · merge
@@ -189,7 +185,7 @@ export interface Clock {
   `disambiguation: "compatible"`: in a DST gap the time moves forward, in an overlap the earlier
   instant wins.
 - Monotonic guards: `lastSeenNow` is persisted. A backwards jump of more than 5 minutes is logged
-  and never re-evaluates a day that was already evaluated (streaks, quests).
+  and never re-evaluates a day that was already evaluated (streaks).
 
 ## 6. Background (service worker) design
 
@@ -204,13 +200,13 @@ Rules every contributor must follow:
 6. `setTimeout`/`setInterval` are banned in `src/background` (lint rule) except for sub-second UI
    debounce that is safe to lose.
 
-| Alarm         | Schedule                                                              | Work                                                                                                              |
-| ------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `reminder`    | one-shot at the next due time (recomputed after every relevant event) | decide → idle check → create pending session → notify                                                             |
-| `tick`        | every 5 min                                                           | day rollover (streak evaluation, quest rotation, end-of-day recap flag), re-arm `reminder`, refresh toolbar badge |
-| `maintenance` | every 6 h + 1 min after startup                                       | rollup chunks, pending jobs, integrity check                                                                      |
-| `backup`      | every hour, first run 2 min after start                               | automatic backup if due and the user is active, delete files beyond the last N                                    |
-| `sync-flush`  | 1 min after a dirty mark (phase 2)                                    | push critical state to `storage.sync` within quotas                                                               |
+| Alarm         | Schedule                                                              | Work                                                                                              |
+| ------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `reminder`    | one-shot at the next due time (recomputed after every relevant event) | decide → idle check → create pending session → notify                                             |
+| `tick`        | every 5 min                                                           | day rollover (streak evaluation, end-of-day recap flag), re-arm `reminder`, refresh toolbar badge |
+| `maintenance` | every 6 h + 1 min after startup                                       | rollup chunks, pending jobs, integrity check                                                      |
+| `backup`      | every hour, first run 2 min after start                               | automatic backup if due and the user is active, delete files beyond the last N                    |
+| `sync-flush`  | 1 min after a dirty mark (phase 2)                                    | push critical state to `storage.sync` within quotas                                               |
 
 ### Reminder pipeline
 
@@ -252,9 +248,8 @@ Rules every contributor must follow:
 | session    | `session.start` · `session.complete` · `session.skip` · `session.snooze` · `session.abandon`                                                                                      |
 | schedule   | `schedule.pauseToday` · `schedule.resume` · `schedule.discreetFor`                                                                                                                |
 | exchange   | `exchange.import` (file text + choices; the background parses and plans again) · `exchange.recordExport` · `share.recorded` (a card was shared: "First share")                    |
-| backup     | `backup.recorded` (a page saved a backup file: `lastBackupAt`, "First backup")                                                                                                    |
+| backup     | `backup.recorded` (a page saved a backup file: `lastBackupAt`)                                                                                                                    |
 | dev        | `dev.remindNow`: development and E2E builds only (`wxt build --mode e2e`), refused in release builds                                                                              |
-| quests     | `quest.reroll`                                                                                                                                                                    |
 | durability | `recovery.restoreFromMirror` · `import.begin` / `import.batch` / `import.commit` / `import.cancel` (merge a backup, batch by batch) · `backup.recorded` · `backup.reminder`       |
 
 - Payloads are validated with the same Zod schemas as the data model.
@@ -295,7 +290,7 @@ Rules every contributor must follow:
   `public/_locales/*/messages.json` (`pt` maps to `pt_BR` and `pt_PT`). `pnpm check:locales`
   reports missing keys, unknown keys and placeholder mismatches. Core code never contains
   user-facing strings: it returns message keys + params. Built-in content (exercise names and
-  instructions, level titles, badges, quests) carries its own translations for the same six
+  instructions, level titles) carries its own translations for the same six
   languages in `data/`.
 - **Accessibility (WCAG AA)**: Radix primitives, visible focus, every control labelled, colour is
   never the only signal, `aria-live="polite"` for step changes and timer milestones (not every
@@ -366,14 +361,14 @@ toggled; the nickname is off by default. Nothing is ever shared automatically.
 
 ## 12. Testing strategy
 
-| Level          | Tool                                                              | Scope                                                                                                                             |
-| -------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Unit           | Vitest (Node) + `manualClock`                                     | All of `core`: scheduler, XP, levels, week streak, bonuses, quests, achievements, codec, migrations, merges, mirror, share layout |
-| Property       | fast-check                                                        | Merge is commutative and idempotent, rollup invariance                                                                            |
-| DB integration | Vitest + fake-indexeddb                                           | Write units, aggregate consistency, idempotency, migrations, jobs resuming after a simulated kill                                 |
-| Performance    | Vitest browser mode (Chromium via Playwright), **real IndexedDB** | Budgets on the synthetic 10-year dataset (STORAGE §10)                                                                            |
-| E2E            | Playwright with the built extension (Chromium)                    | Onboarding, reminder → session → XP, import/export, share card, recovery screen, axe scans                                        |
-| Firefox        | `web-ext lint` + build smoke test                                 | Manifest and API compatibility                                                                                                    |
+| Level          | Tool                                                              | Scope                                                                                             |
+| -------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Unit           | Vitest (Node) + `manualClock`                                     | All of `core`: scheduler, XP, levels, streak, bonuses, codec, migrations, merges, mirror          |
+| Property       | fast-check                                                        | Merge is commutative and idempotent, rollup invariance                                            |
+| DB integration | Vitest + fake-indexeddb                                           | Write units, aggregate consistency, idempotency, migrations, jobs resuming after a simulated kill |
+| Performance    | Vitest browser mode (Chromium via Playwright), **real IndexedDB** | Budgets on the synthetic 10-year dataset (STORAGE §10)                                            |
+| E2E            | Playwright with the built extension (Chromium)                    | Onboarding, reminder → session → XP, import/export, share card, recovery screen, axe scans        |
+| Firefox        | `web-ext lint` + build smoke test                                 | Manifest and API compatibility                                                                    |
 
 Coverage threshold: 80 % lines and branches on `src/core` (enforced by Vitest).
 

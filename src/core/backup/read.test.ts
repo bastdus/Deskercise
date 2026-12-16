@@ -7,6 +7,7 @@ import { type BackupData, emptyRows, readBackupFile } from './read';
 const PROGRAM = '0199a8e0-0000-7000-8000-100000000001';
 const AT = Date.UTC(2026, 11, 15, 9);
 const DEVICE = '0199a8e0-0000-7000-8000-00000000d001';
+const CARRIED = { xp: 120, breaks: 3, activeSeconds: 600 };
 
 function backup(overrides: Record<string, unknown> = {}, data: Record<string, unknown> = {}) {
   return {
@@ -22,9 +23,9 @@ function backup(overrides: Record<string, unknown> = {}, data: Record<string, un
       until: '2026-12-15T09:00:00.000Z',
       device: { deviceId: DEVICE },
       settings: encodeBackupSettings(createDefaultSettings(AT, [PROGRAM])),
-      library: { exercises: [], programs: [], challenges: [] },
+      library: { exercises: [], programs: [] },
       history: { sessions: [], exerciseLogs: [], dailySummaries: [], xpEvents: [] },
-      progress: { achievements: [], milestones: [], quests: [], carryOver: {} },
+      progress: { carryOver: {} },
       ...data,
     },
     ...overrides,
@@ -33,25 +34,108 @@ function backup(overrides: Record<string, unknown> = {}, data: Record<string, un
 
 describe('reading a backup file', () => {
   it('reads a valid backup, instants in milliseconds, unknown fields stripped', () => {
+    const result = readBackupFile(backup({ extra: true }, { progress: { carryOver: { [DEVICE]: CARRIED } } }));
+    expect(result).toMatchObject({
+      ok: true,
+      data: { source: 'backup', kind: 'full', exportedAt: AT, deviceId: DEVICE, carryOver: { [DEVICE]: CARRIED } },
+    });
+    expect(result.ok && result.data.settings?.backup.updatedAt).toBe(AT);
+  });
+
+  it('reads a backup written before D78, ignoring badges, milestones, quests, challenges and old details', () => {
+    const session = '0199a8e0-0000-7000-8000-00000000000a';
+    const log = {
+      id: `${session}:0`,
+      sessionId: session,
+      deviceId: DEVICE,
+      localDate: '2026-12-15',
+      exerciseId: '0199a8e0-0000-7000-8000-00000000000e',
+      index: 0,
+      status: 'done',
+      measure: { kind: 'duration', seconds: 30 },
+      activeSeconds: 30,
+      xp: 12,
+    };
+    const summary = {
+      localDate: '2026-12-15',
+      deviceId: DEVICE,
+      reminders: 1,
+      completed: 1,
+      partial: 0,
+      skipped: 0,
+      missed: 0,
+      manual: 0,
+      counted: 1,
+      exercisesDone: 1,
+      activeSeconds: 30,
+      sessionXp: 50,
+      goalSnapshot: 6,
+      workdaySnapshot: true,
+      detail: 'live',
+      revision: 1,
+      updatedAt: '2026-12-15T09:00:00.000Z',
+    };
     const result = readBackupFile(
       backup(
-        { extra: true },
+        {},
         {
+          library: {
+            exercises: [],
+            programs: [],
+            challenges: [
+              {
+                id: '0199a8e0-0000-7000-8000-000000000c01',
+                createdAt: '2026-12-15T09:00:00.000Z',
+                updatedAt: '2026-12-15T09:00:00.000Z',
+                name: 'Five days',
+                programId: PROGRAM,
+                goal: { kind: 'program-days', count: 5, consecutiveWorkdays: false },
+              },
+            ],
+          },
+          history: {
+            sessions: [],
+            exerciseLogs: [{ ...log, zone: 'legs', tags: [], discreet: true }],
+            dailySummaries: [
+              {
+                ...summary,
+                discreetBreaks: 1,
+                firstStartMinute: 600,
+                lastStartMinute: 600,
+                byZone: { legs: { count: 1, seconds: 30 } },
+                byExercise: {},
+                byProgram: {},
+                byTag: {},
+              },
+            ],
+            xpEvents: [],
+          },
           progress: {
-            achievements: [],
+            achievements: [
+              { id: 'first-backup', unlockedAt: '2026-12-15T09:00:00.000Z', localDate: '2026-12-15', deviceId: DEVICE },
+            ],
             milestones: [{ id: 'first-backup', at: '2026-12-15T09:00:00.000Z' }],
             quests: [],
-            carryOver: {},
+            carryOver: { [DEVICE]: CARRIED },
           },
         },
       ),
     );
-    expect(result).toMatchObject({
-      ok: true,
-      data: { source: 'backup', kind: 'full', exportedAt: AT, deviceId: DEVICE },
-    });
-    expect(result.ok && result.data.rows.milestones).toEqual([{ id: 'first-backup', at: AT }]);
-    expect(result.ok && result.data.settings?.backup.updatedAt).toBe(AT);
+    expect(result.ok).toBe(true);
+    if (!result.ok) {
+      return;
+    }
+    expect(Object.keys(result.data.rows).sort()).toEqual([
+      'dailySummaries',
+      'exerciseLogs',
+      'exercises',
+      'programs',
+      'sessions',
+      'xpEvents',
+    ]);
+    expect(result.data.rows.exerciseLogs).toEqual([log]);
+    expect(result.data.rows.dailySummaries).toEqual([{ ...summary, updatedAt: AT }]);
+    expect(result.data.carryOver).toEqual({ [DEVICE]: CARRIED });
   });
 
   it('refuses what is not a backup, with a reason', () => {

@@ -5,27 +5,14 @@ import { upgradeLegacyLibrary } from '../library/legacy';
 import { type CarryOverMap, CarryOverMapSchema } from '../schemas/aggregates';
 import { BackupFileSchema, FORMAT, SCHEMA_VERSION } from '../schemas/envelope';
 import {
-  type AchievementUnlock,
-  AchievementUnlockSchema,
   type ExerciseLog,
   ExerciseLogSchema,
-  type Milestone,
-  MilestoneSchema,
-  type QuestInstance,
-  QuestInstanceSchema,
   type Session,
   SessionSchema,
   type XpEvent,
   XpEventSchema,
 } from '../schemas/history';
-import {
-  type Challenge,
-  ChallengeSchema,
-  type Exercise,
-  ExerciseSchema,
-  type Program,
-  ProgramSchema,
-} from '../schemas/library';
+import { type Exercise, ExerciseSchema, type Program, ProgramSchema } from '../schemas/library';
 import { UuidSchema } from '../schemas/primitives';
 import { type Settings, SettingsSchema } from '../schemas/settings';
 import { type DailySummary, DailySummarySchema } from '../schemas/summary';
@@ -43,14 +30,10 @@ const FORMAT_KEYS = new Set(['sounds', 'soundSet']);
 export interface ImportRows {
   exercises: Exercise[];
   programs: Program[];
-  challenges: Challenge[];
   sessions: Session[];
   exerciseLogs: ExerciseLog[];
   dailySummaries: DailySummary[];
   xpEvents: XpEvent[];
-  achievements: AchievementUnlock[];
-  milestones: Milestone[];
-  quests: QuestInstance[];
 }
 
 export type ImportTable = keyof ImportRows;
@@ -58,14 +41,10 @@ export type ImportTable = keyof ImportRows;
 export const IMPORT_TABLES = [
   'exercises',
   'programs',
-  'challenges',
   'sessions',
   'exerciseLogs',
   'dailySummaries',
   'xpEvents',
-  'achievements',
-  'milestones',
-  'quests',
 ] as const satisfies readonly ImportTable[];
 
 export interface BackupData {
@@ -93,21 +72,18 @@ export function emptyRows(): ImportRows {
   return {
     exercises: [],
     programs: [],
-    challenges: [],
     sessions: [],
     exerciseLogs: [],
     dailySummaries: [],
     xpEvents: [],
-    achievements: [],
-    milestones: [],
-    quests: [],
   };
 }
 
 /**
  * Read a parsed backup or rescue file (docs/JSON_FORMAT.md §7–8). Every file is untrusted: the
  * envelope, the depth and the media guard come first, then strict validation, which strips
- * unknown fields and turns ISO instants into milliseconds.
+ * unknown fields and turns ISO instants into milliseconds. Parts of older files that no longer
+ * exist (challenges, achievements, milestones, quests, summary details: D78) are dropped that way.
  */
 export function readBackupFile(input: unknown): BackupReadResult {
   const raw = upgradeLegacyBackup(input);
@@ -150,13 +126,7 @@ export function readBackupFile(input: unknown): BackupReadResult {
       deviceId: data.device.deviceId,
       settings: data.settings,
       carryOver: data.progress.carryOver,
-      rows: {
-        ...data.library,
-        ...data.history,
-        achievements: data.progress.achievements,
-        milestones: data.progress.milestones,
-        quests: data.progress.quests,
-      },
+      rows: { ...data.library, ...data.history },
       skipped: 0,
     },
   };
@@ -178,14 +148,10 @@ function upgradeLegacyBackup(raw: unknown): unknown {
 const RESCUE_SCHEMAS = {
   exercises: ExerciseSchema,
   programs: ProgramSchema,
-  challenges: ChallengeSchema,
   sessions: SessionSchema,
   exerciseLogs: ExerciseLogSchema,
   dailySummaries: DailySummarySchema,
   xpEvents: XpEventSchema,
-  achievements: AchievementUnlockSchema,
-  milestones: MilestoneSchema,
-  quests: QuestInstanceSchema,
 } as const satisfies Record<ImportTable, z.ZodType>;
 
 /**

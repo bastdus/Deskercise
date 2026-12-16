@@ -1,13 +1,5 @@
 import { Dexie, type EntityTable, type Table } from 'dexie';
-import type {
-  AchievementUnlock,
-  ExerciseLog,
-  Milestone,
-  QuestInstance,
-  Session,
-  XpEvent,
-} from '@/core/schemas/history';
-import type { Challenge } from '@/core/schemas/library';
+import type { ExerciseLog, Session, XpEvent } from '@/core/schemas/history';
 import type { ExerciseRow, ProgramRow, SettingsRow } from '@/core/schemas/rows';
 import type { DailySummary } from '@/core/schemas/summary';
 import { DATABASE_NAME, type TableName } from './names';
@@ -56,10 +48,6 @@ export type DeskerciseDb = Dexie & {
   dailySummaries: Table<DailySummary, DailySummaryKey>;
   aggregates: EntityTable<AggregateRow, 'key'>;
   xpEvents: EntityTable<XpEvent, 'id'>;
-  achievements: EntityTable<AchievementUnlock, 'id'>;
-  milestones: EntityTable<Milestone, 'id'>;
-  quests: EntityTable<QuestInstance, 'id'>;
-  challenges: EntityTable<Challenge, 'id'>;
   jobs: EntityTable<JobRow, 'id'>;
 };
 
@@ -107,5 +95,7 @@ export function createDatabase(name: string = DATABASE_NAME): DeskerciseDb {
   db.version(3)
     .stores({ timeOff: null })
     .upgrade((tx) => tx.table('aggregates').delete('streak'));
+  // D78: no badges, milestones, quests or challenges.
+  db.version(4).stores({ achievements: null, milestones: null, quests: null, challenges: null });
   return db;
 }

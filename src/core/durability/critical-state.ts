@@ -3,7 +3,6 @@ import type { CarryOverMap, Totals } from '../schemas/aggregates';
 import { type CriticalState, CriticalStateSchema, MAX_DEVICES } from '../schemas/critical-state';
 import type { Settings } from '../schemas/settings';
 import { addDays, daysBetween, type LocalDate } from '../time/local-date';
-import { unionSorted } from './crdt';
 
 /** Days of activity kept in the mirror: enough to rebuild the week streak on a fresh install. */
 export const ACTIVITY_DAYS = 120;
@@ -87,8 +86,6 @@ export interface CriticalStateInput {
   carryOver: CarryOverMap;
   /** Days with at least one counted break, from daily summaries and restored activity. */
   activeDates: Iterable<LocalDate>;
-  badges: readonly string[];
-  milestones: readonly string[];
   settings: Settings;
   lastBackupAt?: number | undefined;
 }
@@ -103,8 +100,6 @@ export function buildCriticalState(input: CriticalStateInput): CriticalState {
     updatedAt: input.now,
     progress: counters,
     recentActivity: encodeActivity(input.activeDates, input.today),
-    badges: unionSorted(input.badges),
-    milestones: unionSorted(input.milestones),
     settings: input.settings,
     ...(input.lastBackupAt === undefined ? {} : { lastBackupAt: input.lastBackupAt }),
   };

@@ -180,10 +180,6 @@ export function createProgress({ db, clock }: BackgroundContext, rules: Rules) {
           measure: step.measure,
           activeSeconds: step.activeSeconds,
           xp: step.status === 'done' ? exerciseShare(step.index, ended.stepsTotal, rules.gamification) : 0,
-          // Snapshots keep stats right after the exercise is edited or deleted.
-          zone: exercise.zones[0] ?? 'full-body',
-          tags: [],
-          discreet: exercise.discreet,
         },
       ];
     });

@@ -193,7 +193,6 @@ export function RestoreSection() {
               breaks: number(state.preview.breaks),
               days: number(state.preview.days),
               items: number(state.preview.libraryItems),
-              badges: number(state.preview.badges),
             })}
           </p>
           {state.preview.skipped > 0 ? (

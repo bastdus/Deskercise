@@ -1,9 +1,9 @@
 import { applyBonus, applySummaryChange } from '@/core/aggregates/totals';
 import { batchSize, type ImportBatch } from '@/core/backup/batches';
-import { earlierRow, keptSummary, mergeCarryOver, mergeQuest, mergeSettings, newerRow } from '@/core/backup/merge';
-import type { AchievementUnlock, ExerciseLog, Milestone, QuestInstance, Session } from '@/core/schemas/history';
+import { keptSummary, mergeCarryOver, mergeSettings, newerRow } from '@/core/backup/merge';
+import type { ExerciseLog, Session } from '@/core/schemas/history';
 import { SETTINGS_ROW_ID } from '@/core/schemas/keys';
-import type { Challenge, Exercise, Program } from '@/core/schemas/library';
+import type { Exercise, Program } from '@/core/schemas/library';
 import type { ExerciseRow, ProgramRow } from '@/core/schemas/rows';
 import type { DailySummary } from '@/core/schemas/summary';
 import type { LocalDate } from '@/core/time/local-date';
@@ -16,16 +16,7 @@ import type { BackgroundContext } from './context';
 import { PROGRESS_TABLES, type Progress } from './progress';
 
 /** Every table a batch reads or writes. */
-export const IMPORT_TABLES: readonly TableName[] = [
-  ...PROGRESS_TABLES,
-  'programs',
-  'challenges',
-  'achievements',
-  'milestones',
-  'quests',
-  'jobs',
-  'meta',
-];
+export const IMPORT_TABLES: readonly TableName[] = [...PROGRESS_TABLES, 'programs', 'jobs', 'meta'];
 const FINISH_TABLES: readonly TableName[] = [...PROGRESS_TABLES, 'jobs', 'meta'];
 
 /** An import whose page stopped sending batches for this long is finished as cancelled. */
@@ -186,14 +177,6 @@ export function createBackupImport(
         };
         await mergeById<ExerciseRow, Exercise>(db.exercises, rows.exercises, libraryItem);
         await mergeById<ProgramRow, Program>(db.programs, rows.programs, libraryItem);
-        await mergeById<Challenge, Challenge>(db.challenges, rows.challenges, newerRow);
-        await mergeById<AchievementUnlock, AchievementUnlock>(db.achievements, rows.achievements, (local, row) =>
-          earlierRow(local, row, (unlock) => unlock.unlockedAt),
-        );
-        await mergeById<Milestone, Milestone>(db.milestones, rows.milestones, (local, row) =>
-          earlierRow(local, row, (milestone) => milestone.at),
-        );
-        await mergeById<QuestInstance, QuestInstance>(db.quests, rows.quests, mergeQuest);
 
         // History: sessions by `updatedAt`; logs follow their session.
         const sessionsWritten = await mergeById<Session, Session>(db.sessions, rows.sessions, newerRow);

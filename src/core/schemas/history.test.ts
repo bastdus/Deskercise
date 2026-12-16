@@ -45,12 +45,26 @@ describe('history rows', () => {
       measure: { kind: 'reps', reps: 10 },
       activeSeconds: 30,
       xp: 8,
-      zone: 'legs',
-      tags: ['squat'],
-      discreet: false,
     };
     expect(ExerciseLogSchema.safeParse(log).success).toBe(true);
     expect(ExerciseLogSchema.safeParse({ ...log, id: 'random' }).success).toBe(false);
+  });
+
+  it('loads logs written before D78, without their snapshots', () => {
+    const log = {
+      id: `${SESSION_ID}:3`,
+      sessionId: SESSION_ID,
+      deviceId: DEVICE_ID,
+      localDate: '2026-12-15',
+      exerciseId: EXERCISE_ID,
+      index: 3,
+      status: 'done',
+      measure: { kind: 'reps', reps: 10 },
+      activeSeconds: 30,
+      xp: 8,
+    };
+    const parsed = ExerciseLogSchema.parse({ ...log, zone: 'legs', tags: ['squat'], discreet: false });
+    expect(parsed).toEqual({ ...log, measure: { kind: 'reps', reps: 10, secondsPerRep: 3 } });
   });
 
   it('keys bonus XP by fact', () => {
@@ -61,7 +75,7 @@ describe('history rows', () => {
 });
 
 describe('aggregates and the mirror', () => {
-  it('accepts a partial zone breakdown', () => {
+  it('loads summaries written before D78, without their detail fields', () => {
     const summary = DailySummarySchema.safeParse({
       localDate: '2026-12-15',
       deviceId: DEVICE_ID,
@@ -89,9 +103,11 @@ describe('aggregates and the mirror', () => {
       updatedAt: 0,
     });
     expect(summary.success).toBe(true);
+    expect(summary.data).not.toHaveProperty('byZone');
+    expect(summary.data).not.toHaveProperty('discreetBreaks');
   });
 
-  it('validates the critical-state mirror', () => {
+  it('validates the critical-state mirror, older ones with badges and milestones included', () => {
     const state = {
       v: 1,
       deviceId: DEVICE_ID,
@@ -104,7 +120,9 @@ describe('aggregates and the mirror', () => {
       milestones: [],
       settings: createDefaultSettings(0, [PROGRAM_ID]),
     };
-    expect(CriticalStateSchema.safeParse(state).success).toBe(true);
+    const parsed = CriticalStateSchema.safeParse(state);
+    expect(parsed.success).toBe(true);
+    expect(parsed.data).not.toHaveProperty('badges');
     const tooManyDevices = Object.fromEntries(
       Array.from({ length: 17 }, (_, index) => [`019a0b1c-2d3e-7f40-8152-${String(index).padStart(12, '0')}`, 1]),
     );

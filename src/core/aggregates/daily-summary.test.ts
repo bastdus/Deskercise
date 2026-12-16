@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ExerciseLog, Session } from '../schemas/history';
+import type { DailySummary } from '../schemas/summary';
 import { buildDailySummary, sameCounts } from './daily-summary';
 
 const DEVICE = '0199a8e0-0000-7000-8000-ffffffffffff';
@@ -39,9 +40,6 @@ function log(sessionId: string, index: number, overrides: Partial<ExerciseLog> =
     measure: { kind: 'reps', reps: 10, secondsPerRep: 3 },
     activeSeconds: 30,
     xp: 6,
-    zone: 'legs',
-    tags: ['squat'],
-    discreet: true,
     ...overrides,
   };
 }
@@ -58,11 +56,7 @@ describe('daily summary', () => {
       session(b, { status: 'skipped', counted: false, xp: null, activeSeconds: 0 }),
       session(c, { trigger: 'manual', status: 'partial', stepsDone: 1, startMinute: 700, xp: null, counted: false }),
     ],
-    logs: [
-      log(a, 0),
-      log(a, 1, { measure: { kind: 'duration', seconds: 30 }, tags: [], zone: 'neck' }),
-      log(c, 0, { status: 'skipped' }),
-    ],
+    logs: [log(a, 0), log(a, 1, { measure: { kind: 'duration', seconds: 30 } }), log(c, 0, { status: 'skipped' })],
     goal: 6,
     workday: true,
     previous: undefined,
@@ -81,13 +75,6 @@ describe('daily summary', () => {
       exercisesDone: 2,
       activeSeconds: 120,
       sessionXp: 32,
-      discreetBreaks: 1,
-      firstStartMinute: 600,
-      lastStartMinute: 700,
-      byZone: { legs: { count: 1, seconds: 30 }, neck: { count: 1, seconds: 30 } },
-      byExercise: { [EX]: { count: 2, reps: 10, seconds: 60, bestRepsInSession: 10 } },
-      byProgram: { [PROGRAM]: 1 },
-      byTag: { squat: { count: 1, reps: 10 } },
       goalSnapshot: 6,
       workdaySnapshot: true,
       revision: 1,
@@ -111,8 +98,24 @@ describe('daily summary', () => {
       logs: [...input.logs].reverse(),
     });
     expect(JSON.stringify(backward)).toBe(JSON.stringify(forward));
-    // Summaries written before keys were sorted still compare equal.
-    const shuffled = { ...forward, byZone: { neck: forward.byZone.neck, legs: forward.byZone.legs } };
-    expect(sameCounts(shuffled, forward)).toBe(true);
+    const { counted, ...rest } = forward;
+    expect(sameCounts({ ...rest, counted } as DailySummary, forward)).toBe(true);
+  });
+
+  it('does not rewrite an older summary only to drop its detail fields (D78)', () => {
+    const summary = buildDailySummary(input);
+    expect(Object.keys(summary)).not.toContain('byZone');
+    const older = {
+      ...summary,
+      discreetBreaks: 1,
+      firstStartMinute: 600,
+      lastStartMinute: 700,
+      byZone: { legs: { count: 1, seconds: 30 } },
+      byExercise: { [EX]: { count: 2, reps: 10, seconds: 60, bestRepsInSession: 10 } },
+      byProgram: { [PROGRAM]: 1 },
+      byTag: { squat: { count: 1, reps: 10 } },
+    } as DailySummary;
+    expect(sameCounts(older, summary)).toBe(true);
+    expect(sameCounts({ ...older, counted: 2 }, summary)).toBe(false);
   });
 });

@@ -1,9 +1,8 @@
 import { progressCounters } from '../aggregates/totals';
 import type { CarryOverMap, Totals } from '../schemas/aggregates';
 import type { CriticalState } from '../schemas/critical-state';
-import type { AchievementUnlock, Milestone } from '../schemas/history';
 import type { Settings, SettingsSection } from '../schemas/settings';
-import { type LocalDate, localDateOf } from '../time/local-date';
+import type { LocalDate } from '../time/local-date';
 import { mergeGCounters, unionSorted } from './crdt';
 import { decodeActivity } from './critical-state';
 
@@ -12,8 +11,6 @@ export interface LocalDurableState {
   deviceId: string | undefined;
   totals: Totals;
   carryOver: CarryOverMap;
-  badgeIds: readonly string[];
-  milestoneIds: readonly string[];
   settings: Settings | undefined;
   restoredActivity: readonly LocalDate[];
 }
@@ -22,8 +19,6 @@ export interface MirrorMergePlan {
   /** Present when writes must continue under a fresh device id (docs/STORAGE.md §7.5). */
   newEpoch: boolean;
   carryOver: CarryOverMap;
-  achievements: AchievementUnlock[];
-  milestones: Milestone[];
   settings: Settings;
   restoredActivity: LocalDate[];
 }
@@ -41,10 +36,9 @@ export function mergeSettings(local: Settings, incoming: Settings): Settings {
 
 /**
  * Merge a surviving mirror into what the database still holds, after an eviction or a partial
- * loss. Counters, badges and milestones only grow; restored badges get the mirror's date, and an
- * imported backup with the real date later wins (earliest unlock wins).
+ * loss. Counters only grow; settings and restored active days are merged.
  */
-export function planMirrorMerge(local: LocalDurableState, mirror: CriticalState, timeZone: string): MirrorMergePlan {
+export function planMirrorMerge(local: LocalDurableState, mirror: CriticalState): MirrorMergePlan {
   const localCounters = progressCounters(local.totals, local.carryOver);
   const merged = {
     xp: mergeGCounters(localCounters.xp, mirror.progress.xp),
@@ -75,18 +69,9 @@ export function planMirrorMerge(local: LocalDurableState, mirror: CriticalState,
     (mirror.progress.xp[current] ?? 0) > (localCounters.xp[current] ?? 0) ||
     (mirror.progress.breaks[current] ?? 0) > (localCounters.breaks[current] ?? 0);
 
-  const unlockedAt = mirror.updatedAt;
-  const localDate = localDateOf(unlockedAt, timeZone);
-  const knownBadges = new Set(local.badgeIds);
-  const knownMilestones = new Set(local.milestoneIds);
-
   return {
     newEpoch,
     carryOver,
-    achievements: mirror.badges
-      .filter((id) => !knownBadges.has(id))
-      .map((id) => ({ id, unlockedAt, localDate, deviceId: mirror.deviceId })),
-    milestones: mirror.milestones.filter((id) => !knownMilestones.has(id)).map((id) => ({ id, at: unlockedAt })),
     settings: local.settings ? mergeSettings(local.settings, mirror.settings) : mirror.settings,
     restoredActivity: unionSorted(local.restoredActivity, decodeActivity(mirror.recentActivity)),
   };

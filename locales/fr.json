@@ -138,7 +138,7 @@
       "fullFrom": "Sauvegarde complète du {{date}}",
       "changesFrom": "Changements enregistrés le {{date}}",
       "rescueFrom": "Fichier de secours du {{date}}",
-      "counts": "Séances : {{breaks}} · Jours : {{days}} · Exercices et programmes : {{items}} · Badges : {{badges}}",
+      "counts": "Séances : {{breaks}} · Jours : {{days}} · Exercices et programmes : {{items}}",
       "skipped": "Lignes abîmées laissées de côté : {{rows}}",
       "mergeHint": "Tout ce qui est ici est conservé. Quand le fichier et ce navigateur ont le même élément, la version la plus récente l'emporte.",
       "merge": "Fusionner avec mes données",

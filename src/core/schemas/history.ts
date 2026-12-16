@@ -1,19 +1,16 @@
 import {
-  BodyZoneSchema,
-  ContentIdSchema,
   CountSchema,
   InstantCodec,
   type InstantKind,
   InstantSchema,
   LocalDateSchema,
   MeasureSchema,
-  TagSchema,
   TimeZoneSchema,
   UuidSchema,
 } from './primitives';
 import { z } from './zod';
 
-export const SESSION_TRIGGERS = ['reminder', 'manual', 'quest'] as const;
+export const SESSION_TRIGGERS = ['reminder', 'manual'] as const;
 
 /**
  * pending ──start──► in-progress ──complete──► completed | partial
@@ -83,19 +80,21 @@ export const ExerciseLogSchema = z.object({
   measure: MeasureSchema,
   activeSeconds: CountSchema.max(3600),
   xp: CountSchema,
-  /** Snapshots taken at completion time, so stats survive edits and deletions. */
-  zone: BodyZoneSchema,
-  tags: z.array(TagSchema).max(10),
-  discreet: z.boolean(),
 });
 export type ExerciseLog = z.infer<typeof ExerciseLogSchema>;
+
+/**
+ * Snapshots of logs written before D78. Nothing reads them: backups leave them out and validation
+ * drops them.
+ */
+export const LEGACY_LOG_FIELDS = ['zone', 'tags', 'discreet'] as const;
 
 /** `perfect-day` is no longer granted (D77): older histories keep theirs, and their XP. */
 export const XP_EVENT_KINDS = ['goal', 'streak', 'perfect-day'] as const;
 
 function xpEventSchema<I extends InstantKind>(instant: I) {
   return z.object({
-    /** Keyed by the fact, not the device: `goal:2026-12-15`, `badge:streak-7`… so it counts once. */
+    /** Keyed by the fact, not the device: `goal:2026-12-15`, `streak:2026-12-15`… so it counts once. */
     id: z
       .string()
       .max(160)
@@ -111,62 +110,3 @@ function xpEventSchema<I extends InstantKind>(instant: I) {
 export const XpEventSchema = xpEventSchema(InstantSchema);
 export const XpEventWire = xpEventSchema(InstantCodec);
 export type XpEvent = z.output<typeof XpEventSchema>;
-
-function achievementUnlockSchema<I extends InstantKind>(instant: I) {
-  return z.object({
-    /** Badge id. */
-    id: ContentIdSchema,
-    unlockedAt: instant,
-    localDate: LocalDateSchema,
-    deviceId: UuidSchema,
-  });
-}
-
-export const AchievementUnlockSchema = achievementUnlockSchema(InstantSchema);
-export const AchievementUnlockWire = achievementUnlockSchema(InstantCodec);
-export type AchievementUnlock = z.output<typeof AchievementUnlockSchema>;
-
-/** Known milestones. Stored ids stay open strings so backups from newer versions still import. */
-export const MILESTONES = [
-  'first-share',
-  'first-export',
-  'first-import',
-  'first-backup',
-  'program-shared',
-  'friend-program-imported',
-  'auto-backup-enabled',
-] as const;
-export type MilestoneId = (typeof MILESTONES)[number];
-
-function milestoneSchema<I extends InstantKind>(instant: I) {
-  return z.object({ id: ContentIdSchema, at: instant });
-}
-
-export const MilestoneSchema = milestoneSchema(InstantSchema);
-export const MilestoneWire = milestoneSchema(InstantCodec);
-export type Milestone = z.output<typeof MilestoneSchema>;
-
-export const QUEST_KINDS = ['daily', 'weekly', 'challenge', 'event'] as const;
-
-function questInstanceSchema<I extends InstantKind>(instant: I) {
-  return z.object({
-    /** `daily:<defId>:2026-12-15` · `weekly:<defId>:2026-W51` · `challenge:<uuid>` · `event:<eventId>:<defId>` */
-    id: z
-      .string()
-      .max(160)
-      .regex(/^[a-z]+:[A-Za-z0-9:._-]+$/),
-    kind: z.enum(QUEST_KINDS),
-    defId: z.string().max(60),
-    from: LocalDateSchema,
-    to: LocalDateSchema,
-    target: z.int().min(1).max(100_000),
-    progress: CountSchema,
-    status: z.enum(['active', 'completed', 'expired']),
-    completedAt: instant.optional(),
-    rewardXp: z.int().min(0).max(1000),
-  });
-}
-
-export const QuestInstanceSchema = questInstanceSchema(InstantSchema);
-export const QuestInstanceWire = questInstanceSchema(InstantCodec);
-export type QuestInstance = z.output<typeof QuestInstanceSchema>;
