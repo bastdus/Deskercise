@@ -29,7 +29,15 @@ Architecture, data model, storage strategy, JSON format, gamification rules, roa
 
 - **Backups**: full and incremental export / import, gzip, merge or replace (with automatic safety
   backup), batched background import with progress and cancel, automatic weekly backups with
-  "keep last N", gentle reminder when off, `data:` URL spike (fallback `offscreen`).
+  "keep last N", gentle reminder when off, `data:` URL spike (fallback `offscreen`). Built in
+  four increments:
+  - **9a** Manual export: full and incremental backup files, streamed and gzipped by the options
+    page, "Last backup", "First backup" badge.
+  - **9b** Import (merge): Web Worker parsing with caps, preview, batched background import job
+    with progress and cancel, aggregates rebuilt; rescue files accepted; the nightly perf run
+    seeds through it.
+  - **9c** Replace everything: safety backup first, double confirmation, resumable clear.
+  - **9d** Automatic backups: `backup` alarm, `data:` URL spike, keep last N, reminder banner.
 - **Optional browser sync** with the CRDT merge rules.
 - **Achievements** (58 badges) and **quests** (daily, weekly, reroll).
 - **Mascot** moods and animations, **cosmetics** and the appearance screen.

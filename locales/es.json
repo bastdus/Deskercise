@@ -132,6 +132,17 @@
     "usage": "Deskercise usa {{size}}.",
     "ask": "Pedir al navegador que los conserve"
   },
+  "backup": {
+    "title": "Copias de seguridad",
+    "description": "Una copia de seguridad contiene tu historial, tu progreso, tus ejercicios, tus programas y tus ajustes. Guarda una copia en un lugar seguro, por ejemplo en otro disco.",
+    "never": "Todavía no hay ninguna copia.",
+    "last": "Última copia: {{when}}.",
+    "download": "Descargar una copia de seguridad",
+    "downloadChanges": "Solo los cambios desde la última",
+    "preparing": "Preparando la copia…",
+    "saved": "Copia guardada: {{fileName}} ({{size}}).",
+    "failed": "No se pudo crear la copia. Inténtalo de nuevo."
+  },
   "nav": {
     "label": "Secciones",
     "home": "Inicio",

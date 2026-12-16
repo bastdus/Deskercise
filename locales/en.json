@@ -131,6 +131,17 @@
     "usage": "Deskercise uses {{size}}.",
     "ask": "Ask the browser to keep it"
   },
+  "backup": {
+    "title": "Backups",
+    "description": "A backup file holds your history, progress, exercises, programs and settings. Keep a copy somewhere safe, such as another drive.",
+    "never": "No backup yet.",
+    "last": "Last backup: {{when}}.",
+    "download": "Download a backup",
+    "downloadChanges": "Only the changes since the last one",
+    "preparing": "Preparing the backup…",
+    "saved": "Backup saved: {{fileName}} ({{size}}).",
+    "failed": "The backup could not be created. Please try again."
+  },
   "nav": {
     "label": "Sections",
     "home": "Home",

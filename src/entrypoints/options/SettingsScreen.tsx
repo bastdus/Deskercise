@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { BackupCard } from '@/ui/backup/BackupCard';
 import { PreferencesForm } from '@/ui/components/PreferencesForm';
 import { StorageCard } from '@/ui/components/StorageCard';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui/components/ui/card';
@@ -29,6 +30,7 @@ export function SettingsScreen() {
           <PreferencesForm />
         </CardContent>
       </Card>
+      <BackupCard />
       <StorageCard />
     </div>
   );

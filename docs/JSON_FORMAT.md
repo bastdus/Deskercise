@@ -260,8 +260,19 @@ a newer version of the same program later updates it.
 | Author nickname   | Opt-in per export                                 | Not included                                      |
 
 File names: ASCII kebab-case slug of the name (diacritics stripped, ≤ 40 chars), falling back to
-the type. Manual exports are built in the options page (Web Worker + blob download); automatic
-backups are built by the background (see STORAGE §11).
+the type. Share exports are built in the options page. Manual backups are too: the page reads
+its read-only connection a page of rows at a time (`ReadStore.scan`), writes compact JSON pieces
+(`db/read/backup.ts`) through `CompressionStream` into a blob, and downloads it; then
+`backup.recorded` stores `lastBackupAt`. Automatic backups reuse the same writer in the
+background (see STORAGE §11).
+
+What a backup leaves out or narrows down:
+
+- Built-in exercises and programs the user never edited or deleted: the seed brings them back.
+- Local-only fields: `origin`, `userModified`, `importedAt`.
+- In an incremental backup, exercise logs have no `updatedAt`: the file carries the logs of the
+  sessions it contains. XP events and milestones are filtered on `at`, achievements on
+  `unlockedAt`; quests, settings and `carryOver` always travel whole.
 
 ## 7. Import options
 

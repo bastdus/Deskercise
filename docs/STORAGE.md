@@ -212,6 +212,7 @@ to the old id, and `max(local, carryOver)` per device prevents double counting.
 | Stats (year heatmap, totals, records, zone breakdown)              | < 100 ms | Perf tests, every PR                                             |
 | History page (50 rows)                                             | < 50 ms  | Perf tests, every PR                                             |
 | Rollup chunk                                                       | < 200 ms | Perf tests, every PR                                             |
+| Full backup file, gzipped (steady state)                           | < 10 s   | Perf tests, every PR                                             |
 
 - Dataset: `pnpm gen:dataset --profile power --years 10 --devices 2 --seed 42` (deterministic).
   - **Steady state** (12 months of detail + 10 years of summaries): seeded directly, used on every PR.

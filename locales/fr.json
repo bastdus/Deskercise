@@ -132,6 +132,17 @@
     "usage": "Deskercise utilise {{size}}.",
     "ask": "Demander au navigateur de les conserver"
   },
+  "backup": {
+    "title": "Sauvegardes",
+    "description": "Un fichier de sauvegarde contient votre historique, votre progression, vos exercices, vos programmes et vos réglages. Gardez-en une copie en lieu sûr, par exemple sur un autre disque.",
+    "never": "Aucune sauvegarde pour l'instant.",
+    "last": "Dernière sauvegarde : {{when}}.",
+    "download": "Télécharger une sauvegarde",
+    "downloadChanges": "Seulement les changements depuis la dernière",
+    "preparing": "Préparation de la sauvegarde…",
+    "saved": "Sauvegarde enregistrée : {{fileName}} ({{size}}).",
+    "failed": "La sauvegarde n'a pas pu être créée. Réessayez."
+  },
   "nav": {
     "label": "Sections",
     "home": "Accueil",

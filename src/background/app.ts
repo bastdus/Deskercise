@@ -15,6 +15,7 @@ import { type SettingsPatch, updateSettings } from '@/db/write/settings';
 import { runWriteUnit, type WriteUnitOutcome } from '@/db/write/unit';
 import type { AppStatus } from '@/messaging/contract';
 import { CommandFailure, type CommandHandlers } from '@/messaging/server';
+import { backupHandlers } from './commands/backup';
 import { exchangeHandlers } from './commands/exchange';
 import { libraryHandlers } from './commands/library';
 import { scheduleHandlers } from './commands/schedule';
@@ -164,6 +165,7 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
     ...sessionHandlers(context, reminders, { devCommands: deps.devCommands }),
     ...scheduleHandlers(context, reminders),
     ...shareHandlers(context),
+    ...backupHandlers(context),
 
     'app.status': () => ensureReady(),
 

@@ -3,7 +3,7 @@ import { SHARE_MAX_BYTES } from '@/core/exchange/limits';
 import { ExerciseDraftSchema, ProgramDraftSchema } from '@/core/library/save';
 import type { Session } from '@/core/schemas/history';
 import { TEXT_LIMITS, TIME_OFF_KINDS } from '@/core/schemas/library';
-import { LocalDateSchema, MeasureSchema, UuidSchema } from '@/core/schemas/primitives';
+import { InstantSchema, LocalDateSchema, MeasureSchema, UuidSchema } from '@/core/schemas/primitives';
 import { SETTINGS_SECTIONS } from '@/core/schemas/settings';
 import { plainText } from '@/core/schemas/text';
 import { z } from '@/core/schemas/zod';
@@ -101,6 +101,8 @@ export const COMMAND_PAYLOADS = {
   'dev.remindNow': EmptyPayload,
   /** A share card left the page (shared, copied, saved or posted): unlocks "First share" once. */
   'share.recorded': EmptyPayload,
+  /** A backup file was saved; `until` is the instant it covers up to (its `data.until`). */
+  'backup.recorded': z.object({ kind: z.enum(['full', 'incremental']), until: InstantSchema }).strict(),
   'exchange.import': z
     .object({
       text: z.string().max(SHARE_MAX_BYTES),
@@ -143,6 +145,7 @@ export interface CommandResults {
   'streak.markAway': { writeSeq: number };
   'dev.remindNow': Record<string, never>;
   'share.recorded': { firstShare: boolean; writeSeq: number };
+  'backup.recorded': { firstBackup: boolean; lastBackupAt: number; writeSeq: number };
   'exchange.import': {
     writeSeq: number;
     counts: Record<'added' | 'updated' | 'restored' | 'copied' | 'skipped', number>;

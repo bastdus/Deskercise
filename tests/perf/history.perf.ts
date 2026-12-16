@@ -4,14 +4,14 @@ import { ROLLUP_CHUNK_SESSIONS } from '@/core/aggregates/rollup';
 import { levelOf } from '@/core/gamification/levels';
 import { addDays } from '@/core/time/local-date';
 import { instantAt } from '@/core/time/zoned';
-import { setAggregate } from '@/db/aggregates';
-import { getMeta } from '@/db/meta';
+import { backupChunks } from '@/db/read/backup';
 import { readProgress } from '@/db/read/progress';
 import { openReadStore, type ReadStore } from '@/db/read/store';
 import { readTodayWins } from '@/db/read/wins';
 import type { DeskerciseDb } from '@/db/schema';
-import { generateDataset } from '../../scripts/lib/dataset';
+import { textToFile } from '@/platform/files';
 import { command, createProfile, deleteProfiles } from '../fixtures/background';
+import { seedHistory } from '../fixtures/history';
 import budgets from './budgets.json';
 import { type Measurement, measure, report } from './measure';
 
@@ -29,60 +29,6 @@ let db: DeskerciseDb;
 let store: ReadStore;
 let dbName: string;
 
-/** Write the synthetic history into the real database, day batches in bulk. */
-async function seed() {
-  const deviceId = (await getMeta(db, 'deviceId')) ?? '';
-  const [exercises, programs] = await Promise.all([db.exercises.toArray(), db.programs.toArray()]);
-  const iterator = generateDataset({
-    profile: 'power',
-    years: 10,
-    devices: 2,
-    seed: 42,
-    today: TODAY,
-    // The steady state keeps 12 months of detail; a few more months give the rollup work to do.
-    detailMonths: dataset === 'pre-rollup' ? 'all' : 24,
-    deviceIds: [deviceId],
-    timeZone: TZ,
-    exercises,
-    programs,
-    rules,
-  });
-  const pending = {
-    sessions: [] as unknown[],
-    exerciseLogs: [] as unknown[],
-    dailySummaries: [] as unknown[],
-    xpEvents: [] as unknown[],
-  };
-  const flush = async () => {
-    await db.transaction('rw', [db.sessions, db.exerciseLogs, db.dailySummaries, db.xpEvents], async () => {
-      await db.sessions.bulkPut(pending.sessions as never[]);
-      await db.exerciseLogs.bulkPut(pending.exerciseLogs as never[]);
-      await db.dailySummaries.bulkPut(pending.dailySummaries as never[]);
-      await db.xpEvents.bulkPut(pending.xpEvents as never[]);
-    });
-    for (const rows of Object.values(pending)) {
-      rows.length = 0;
-    }
-  };
-  let step = iterator.next();
-  while (!step.done) {
-    pending.sessions.push(...step.value.sessions);
-    pending.exerciseLogs.push(...step.value.exerciseLogs);
-    pending.dailySummaries.push(...step.value.dailySummaries);
-    pending.xpEvents.push(...step.value.xpEvents);
-    if (pending.exerciseLogs.length > 20_000) {
-      await flush();
-    }
-    step = iterator.next();
-  }
-  await flush();
-  const end = step.value;
-  await db.timeOff.bulkPut(end.timeOff);
-  await setAggregate(db, 'totals', end.totals);
-  await setAggregate(db, 'streak', end.streak);
-  return end;
-}
-
 beforeAll(async () => {
   profile = createProfile();
   profile.clock.setTimeZone(TZ);
@@ -92,7 +38,16 @@ beforeAll(async () => {
   const response = await command(app, 'settings.update', { workday: { days: [1, 2, 3, 4, 5, 6] } });
   expect(response.ok).toBe(true);
   const started = performance.now();
-  const end = await seed();
+  const end = await seedHistory(db, {
+    profile: 'power',
+    years: 10,
+    devices: 2,
+    seed: 42,
+    today: TODAY,
+    // The steady state keeps 12 months of detail; a few more months give the rollup work to do.
+    detailMonths: dataset === 'pre-rollup' ? 'all' : 24,
+    timeZone: TZ,
+  });
   dbName = db.name;
   store = await openReadStore(dbName, () => undefined);
   const total = Object.values(end.counts).reduce((sum, count) => sum + count, 0);
@@ -213,6 +168,23 @@ describe(`budgets on the ${dataset} history`, () => {
     results.push(result);
     expect(result.p50).toBeLessThanOrEqual(result.budget);
     expect(levelOf(0, rules.levels).level).toBe(1);
+  });
+
+  it('full backup file', async () => {
+    let size = 0;
+    const result = await measure(
+      'full backup file (gzip)',
+      budget('fullBackup'),
+      async () => {
+        const chunks = backupChunks(store, { kind: 'full', since: null, now: Date.now(), appVersion: '0.0.0' });
+        size = (await textToFile(chunks, { gzip: true })).size;
+      },
+      undefined,
+      { warmUp: 1, runs: 3 },
+    );
+    console.log(`Full backup: ${(size / 1_048_576).toFixed(1)} MB gzip`);
+    results.push(result);
+    expect(result.p50).toBeLessThanOrEqual(result.budget);
   });
 
   if (dataset === 'steady') {

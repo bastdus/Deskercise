@@ -132,6 +132,17 @@
     "usage": "Deskercise usa {{size}}.",
     "ask": "Chiedi al browser di conservarli"
   },
+  "backup": {
+    "title": "Backup",
+    "description": "Un file di backup contiene la cronologia, i progressi, gli esercizi, i programmi e le impostazioni. Conservane una copia in un posto sicuro, ad esempio su un altro disco.",
+    "never": "Ancora nessun backup.",
+    "last": "Ultimo backup: {{when}}.",
+    "download": "Scarica un backup",
+    "downloadChanges": "Solo le modifiche dall'ultimo",
+    "preparing": "Preparazione del backup…",
+    "saved": "Backup salvato: {{fileName}} ({{size}}).",
+    "failed": "Impossibile creare il backup. Riprova."
+  },
   "nav": {
     "label": "Sezioni",
     "home": "Home",

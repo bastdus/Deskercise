@@ -137,20 +137,21 @@ deskercise/
 │   │   ├── exchange/      filenames · unknown-fields · codec · migrations/ · media-guard · limits
 │   │   │                  · import-plan · merge
 │   │   ├── durability/    critical-state.ts · consistency.ts · crdt.ts
+│   │   ├── backup/        encode.ts (rows → backup rows, file names)
 │   │   ├── stats/         heatmap.ts · overview.ts · history.ts
 │   │   ├── share/         moments.ts · layout.ts · intents.ts (phrasings are locale strings)
 │   │   └── mascot/        stage.ts · mood.ts · svg-tree.ts
-│   ├── db/                names.ts · schema.ts · meta.ts · aggregates.ts · read/ (store, settings)
+│   ├── db/                names.ts · schema.ts · meta.ts · aggregates.ts · read/ (store, settings, backup…)
 │   │                      · write/ (unit, initialize, seed, settings, restore, probe…) · jobs/
 │   ├── messaging/         contract.ts · client.ts · server.ts
 │   ├── platform/          alarms · notifications · idle · storage · downloads · action · tabs
-│   │                      · windows · clipboard · web-share · canvas · persist · fakes/
+│   │                      · windows · clipboard · web-share · canvas · persist · files · fakes/
 │   ├── background/        index.ts · app.ts (startup check, commands) · builtins.ts · reminders.ts
 │   │                      · day-rollover.ts
 │   │                      · toolbar.ts · mirror.ts · jobs.ts
 │   ├── i18n/              index.ts (createI18n, setLanguage) · i18next.d.ts (typed keys)
 │   ├── ui/                components/ui (shadcn) · components/ · hooks/ · theme/ · preferences
-│   │                      · router.ts · mascot/ · charts/ · share/
+│   │                      · router.ts · mascot/ · charts/ · share/ · backup/
 │   └── entrypoints/
 │       ├── background.ts
 │       ├── popup/         index.html · main.tsx
@@ -248,6 +249,7 @@ Rules every contributor must follow:
 | session    | `session.start` · `session.complete` · `session.skip` · `session.snooze` · `session.abandon`                                                                                      |
 | schedule   | `schedule.pauseToday` · `schedule.resume` · `schedule.discreetFor` · `timeOff.add` · `timeOff.remove` · `streak.markAway` ("Were you away?")                                      |
 | exchange   | `exchange.import` (file text + choices; the background parses and plans again) · `exchange.recordExport` · `share.recorded` (a card was shared: "First share")                    |
+| backup     | `backup.recorded` (a page saved a backup file: `lastBackupAt`, "First backup")                                                                                                    |
 | dev        | `dev.remindNow`: development and E2E builds only (`wxt build --mode e2e`), refused in release builds                                                                              |
 | quests     | `quest.reroll`                                                                                                                                                                    |
 | durability | `recovery.restoreFromMirror` · `backup.run` · `import.begin` / `import.batch` / `import.commit` / `import.cancel` (phase 2)                                                       |

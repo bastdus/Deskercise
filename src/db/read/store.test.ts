@@ -63,6 +63,42 @@ describe('page read store', () => {
     expect(await store.get('dailySummaries', ['2026-12-15', 'device'])).toBeDefined();
   });
 
+  it('scans a table page by page, on its key or on an index with repeated keys', async () => {
+    const db = await writer();
+    // 23 rows, `updatedAt` shared by groups of five, ids not in `updatedAt` order.
+    const rows = Array.from({ length: 23 }, (_, index) => ({
+      id: `0199a8e0-0000-7000-8000-${String((index * 7) % 23).padStart(12, '0')}`,
+      from: '2026-01-01',
+      to: '2026-01-01',
+      kind: 'vacation',
+      createdAt: 1,
+      updatedAt: 100 + Math.floor(index / 5),
+    }));
+    await db.timeOff.bulkPut(rows as never[]);
+    const store = await reader(db);
+    const collect = async (query: Parameters<ReadStore['scan']>[1], pageSize: number) => {
+      const pages: string[][] = [];
+      for await (const page of store.scan<{ id: string }>('timeOff', query, pageSize)) {
+        pages.push(page.map((row) => row.id));
+      }
+      return pages;
+    };
+
+    const byKey = await collect({}, 4);
+    expect(byKey.map((page) => page.length)).toEqual([4, 4, 4, 4, 4, 3]);
+    expect(byKey.flat()).toEqual(rows.map((row) => row.id).sort());
+
+    const byIndex = await collect({ index: 'updatedAt' }, 3);
+    const expected = [...rows].sort((a, b) => a.updatedAt - b.updatedAt || (a.id < b.id ? -1 : 1)).map((row) => row.id);
+    expect(byIndex.flat()).toEqual(expected);
+
+    const changed = await collect({ index: 'updatedAt', range: IDBKeyRange.bound(101, 103, true, false) }, 2);
+    expect(changed.flat()).toEqual(expected.slice(10, 20));
+    expect(await collect({ index: 'updatedAt', range: IDBKeyRange.lowerBound(200) }, 2)).toEqual([]);
+    // A page size that divides the rows exactly ends with an empty read, not an empty page.
+    expect((await collect({}, 23)).map((page) => page.length)).toEqual([23]);
+  });
+
   it('never creates the database itself', async () => {
     const name = `missing-${crypto.randomUUID()}`;
     await expect(openReadStore(name, () => {})).rejects.toBeDefined();

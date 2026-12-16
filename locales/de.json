@@ -131,6 +131,17 @@
     "usage": "Deskercise belegt {{size}}.",
     "ask": "Browser bitten, sie zu behalten"
   },
+  "backup": {
+    "title": "Sicherungen",
+    "description": "Eine Sicherungsdatei enthält deinen Verlauf, deinen Fortschritt, deine Übungen, Programme und Einstellungen. Bewahre eine Kopie an einem sicheren Ort auf, zum Beispiel auf einem anderen Laufwerk.",
+    "never": "Noch keine Sicherung.",
+    "last": "Letzte Sicherung: {{when}}.",
+    "download": "Sicherung herunterladen",
+    "downloadChanges": "Nur die Änderungen seit der letzten",
+    "preparing": "Sicherung wird erstellt …",
+    "saved": "Sicherung gespeichert: {{fileName}} ({{size}}).",
+    "failed": "Die Sicherung konnte nicht erstellt werden. Bitte versuche es erneut."
+  },
   "nav": {
     "label": "Bereiche",
     "home": "Start",
