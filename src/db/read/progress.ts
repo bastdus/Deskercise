@@ -1,5 +1,5 @@
 import { isWorkday } from '@/core/gamification/days';
-import { weekStreak } from '@/core/gamification/week';
+import { goalDates, goalStreak, streakFacts } from '@/core/gamification/streak';
 import type { DailySummary } from '@/core/schemas/summary';
 import { addDays, type LocalDate } from '@/core/time/local-date';
 import { readSettings } from './settings';
@@ -14,10 +14,8 @@ export interface ProgressView {
   countedToday: number;
   goal: number;
   workday: boolean;
-  /** Days in a row with a break, this week (D73). */
+  /** Workdays in a row with the daily goal reached (D75). */
   streak: number;
-  /** Weeks with a break every workday. */
-  fullWeeks: number;
   lastActiveDate: LocalDate | undefined;
   workdays: number[];
   /** Counted breaks, exercises done and active seconds, over every device (the Profile tab). */
@@ -63,12 +61,8 @@ export function totalXpOf(totals: Record<string, unknown>, carryOver: Record<str
 /** Days looked back for the last active one (the mascot gets sleepy after a few quiet workdays). */
 const LOOK_BACK_DAYS = 60;
 
-export async function readProgress(
-  store: ReadStore,
-  today: LocalDate,
-  options: { minCountedBreaks: number },
-): Promise<ProgressView | undefined> {
-  const [settings, totals, carryOver, restoredRow, summaries, weeks] = await Promise.all([
+export async function readProgress(store: ReadStore, today: LocalDate): Promise<ProgressView | undefined> {
+  const [settings, totals, carryOver, restoredRow, summaries, goals] = await Promise.all([
     readSettings(store),
     aggregate(store, 'totals'),
     aggregate(store, 'carryOver'),
@@ -77,7 +71,7 @@ export async function readProgress(
       index: 'localDate',
       range: IDBKeyRange.bound(addDays(today, -LOOK_BACK_DAYS), today),
     }),
-    store.getAll<{ id: string }>('xpEvents', { range: IDBKeyRange.bound('week:', 'week:\uffff') }),
+    store.getAll<{ id: unknown }>('xpEvents', { range: IDBKeyRange.bound('goal:', 'goal:\uffff') }),
   ]);
   if (!settings) {
     return undefined;
@@ -87,7 +81,7 @@ export async function readProgress(
     counted.set(summary.localDate, (counted.get(summary.localDate) ?? 0) + count(summary.counted));
   }
   const restored = new Set(dates(restoredRow?.value));
-  const isActive = (date: LocalDate) => (counted.get(date) ?? 0) >= options.minCountedBreaks || restored.has(date);
+  const isActive = (date: LocalDate) => (counted.get(date) ?? 0) > 0 || restored.has(date);
   const countedToday = counted.get(today) ?? 0;
   const todays = summaries.filter((summary) => summary.localDate === today);
   const goal = Math.min(
@@ -101,8 +95,10 @@ export async function readProgress(
     countedToday,
     goal,
     workday: isWorkday(today, calendar),
-    streak: weekStreak(today, { isActive, isWorkday: (date) => isWorkday(date, calendar) }),
-    fullWeeks: weeks.length,
+    streak: goalStreak(
+      today,
+      streakFacts(goalDates(goals.map((row) => row.id)), (date) => isWorkday(date, calendar)),
+    ),
     lastActiveDate: activeDates.sort().at(-1),
     workdays: settings.workday.days,
     lifetime: lifetimeOf(totals),

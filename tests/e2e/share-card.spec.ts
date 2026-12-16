@@ -18,7 +18,7 @@ test("today's wins: a card in each format, saved as a PNG, and posted with the F
 
   const card = share.locator('canvas');
   await expect(card).toHaveAccessibleName(
-    /^Today's wins, .*, 1\/6 breaks, (\d+ active minutes?, )?8 exercises, 1 day streak, 1 level · Chair Potato/,
+    /^Today's wins, .*, 1\/6 sessions, (\d+ active minutes?, )?8 exercises, 1 level · Chair Potato/,
   );
   const sizes = { Square: [1080, 1080], Story: [1080, 1920], Landscape: [1200, 627] } as const;
   for (const [format, [width, height]] of Object.entries(sizes)) {
@@ -34,8 +34,8 @@ test("today's wins: a card in each format, saved as a PNG, and posted with the F
 
   // Sunrise waits for level 8; a stat can be turned off.
   await expect(share.getByRole('radio', { name: /Sunrise/ })).toBeDisabled();
-  await share.getByRole('checkbox', { name: 'Streak' }).uncheck();
-  await expect(card).not.toHaveAccessibleName(/day streak/);
+  await share.getByRole('checkbox', { name: 'Exercises' }).uncheck();
+  await expect(card).not.toHaveAccessibleName(/8 exercises/);
 
   const download = share.waitForEvent('download');
   await share.getByRole('button', { name: 'Download PNG' }).click();

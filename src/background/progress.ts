@@ -1,15 +1,15 @@
 import { buildDailySummary, sameCounts } from '@/core/aggregates/daily-summary';
 import { applyBonus, applySummaryChange, progressCounters } from '@/core/aggregates/totals';
 import { type DayCalendar, isWorkday } from '@/core/gamification/days';
-import { fullWeekId, isFullWeek, type WeekFacts, weekStart, weekStreak } from '@/core/gamification/week';
-import { type BonusFact, type DoneStep, dayBonuses, exerciseXp, sessionReward } from '@/core/gamification/xp';
+import { goalDates, goalStreak, type StreakFacts, streakFacts, streakId, streakXp } from '@/core/gamification/streak';
+import { type BonusFact, type DoneStep, dayBonuses, exerciseShare, sessionReward } from '@/core/gamification/xp';
 import type { ExerciseLog, Session } from '@/core/schemas/history';
 import { SETTINGS_ROW_ID } from '@/core/schemas/keys';
 import type { Measure } from '@/core/schemas/primitives';
 import type { Settings } from '@/core/schemas/settings';
 import type { DailySummary } from '@/core/schemas/summary';
 import type { LocalDate } from '@/core/time/local-date';
-import { getAggregate, getCarryOver, getTotals, setAggregate } from '@/db/aggregates';
+import { getCarryOver, getTotals, setAggregate } from '@/db/aggregates';
 import type { TableName } from '@/db/schema';
 import type { BackgroundContext } from './context';
 import type { Rules } from './rules';
@@ -168,9 +168,8 @@ export function createProgress({ db, clock }: BackgroundContext, rules: Rules) {
       if (!exercise) {
         return [];
       }
-      const done: DoneStep = { measure: step.measure };
       if (step.status === 'done') {
-        doneSteps.push(done);
+        doneSteps.push({ index: step.index });
       }
       return [
         {
@@ -183,7 +182,7 @@ export function createProgress({ db, clock }: BackgroundContext, rules: Rules) {
           status: step.status,
           measure: step.measure,
           activeSeconds: step.activeSeconds,
-          xp: step.status === 'done' ? exerciseXp(done, rules.gamification) : 0,
+          xp: step.status === 'done' ? exerciseShare(step.index, ended.stepsTotal, rules.gamification) : 0,
           // Snapshots keep stats right after the exercise is edited or deleted.
           zone: exercise.zones[0] ?? 'full-body',
           tags: [],
@@ -203,7 +202,7 @@ export function createProgress({ db, clock }: BackgroundContext, rules: Rules) {
     return session;
   }
 
-  /** Goal, perfect day and full week for a date, once each; their XP goes to the lifetime totals. */
+  /** Goal, perfect day and streak for a date, once each; their XP goes to the lifetime totals. */
   async function grantDayBonuses(localDate: LocalDate, deviceId: string, now: number): Promise<BonusFact[]> {
     const current = await settings();
     const summaries = await db.dailySummaries.where('localDate').equals(localDate).toArray();
@@ -219,9 +218,9 @@ export function createProgress({ db, clock }: BackgroundContext, rules: Rules) {
       },
       rules.gamification,
     );
-    const week = await fullWeekBonus(localDate, current);
-    if (week) {
-      facts.push(week);
+    const streak = await streakBonus(localDate, granted, facts, current);
+    if (streak) {
+      facts.push(streak);
     }
     if (facts.length > 0) {
       await db.xpEvents.bulkPut(
@@ -236,34 +235,28 @@ export function createProgress({ db, clock }: BackgroundContext, rules: Rules) {
     return facts;
   }
 
-  /** Which days were active and which were workdays, from `from` on. */
-  async function dayFacts(from: LocalDate, current: Settings): Promise<WeekFacts> {
-    const [summaries, restored] = await Promise.all([
-      db.dailySummaries.where('localDate').aboveOrEqual(from).toArray(),
-      getAggregate(db, 'restoredActivity'),
-    ]);
-    const counted = new Map<LocalDate, number>();
-    for (const summary of summaries) {
-      counted.set(summary.localDate, (counted.get(summary.localDate) ?? 0) + summary.counted);
-    }
-    const restoredDays = new Set(restored ?? []);
-    const min = rules.gamification.streak.minCountedBreaks;
+  /** Goal dates so far, from the `goal:<date>` XP events, plus any about to be written. */
+  async function streakFactsOf(current: Settings, extra: readonly LocalDate[] = []): Promise<StreakFacts> {
+    const ids = await db.xpEvents.where(':id').between('goal:', 'goal:\uffff').primaryKeys();
     const days = calendar(current);
-    return {
-      isActive: (date) => (counted.get(date) ?? 0) >= min || restoredDays.has(date),
-      isWorkday: (date) => isWorkday(date, days),
-    };
+    return streakFacts([...goalDates(ids), ...extra], (date) => isWorkday(date, days));
   }
 
-  /** The full-week bonus once the week's last missing workday gets its break (D73). */
-  async function fullWeekBonus(localDate: LocalDate, current: Settings): Promise<BonusFact | undefined> {
-    const id = fullWeekId(localDate);
-    const { minWorkdays, xp } = rules.gamification.fullWeek;
-    if (await db.xpEvents.get(id)) {
+  /** The streak bonus of a workday whose goal is reached, once (D75). */
+  async function streakBonus(
+    localDate: LocalDate,
+    granted: ReadonlySet<string>,
+    facts: readonly BonusFact[],
+    current: Settings,
+  ): Promise<BonusFact | undefined> {
+    const id = streakId(localDate);
+    const goalMet = granted.has(`goal:${localDate}`) || facts.some((fact) => fact.kind === 'goal');
+    if (!goalMet || granted.has(id) || !isWorkday(localDate, calendar(current))) {
       return undefined;
     }
-    const facts = await dayFacts(weekStart(localDate), current);
-    return isFullWeek(localDate, facts, minWorkdays) ? { id, kind: 'week', amount: xp } : undefined;
+    const day = goalStreak(localDate, await streakFactsOf(current, [localDate]));
+    const amount = streakXp(day, rules.gamification);
+    return amount > 0 ? { id, kind: 'streak', amount } : undefined;
   }
 
   /** Today at a glance: counted breaks, the goal, the day type and the streak shown. */
@@ -271,14 +264,14 @@ export function createProgress({ db, clock }: BackgroundContext, rules: Rules) {
     const current = await settings();
     const [summaries, facts] = await Promise.all([
       db.dailySummaries.where('localDate').equals(localDate).toArray(),
-      dayFacts(weekStart(localDate), current),
+      streakFactsOf(current),
     ]);
     const counted = summaries.reduce((sum, summary) => sum + summary.counted, 0);
     const goal = Math.min(
       summaries.find((summary) => summary.counted > 0)?.goalSnapshot ?? current.goal.dailyBreaks,
       current.reminders.maxPerDay,
     );
-    return { counted, goal, workday: isWorkday(localDate, calendar(current)), streak: weekStreak(localDate, facts) };
+    return { counted, goal, workday: isWorkday(localDate, calendar(current)), streak: goalStreak(localDate, facts) };
   }
 
   return {

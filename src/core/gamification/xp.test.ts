@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import rulesFile from '../../../data/rules/gamification.json';
 import type { Session } from '../schemas/history';
 import { GamificationRulesSchema } from '../schemas/rules';
-import { comboIndex, dayBonuses, exerciseXp, sessionReward } from './xp';
+import { comboIndex, dayBonuses, exerciseShare, sessionReward } from './xp';
 
 const rules = GamificationRulesSchema.parse(rulesFile);
 const MIN = 60_000;
@@ -36,46 +36,47 @@ function session(overrides: Partial<Session> = {}): Session {
 }
 
 describe('exercise XP', () => {
-  it('matches the documented examples', () => {
-    expect(exerciseXp({ measure: { kind: 'duration', seconds: 30 } }, rules)).toBe(6);
-    expect(exerciseXp({ measure: { kind: 'reps', reps: 10, secondsPerRep: 3 } }, rules)).toBe(6);
-    expect(exerciseXp({ measure: { kind: 'duration', seconds: 20 } }, rules)).toBe(4);
+  it("splits a session's 50 XP evenly between its exercises, adding up exactly", () => {
+    expect([0, 1, 2, 3, 4].map((index) => exerciseShare(index, 5, rules))).toEqual([10, 10, 10, 10, 10]);
+    const thirds = [0, 1, 2].map((index) => exerciseShare(index, 3, rules));
+    expect(thirds.reduce((sum, xp) => sum + xp, 0)).toBe(50);
+    for (const total of [1, 4, 7, 11, 30]) {
+      const shares = Array.from({ length: total }, (_, index) => exerciseShare(index, total, rules));
+      expect(shares.reduce((sum, xp) => sum + xp, 0)).toBe(50);
+    }
   });
 
-  it('stays within bounds', () => {
-    expect(exerciseXp({ measure: { kind: 'duration', seconds: 5 } }, rules)).toBe(2);
-    expect(exerciseXp({ measure: { kind: 'duration', seconds: 600 } }, rules)).toBe(30);
-    expect(exerciseXp({ measure: { kind: 'duration', seconds: 60 } }, rules)).toBe(12);
+  it('gives nothing outside the session', () => {
+    expect(exerciseShare(5, 5, rules)).toBe(0);
+    expect(exerciseShare(-1, 5, rules)).toBe(0);
+    expect(exerciseShare(0, 0, rules)).toBe(0);
   });
 });
 
 describe('break XP', () => {
-  const steps = [
-    { measure: { kind: 'duration' as const, seconds: 30 } },
-    { measure: { kind: 'duration' as const, seconds: 30 } },
-  ];
+  const steps = [{ index: 0 }, { index: 1 }];
 
   it('adds completion, quick reflex and combo', () => {
     const first = session({ remindedAt: T0 - 60 * MIN, startedAt: T0 - 59 * MIN, endedAt: T0 - 55 * MIN });
     const current = session();
     const reward = sessionReward(current, steps, [first], rules);
     expect(reward.comboIndex).toBe(2);
-    expect(reward.xp).toEqual({ exercises: 12, completion: 10, reflex: 10, combo: 5, paceFactor: 1, total: 37 });
+    expect(reward.xp).toEqual({ exercises: 50, completion: 10, reflex: 10, combo: 5, paceFactor: 1, total: 75 });
   });
 
-  it('gives no reflex after a snooze or a slow start, and no completion when steps were skipped', () => {
+  it('gives no reflex after a snooze or a slow start; a skipped exercise takes its share off', () => {
     const snoozed = sessionReward(session({ snoozeCount: 1 }), steps, [], rules);
     expect(snoozed.xp.reflex).toBe(0);
     const slow = sessionReward(session({ startedAt: T0 + 3 * MIN }), steps, [], rules);
     expect(slow.xp.reflex).toBe(0);
-    const partial = sessionReward(session({ status: 'partial', stepsDone: 1 }), steps.slice(0, 1), [], rules);
-    expect(partial.xp).toMatchObject({ exercises: 6, completion: 0 });
+    const partial = sessionReward(session({ status: 'partial', stepsDone: 1 }), steps.slice(1), [], rules);
+    expect(partial.xp).toMatchObject({ exercises: 25, completion: 0 });
   });
 
   it('halves XP for breaks too close together', () => {
     const previous = session({ trigger: 'manual', startedAt: T0 - 5 * MIN, endedAt: T0 - 2 * MIN });
     const reward = sessionReward(session({ trigger: 'manual', startedAt: T0 }), steps, [previous], rules);
-    expect(reward.xp).toMatchObject({ paceFactor: 0.5, total: 11 });
+    expect(reward.xp).toMatchObject({ paceFactor: 0.5, total: 30 });
   });
 
   it('earns nothing past the daily cap, but the break still counts', () => {

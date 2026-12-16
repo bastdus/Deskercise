@@ -1,23 +1,26 @@
-import { CalendarCheck, CircleHelp, Flame, Star, Target, TrendingUp } from 'lucide-react';
+import { CircleHelp, Flame, Star, Target, TrendingUp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { BONUS_RULES, FULL_WEEK_RULES, XP_RULES } from '@/ui/gamification/data';
+import { BONUS_RULES, STREAK_RULES, XP_RULES } from '@/ui/gamification/data';
 
-/** How the goal, the week streak, full weeks, XP and levels work, in a few lines, folded by default. */
+/** How the goal, the streak, XP and levels work, in a few lines, folded by default. */
 export function GamificationHelp() {
   const { t } = useTranslation();
   const items = [
     { icon: Target, className: 'text-primary', text: t('profile.help.goal') },
-    { icon: Flame, className: 'text-orange-500', text: t('profile.help.streak') },
     {
-      icon: CalendarCheck,
-      className: 'text-sky-500',
-      text: t('profile.help.fullWeek', { min: FULL_WEEK_RULES.minWorkdays, xp: FULL_WEEK_RULES.xp }),
+      icon: Flame,
+      className: 'text-orange-500',
+      text: t('profile.help.streak', {
+        from: STREAK_RULES.fromDay,
+        xp: STREAK_RULES.xpPerDay,
+        max: STREAK_RULES.maxXp,
+      }),
     },
     {
       icon: Star,
       className: 'text-amber-500',
       text: t('profile.help.xp', {
-        perMinute: XP_RULES.perMinute,
+        xp: XP_RULES.perSession,
         minutes: BONUS_RULES.quickReflex.withinSeconds / 60,
       }),
     },

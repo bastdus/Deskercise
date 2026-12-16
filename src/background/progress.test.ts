@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { instantAt } from '@/core/time/zoned';
 import { getTotals } from '@/db/aggregates';
+import type { BreakReward } from '@/messaging/contract';
 import { command, createProfile, deleteProfiles } from '../../tests/fixtures/background';
 
 afterEach(deleteProfiles);
@@ -66,7 +67,8 @@ describe('progress', () => {
       xpAfter: session.xp?.total,
       countedToday: 1,
       goal: 6,
-      streak: 1,
+      // The goal is not reached yet: no streak so far.
+      streak: 0,
     });
 
     const logs = await db.exerciseLogs.where('sessionId').equals(session.id).toArray();
@@ -120,21 +122,26 @@ describe('progress', () => {
     expect(reward.bonuses.map((bonus) => bonus.kind)).toEqual(['goal']);
   });
 
-  it('counts days in a row this week, and rewards a full week once', async () => {
-    const { profile, doBreak } = await started('2026-12-14');
-    const week = ['2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18'];
-    const rewards = [];
-    for (const day of week) {
+  it('counts workdays in a row with the goal reached, and rewards them from the 3rd day', async () => {
+    const { app, profile, doBreak } = await started('2026-12-14');
+    ok(await command(app, 'settings.update', { goal: { dailyBreaks: 1 } }));
+    // Monday to Friday, then the next Monday: the weekend is skipped.
+    const days = ['2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-21'];
+    const rewards: BreakReward[] = [];
+    for (const day of days) {
       profile.clock.set(at(day, '10:00'));
       rewards.push((await doBreak()).reward);
     }
-    expect(rewards.map((reward) => reward.streak)).toEqual([1, 2, 3, 4, 5]);
-    expect(rewards.map((reward) => reward.bonuses.map((bonus) => bonus.kind))).toEqual([[], [], [], [], ['week']]);
-    expect(rewards[4]?.bonuses[0]).toMatchObject({ id: 'week:2026-12-14', amount: 100 });
-    // Once only, and a new week starts again on Monday.
-    profile.clock.set(at('2026-12-18', '14:00'));
+    expect(rewards.map((reward) => reward.streak)).toEqual([1, 2, 3, 4, 5, 6]);
+    const streakXp = (reward: BreakReward) => reward.bonuses.find((bonus) => bonus.kind === 'streak')?.amount ?? 0;
+    expect(rewards.map(streakXp)).toEqual([0, 0, 10, 20, 30, 40]);
+    // Once a day.
+    profile.clock.set(at('2026-12-21', '14:00'));
     expect((await doBreak()).reward.bonuses).toEqual([]);
-    profile.clock.set(at('2026-12-21', '10:00'));
-    expect((await doBreak()).reward.streak).toBe(1);
+    // Tuesday without the goal: on Wednesday the run starts again.
+    profile.clock.set(at('2026-12-23', '10:00'));
+    const after = (await doBreak()).reward;
+    expect(after.streak).toBe(1);
+    expect(streakXp(after)).toBe(0);
   });
 });

@@ -40,7 +40,14 @@ export function BreakSummary({ session, reward }: { session: Session; reward: Br
   for (const bonus of reward.bonuses) {
     lines.push({
       key: bonus.id,
-      label: t(bonus.kind === 'goal' ? 'gamification.lines.goal' : 'gamification.lines.perfect'),
+      label: t(
+        bonus.kind === 'goal'
+          ? 'gamification.lines.goal'
+          : bonus.kind === 'streak'
+            ? 'gamification.lines.streak'
+            : 'gamification.lines.perfect',
+        { count: reward.streak },
+      ),
       amount: bonus.amount,
     });
   }
@@ -85,10 +92,12 @@ export function BreakSummary({ session, reward }: { session: Session; reward: Br
               ? t('gamification.goalReached')
               : t('popup.progress', { done: reward.countedToday, goal: reward.goal })}
           </p>
-          <p className="flex items-center gap-1 text-muted-foreground">
-            <Flame aria-hidden className="size-4 text-orange-500" />
-            {t('gamification.streak', { count: reward.streak })}
-          </p>
+          {reward.streak > 0 && (
+            <p className="flex items-center gap-1 text-muted-foreground">
+              <Flame aria-hidden className="size-4 text-orange-500" />
+              {t('gamification.streak', { count: reward.streak })}
+            </p>
+          )}
         </div>
       </div>
       <p className="text-muted-foreground text-sm">

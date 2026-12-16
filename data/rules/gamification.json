@@ -1,9 +1,7 @@
 {
   "version": 1,
   "xp": {
-    "perMinute": 12,
-    "minPerExercise": 2,
-    "maxPerExercise": 30,
+    "perSession": 50,
     "completionBonus": 10,
     "countedThreshold": 0.5,
     "pace": {
@@ -32,11 +30,9 @@
     "starEveryXp": 250000
   },
   "streak": {
-    "minCountedBreaks": 1
-  },
-  "fullWeek": {
-    "minWorkdays": 3,
-    "xp": 100
+    "fromDay": 3,
+    "xpPerDay": 10,
+    "maxXp": 100
   },
   "quests": {
     "dailyCount": 3,

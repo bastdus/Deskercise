@@ -1,10 +1,10 @@
 {
   "extName": {
-    "message": "Deskercise – pause attive alla scrivania",
+    "message": "Deskercise – sessioni di esercizio alla scrivania",
     "description": "Extension name shown in the browser and the stores."
   },
   "extDescription": {
-    "message": "Promemoria gratuiti e open source per brevi pause di esercizio divertenti. I tuoi dati restano sul tuo dispositivo.",
+    "message": "Promemoria gratuiti e open source per brevi sessioni di esercizio divertenti. I tuoi dati restano sul tuo dispositivo.",
     "description": "Store and browser description (max 132 characters)."
   }
 }

@@ -1,7 +1,7 @@
 {
   "common": {
     "appName": "Deskercise",
-    "tagline": "Kleine Pausen, großer Unterschied.",
+    "tagline": "Kleine Einheiten, großer Unterschied.",
     "privacy": "Deine Daten bleiben auf diesem Gerät. Kein Konto, kein Tracking.",
     "fileInTab": "Öffnet Deskercise in einem Tab, um die Datei auszuwählen."
   },
@@ -20,25 +20,25 @@
   },
   "popup": {
     "title": "Heute",
-    "progress": "Pausen heute: {{done}} von {{goal}}",
-    "next": "Nächste Pause gegen {{time}}",
+    "progress": "Einheiten heute: {{done}} von {{goal}}",
+    "next": "Nächste Einheit gegen {{time}}",
     "paused": "Erinnerungen bis morgen pausiert.",
     "noneScheduled": "Gerade ist keine Erinnerung geplant.",
     "discreetUntil": "Diskreter Modus bis {{time}}",
-    "breakNow": "Jetzt eine Pause machen",
+    "breakNow": "Jetzt eine Einheit starten",
     "pauseToday": "Heute pausieren",
     "resume": "Erinnerungen fortsetzen",
     "discreet": "2 Std. diskret"
   },
   "session": {
-    "title": "Zeit für eine Pause",
+    "title": "Zeit für eine Einheit",
     "introSummary_one": "{{count}} Übung, etwa {{length}}",
     "introSummary_other": "{{count}} Übungen, etwa {{length}}",
     "safety": "Beweg dich sanft und in einem angenehmen Bewegungsumfang. Hör auf, wenn etwas wehtut, und frag eine medizinische Fachperson, wenn du gesundheitliche Beschwerden hast. Dies ist kein medizinischer Rat.",
     "start": "Starten",
     "snooze": "In {{minutes}} Min. erinnern",
-    "skipBreak": "Diese Pause überspringen",
-    "answered": "Diese Pause ist bereits vorbei.",
+    "skipBreak": "Diese Einheit überspringen",
+    "answered": "Diese Einheit ist bereits vorbei.",
     "close": "Schließen",
     "progress": "{{current}} von {{total}}",
     "rest": "Erholung",
@@ -54,8 +54,8 @@
     "stopIfItHurts": "Hör auf, wenn es wehtut.",
     "discreetOnly": "Diskreter Modus: nur unauffällige Übungen.",
     "announceRest": "Erholung. Als Nächstes: {{name}}",
-    "doneTitle": "Pause geschafft",
-    "stoppedTitle": "Pause beendet",
+    "doneTitle": "Einheit geschafft",
+    "stoppedTitle": "Einheit beendet",
     "summary": "{{done}} von {{total}} Übungen erledigt, {{time}} Bewegung"
   },
   "onboarding": {
@@ -81,14 +81,14 @@
     "unknownExercise": "Ein Schritt dieses Programms verwendet eine Übung, die es nicht mehr gibt.",
     "invalidFile": "Diese Datei kann nicht importiert werden.",
     "selectedProgram": "Das ist dein aktuelles Programm. Wähle im Tab Start ein anderes, bevor du es löschst.",
-    "sessionNotFound": "Diese Pause gibt es nicht mehr.",
-    "sessionAlreadyAnswered": "Diese Pause wurde bereits beantwortet.",
+    "sessionNotFound": "Diese Einheit gibt es nicht mehr.",
+    "sessionAlreadyAnswered": "Diese Einheit wurde bereits beantwortet.",
     "importStopped": "Dieser Import wurde angehalten. Starte ihn erneut mit der Datei."
   },
   "recovery": {
     "title": "Deskercise muss repariert werden",
     "intro": "Deskercise kann seine Daten auf diesem Gerät nicht lesen. Folge den Schritten unten der Reihe nach.",
-    "safeMode": "Bis dahin funktionieren die Erinnerungen mit deinen gespeicherten Einstellungen weiter, aber Pausen werden nicht aufgezeichnet.",
+    "safeMode": "Bis dahin funktionieren die Erinnerungen mit deinen gespeicherten Einstellungen weiter, aber Einheiten werden nicht aufgezeichnet.",
     "rescue": {
       "title": "1. Sichern, was noch lesbar ist",
       "description": "Lädt eine Datei mit allem herunter, was Deskercise noch lesen kann. Bewahre sie auf: Nach der Reparatur kannst du sie unter Einstellungen › Sicherungen importieren.",
@@ -97,7 +97,7 @@
     },
     "reset": {
       "restoreTitle": "2. Reparieren und Fortschritt wiederherstellen",
-      "restoreDescription": "Löscht die beschädigten Daten und stellt dann Level, XP, Serie, Abzeichen und Einstellungen aus der auf diesem Gerät gespeicherten Kopie wieder her. Der genaue Verlauf früherer Pausen lässt sich so nicht wiederherstellen.",
+      "restoreDescription": "Löscht die beschädigten Daten und stellt dann Level, XP, Serie, Abzeichen und Einstellungen aus der auf diesem Gerät gespeicherten Kopie wieder her. Der genaue Verlauf früherer Einheiten lässt sich so nicht wiederherstellen.",
       "restoreButton": "Reparieren …",
       "restoreConfirm": "Löschen und wiederherstellen",
       "title": "2. Neu anfangen",
@@ -118,7 +118,7 @@
   },
   "notice": {
     "title": "Dein Fortschritt wurde wiederhergestellt",
-    "evicted": "Dein Browser hat die Daten von Deskercise gelöscht, vermutlich um Speicherplatz freizugeben. Level, XP, Serie, Abzeichen und Einstellungen wurden aus einer auf diesem Gerät gespeicherten Kopie wiederhergestellt, aber der genaue Verlauf früherer Pausen konnte nicht wiederhergestellt werden.",
+    "evicted": "Dein Browser hat die Daten von Deskercise gelöscht, vermutlich um Speicherplatz freizugeben. Level, XP, Serie, Abzeichen und Einstellungen wurden aus einer auf diesem Gerät gespeicherten Kopie wiederhergestellt, aber der genaue Verlauf früherer Einheiten konnte nicht wiederhergestellt werden.",
     "partialLoss": "Einige neuere Änderungen an den Daten von Deskercise gingen verloren. Level, XP, Serie, Abzeichen und Einstellungen wurden aus einer auf diesem Gerät gespeicherten Kopie wiederhergestellt.",
     "dismiss": "OK"
   },
@@ -149,7 +149,7 @@
       "fullFrom": "Vollständige Sicherung vom {{date}}",
       "changesFrom": "Änderungen, gespeichert am {{date}}",
       "rescueFrom": "Rettungsdatei vom {{date}}",
-      "counts": "Pausen: {{breaks}} · Tage: {{days}} · Übungen und Programme: {{items}} · Abzeichen: {{badges}}",
+      "counts": "Einheiten: {{breaks}} · Tage: {{days}} · Übungen und Programme: {{items}} · Abzeichen: {{badges}}",
       "skipped": "Ausgelassene beschädigte Zeilen: {{rows}}",
       "mergeHint": "Alles hier bleibt erhalten. Haben die Datei und dieser Browser dasselbe Element, gewinnt die neueste Version.",
       "merge": "Mit meinen Daten zusammenführen",
@@ -162,7 +162,7 @@
     },
     "replace": {
       "button": "Alles ersetzen…",
-      "warning": "Alles in diesem Browser wird durch die Sicherung ersetzt: Pausen, Fortschritt, Abzeichen, Einstellungen und deine Übungen. Vorher wird eine Sicherheitskopie des aktuellen Stands heruntergeladen.",
+      "warning": "Alles in diesem Browser wird durch die Sicherung ersetzt: Einheiten, Fortschritt, Abzeichen, Einstellungen und deine Übungen. Vorher wird eine Sicherheitskopie des aktuellen Stands heruntergeladen.",
       "understand": "Ich verstehe, dass der aktuelle Stand ersetzt wird.",
       "confirm": "Alles ersetzen",
       "safety": "Sicherheitskopie des aktuellen Stands wird heruntergeladen…",
@@ -247,7 +247,7 @@
       "secondsPerRep": "Sekunden pro Wiederholung",
       "discreet": "Unauffällig",
       "discreetLong": "Unauffällig: im Großraumbüro machbar, ohne aufzufallen",
-      "restSeconds": "Pause zwischen den Übungen (Sekunden)",
+      "restSeconds": "Erholung zwischen den Übungen (Sekunden)",
       "accent": "Farbe",
       "steps_one": "Schritte ({{count}} von {{max}})",
       "steps_other": "Schritte ({{count}} von {{max}})",
@@ -429,7 +429,7 @@
     "start": "{{name}} starten"
   },
   "reminder": {
-    "title": "Zeit für eine kurze Pause",
+    "title": "Zeit für eine kurze Einheit",
     "message": "{{program}}, etwa {{minutes}} Min.",
     "start": "Starten",
     "snooze": "In {{minutes}} Min."
@@ -446,10 +446,10 @@
     "everyMinutes_one": "Alle {{count}} Min.",
     "everyMinutes_other": "Alle {{count}} Min.",
     "goal": "Tagesziel",
-    "breaksPerDay_one": "{{count}} Pause pro Tag",
-    "breaksPerDay_other": "{{count}} Pausen pro Tag",
+    "breaksPerDay_one": "{{count}} Einheit pro Tag",
+    "breaksPerDay_other": "{{count}} Einheiten pro Tag",
     "snooze": "Verschieben um",
-    "openIn": "Pausen öffnen in",
+    "openIn": "Einheiten öffnen in",
     "openInWindow": "Einem kleinen Fenster",
     "openInTab": "Einem Browser-Tab",
     "skipWhenIdle": "Keine Erinnerungen, wenn ich nicht am Computer bin",
@@ -462,8 +462,8 @@
     }
   },
   "gamification": {
-    "ringLabel_one": "{{count}} von {{goal}} Pausen heute",
-    "ringLabel_other": "{{count}} von {{goal}} Pausen heute",
+    "ringLabel_one": "{{count}} von {{goal}} Einheiten heute",
+    "ringLabel_other": "{{count}} von {{goal}} Einheiten heute",
     "level": "Level {{level}}",
     "stars_one": "{{count}} Stern",
     "stars_other": "{{count}} Sterne",
@@ -490,15 +490,17 @@
     "lines": {
       "exercises": "Übungen",
       "completion": "Alle Schritte erledigt",
-      "pace": "Kurz nach der letzten Pause",
+      "pace": "Kurz nach der letzten Einheit",
       "reflex": "Schneller Reflex",
       "combo_one": "Combo ×{{count}}",
       "combo_other": "Combo ×{{count}}",
       "goal": "Tagesziel erreicht",
-      "perfect": "Perfekter Tag"
+      "perfect": "Perfekter Tag",
+      "streak_one": "{{count}} Arbeitstage in Folge",
+      "streak_other": "{{count}} Arbeitstage in Folge"
     },
     "earned": "+{{xp}} XP",
-    "capReached": "Du hast heute schon viele XP gesammelt: Diese Pause zählt trotzdem für dein Ziel und deine Serie.",
+    "capReached": "Du hast heute schon viele XP gesammelt: Diese Einheit zählt trotzdem für dein Ziel und deine Serie.",
     "levelUp": "Level {{level}}! Gut gemacht.",
     "goalReached": "Tagesziel erreicht. Gut gemacht!"
   },
@@ -507,8 +509,8 @@
     "pageTitle": "Heutige Erfolge teilen",
     "title": "Meine Erfolge heute",
     "byline": "von {{nickname}}",
-    "breaks_one": "Pause",
-    "breaks_other": "Pausen",
+    "breaks_one": "Einheit",
+    "breaks_other": "Einheiten",
     "minutes_one": "aktive Minute",
     "minutes_other": "aktive Minuten",
     "exercises_one": "Übung",
@@ -532,7 +534,7 @@
     "fromLevel": "ab Level {{level}}",
     "show": "Anzeigen",
     "stats": {
-      "breaks": "Pausen und Ziel",
+      "breaks": "Einheiten und Ziel",
       "minutes": "Aktive Minuten",
       "exercises": "Übungen",
       "streak": "Serie",
@@ -546,13 +548,13 @@
     "text": "Text",
     "textHint": "#Deskercise und der Projektlink werden ergänzt, wenn du sie entfernst.",
     "another": "Andere Formulierung",
-    "textA_one": "Heute {{count}} Pause am Schreibtisch, {{minutes}} Minuten Bewegung. Mein Rücken sagt danke!",
-    "textA_other": "Heute {{count}} Pausen am Schreibtisch, {{minutes}} Minuten Bewegung. Mein Rücken sagt danke!",
-    "textB_one": "Heute: {{count}} Übungspause am Schreibtisch, insgesamt {{exercises}} Übungen.",
-    "textB_other": "Heute: {{count}} Übungspausen am Schreibtisch, insgesamt {{exercises}} Übungen.",
-    "textC_one": "Kleine Bewegungen zählen: heute {{count}} Pause weg vom Bildschirm.",
-    "textC_other": "Kleine Bewegungen zählen: heute {{count}} Pausen weg vom Bildschirm.",
-    "textStart": "Ich mache kurze Übungspausen am Schreibtisch mit Deskercise, einer kostenlosen Open-Source-Browsererweiterung.",
+    "textA_one": "Heute {{count}} Einheit am Schreibtisch, {{minutes}} Minuten Bewegung. Mein Rücken sagt danke!",
+    "textA_other": "Heute {{count}} Einheiten am Schreibtisch, {{minutes}} Minuten Bewegung. Mein Rücken sagt danke!",
+    "textB_one": "Heute: {{count}} Übungseinheit am Schreibtisch, insgesamt {{exercises}} Übungen.",
+    "textB_other": "Heute: {{count}} Übungseinheiten am Schreibtisch, insgesamt {{exercises}} Übungen.",
+    "textC_one": "Kleine Bewegungen zählen: heute {{count}} Einheit weg vom Bildschirm.",
+    "textC_other": "Kleine Bewegungen zählen: heute {{count}} Einheiten weg vom Bildschirm.",
+    "textStart": "Ich mache kurze Übungseinheiten am Schreibtisch mit Deskercise, einer kostenlosen Open-Source-Browsererweiterung.",
     "share": "Teilen…",
     "copyImage": "Bild kopieren",
     "download": "PNG herunterladen",
@@ -574,20 +576,18 @@
     "levelLabel": "Level · {{title}}"
   },
   "profile": {
-    "streak": "Tage in Folge diese Woche",
-    "breaks": "Pausen",
+    "streak": "Arbeitstage in Folge",
+    "breaks": "Einheiten",
     "exercises": "Übungen",
     "activeTime": "Aktive Zeit",
     "xp": "XP",
     "lifetime": "Seit Beginn",
     "help": {
       "title": "So funktioniert’s",
-      "goal": "Tagesziel: Der Ring füllt sich mit jeder Pause, die zählt (mindestens zur Hälfte gemacht).",
-      "streak": "Serie: Tage in Folge mit einer Pause in dieser Woche. Sie beginnt jeden Montag neu; freie Tage unterbrechen sie nie.",
-      "fullWeek": "Volle Woche: eine Pause an jedem Arbeitstag einer Woche mit mindestens {{min}} Arbeitstagen bringt {{xp}} XP.",
-      "xp": "XP: {{perMinute}} Punkte pro Übungsminute, dazu Boni für eine beendete Pause, einen Start innerhalb von {{minutes}} Min. nach der Erinnerung, Pausen in Folge und das erreichte Ziel.",
+      "goal": "Tagesziel: Der Ring füllt sich mit jeder Einheit, die zählt (mindestens zur Hälfte gemacht).",
+      "streak": "Serie: Arbeitstage in Folge mit erreichtem Tagesziel. Freie Tage unterbrechen sie nie. Ab Tag {{from}}: +{{xp}} XP, dann jeden Tag +{{xp}} mehr, bis {{max}} XP pro Tag.",
+      "xp": "XP: {{xp}} pro Einheit, abzüglich jeder übersprungenen Übung, plus Bonus für alle Übungen, einen Start innerhalb von {{minutes}} Min. nach der Erinnerung, Einheiten in Folge und das erreichte Ziel.",
       "level": "Level: XP lassen dein Level steigen, und jedes Level verlangt etwas mehr. Dein Maskottchen wächst mit."
-    },
-    "fullWeeks": "Volle Wochen"
+    }
   }
 }

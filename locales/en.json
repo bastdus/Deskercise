@@ -1,7 +1,7 @@
 {
   "common": {
     "appName": "Deskercise",
-    "tagline": "Small breaks, big difference.",
+    "tagline": "Small sessions, big difference.",
     "privacy": "Your data stays on this device. No account, no tracking.",
     "fileInTab": "Opens Deskercise in a tab to choose the file."
   },
@@ -20,25 +20,25 @@
   },
   "popup": {
     "title": "Today",
-    "progress": "Breaks today: {{done}} of {{goal}}",
-    "next": "Next break around {{time}}",
+    "progress": "Sessions today: {{done}} of {{goal}}",
+    "next": "Next session around {{time}}",
     "paused": "Reminders paused until tomorrow.",
     "noneScheduled": "No reminder planned for now.",
     "discreetUntil": "Discreet mode until {{time}}",
-    "breakNow": "Take a break now",
+    "breakNow": "Start a session now",
     "pauseToday": "Pause for today",
     "resume": "Resume reminders",
     "discreet": "Discreet for 2 h"
   },
   "session": {
-    "title": "Break time",
+    "title": "Session time",
     "introSummary_one": "{{count}} exercise, about {{length}}",
     "introSummary_other": "{{count}} exercises, about {{length}}",
     "safety": "Move gently, within a comfortable range. Stop if anything hurts, and ask a health professional if you have a health condition. This is not medical advice.",
     "start": "Start",
     "snooze": "Remind me in {{minutes}} min",
-    "skipBreak": "Skip this break",
-    "answered": "This break is already over.",
+    "skipBreak": "Skip this session",
+    "answered": "This session is already over.",
     "close": "Close",
     "progress": "{{current}} of {{total}}",
     "rest": "Rest",
@@ -54,8 +54,8 @@
     "stopIfItHurts": "Stop if it hurts.",
     "discreetOnly": "Discreet mode: only exercises you can do discreetly.",
     "announceRest": "Rest. Next: {{name}}",
-    "doneTitle": "Break done",
-    "stoppedTitle": "Break stopped",
+    "doneTitle": "Session done",
+    "stoppedTitle": "Session stopped",
     "summary": "{{done}} of {{total}} exercises done, {{time}} of movement"
   },
   "onboarding": {
@@ -81,14 +81,14 @@
     "unknownExercise": "A step of this program uses an exercise that no longer exists.",
     "invalidFile": "This file cannot be imported.",
     "selectedProgram": "This is your current program. Choose another one on the Home tab before deleting it.",
-    "sessionNotFound": "This break no longer exists.",
-    "sessionAlreadyAnswered": "This break has already been answered.",
+    "sessionNotFound": "This session no longer exists.",
+    "sessionAlreadyAnswered": "This session has already been answered.",
     "importStopped": "This import was stopped. Start it again from the file."
   },
   "recovery": {
     "title": "Deskercise needs a repair",
     "intro": "Deskercise cannot read its storage on this device. Follow the steps below in order.",
-    "safeMode": "In the meantime, reminders keep working with your saved settings, but breaks are not recorded.",
+    "safeMode": "In the meantime, reminders keep working with your saved settings, but sessions are not recorded.",
     "rescue": {
       "title": "1. Save what can still be read",
       "description": "Downloads a file with everything Deskercise can still read. Keep it: after the repair, you can import it in Settings › Backups.",
@@ -97,7 +97,7 @@
     },
     "reset": {
       "restoreTitle": "2. Repair and restore your progress",
-      "restoreDescription": "Deletes the damaged storage, then restores your level, XP, streak, badges and settings from the copy saved on this device. The detailed history of past breaks cannot be restored this way.",
+      "restoreDescription": "Deletes the damaged storage, then restores your level, XP, streak, badges and settings from the copy saved on this device. The detailed history of past sessions cannot be restored this way.",
       "restoreButton": "Repair…",
       "restoreConfirm": "Delete and restore",
       "title": "2. Start again",
@@ -118,7 +118,7 @@
   },
   "notice": {
     "title": "Your progress was restored",
-    "evicted": "Your browser deleted Deskercise's storage, probably to free up space. Your level, XP, streak, badges and settings were restored from a copy saved on this device, but the detailed history of past breaks could not be recovered.",
+    "evicted": "Your browser deleted Deskercise's storage, probably to free up space. Your level, XP, streak, badges and settings were restored from a copy saved on this device, but the detailed history of past sessions could not be recovered.",
     "partialLoss": "Some recent changes were lost from Deskercise's storage. Your level, XP, streak, badges and settings were restored from a copy saved on this device.",
     "dismiss": "OK"
   },
@@ -149,7 +149,7 @@
       "fullFrom": "Full backup from {{date}}",
       "changesFrom": "Changes saved on {{date}}",
       "rescueFrom": "Rescue file from {{date}}",
-      "counts": "Breaks: {{breaks}} · Days: {{days}} · Exercises and programs: {{items}} · Badges: {{badges}}",
+      "counts": "Sessions: {{breaks}} · Days: {{days}} · Exercises and programs: {{items}} · Badges: {{badges}}",
       "skipped": "Damaged rows left out: {{rows}}",
       "mergeHint": "Everything here stays. When the file and this browser have the same item, the most recent version wins.",
       "merge": "Merge into my data",
@@ -162,7 +162,7 @@
     },
     "replace": {
       "button": "Replace everything…",
-      "warning": "Everything in this browser will be replaced by the backup: breaks, progress, badges, settings and your exercises. A safety backup of what is here now is downloaded first.",
+      "warning": "Everything in this browser will be replaced by the backup: sessions, progress, badges, settings and your exercises. A safety backup of what is here now is downloaded first.",
       "understand": "I understand that what is here now will be replaced.",
       "confirm": "Replace everything",
       "safety": "Downloading a safety backup of what is here now…",
@@ -429,7 +429,7 @@
     "start": "Start {{name}}"
   },
   "reminder": {
-    "title": "Time for a short break",
+    "title": "Time for a short session",
     "message": "{{program}}, about {{minutes}} min",
     "start": "Start",
     "snooze": "In {{minutes}} min"
@@ -446,10 +446,10 @@
     "everyMinutes_one": "Every {{count}} min",
     "everyMinutes_other": "Every {{count}} min",
     "goal": "Daily goal",
-    "breaksPerDay_one": "{{count}} break a day",
-    "breaksPerDay_other": "{{count}} breaks a day",
+    "breaksPerDay_one": "{{count}} session a day",
+    "breaksPerDay_other": "{{count}} sessions a day",
     "snooze": "Snooze for",
-    "openIn": "Open breaks in",
+    "openIn": "Open sessions in",
     "openInWindow": "A small window",
     "openInTab": "A browser tab",
     "skipWhenIdle": "No reminders when I'm away from the computer",
@@ -462,8 +462,8 @@
     }
   },
   "gamification": {
-    "ringLabel_one": "{{count}} of {{goal}} breaks today",
-    "ringLabel_other": "{{count}} of {{goal}} breaks today",
+    "ringLabel_one": "{{count}} of {{goal}} sessions today",
+    "ringLabel_other": "{{count}} of {{goal}} sessions today",
     "level": "Level {{level}}",
     "stars_one": "{{count}} star",
     "stars_other": "{{count}} stars",
@@ -490,15 +490,17 @@
     "lines": {
       "exercises": "Exercises",
       "completion": "Every step done",
-      "pace": "Close to the last break",
+      "pace": "Close to the last session",
       "reflex": "Quick reflex",
       "combo_one": "Combo ×{{count}}",
       "combo_other": "Combo ×{{count}}",
       "goal": "Daily goal reached",
-      "perfect": "Perfect day"
+      "perfect": "Perfect day",
+      "streak_one": "{{count}} workdays in a row",
+      "streak_other": "{{count}} workdays in a row"
     },
     "earned": "+{{xp}} XP",
-    "capReached": "You've earned plenty of XP today: this break still counts for your goal and streak.",
+    "capReached": "You've earned plenty of XP today: this session still counts for your goal and streak.",
     "levelUp": "Level {{level}}! Well done.",
     "goalReached": "Daily goal reached. Well done!"
   },
@@ -507,8 +509,8 @@
     "pageTitle": "Share today's wins",
     "title": "Today's wins",
     "byline": "by {{nickname}}",
-    "breaks_one": "break",
-    "breaks_other": "breaks",
+    "breaks_one": "session",
+    "breaks_other": "sessions",
     "minutes_one": "active minute",
     "minutes_other": "active minutes",
     "exercises_one": "exercise",
@@ -532,7 +534,7 @@
     "fromLevel": "from level {{level}}",
     "show": "Show",
     "stats": {
-      "breaks": "Breaks and goal",
+      "breaks": "Sessions and goal",
       "minutes": "Active minutes",
       "exercises": "Exercises",
       "streak": "Streak",
@@ -546,13 +548,13 @@
     "text": "Text",
     "textHint": "#Deskercise and the project link are added if you remove them.",
     "another": "Another phrasing",
-    "textA_one": "{{count}} desk break today, {{minutes}} minutes of movement. My back says thanks!",
-    "textA_other": "{{count}} desk breaks today, {{minutes}} minutes of movement. My back says thanks!",
-    "textB_one": "Today: {{count}} exercise break at my desk, {{exercises}} exercises in all.",
-    "textB_other": "Today: {{count}} exercise breaks at my desk, {{exercises}} exercises in all.",
-    "textC_one": "Small moves add up: {{count}} break away from the screen today.",
-    "textC_other": "Small moves add up: {{count}} breaks away from the screen today.",
-    "textStart": "I'm taking short exercise breaks at my desk with Deskercise, a free and open-source browser extension.",
+    "textA_one": "{{count}} desk session today, {{minutes}} minutes of movement. My back says thanks!",
+    "textA_other": "{{count}} desk sessions today, {{minutes}} minutes of movement. My back says thanks!",
+    "textB_one": "Today: {{count}} exercise session at my desk, {{exercises}} exercises in all.",
+    "textB_other": "Today: {{count}} exercise sessions at my desk, {{exercises}} exercises in all.",
+    "textC_one": "Small moves add up: {{count}} session away from the screen today.",
+    "textC_other": "Small moves add up: {{count}} sessions away from the screen today.",
+    "textStart": "I'm taking short exercise sessions at my desk with Deskercise, a free and open-source browser extension.",
     "share": "Share…",
     "copyImage": "Copy image",
     "download": "Download PNG",
@@ -574,20 +576,18 @@
     "levelLabel": "level · {{title}}"
   },
   "profile": {
-    "streak": "Days in a row this week",
-    "breaks": "Breaks",
+    "streak": "Workdays in a row",
+    "breaks": "Sessions",
     "exercises": "Exercises",
     "activeTime": "Active time",
     "xp": "XP",
     "lifetime": "Since the start",
     "help": {
       "title": "How it works",
-      "goal": "Daily goal: the ring fills with each break that counts (at least half of it done).",
-      "streak": "Streak: days in a row with a break this week. It starts again every Monday; days off never break it.",
-      "fullWeek": "Full week: a break on every workday of a week with at least {{min}} workdays earns {{xp}} XP.",
-      "xp": "XP: {{perMinute}} points per minute of exercise, plus bonuses for finishing a break, starting within {{minutes}} min of the reminder, breaks in a row and reaching your goal.",
+      "goal": "Daily goal: the ring fills with each session that counts (at least half of it done).",
+      "streak": "Streak: workdays in a row with your daily goal reached. Days off never break it. From day {{from}}: +{{xp}} XP, then +{{xp}} more each day, up to {{max}} XP a day.",
+      "xp": "XP: {{xp}} per session, less each exercise skipped, plus bonuses for finishing every exercise, starting within {{minutes}} min of the reminder, sessions in a row and reaching your goal.",
       "level": "Level: XP raises your level, and each level asks a little more. Your mascot grows with it."
-    },
-    "fullWeeks": "Full weeks"
+    }
   }
 }

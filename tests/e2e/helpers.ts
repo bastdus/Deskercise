@@ -26,7 +26,7 @@ export async function rowAction(page: Page, name: string, action: 'Edit' | 'Dupl
   }
 }
 
-/** A number on the Profile tab, by its label ("Days in a row this week"). */
+/** A number on the Profile tab, by its label ("Workdays in a row"). */
 export function stat(page: Page, label: string) {
   return page
     .locator('dl > div')
@@ -39,7 +39,7 @@ export async function doBreak(page: Page, url: string) {
   await page.goto(url);
   await page.getByRole('button', { name: 'Start' }).click();
   await expect(page.getByText('1 of 8')).toBeVisible();
-  const done = page.getByRole('heading', { name: 'Break done' });
+  const done = page.getByRole('heading', { name: 'Session done' });
   for (let presses = 0; presses < 40 && !(await done.isVisible()); presses++) {
     await page.keyboard.press('Enter');
   }

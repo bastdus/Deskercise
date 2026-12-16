@@ -1598,7 +1598,7 @@
           "enum": [
             "goal",
             "perfect-day",
-            "week",
+            "streak",
             "quest",
             "badge",
             "challenge",

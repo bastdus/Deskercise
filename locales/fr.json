@@ -1,7 +1,7 @@
 {
   "common": {
     "appName": "Deskercise",
-    "tagline": "De petites pauses, une grande différence.",
+    "tagline": "De petites séances, une grande différence.",
     "privacy": "Vos données restent sur cet appareil. Pas de compte, pas de pistage.",
     "fileInTab": "Ouvre Deskercise dans un onglet pour choisir le fichier."
   },
@@ -20,26 +20,26 @@
   },
   "popup": {
     "title": "Aujourd'hui",
-    "progress": "Pauses aujourd'hui : {{done}} sur {{goal}}",
-    "next": "Prochaine pause vers {{time}}",
+    "progress": "Séances du jour : {{done}} sur {{goal}}",
+    "next": "Prochaine séance vers {{time}}",
     "paused": "Rappels suspendus jusqu'à demain.",
     "noneScheduled": "Aucun rappel prévu pour le moment.",
     "discreetUntil": "Mode discret jusqu'à {{time}}",
-    "breakNow": "Faire une pause maintenant",
+    "breakNow": "Lancer une séance maintenant",
     "pauseToday": "Suspendre aujourd'hui",
     "resume": "Reprendre les rappels",
     "discreet": "Discret pendant 2 h"
   },
   "session": {
-    "title": "C'est l'heure de la pause",
+    "title": "C'est l'heure de la séance",
     "introSummary_one": "{{count}} exercice, environ {{length}}",
     "introSummary_many": "{{count}} exercices, environ {{length}}",
     "introSummary_other": "{{count}} exercices, environ {{length}}",
     "safety": "Bougez en douceur, dans une amplitude confortable. Arrêtez-vous si quelque chose fait mal, et demandez conseil à un professionnel de santé si vous avez un problème de santé. Ceci n'est pas un avis médical.",
     "start": "Commencer",
     "snooze": "Me le rappeler dans {{minutes}} min",
-    "skipBreak": "Passer cette pause",
-    "answered": "Cette pause est déjà terminée.",
+    "skipBreak": "Passer cette séance",
+    "answered": "Cette séance est déjà terminée.",
     "close": "Fermer",
     "progress": "{{current}} sur {{total}}",
     "rest": "Repos",
@@ -55,8 +55,8 @@
     "stopIfItHurts": "Arrêtez si ça fait mal.",
     "discreetOnly": "Mode discret : uniquement des exercices discrets.",
     "announceRest": "Repos. Ensuite : {{name}}",
-    "doneTitle": "Pause terminée",
-    "stoppedTitle": "Pause arrêtée",
+    "doneTitle": "Séance terminée",
+    "stoppedTitle": "Séance arrêtée",
     "summary": "{{done}} exercices faits sur {{total}}, {{time}} de mouvement"
   },
   "onboarding": {
@@ -82,14 +82,14 @@
     "unknownExercise": "Une étape de ce programme utilise un exercice qui n'existe plus.",
     "invalidFile": "Ce fichier ne peut pas être importé.",
     "selectedProgram": "C'est votre programme actuel. Choisissez-en un autre dans l'onglet Accueil avant de le supprimer.",
-    "sessionNotFound": "Cette pause n'existe plus.",
-    "sessionAlreadyAnswered": "Cette pause a déjà reçu une réponse.",
+    "sessionNotFound": "Cette séance n'existe plus.",
+    "sessionAlreadyAnswered": "Cette séance a déjà reçu une réponse.",
     "importStopped": "Cet import a été arrêté. Relancez-le depuis le fichier."
   },
   "recovery": {
     "title": "Deskercise a besoin d'une réparation",
     "intro": "Deskercise n'arrive pas à lire ses données sur cet appareil. Suivez les étapes ci-dessous dans l'ordre.",
-    "safeMode": "En attendant, les rappels continuent avec vos réglages enregistrés, mais les pauses ne sont pas enregistrées.",
+    "safeMode": "En attendant, les rappels continuent avec vos réglages enregistrés, mais les séances ne sont pas enregistrées.",
     "rescue": {
       "title": "1. Sauvegarder ce qui peut encore être lu",
       "description": "Télécharge un fichier avec tout ce que Deskercise peut encore lire. Gardez-le : après la réparation, vous pourrez l'importer dans Réglages › Sauvegardes.",
@@ -98,7 +98,7 @@
     },
     "reset": {
       "restoreTitle": "2. Réparer et restaurer votre progression",
-      "restoreDescription": "Supprime les données endommagées, puis restaure votre niveau, vos XP, votre série, vos badges et vos réglages à partir de la copie enregistrée sur cet appareil. L'historique détaillé des pauses passées ne peut pas être restauré ainsi.",
+      "restoreDescription": "Supprime les données endommagées, puis restaure votre niveau, vos XP, votre série, vos badges et vos réglages à partir de la copie enregistrée sur cet appareil. L'historique détaillé des séances passées ne peut pas être restauré ainsi.",
       "restoreButton": "Réparer…",
       "restoreConfirm": "Supprimer et restaurer",
       "title": "2. Repartir de zéro",
@@ -119,7 +119,7 @@
   },
   "notice": {
     "title": "Votre progression a été restaurée",
-    "evicted": "Votre navigateur a supprimé les données de Deskercise, sans doute pour libérer de l'espace. Votre niveau, vos XP, votre série, vos badges et vos réglages ont été restaurés à partir d'une copie enregistrée sur cet appareil, mais l'historique détaillé des pauses passées n'a pas pu être récupéré.",
+    "evicted": "Votre navigateur a supprimé les données de Deskercise, sans doute pour libérer de l'espace. Votre niveau, vos XP, votre série, vos badges et vos réglages ont été restaurés à partir d'une copie enregistrée sur cet appareil, mais l'historique détaillé des séances passées n'a pas pu être récupéré.",
     "partialLoss": "Des modifications récentes ont été perdues dans les données de Deskercise. Votre niveau, vos XP, votre série, vos badges et vos réglages ont été restaurés à partir d'une copie enregistrée sur cet appareil.",
     "dismiss": "OK"
   },
@@ -150,7 +150,7 @@
       "fullFrom": "Sauvegarde complète du {{date}}",
       "changesFrom": "Changements enregistrés le {{date}}",
       "rescueFrom": "Fichier de secours du {{date}}",
-      "counts": "Pauses : {{breaks}} · Jours : {{days}} · Exercices et programmes : {{items}} · Badges : {{badges}}",
+      "counts": "Séances : {{breaks}} · Jours : {{days}} · Exercices et programmes : {{items}} · Badges : {{badges}}",
       "skipped": "Lignes abîmées laissées de côté : {{rows}}",
       "mergeHint": "Tout ce qui est ici est conservé. Quand le fichier et ce navigateur ont le même élément, la version la plus récente l'emporte.",
       "merge": "Fusionner avec mes données",
@@ -163,7 +163,7 @@
     },
     "replace": {
       "button": "Tout remplacer…",
-      "warning": "Tout ce qui est dans ce navigateur sera remplacé par la sauvegarde : pauses, progression, badges, réglages et vos exercices. Une sauvegarde de sécurité de ce qui est ici est d’abord téléchargée.",
+      "warning": "Tout ce qui est dans ce navigateur sera remplacé par la sauvegarde : séances, progression, badges, réglages et vos exercices. Une sauvegarde de sécurité de ce qui est ici est d’abord téléchargée.",
       "understand": "Je comprends que ce qui est ici sera remplacé.",
       "confirm": "Tout remplacer",
       "safety": "Téléchargement d’une sauvegarde de sécurité de ce qui est ici…",
@@ -441,7 +441,7 @@
     "start": "Lancer {{name}}"
   },
   "reminder": {
-    "title": "C'est l'heure d'une petite pause",
+    "title": "C'est l'heure d'une petite séance",
     "message": "{{program}}, environ {{minutes}} min",
     "start": "Commencer",
     "snooze": "Dans {{minutes}} min"
@@ -459,11 +459,11 @@
     "everyMinutes_other": "Toutes les {{count}} min",
     "everyMinutes_many": "Toutes les {{count}} min",
     "goal": "Objectif quotidien",
-    "breaksPerDay_one": "{{count}} pause par jour",
-    "breaksPerDay_other": "{{count}} pauses par jour",
-    "breaksPerDay_many": "{{count}} pauses par jour",
+    "breaksPerDay_one": "{{count}} séance par jour",
+    "breaksPerDay_other": "{{count}} séances par jour",
+    "breaksPerDay_many": "{{count}} séances par jour",
     "snooze": "Reporter de",
-    "openIn": "Ouvrir les pauses dans",
+    "openIn": "Ouvrir les séances dans",
     "openInWindow": "Une petite fenêtre",
     "openInTab": "Un onglet",
     "skipWhenIdle": "Pas de rappel quand je ne suis pas devant l'ordinateur",
@@ -476,9 +476,9 @@
     }
   },
   "gamification": {
-    "ringLabel_one": "{{count}} pause sur {{goal}} aujourd'hui",
-    "ringLabel_many": "{{count}} pauses sur {{goal}} aujourd'hui",
-    "ringLabel_other": "{{count}} pauses sur {{goal}} aujourd'hui",
+    "ringLabel_one": "{{count}} séance sur {{goal}} aujourd'hui",
+    "ringLabel_many": "{{count}} séances sur {{goal}} aujourd'hui",
+    "ringLabel_other": "{{count}} séances sur {{goal}} aujourd'hui",
     "level": "Niveau {{level}}",
     "stars_one": "{{count}} étoile",
     "stars_many": "{{count}} étoiles",
@@ -507,16 +507,19 @@
     "lines": {
       "exercises": "Exercices",
       "completion": "Toutes les étapes faites",
-      "pace": "Proche de la pause précédente",
+      "pace": "Proche de la séance précédente",
       "reflex": "Réflexe rapide",
       "combo_one": "Combo ×{{count}}",
       "combo_many": "Combo ×{{count}}",
       "combo_other": "Combo ×{{count}}",
       "goal": "Objectif du jour atteint",
-      "perfect": "Journée parfaite"
+      "perfect": "Journée parfaite",
+      "streak_one": "{{count}} jours d’affilée",
+      "streak_other": "{{count}} jours d’affilée",
+      "streak_many": "{{count}} jours d’affilée"
     },
     "earned": "+{{xp}} XP",
-    "capReached": "Vous avez gagné beaucoup d'XP aujourd'hui : cette pause compte quand même pour votre objectif et votre série.",
+    "capReached": "Vous avez gagné beaucoup d'XP aujourd'hui : cette séance compte quand même pour votre objectif et votre série.",
     "levelUp": "Niveau {{level}} ! Bravo.",
     "goalReached": "Objectif du jour atteint. Bravo !"
   },
@@ -525,9 +528,9 @@
     "pageTitle": "Partager mes victoires du jour",
     "title": "Mes victoires du jour",
     "byline": "par {{nickname}}",
-    "breaks_one": "pause",
-    "breaks_many": "pauses",
-    "breaks_other": "pauses",
+    "breaks_one": "séance",
+    "breaks_many": "séances",
+    "breaks_other": "séances",
     "minutes_one": "minute active",
     "minutes_many": "minutes actives",
     "minutes_other": "minutes actives",
@@ -554,7 +557,7 @@
     "fromLevel": "dès le niveau {{level}}",
     "show": "Afficher",
     "stats": {
-      "breaks": "Pauses et objectif",
+      "breaks": "Séances et objectif",
       "minutes": "Minutes actives",
       "exercises": "Exercices",
       "streak": "Série",
@@ -568,16 +571,16 @@
     "text": "Texte",
     "textHint": "#Deskercise et le lien du projet sont ajoutés si vous les retirez.",
     "another": "Une autre formulation",
-    "textA_one": "{{count}} pause au bureau aujourd'hui, {{minutes}} minutes de mouvement. Mon dos dit merci !",
-    "textA_many": "{{count}} pauses au bureau aujourd'hui, {{minutes}} minutes de mouvement. Mon dos dit merci !",
-    "textA_other": "{{count}} pauses au bureau aujourd'hui, {{minutes}} minutes de mouvement. Mon dos dit merci !",
-    "textB_one": "Aujourd'hui : {{count}} pause exercice à mon bureau, {{exercises}} exercices en tout.",
-    "textB_many": "Aujourd'hui : {{count}} pauses exercice à mon bureau, {{exercises}} exercices en tout.",
-    "textB_other": "Aujourd'hui : {{count}} pauses exercice à mon bureau, {{exercises}} exercices en tout.",
-    "textC_one": "Les petits gestes comptent : {{count}} pause loin de l'écran aujourd'hui.",
-    "textC_many": "Les petits gestes comptent : {{count}} pauses loin de l'écran aujourd'hui.",
-    "textC_other": "Les petits gestes comptent : {{count}} pauses loin de l'écran aujourd'hui.",
-    "textStart": "Je fais de courtes pauses exercice à mon bureau avec Deskercise, une extension de navigateur gratuite et open source.",
+    "textA_one": "{{count}} séance au bureau aujourd'hui, {{minutes}} minutes de mouvement. Mon dos dit merci !",
+    "textA_many": "{{count}} séances au bureau aujourd'hui, {{minutes}} minutes de mouvement. Mon dos dit merci !",
+    "textA_other": "{{count}} séances au bureau aujourd'hui, {{minutes}} minutes de mouvement. Mon dos dit merci !",
+    "textB_one": "Aujourd'hui : {{count}} séance d'exercices à mon bureau, {{exercises}} exercices en tout.",
+    "textB_many": "Aujourd'hui : {{count}} séances d'exercices à mon bureau, {{exercises}} exercices en tout.",
+    "textB_other": "Aujourd'hui : {{count}} séances d'exercices à mon bureau, {{exercises}} exercices en tout.",
+    "textC_one": "Les petits gestes comptent : {{count}} séance loin de l'écran aujourd'hui.",
+    "textC_many": "Les petits gestes comptent : {{count}} séances loin de l'écran aujourd'hui.",
+    "textC_other": "Les petits gestes comptent : {{count}} séances loin de l'écran aujourd'hui.",
+    "textStart": "Je fais de courtes séances d'exercices à mon bureau avec Deskercise, une extension de navigateur gratuite et open source.",
     "share": "Partager…",
     "copyImage": "Copier l'image",
     "download": "Télécharger le PNG",
@@ -599,20 +602,18 @@
     "levelLabel": "niveau · {{title}}"
   },
   "profile": {
-    "streak": "Jours d’affilée cette semaine",
-    "breaks": "Pauses",
+    "streak": "Jours d’affilée",
+    "breaks": "Séances",
     "exercises": "Exercices",
     "activeTime": "Temps actif",
     "xp": "XP",
     "lifetime": "Depuis le début",
     "help": {
       "title": "Comment ça marche",
-      "goal": "Objectif du jour : l’anneau se remplit à chaque pause qui compte (au moins à moitié faite).",
-      "streak": "Série : jours d’affilée avec une pause cette semaine. Elle repart chaque lundi ; les jours non travaillés ne la cassent jamais.",
-      "fullWeek": "Semaine complète : une pause chaque jour travaillé d’une semaine d’au moins {{min}} jours rapporte {{xp}} XP.",
-      "xp": "XP : {{perMinute}} points par minute d’exercice, plus des bonus pour une pause terminée, un départ moins de {{minutes}} min après le rappel, des pauses enchaînées et l’objectif atteint.",
+      "goal": "Objectif du jour : l’anneau se remplit à chaque séance qui compte (au moins à moitié faite).",
+      "streak": "Série : jours travaillés d’affilée avec l’objectif du jour atteint. Les jours non travaillés ne la cassent jamais. Dès le {{from}}e jour : +{{xp}} XP, puis +{{xp}} de plus chaque jour, jusqu’à {{max}} XP par jour.",
+      "xp": "XP : {{xp}} par séance, moins chaque exercice passé, plus des bonus pour une séance complète, un début dans les {{minutes}} min après le rappel, des séances enchaînées et l’objectif atteint.",
       "level": "Niveau : l’XP fait monter votre niveau, et chaque niveau en demande un peu plus. Votre mascotte grandit avec."
-    },
-    "fullWeeks": "Semaines complètes"
+    }
   }
 }

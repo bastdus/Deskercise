@@ -6,8 +6,8 @@
 import { buildDailySummary } from '../../src/core/aggregates/daily-summary';
 import { rollupCutoff } from '../../src/core/aggregates/rollup';
 import { applyBonus, applySummaryChange } from '../../src/core/aggregates/totals';
-import { fullWeekId, isFullWeek, weekDates } from '../../src/core/gamification/week';
-import { type DoneStep, dayBonuses, exerciseXp, sessionReward } from '../../src/core/gamification/xp';
+import { streakId, streakXp } from '../../src/core/gamification/streak';
+import { type DoneStep, dayBonuses, exerciseShare, sessionReward } from '../../src/core/gamification/xp';
 import { EMPTY_TOTALS, type Totals } from '../../src/core/schemas/aggregates';
 import type { ExerciseLog, Session, XpEvent } from '../../src/core/schemas/history';
 import type { Exercise, Program } from '../../src/core/schemas/library';
@@ -80,7 +80,8 @@ export interface DatasetEnd {
   deviceIds: string[];
   totals: Totals;
   /** Weeks that earned the full-week bonus. */
-  fullWeeks: number;
+  /** Days that earned the streak bonus. */
+  streakBonuses: number;
   workdays: number[];
   counts: Record<'sessions' | 'exerciseLogs' | 'dailySummaries' | 'xpEvents', number>;
 }
@@ -138,7 +139,9 @@ export function* generateDataset(options: DatasetOptions): Generator<DayBatch, D
   }
   const isWeekday = (date: LocalDate) => (profile.workdays as readonly number[]).includes(isoWeekday(date));
   const isWorkday = (date: LocalDate) => isWeekday(date) && !offDays.has(date);
-  let fullWeeks = 0;
+  let streakBonuses = 0;
+  // Workdays in a row with the goal reached, as the app counts them (D75).
+  let run = 0;
 
   let totals = EMPTY_TOTALS;
   const active = new Set<LocalDate>();
@@ -217,9 +220,8 @@ export function* generateDataset(options: DatasetOptions): Generator<DayBatch, D
           if (!exercise) {
             continue;
           }
-          const doneStep: DoneStep = { measure: step.measure };
           if (done) {
-            doneSteps.push(doneStep);
+            doneSteps.push({ index: step.index });
             activeSeconds += step.seconds;
           }
           dayLogs.push({
@@ -232,7 +234,7 @@ export function* generateDataset(options: DatasetOptions): Generator<DayBatch, D
             status: done ? 'done' : 'skipped',
             measure: step.measure,
             activeSeconds: done ? step.seconds : 0,
-            xp: done ? exerciseXp(doneStep, rules) : 0,
+            xp: done ? exerciseShare(step.index, plan.steps.length, rules) : 0,
             zone: exercise.zones[0] ?? 'full-body',
             tags: [],
             discreet: exercise.discreet,
@@ -279,24 +281,23 @@ export function* generateDataset(options: DatasetOptions): Generator<DayBatch, D
       }
     }
 
-    if (countedToday >= rules.streak.minCountedBreaks) {
+    if (countedToday > 0) {
       active.add(date);
     }
     const at = instantAt(date, 18 * 60, tz);
-    for (const bonus of dayBonuses({ localDate: date, countedToday, goal, interruptions, granted: new Set() }, rules)) {
-      const deviceId = devices[0] ?? '';
+    const deviceId = devices[0] ?? '';
+    const bonuses = dayBonuses({ localDate: date, countedToday, goal, interruptions, granted: new Set() }, rules);
+    if (isWeekday(date)) {
+      run = bonuses.some((bonus) => bonus.kind === 'goal') ? run + 1 : 0;
+      const amount = run > 0 ? streakXp(run, rules) : 0;
+      if (amount > 0) {
+        bonuses.push({ id: streakId(date), kind: 'streak', amount });
+        streakBonuses += 1;
+      }
+    }
+    for (const bonus of bonuses) {
       batch.xpEvents.push({ id: bonus.id, kind: bonus.kind, amount: bonus.amount, localDate: date, deviceId, at });
       totals = applyBonus(totals, deviceId, bonus.amount);
-    }
-    const week = { isActive: (day: LocalDate) => active.has(day), isWorkday: isWeekday };
-    // Granted on the week's last workday, as the app does when that day gets its break.
-    const lastWorkday = !weekDates(date).some((day) => day > date && isWeekday(day));
-    if (lastWorkday && isWeekday(date) && isFullWeek(date, week, rules.fullWeek.minWorkdays)) {
-      const deviceId = devices[0] ?? '';
-      const amount = rules.fullWeek.xp;
-      batch.xpEvents.push({ id: fullWeekId(date), kind: 'week', amount, localDate: date, deviceId, at });
-      totals = applyBonus(totals, deviceId, amount);
-      fullWeeks += 1;
     }
     counts.sessions += batch.sessions.length;
     counts.exerciseLogs += batch.exerciseLogs.length;
@@ -305,7 +306,7 @@ export function* generateDataset(options: DatasetOptions): Generator<DayBatch, D
     yield batch;
   }
 
-  return { deviceIds: devices, totals, fullWeeks, workdays: [...profile.workdays], counts };
+  return { deviceIds: devices, totals, streakBonuses, workdays: [...profile.workdays], counts };
 }
 
 /** The whole dataset in memory (fine for the steady state; stream the batches for pre-rollup). */

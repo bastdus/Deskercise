@@ -73,14 +73,14 @@ test('restore a backup on another browser, after refusing a share file', async (
 
     await picker.setInputFiles({ name: download.suggestedFilename(), mimeType: 'application/gzip', buffer: file });
     await expect(restore.getByText(/^Full backup from /)).toBeVisible();
-    await expect(restore.getByText('Breaks: 1 · Days: 1 · Exercises and programs: 0 · Badges: 0')).toBeVisible();
+    await expect(restore.getByText('Sessions: 1 · Days: 1 · Exercises and programs: 0 · Badges: 0')).toBeVisible();
     await restore.getByRole('button', { name: 'Merge into my data' }).click();
     await expect(restore.getByText(/^Backup merged\. New: \d+ · Updated: 0$/)).toBeVisible();
 
     const popup = await other.newPage();
     await popup.goto(url('popup.html#/profile'));
-    await expect(popup.getByRole('img', { name: '1 of 6 breaks today' })).toBeVisible();
-    await expect(stat(popup, 'Days in a row this week')).toHaveText('1');
+    await expect(popup.getByRole('img', { name: '1 of 6 sessions today' })).toBeVisible();
+    await expect(stat(popup, 'Sessions')).toHaveText('1');
   } finally {
     await other.close();
   }
@@ -120,7 +120,7 @@ test('replace everything with a backup, after a safety backup', async ({ context
 
   const popup = await context.newPage();
   await popup.goto(extensionUrl('popup.html#/profile'));
-  await expect(popup.getByRole('img', { name: '1 of 6 breaks today' })).toBeVisible();
+  await expect(popup.getByRole('img', { name: '1 of 6 sessions today' })).toBeVisible();
 });
 
 test('automatic backups: saved by the background, old files deleted, reminder when off', async ({

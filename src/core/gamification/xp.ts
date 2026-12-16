@@ -1,19 +1,24 @@
-import { measureSeconds } from '../library/duration';
 import type { Session, SessionXp } from '../schemas/history';
-import type { Measure } from '../schemas/primitives';
 import type { GamificationRules } from '../schemas/rules';
 
 type XpRules = Pick<GamificationRules, 'xp' | 'bonuses'>;
 
-/** A step done in a break, with what its XP depends on. */
+/** An exercise done in a session: its place among the session's `stepsTotal` exercises. */
 export interface DoneStep {
-  measure: Measure;
+  index: number;
 }
 
-/** XP of one exercise done: its planned length, within bounds (docs/GAMIFICATION.md §3). */
-export function exerciseXp(step: DoneStep, rules: XpRules): number {
-  const raw = Math.round((measureSeconds(step.measure) / 60) * rules.xp.perMinute);
-  return Math.min(rules.xp.maxPerExercise, Math.max(rules.xp.minPerExercise, raw));
+/**
+ * The share of a session's XP that exercise `index` of `total` earns once done: the session's XP
+ * split evenly, the rounding spread so that all of them add up to it exactly (D75). A skipped
+ * exercise earns nothing; a skipped rest changes nothing.
+ */
+export function exerciseShare(index: number, total: number, rules: XpRules): number {
+  if (total < 1 || index < 0 || index >= total) {
+    return 0;
+  }
+  const at = (position: number) => Math.floor((rules.xp.perSession * position) / total);
+  return at(index + 1) - at(index);
 }
 
 const MINUTE = 60_000;
@@ -76,7 +81,7 @@ export function sessionReward(
       started - item.endedAt < rules.xp.pace.minGapMinutes * MINUTE,
   );
   const paceFactor = tooClose ? rules.xp.pace.factor : 1;
-  const exercises = doneSteps.reduce((sum, step) => sum + exerciseXp(step, rules), 0);
+  const exercises = doneSteps.reduce((sum, step) => sum + exerciseShare(step.index, session.stepsTotal, rules), 0);
   const completion = session.stepsTotal > 0 && session.stepsDone === session.stepsTotal ? rules.xp.completionBonus : 0;
   const { quickReflex } = rules.bonuses;
   const reflex =
@@ -109,7 +114,7 @@ export interface DayBonusInput {
 
 export interface BonusFact {
   id: string;
-  kind: 'goal' | 'perfect-day' | 'week';
+  kind: 'goal' | 'perfect-day' | 'streak';
   amount: number;
 }
 

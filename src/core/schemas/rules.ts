@@ -9,9 +9,8 @@ const Xp = z.int().min(0).max(1000);
 export const GamificationRulesSchema = z.object({
   version: z.literal(1),
   xp: z.object({
-    perMinute: Positive,
-    minPerExercise: Xp,
-    maxPerExercise: Xp,
+    /** A session with every exercise done; each skipped one takes its share off (D75). */
+    perSession: Xp,
     completionBonus: Xp,
     /** Share of steps done for a partial break to count. */
     countedThreshold: z.number().min(0).max(1),
@@ -30,12 +29,8 @@ export const GamificationRulesSchema = z.object({
     max: Positive,
     starEveryXp: Positive,
   }),
-  streak: z.object({
-    /** Counted breaks that make a day active. */
-    minCountedBreaks: Positive,
-  }),
-  /** A break every workday of a week with at least `minWorkdays` workdays (D73). */
-  fullWeek: z.object({ minWorkdays: z.int().min(1).max(7), xp: Xp }),
+  /** Workdays in a row with the daily goal reached earn XP from `fromDay` on (D75). */
+  streak: z.object({ fromDay: z.int().min(1).max(30), xpPerDay: Xp, maxXp: Xp }),
   quests: z.object({
     dailyCount: z.int().min(0).max(10),
     weeklyCount: z.int().min(0).max(10),

@@ -5,7 +5,7 @@ import { mascotMood, mascotStage } from '@/core/gamification/mascot';
 import { localDateOf } from '@/core/time/local-date';
 import { readProgress } from '@/db/read/progress';
 import { Button } from '@/ui/components/ui/button';
-import { LEVEL_RULES, SLEEPY_AFTER, STREAK_RULES } from '@/ui/gamification/data';
+import { LEVEL_RULES, SLEEPY_AFTER } from '@/ui/gamification/data';
 import { GoalRing } from '@/ui/gamification/GoalRing';
 import { LevelProgress } from '@/ui/gamification/LevelProgress';
 import { Mascot } from '@/ui/gamification/Mascot';
@@ -37,14 +37,7 @@ export function ProfileScreen() {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
   const today = localDateOf(Date.now(), Intl.DateTimeFormat().resolvedOptions().timeZone);
-  const progress = useDbQuery(
-    TABLES,
-    (store) =>
-      readProgress(store, today, {
-        minCountedBreaks: STREAK_RULES.minCountedBreaks,
-      }),
-    [today],
-  );
+  const progress = useDbQuery(TABLES, (store) => readProgress(store, today), [today]);
   if (!progress) {
     return <p className="text-muted-foreground text-sm">{t('library.loading')}</p>;
   }
@@ -79,9 +72,8 @@ export function ProfileScreen() {
         <h2 id="profile-lifetime" className="font-semibold">
           {t('profile.lifetime')}
         </h2>
-        <dl className="grid grid-cols-3 gap-2">
+        <dl className="grid grid-cols-2 gap-2">
           <Stat value={number(progress.streak)} label={t('profile.streak')} />
-          <Stat value={number(progress.fullWeeks)} label={t('profile.fullWeeks')} />
           <Stat value={number(progress.lifetime.breaks)} label={t('profile.breaks')} />
           <Stat value={number(progress.lifetime.exercises)} label={t('profile.exercises')} />
           <Stat value={formatActiveTime(progress.lifetime.activeSeconds, locale)} label={t('profile.activeTime')} />

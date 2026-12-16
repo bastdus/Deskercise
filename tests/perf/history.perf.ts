@@ -92,11 +92,7 @@ describe(`budgets on the ${dataset} history`, () => {
   }
 
   it('popup data', async () => {
-    const result = await measure('popup data (progress)', budget('popupData'), () =>
-      readProgress(store, TODAY, {
-        minCountedBreaks: rules.streak.minCountedBreaks,
-      }),
-    );
+    const result = await measure('popup data (progress)', budget('popupData'), () => readProgress(store, TODAY));
     results.push(result);
     expect(result.p50).toBeLessThanOrEqual(result.budget);
   });
@@ -104,7 +100,6 @@ describe(`budgets on the ${dataset} history`, () => {
   it('share data', async () => {
     const result = await measure("share data (today's wins)", budget('shareData'), () =>
       readTodayWins(store, addDays(TODAY, -1), {
-        minCountedBreaks: rules.streak.minCountedBreaks,
         levels: rules.levels,
       }),
     );

@@ -26,7 +26,7 @@ test('a reminder leads to a guided break, done with the keyboard', async ({ cont
   const id = await pendingSessionId(page);
 
   await page.goto(extensionUrl(`session.html?session=${id}`));
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Break time');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Session time');
   await expect(page.getByText(/^⚡ Full Body · 8 exercises, about \d+ min$/)).toBeVisible();
   await expect(page.getByText(/Stop if anything hurts/)).toBeVisible();
   await expect(page.getByRole('button', { name: 'Remind me in 10 min' })).toBeVisible();
@@ -41,7 +41,7 @@ test('a reminder leads to a guided break, done with the keyboard', async ({ cont
   await expect(page.getByText('Paused')).toHaveCount(0);
 
   // Enter marks each part done and ends each rest, until the end.
-  const done = page.getByRole('heading', { name: 'Break done' });
+  const done = page.getByRole('heading', { name: 'Session done' });
   for (let presses = 0; presses < 40 && !(await done.isVisible()); presses++) {
     await page.keyboard.press('Enter');
   }
@@ -53,7 +53,7 @@ test('a reminder leads to a guided break, done with the keyboard', async ({ cont
 
   // The answered reminder cannot be started again.
   await page.reload();
-  await expect(page.getByText('This break is already over.')).toBeVisible();
+  await expect(page.getByText('This session is already over.')).toBeVisible();
 });
 
 test('a reminder can be snoozed or skipped from the break page', async ({ context, extensionUrl }) => {
@@ -76,7 +76,7 @@ test('a reminder can be snoozed or skipped from the break page', async ({ contex
   const again = await context.newPage();
   await again.goto(extensionUrl(`session.html?session=${id}`));
   const closedAgain = again.waitForEvent('close');
-  await again.getByRole('button', { name: 'Skip this break' }).click();
+  await again.getByRole('button', { name: 'Skip this session' }).click();
   await closedAgain;
   const skipped = await page.evaluate(() => chrome.storage.local.get('runtime'));
   expect(skipped.runtime).not.toHaveProperty('pendingSessionId');
@@ -92,6 +92,6 @@ test('a break can start without a reminder and be stopped with Escape', async ({
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Rest' })).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('heading', { name: 'Break stopped' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Session stopped' })).toBeVisible();
   await expect(page.getByText(/^1 of 8 exercises done/)).toBeVisible();
 });

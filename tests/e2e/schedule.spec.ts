@@ -9,7 +9,7 @@ test('the workday and reminders are saved as they change', async ({ context, ext
   await expect(page.getByRole('checkbox', { name: 'Saturday' })).not.toBeChecked();
   await page.getByRole('checkbox', { name: 'Saturday' }).click();
   await page.getByLabel('Remind me').selectOption({ label: 'Every 30 min' });
-  await page.getByLabel('Open breaks in').selectOption({ label: 'A browser tab' });
+  await page.getByLabel('Open sessions in').selectOption({ label: 'A browser tab' });
 
   // An impossible workday is explained and not saved.
   await page.getByLabel('End', { exact: true }).fill('08:00');
@@ -24,7 +24,7 @@ test('the workday and reminders are saved as they change', async ({ context, ext
   await expect(page.getByLabel('Remind me')).toHaveValue('30');
   // The daily goal is chosen in the welcome, not here.
   await expect(page.getByLabel('Daily goal')).toHaveCount(0);
-  await expect(page.getByLabel('Open breaks in')).toHaveValue('tab');
+  await expect(page.getByLabel('Open sessions in')).toHaveValue('tab');
   await expect(page.getByLabel('End', { exact: true })).toHaveValue('17:30');
   await expect(page.getByRole('checkbox', { name: 'Lunch break' })).not.toBeChecked();
 });
@@ -32,7 +32,7 @@ test('the workday and reminders are saved as they change', async ({ context, ext
 test('the popup pauses reminders for the day and turns on discreet mode', async ({ context, extensionUrl }) => {
   const page = await context.newPage();
   await page.goto(extensionUrl('popup.html'));
-  await expect(page.getByText(/^Next break around /)).toBeVisible();
+  await expect(page.getByText(/^Next session around /)).toBeVisible();
 
   await page.getByRole('button', { name: 'Pause for today' }).click();
   await expect(page.getByText('Reminders paused until tomorrow.')).toBeVisible();

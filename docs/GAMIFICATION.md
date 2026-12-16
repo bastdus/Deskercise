@@ -8,8 +8,7 @@
 
 - **No guilt, no punishment**: XP, levels and badges are never taken away. Missing a day is never
   called a failure. The mascot gets _sleepy_, never sad, sick or dead.
-- **Pausing is safe**: the streak only spans the current week and starts again every Monday, and
-  non-working days never break it (§6.3).
+- **Pausing is safe**: days off never break a streak (§6.3).
 - **No dark patterns**: no "streak at risk" alarms, no countdown pressure, no FOMO copy, no
   notifications other than the reminders the user configured (plus an opt-in end-of-day recap).
 - **Health over grind**: breaks too close together earn less, and there is a daily XP cap (§3).
@@ -23,21 +22,23 @@ A break **counts** (for the daily goal, streaks, combos and quests) if it is `co
 
 ## 3. XP
 
+A session is worth the same whatever its exercises (D75): what counts is doing it.
+
 ```
-activeSeconds(step) = duration seconds, or reps × secondsPerRep
-exerciseXp          = clamp(round(activeSeconds / 60 × 12), 2, 30)
-completionBonus     = +10 when every step is done
-paceFactor          = 0.5 if the break starts < 10 min after the previous counted break, else 1
+sessionXp           = 50, split evenly between the session's exercises (shares add up to 50 exactly)
+exerciseXp(i of n)  = floor(50 × (i + 1) / n) − floor(50 × i / n) when done, 0 when skipped
+                      (skipping a rest between two exercises changes nothing)
+completionBonus     = +10 when every exercise is done
+paceFactor          = 0.5 if the session starts < 10 min after the previous counted one, else 1
 breakXp             = round((Σ exerciseXp + completionBonus) × paceFactor)
-daily cap           = after 24 XP-earning breaks in a day, breaks still count for stats but earn 0 XP
+daily cap           = after 24 XP-earning sessions in a day, sessions still count for stats but earn 0 XP
 ```
 
-| Example                                 | XP  |
-| --------------------------------------- | --- |
-| 30 s neck stretch                       | 6   |
-| 10 chair squats (3 s/rep)               | 6   |
-| 20 s wall sit                           | 4   |
-| Typical 6-step break (~3 min), all done | ~46 |
+| Example                                    | XP                   |
+| ------------------------------------------ | -------------------- |
+| 5 exercises, all done                      | 50 + 10 = 60         |
+| 5 exercises, 1 skipped                     | 40                   |
+| 3 exercises, all done, 5 min after another | (50 + 10) × 0.5 = 30 |
 
 ## 4. Bonuses
 
@@ -46,6 +47,7 @@ daily cap           = after 24 XP-earning breaks in a day, breaks still count fo
 | **Quick reflex** | Break started ≤ 2 min after the reminder appeared (not after a snooze)                                     | +10                           |
 | **Combo**        | n-th consecutive answered reminder today with no skipped/missed one in between (manual breaks are neutral) | +5 × min(n − 1, 4) → +5 … +20 |
 | **Daily goal**   | Today's counted breaks reach the goal (once per day, fact `goal:<date>`)                                   | +25                           |
+| **Streak**       | The goal reached on the n-th workday in a row, n ≥ 3 (once per day, fact `streak:<date>`, §6.3)            | +10 × (n − 2), at most +100   |
 | **Perfect day**  | Goal reached with no skipped or missed reminder before it that day (fact `perfect:<date>`)                 | +25                           |
 | **Quests**       | Daily / weekly / challenge (§7)                                                                            | 30 / 120 / computed           |
 | **Badges**       | By rarity: common / uncommon / rare / epic / legendary                                                     | 20 / 40 / 80 / 150 / 300      |
@@ -97,27 +99,24 @@ Titles, one every 5 levels (in `data/levels.json`, translated):
 
 ### 6.2 Day types
 
-| Day type       | Definition                                                 |
-| -------------- | ---------------------------------------------------------- |
-| **Workday**    | One of the working weekdays set in the settings            |
-| **Rest day**   | Any other weekday                                          |
-| **Active day** | Any day with ≥ 1 counted break (`streak.minCountedBreaks`) |
+| Day type    | Definition                                      |
+| ----------- | ----------------------------------------------- |
+| **Workday** | One of the working weekdays set in the settings |
+| **Day off** | Any other day                                   |
 
-Vacations are not recorded: a week with missed workdays simply earns no full-week bonus (D73).
+Working weekdays are each user's own (Monday to Friday, Wednesday to Monday…): nothing is tied
+to calendar weeks. Vacations are not recorded.
 
-### 6.3 Week streak and full weeks (D73)
+### 6.3 Streak (D75)
 
-Nothing is stored: both are derived from active days (daily summaries, plus the days restored
-from the mirror after a data loss) and the working weekdays.
-
-- **Week streak**: days in a row with a break, counted back from today (or from yesterday while
-  today has no break yet: today never breaks anything) down to Monday. A workday without a break
-  ends it; a rest day without one is skipped, and a rest day with one counts. Every Monday it
-  starts again.
-- **Full week**: a break on every workday of a week (Monday to Sunday) that has at least
-  `fullWeek.minWorkdays` (3) workdays earns `fullWeek.xp` (100 XP), once, as the XP event
-  `week:<Monday>`. It is granted when the week's last missing workday gets its break. The Profile
-  counts these events as "Full weeks".
+- **Streak**: workdays in a row with the daily goal reached, counted back from today (or from
+  yesterday while today's goal is not reached yet: today never breaks it). Days off are skipped,
+  whatever was done on them; a workday without the goal resets it to 0.
+- **Bonus**: reaching the goal on the n-th workday in a row earns `streak.xpPerDay × (n −
+  streak.fromDay + 1)` XP from `streak.fromDay` on, at most `streak.maxXp` a day: day 3 +10,
+  day 5 +30, day 10 +80, day 12 and later +100. It is the XP event `streak:<date>`, once a day.
+- Nothing is stored: the streak is derived from the `goal:<date>` XP events and the working
+  weekdays, so it survives rollups and merges, and changing the goal never rewrites the past.
 
 ### 6.4 Time edge cases (all unit-tested)
 
@@ -125,8 +124,8 @@ from the mirror after a data loss) and the working weekdays.
 | ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
 | DST spring forward / fall back | Reminders are computed on instants; wall times in a gap move forward; no duplicate reminder in a repeated hour |
 | Time zone change (travel)      | Each break keeps the `localDate` where it happened                                                             |
-| Rollups                        | Active days come from daily summaries: same result before and after                                            |
-| Merging overlapping backups    | Active days are united; full-week events merge by id                                                           |
+| Rollups                        | The streak reads XP events, which rollups keep: same result before and after                                   |
+| Merging overlapping backups    | Goal and streak events merge by id                                                                             |
 
 ## 7. Quests
 
@@ -246,9 +245,7 @@ turns suggestions off.
 {
   "version": 1,
   "xp": {
-    "perMinute": 12,
-    "minPerExercise": 2,
-    "maxPerExercise": 30,
+    "perSession": 50,
     "completionBonus": 10,
     "countedThreshold": 0.5,
     "pace": { "minGapMinutes": 10, "factor": 0.5 },
@@ -261,8 +258,7 @@ turns suggestions off.
     "perfectDay": 25
   },
   "levels": { "base": 100, "exponent": 2.2, "max": 100, "starEveryXp": 250000 },
-  "streak": { "minCountedBreaks": 1 },
-  "fullWeek": { "minWorkdays": 3, "xp": 100 },
+  "streak": { "fromDay": 3, "xpPerDay": 10, "maxXp": 100 },
   "quests": {
     "dailyCount": 3,
     "weeklyCount": 2,

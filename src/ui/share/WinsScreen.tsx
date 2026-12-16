@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { localDateOf } from '@/core/time/local-date';
 import { readTodayWins } from '@/db/read/wins';
-import { LEVEL_RULES, STREAK_RULES } from '@/ui/gamification/data';
+import { LEVEL_RULES } from '@/ui/gamification/data';
 import { useDbQuery } from '@/ui/hooks/use-db-query';
 import { ShareComposer } from './ShareComposer';
 
@@ -14,7 +14,6 @@ export function WinsScreen() {
     [],
     (store) =>
       readTodayWins(store, today, {
-        minCountedBreaks: STREAK_RULES.minCountedBreaks,
         levels: LEVEL_RULES,
       }),
     [today],

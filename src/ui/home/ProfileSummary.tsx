@@ -4,7 +4,7 @@ import { levelOf } from '@/core/gamification/levels';
 import { mascotMood, mascotStage } from '@/core/gamification/mascot';
 import { localDateOf } from '@/core/time/local-date';
 import { readProgress } from '@/db/read/progress';
-import { LEVEL_RULES, SLEEPY_AFTER, STREAK_RULES } from '@/ui/gamification/data';
+import { LEVEL_RULES, SLEEPY_AFTER } from '@/ui/gamification/data';
 import { GoalRing } from '@/ui/gamification/GoalRing';
 import { Mascot } from '@/ui/gamification/Mascot';
 import { useDbQuery } from '@/ui/hooks/use-db-query';
@@ -16,14 +16,7 @@ const TABLES = ['dailySummaries', 'aggregates', 'settings', 'xpEvents'] as const
 export function ProfileSummary() {
   const { t } = useTranslation();
   const today = localDateOf(Date.now(), Intl.DateTimeFormat().resolvedOptions().timeZone);
-  const progress = useDbQuery(
-    TABLES,
-    (store) =>
-      readProgress(store, today, {
-        minCountedBreaks: STREAK_RULES.minCountedBreaks,
-      }),
-    [today],
-  );
+  const progress = useDbQuery(TABLES, (store) => readProgress(store, today), [today]);
   if (!progress) {
     return <div className="h-14" />;
   }

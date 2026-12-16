@@ -51,7 +51,7 @@ describe('synthetic dataset', () => {
     const summaries = days.flatMap((day) => day.dailySummaries);
     const bonuses = days.flatMap((day) => day.xpEvents);
     expect(end.totals).toEqual(totalsFromHistory(summaries, bonuses));
-    expect(end.fullWeeks).toBeGreaterThan(5);
+    expect(end.streakBonuses).toBeGreaterThan(5);
   });
 
   it('has the volume of a power user (STORAGE §1)', () => {
@@ -68,7 +68,7 @@ describe('synthetic dataset', () => {
     const dates = steady.days.flatMap((day) => day.sessions.map((session) => session.localDate));
     expect(dates.every((date) => date >= '2025-12-15')).toBe(true);
     expect(steady.end.totals).toEqual(all.end.totals);
-    expect(steady.end.fullWeeks).toEqual(all.end.fullWeeks);
+    expect(steady.end.streakBonuses).toEqual(all.end.streakBonuses);
     const rolled = steady.days.flatMap((day) => day.dailySummaries).filter((summary) => summary.detail === 'rolled-up');
     expect(rolled.length).toBeGreaterThan(250);
   });
