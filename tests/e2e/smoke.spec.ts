@@ -22,11 +22,28 @@ test('opens the onboarding page on install', async ({ context, extensionId }) =>
   await expect(page.getByLabel(strings.backup.auto.label)).toBeChecked();
 });
 
-test('the popup renders', async ({ context, extensionUrl }) => {
+test('the popup holds the whole app, one tab at a time', async ({ context, extensionUrl }) => {
   const page = await context.newPage();
+  // The size Chrome gives the popup, which grows to fit its content.
+  await page.setViewportSize({ width: 400, height: 600 });
   await page.goto(extensionUrl('popup.html'));
   await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Open Deskercise' }).first()).toBeVisible();
+  // Home also holds the program reminders use.
+  await expect(page.getByRole('radio', { name: /^Full Body/ })).toBeChecked();
+  const tabs = page.getByRole('navigation', { name: 'Sections' });
+  for (const [tab, heading] of [
+    ['Programs', 'Programs'],
+    ['Exercises', 'Exercises'],
+    ['Share', 'Share'],
+    ['Settings', 'Settings'],
+  ] as const) {
+    await tabs.getByRole('link', { name: tab }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
+    await expect(tabs.getByRole('link', { name: tab })).toHaveAttribute('aria-current', 'page');
+  }
+  // The popup keeps its fixed frame: long screens scroll inside it, never the frame itself.
+  const size = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight]);
+  expect(size).toEqual([400, 600]);
   // Chrome's default `font-size: 75%` for extension pages must not leak into ours.
   expect(await page.evaluate(() => getComputedStyle(document.body).fontSize)).toBe('16px');
 });

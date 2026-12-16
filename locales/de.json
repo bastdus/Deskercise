@@ -2,7 +2,6 @@
   "common": {
     "appName": "Deskercise",
     "tagline": "Kleine Pausen, großer Unterschied.",
-    "openApp": "Deskercise öffnen",
     "privacy": "Deine Daten bleiben auf diesem Gerät. Kein Konto, kein Tracking."
   },
   "preferences": {

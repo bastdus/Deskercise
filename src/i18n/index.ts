@@ -1,22 +1,18 @@
 import i18next, { type i18n as I18n } from 'i18next';
-import { DEFAULT_LANGUAGE, type Language, SUPPORTED_LANGUAGES } from '@/core/i18n/languages';
-import en from '../../locales/en.json';
+import { type Language, SUPPORTED_LANGUAGES } from '@/core/i18n/languages';
+import type en from '../../locales/en.json';
 
 /**
  * Shared i18next setup, used by extension pages (through react-i18next) and by the
- * background (notification texts). English is bundled as the fallback; the other
- * languages are separate chunks loaded on demand, so a page only downloads its own.
+ * background (notification texts). Every language, English included, is a separate chunk
+ * loaded on demand, so a page only downloads the one it shows. `pnpm check:locales` keeps
+ * every file complete, which is why no fallback language is loaded alongside.
  */
 export type Messages = typeof en;
 
-const loaders = import.meta.glob<Messages>(['../../locales/*.json', '!../../locales/en.json'], {
-  import: 'default',
-});
+const loaders = import.meta.glob<Messages>('../../locales/*.json', { import: 'default' });
 
 export async function loadMessages(language: Language): Promise<Messages> {
-  if (language === DEFAULT_LANGUAGE) {
-    return en;
-  }
   const load = loaders[`../../locales/${language}.json`];
   if (!load) {
     throw new Error(`No locale file for "${language}"`);
@@ -27,14 +23,13 @@ export async function loadMessages(language: Language): Promise<Messages> {
 export async function createI18n(language: Language): Promise<I18n> {
   const instance = i18next.createInstance();
   await instance.init({
-    lng: DEFAULT_LANGUAGE,
-    fallbackLng: DEFAULT_LANGUAGE,
+    lng: language,
+    fallbackLng: false,
     supportedLngs: [...SUPPORTED_LANGUAGES],
-    resources: { [DEFAULT_LANGUAGE]: { translation: en } },
+    resources: { [language]: { translation: await loadMessages(language) } },
     // React already escapes text, and notifications are plain text.
     interpolation: { escapeValue: false },
   });
-  await setLanguage(instance, language);
   return instance;
 }
 

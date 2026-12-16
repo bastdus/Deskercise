@@ -72,32 +72,35 @@ export function ProgramsScreen() {
                   </p>
                   {texts.description ? <p className="text-muted-foreground text-sm">{texts.description}</p> : null}
                 </div>
-                <div className="mt-auto flex flex-wrap gap-1">
+                <div className="mt-auto flex gap-1">
                   <Button asChild size="sm" variant="outline">
                     <a
                       href={routeHash({ screen: 'program', id: program.id })}
                       aria-label={t('library.editNamed', { name: texts.name })}
+                      title={t('library.edit')}
                     >
                       <Pencil aria-hidden="true" />
-                      {t('library.edit')}
+                      <span className="max-md:sr-only">{t('library.edit')}</span>
                     </a>
                   </Button>
                   <Button asChild size="sm" variant="ghost">
                     <a
                       href={routeHash({ screen: 'program', id: 'new', copyOf: program.id })}
                       aria-label={t('library.duplicateNamed', { name: texts.name })}
+                      title={t('library.duplicate')}
                     >
                       <Copy aria-hidden="true" />
-                      {t('library.duplicate')}
+                      <span className="max-md:sr-only">{t('library.duplicate')}</span>
                     </a>
                   </Button>
                   <Button asChild size="sm" variant="ghost">
                     <a
                       href={routeHash({ screen: 'share', program: program.id })}
                       aria-label={t('library.shareNamed', { name: texts.name })}
+                      title={t('library.share')}
                     >
                       <Share2 aria-hidden="true" />
-                      {t('library.share')}
+                      <span className="max-md:sr-only">{t('library.share')}</span>
                     </a>
                   </Button>
                   <ConfirmButton
@@ -106,10 +109,11 @@ export function ProgramsScreen() {
                     disabled={pending}
                     confirmLabel={t('library.confirmDelete')}
                     aria-label={t('library.deleteNamed', { name: texts.name })}
+                    title={t('library.delete')}
                     onConfirm={() => void run('program.delete', { id: program.id })}
                   >
                     <Trash2 aria-hidden="true" />
-                    {t('library.delete')}
+                    <span className="max-md:sr-only">{t('library.delete')}</span>
                   </ConfirmButton>
                 </div>
               </div>

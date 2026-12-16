@@ -2,7 +2,6 @@
   "common": {
     "appName": "Deskercise",
     "tagline": "Small breaks, big difference.",
-    "openApp": "Open Deskercise",
     "privacy": "Your data stays on this device. No account, no tracking."
   },
   "preferences": {

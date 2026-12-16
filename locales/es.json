@@ -2,7 +2,6 @@
   "common": {
     "appName": "Deskercise",
     "tagline": "Pequeñas pausas, gran diferencia.",
-    "openApp": "Abrir Deskercise",
     "privacy": "Tus datos se quedan en este dispositivo. Sin cuenta y sin rastreo."
   },
   "preferences": {

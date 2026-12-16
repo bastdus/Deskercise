@@ -7,7 +7,8 @@ test('the tabs are in order and Home selects the program reminders use', async (
   await expect(nav.getByRole('link')).toHaveText(['Home', 'Programs', 'Exercises', 'Share', 'Settings']);
   await expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
 
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Your program');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Today');
+  await expect(page.getByRole('heading', { level: 2, name: 'Your program' })).toBeVisible();
   await expect(page.getByRole('radio', { name: /^Full Body/ })).toBeChecked();
   await expect(page.getByRole('radio')).toHaveCount(5);
 

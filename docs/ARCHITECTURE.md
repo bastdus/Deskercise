@@ -23,7 +23,7 @@
 
 ```
  ┌──────────────────────── Extension pages (React 19) ────────────────────────┐
- │  popup        options ("the app")      session (guided break)  onboarding  │
+ │  popup ("the app")   options (same app in a tab)   session   onboarding    │
  │    │  read-only Dexie + useLiveQuery          │  commands (typed RPC)       │
  └────┼──────────────────────────────────────────┼─────────────────────────────┘
       │ reads                                    │ runtime.sendMessage
@@ -41,14 +41,14 @@
  └──────────────────────────┘      └───────────────────────────────────────────┘
 ```
 
-| Context             | Role                                                                                                                                          | DB access    |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| `background`        | Single writer, scheduler, notifications, idle detection, toolbar badge, mirror, backups, jobs                                                 | read + write |
-| `popup`             | Today's ring, next reminder, "break now", snooze / pause / discreet-now, streak, level, mascot, "share today's wins"                          | read-only    |
-| `options` (the app) | Dashboard, exercise library, programs, workday setup, history & stats, achievements & quests, import / export, backup & sync, settings, about | read-only    |
-| `session`           | Guided break: timer, steps, done / skip / snooze, completion screen                                                                           | read-only    |
-| `onboarding`        | Health disclaimer, language, workday setup, daily goal, persistent-storage request, restore offer                                             | read-only    |
-| Recovery screen     | Rendered by any page when the DB check fails (see STORAGE §7)                                                                                 | via commands |
+| Context           | Role                                                                                                                                                                             | DB access    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| `background`      | Single writer, scheduler, notifications, idle detection, toolbar badge, mirror, backups, jobs                                                                                    | read + write |
+| `popup` (the app) | The whole app in 400 × 600 (D63): Home (today's ring, next reminder, "break now", pause / discreet, streak, level, mascot, program choice), Programs, Exercises, Share, Settings | read-only    |
+| `options`         | The same screens (`ui/app/AppShell.tsx`) in a tab: file imports, "replace everything", and people who prefer a full page                                                         | read-only    |
+| `session`         | Guided break: timer, steps, done / skip / snooze, completion screen                                                                                                              | read-only    |
+| `onboarding`      | Health disclaimer, language, workday setup, daily goal, persistent-storage request, restore offer                                                                                | read-only    |
+| Recovery screen   | Rendered by any page when the DB check fails (see STORAGE §7)                                                                                                                    | via commands |
 
 **Read path.** Pages open Dexie through a read-only facade (only `get`/`where`/`toArray`/… are
 exposed) and use `useLiveQuery`. Dexie notifies other same-origin contexts when a transaction
@@ -153,11 +153,12 @@ deskercise/
 │   │                      · toolbar.ts · mirror.ts · jobs.ts
 │   ├── i18n/              index.ts (createI18n, setLanguage) · i18next.d.ts (typed keys)
 │   ├── ui/                components/ui (shadcn) · components/ · hooks/ · theme/ · preferences
-│   │                      · router.ts · mascot/ · charts/ · share/ · backup/
+│   │                      · router.ts · app/ (AppShell: the tabs, shared by popup and options)
+│   │                      · home/ · library/ · exchange/ · settings/ · share/ · backup/
 │   └── entrypoints/
 │       ├── background.ts
-│       ├── popup/         index.html · main.tsx
-│       ├── options/       index.html · main.tsx · routes/
+│       ├── popup/         index.html · main.tsx (the app, D63)
+│       ├── options/       index.html · main.tsx (the same app in a tab)
 │       ├── session/       index.html · main.tsx
 │       ├── onboarding/    index.html · main.tsx
 │       └── share/         index.html · main.tsx ("Today's wins" composer, opened in a tab)
@@ -286,7 +287,7 @@ Rules every contributor must follow:
 - **i18n**: the interface is available in **English, French, Spanish, Italian, German and
   Portuguese** (`SUPPORTED_LANGUAGES` in `src/core/i18n/languages.ts`). Code, comments and docs
   stay in English. i18next + react-i18next with JSON files in `locales/` (English is the
-  reference and the fallback); translation keys are type-checked against `locales/en.json`.
+  reference; each page loads only the language it shows, with no fallback, D64); translation keys are type-checked against `locales/en.json`.
   English is bundled, other languages are separate chunks loaded on demand. The language follows
   the browser by default and can be overridden in Settings; pages cache the choice in
   `localStorage` so the first paint never flashes the wrong theme or language. The background uses
@@ -300,8 +301,8 @@ Rules every contributor must follow:
   never the only signal, `aria-live="polite"` for step changes and timer milestones (not every
   second), session shortcuts (Space pause/resume, Enter done, S skip, Esc close),
   `prefers-reduced-motion` honoured plus a manual override, axe scans in E2E.
-- **Performance**: popup JS budget ≤ 120 KB gzip, checked in CI by `pnpm check:bundle`; heavy
-  options routes (stats, share composer, import) are lazy-loaded. Pages read IndexedDB through a
+- **Performance**: popup JS budget ≤ 120 KB gzip, checked in CI by `pnpm check:bundle`; it
+  covers Home, and every other tab of the app is lazy-loaded on first visit. Pages read IndexedDB through a
   small plain-IndexedDB store (`db/read/store.ts`) and never bundle Dexie (~33 KB gzip), which
   only the background uses (lint rule `pages-read-without-dexie`). After each committed write unit
   the background posts `{ tables, writeSeq }` on the `deskercise:db-changes` BroadcastChannel and

@@ -53,8 +53,8 @@ function ExerciseList({ exercises }: { exercises: ExerciseRow[] }) {
         </Button>
       </div>
 
-      <search className="grid gap-3 rounded-xl border bg-card p-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Field id={ids.search} label={t('library.filters.search')} className="sm:col-span-2 lg:col-span-4">
+      <search className="grid grid-cols-3 gap-3 rounded-xl border bg-card p-3 sm:p-4 lg:grid-cols-4">
+        <Field id={ids.search} label={t('library.filters.search')} className="col-span-3 lg:col-span-4">
           <Input
             id={ids.search}
             type="search"
@@ -108,7 +108,7 @@ function ExerciseList({ exercises }: { exercises: ExerciseRow[] }) {
             ))}
           </Select>
         </Field>
-        <div className="flex items-end pb-2">
+        <div className="col-span-3 flex items-end lg:col-span-1 lg:pb-2">
           <Checkbox
             label={t('library.filters.discreetOnly')}
             checked={filters.discreetOnly}

@@ -8,11 +8,12 @@ import { cn } from '@/ui/lib/cn';
 import { ACCENT_CLASSES, formatLength } from '@/ui/library/format';
 import { useLibrary } from '@/ui/library/use-library';
 import { routeHash } from '@/ui/router';
+import { TodayPanel } from './TodayPanel';
 
 const PREVIEWED_STEPS = 4;
 
 /**
- * Home: the programs as cards, and the one reminders use (D31). The cards are a radio group, so
+ * Home: today at a glance, then the programs as cards, and the one reminders use (D31). The cards are a radio group, so
  * arrow keys move the choice and screen readers announce "1 of 5, selected".
  */
 export function HomeScreen() {
@@ -27,7 +28,11 @@ export function HomeScreen() {
   useEffect(() => setChosen(undefined), [activeIds]);
 
   if (!data) {
-    return <p className="text-muted-foreground text-sm">{t('library.loading')}</p>;
+    return (
+      <div className="flex flex-col gap-6">
+        <TodayPanel />
+      </div>
+    );
   }
   const selected = chosen ?? data.activeIds[0];
   const programs = [...data.programs].sort((a, b) =>
@@ -42,9 +47,10 @@ export function HomeScreen() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <h1 className="font-semibold text-2xl tracking-tight">{t('home.title')}</h1>
-        <p className="text-muted-foreground">{t('home.description')}</p>
+      <TodayPanel />
+      <div className="flex flex-col gap-1">
+        <h2 className="font-semibold text-lg tracking-tight">{t('home.title')}</h2>
+        <p className="text-muted-foreground text-sm">{t('home.description')}</p>
       </div>
       {error ? (
         <p role="alert" className="text-destructive text-sm">
