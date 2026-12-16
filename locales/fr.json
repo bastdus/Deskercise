@@ -71,7 +71,8 @@
     "workdayTitle": "Votre journée de travail",
     "workdayDescription": "Les rappels n'arrivent que pendant ces heures. Vous pourrez tout changer plus tard dans les réglages.",
     "backupTitle": "Sauvegardes",
-    "backupDescription": "Une fois par semaine, Deskercise enregistre un fichier de sauvegarde de votre historique dans vos téléchargements. Rien n’est envoyé nulle part."
+    "backupDescription": "Une fois par semaine, Deskercise enregistre un fichier de sauvegarde de votre historique dans vos téléchargements. Rien n’est envoyé nulle part.",
+    "restore": "Vous utilisez déjà Deskercise sur un autre ordinateur ?"
   },
   "errors": {
     "invalidRequest": "Deskercise n'a pas compris cette demande.",

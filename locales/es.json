@@ -71,7 +71,8 @@
     "workdayTitle": "Tu jornada",
     "workdayDescription": "Los recordatorios solo llegan en este horario. Podrás cambiarlo todo más tarde en Ajustes.",
     "backupTitle": "Copias de seguridad",
-    "backupDescription": "Una vez por semana, Deskercise guarda una copia de seguridad de tu historial en tu carpeta de descargas. No se envía nada a ningún sitio."
+    "backupDescription": "Una vez por semana, Deskercise guarda una copia de seguridad de tu historial en tu carpeta de descargas. No se envía nada a ningún sitio.",
+    "restore": "¿Ya usas Deskercise en otro equipo?"
   },
   "errors": {
     "invalidRequest": "Deskercise no ha entendido esta solicitud.",

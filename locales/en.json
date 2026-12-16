@@ -70,7 +70,8 @@
     "workdayTitle": "Your workday",
     "workdayDescription": "Reminders only come during these hours. You can change everything later in Settings.",
     "backupTitle": "Backups",
-    "backupDescription": "Once a week, Deskercise saves a backup file of your history to your Downloads folder. Nothing is sent anywhere."
+    "backupDescription": "Once a week, Deskercise saves a backup file of your history to your Downloads folder. Nothing is sent anywhere.",
+    "restore": "Already using Deskercise on another computer?"
   },
   "errors": {
     "invalidRequest": "Deskercise could not understand this request.",

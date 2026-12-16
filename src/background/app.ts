@@ -3,7 +3,7 @@ import { buildCriticalState, parseCriticalState } from '@/core/durability/critic
 import type { CriticalState } from '@/core/schemas/critical-state';
 import type { Clock } from '@/core/time/clock';
 import { localDateOf } from '@/core/time/local-date';
-import { getMeta } from '@/db/meta';
+import { getMeta, setMeta } from '@/db/meta';
 import type { DbChange } from '@/db/names';
 import type { DeskerciseDb, TableName } from '@/db/schema';
 import { INITIALIZE_TABLES, initializeDatabase } from '@/db/write/initialize';
@@ -124,6 +124,10 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
         defaultProgramIds: builtins.defaultProgramIds,
       });
       await seedBuiltins(db, builtins);
+      // The popup shows the welcome until it is finished (D68); no tab opens at install.
+      if (diagnosis === 'fresh-install') {
+        await setMeta(db, 'onboardingPending', true);
+      }
     });
   }
 
@@ -232,7 +236,25 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
     'recovery.resetDatabase': async () => {
       ready = undefined;
       await db.delete();
-      return ensureReady();
+      const status = await ensureReady();
+      // A repaired database is not a new user: the popup goes on to Settings › Backups.
+      if (!status.safeMode) {
+        await commit(['meta'], () => db.meta.delete('onboardingPending'));
+      }
+      return status;
+    },
+
+    'onboarding.finish': async (_payload, { opId }) => {
+      await writable();
+      const { writeSeq } = await commit(
+        ['meta'],
+        async () => {
+          await db.meta.delete('onboardingPending');
+          return null;
+        },
+        opId,
+      );
+      return { writeSeq };
     },
 
     'recovery.dismissNotice': async (_payload, { opId }) => {

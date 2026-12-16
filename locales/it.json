@@ -71,7 +71,8 @@
     "workdayTitle": "La tua giornata lavorativa",
     "workdayDescription": "I promemoria arrivano solo in questi orari. Potrai cambiare tutto più tardi nelle Impostazioni.",
     "backupTitle": "Backup",
-    "backupDescription": "Una volta alla settimana, Deskercise salva un file di backup della tua cronologia nella cartella dei download. Nulla viene inviato altrove."
+    "backupDescription": "Una volta alla settimana, Deskercise salva un file di backup della tua cronologia nella cartella dei download. Nulla viene inviato altrove.",
+    "restore": "Usi già Deskercise su un altro computer?"
   },
   "errors": {
     "invalidRequest": "Deskercise non ha capito questa richiesta.",

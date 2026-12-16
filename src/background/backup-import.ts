@@ -26,7 +26,7 @@ export const IMPORT_TABLES: readonly TableName[] = [
   'jobs',
   'meta',
 ];
-const FINISH_TABLES: readonly TableName[] = [...PROGRESS_TABLES, 'jobs'];
+const FINISH_TABLES: readonly TableName[] = [...PROGRESS_TABLES, 'jobs', 'meta'];
 
 /** An import whose page stopped sending batches for this long is finished as cancelled. */
 export const STALE_IMPORT_MS = 30 * 60_000;
@@ -312,6 +312,10 @@ export function createBackupImport(
             ...(interrupted ? { error: 'interrupted' } : {}),
             updatedAt: clock.now(),
           });
+          // Someone who restored their data on a new device is past the welcome (D68).
+          if (state === 'done') {
+            await db.meta.delete('onboardingPending');
+          }
         }
         return { added, updated };
       },

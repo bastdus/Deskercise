@@ -33,6 +33,8 @@ export interface MetaValues {
   autoBackupFailedAt: number;
   /** The user's answer to "automatic backups are off". */
   backupReminder: BackupReminder;
+  /** Set on a fresh install until the welcome in the popup is finished (D68). */
+  onboardingPending: true;
 }
 
 export type MetaKey = keyof MetaValues;

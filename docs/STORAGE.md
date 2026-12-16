@@ -113,7 +113,7 @@ Properties tested with fast-check: `merge(A, B) = merge(B, A)`, `merge(A, A) = A
 
 ### 7.1 Persistent storage
 
-Onboarding calls `navigator.storage.persist()` when the user continues (a Window-only API, so it
+The welcome in the popup calls `navigator.storage.persist()` when the user continues (a Window-only API, so it
 runs in a page). Settings shows `persisted()` and the `estimate()` usage, with a button to ask
 again. The `unlimitedStorage` permission already protects extension data in Chromium.
 

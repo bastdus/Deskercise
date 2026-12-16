@@ -70,7 +70,8 @@
     "workdayTitle": "Dein Arbeitstag",
     "workdayDescription": "Erinnerungen kommen nur in diesen Zeiten. Du kannst alles später in den Einstellungen ändern.",
     "backupTitle": "Sicherungen",
-    "backupDescription": "Einmal pro Woche speichert Deskercise eine Sicherungsdatei deines Verlaufs in deinen Downloads. Nichts wird irgendwohin gesendet."
+    "backupDescription": "Einmal pro Woche speichert Deskercise eine Sicherungsdatei deines Verlaufs in deinen Downloads. Nichts wird irgendwohin gesendet.",
+    "restore": "Du nutzt Deskercise schon auf einem anderen Computer?"
   },
   "errors": {
     "invalidRequest": "Deskercise hat diese Anfrage nicht verstanden.",

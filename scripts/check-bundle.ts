@@ -8,7 +8,7 @@ import { gzipSync } from 'node:zlib';
 import { initialScripts, PAGE_BUDGETS } from './lib/bundle';
 
 const outputDir = process.argv[2] ?? '.output/chrome-mv3';
-const pages = ['popup', 'options', 'session', 'onboarding', 'share'];
+const pages = ['popup', 'options', 'session', 'share'];
 const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} KB`;
 
 if (!existsSync(outputDir)) {

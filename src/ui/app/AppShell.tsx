@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { BackupReminder } from '@/ui/backup/BackupReminder';
 import { Logo } from '@/ui/components/Logo';
 import { HomeScreen } from '@/ui/home/HomeScreen';
+import { useDbQuery } from '@/ui/hooks/use-db-query';
 import { cn } from '@/ui/lib/cn';
 import { RecoveryNotice } from '@/ui/recovery/RecoveryNotice';
 import { type Route, routeHash, useRoute } from '@/ui/router';
@@ -20,6 +21,10 @@ const ProgramEditorScreen = lazy(() =>
   import('@/ui/library/ProgramEditor').then((m) => ({ default: m.ProgramEditorScreen })),
 );
 const ShareScreen = lazy(() => import('@/ui/exchange/ShareScreen').then((m) => ({ default: m.ShareScreen })));
+// Shown once, after a fresh install (D68).
+const OnboardingScreen = lazy(() =>
+  import('@/ui/onboarding/OnboardingScreen').then((m) => ({ default: m.OnboardingScreen })),
+);
 const WinsScreen = lazy(() => import('@/ui/share/WinsScreen').then((m) => ({ default: m.WinsScreen })));
 const SettingsScreen = lazy(() => import('@/ui/settings/SettingsScreen').then((m) => ({ default: m.SettingsScreen })));
 
@@ -77,6 +82,12 @@ export function AppShell({ surface }: { surface: 'popup' | 'page' }) {
   const route = useRoute();
   const current = tabOf(route);
   const scroller = useRef<HTMLElement>(null);
+  // Undefined while it loads, so the popup never flashes Home before the welcome.
+  const welcome = useDbQuery(
+    ['meta'],
+    async (store) => (await store.get<{ key: string; value: true }>('meta', 'onboardingPending')) !== undefined,
+    [],
+  );
 
   useEffect(() => {
     const tab = TABS.find((item) => item.route.screen === current);
@@ -100,6 +111,22 @@ export function AppShell({ surface }: { surface: 'popup' | 'page' }) {
       <p className="text-muted-foreground text-xs">{t('common.privacy')}</p>
     </>
   );
+
+  // The welcome is the popup's only (D68): a tab always shows the app, so someone moving to a
+  // new computer can restore a backup there first.
+  if (surface === 'popup' && welcome !== false) {
+    return (
+      <div className="flex h-[600px] w-[400px] flex-col">
+        <main ref={scroller} className="relative flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-4">
+          {welcome ? (
+            <Suspense fallback={<p className="text-muted-foreground text-sm">{t('library.loading')}</p>}>
+              <OnboardingScreen />
+            </Suspense>
+          ) : null}
+        </main>
+      </div>
+    );
+  }
 
   if (surface === 'popup') {
     return (

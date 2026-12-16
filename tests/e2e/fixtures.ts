@@ -10,6 +10,13 @@ interface ExtensionFixtures {
   extensionUrl: (path: string) => string;
 }
 
+interface ExtensionOptions {
+  /** Finish the popup's welcome first (D68), so the popup opens on the app. Default true. */
+  onboarded: boolean;
+}
+
+declare const chrome: typeof import('wxt/browser').browser;
+
 /** A fresh browser profile with the built extension loaded (a second one for device-to-device tests). */
 export function launchProfile(): Promise<BrowserContext> {
   return chromium.launchPersistentContext('', {
@@ -26,10 +33,29 @@ export async function extensionUrlOf(context: BrowserContext): Promise<(path: st
   return (path: string) => `chrome-extension://${id}/${path.replace(/^\//, '')}`;
 }
 
-export const test = base.extend<ExtensionFixtures>({
-  // biome-ignore lint/correctness/noEmptyPattern: Playwright fixtures require an object pattern.
-  context: async ({}, use) => {
+/** What the welcome's Continue button does, for profiles that should open on the app. */
+export async function finishOnboarding(context: BrowserContext): Promise<void> {
+  const url = await extensionUrlOf(context);
+  const page = await context.newPage();
+  await page.goto(url('options.html'));
+  await page.evaluate(() =>
+    chrome.runtime.sendMessage({
+      kind: 'deskercise/command',
+      cmd: 'onboarding.finish',
+      opId: crypto.randomUUID(),
+      payload: {},
+    }),
+  );
+  await page.close();
+}
+
+export const test = base.extend<ExtensionFixtures & ExtensionOptions>({
+  onboarded: [true, { option: true }],
+  context: async ({ onboarded }, use) => {
     const context = await launchProfile();
+    if (onboarded) {
+      await finishOnboarding(context);
+    }
     await use(context);
     await context.close();
   },

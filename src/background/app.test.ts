@@ -28,6 +28,20 @@ describe('first start', () => {
     expect(mirror?.settings).toEqual(expect.objectContaining({ goal: settings?.goal }));
   });
 
+  it('asks for the welcome in the popup until it is finished, and only on a fresh install', async () => {
+    const profile = createProfile();
+    const { app, db } = profile.start();
+    await app.ensureReady();
+    expect(await getMeta(db, 'onboardingPending')).toBe(true);
+    expect(await command(app, 'onboarding.finish', {})).toMatchObject({ ok: true });
+    expect(await getMeta(db, 'onboardingPending')).toBeUndefined();
+
+    // A later start (an update, a browser restart) never asks again.
+    const again = profile.start();
+    await again.app.ensureReady();
+    expect(await getMeta(again.db, 'onboardingPending')).toBeUndefined();
+  });
+
   it('is a no-op on the next start', async () => {
     const profile = createProfile();
     await profile.start().app.ensureReady();
@@ -248,6 +262,8 @@ describe('database reset', () => {
     const response = await command(app, 'recovery.resetDatabase', { confirm: true });
     expect(response).toMatchObject({ ok: true, result: { diagnosis: 'fresh-install', safeMode: false } });
     expect(await db.exercises.count()).toBe(loadBuiltins().exercises.length);
+    // A repair is not a new user: no welcome, the popup goes on to Settings › Backups.
+    expect(await getMeta(db, 'onboardingPending')).toBeUndefined();
   });
 
   it('runs the startup check again when another context deletes the database', async () => {

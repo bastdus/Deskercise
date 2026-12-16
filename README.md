@@ -105,7 +105,7 @@ src/background/   the service worker: reminders, alarms, the only writer to the 
 src/platform/     thin wrappers around browser APIs
 src/i18n/         translations setup (shared by pages and the background)
 src/ui/           shared React components, theme, preferences
-src/entrypoints/  popup, options (the app), session, onboarding, background
+src/entrypoints/  popup (the app), options (the app in a tab), session, share, background
 locales/          interface translations (one JSON file per language)
 data/             built-in exercises, programs, level titles and rules (plain JSON, in 6 languages)
 schemas/v1/       public JSON Schemas of the exchange format (generated)

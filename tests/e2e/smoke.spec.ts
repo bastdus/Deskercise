@@ -1,25 +1,35 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { expect, test } from './fixtures';
 
-test('opens the onboarding page on install', async ({ context, extensionId }) => {
-  const onboardingUrl = `chrome-extension://${extensionId}/onboarding.html`;
-  // The tab opens once the background has set up the database, and may start as about:blank.
-  const findPage = () => context.pages().find((candidate) => candidate.url() === onboardingUrl);
-  await expect.poll(() => findPage() !== undefined, { timeout: 15_000 }).toBe(true);
-  const page = findPage();
-  if (!page) {
-    throw new Error('onboarding page expected');
-  }
-  // A tab the extension opens itself may not get Playwright's locale emulation, so it can follow
-  // the operating system's language: compare with the strings of the language actually shown.
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  const language = await page.locator('html').getAttribute('lang');
-  const strings = JSON.parse(readFileSync(resolve(import.meta.dirname, `../../locales/${language}.json`), 'utf8'));
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(strings.onboarding.title);
-  await expect(page.getByRole('note').getByRole('heading')).toHaveText(strings.onboarding.safetyTitle);
-  // Automatic backups are explained and on by default; the user can turn them off here.
-  await expect(page.getByLabel(strings.backup.auto.label)).toBeChecked();
+test.describe('first run', () => {
+  test.use({ onboarded: false });
+
+  test('no tab opens at install: the popup welcomes, then shows the app', async ({ context, extensionUrl }) => {
+    const popup = await context.newPage();
+    await popup.setViewportSize({ width: 400, height: 600 });
+    await popup.goto(extensionUrl('popup.html'));
+    await expect(popup.getByRole('heading', { level: 1 })).toHaveText('Welcome to Deskercise');
+    await expect(popup.getByRole('note').getByRole('heading')).toHaveText('Listen to your body');
+    // Automatic backups are explained and on by default; the user can turn them off here.
+    await expect(popup.getByLabel('Save a backup automatically')).toBeChecked();
+    await expect(popup.getByRole('navigation')).toHaveCount(0);
+    // The extension opened nothing by itself.
+    expect(context.pages().filter((page) => page !== popup && page.url() !== 'about:blank')).toEqual([]);
+
+    await popup.getByRole('button', { name: 'Continue' }).click();
+    await expect(popup.getByRole('heading', { level: 1 })).toHaveText('Today');
+    await popup.reload();
+    await expect(popup.getByRole('heading', { level: 1 })).toHaveText('Today');
+  });
+
+  test('a tab shows the app, to restore a backup before the welcome', async ({ context, extensionUrl }) => {
+    const popup = await context.newPage();
+    await popup.goto(extensionUrl('popup.html'));
+    const opened = context.waitForEvent('page');
+    await popup.getByRole('button', { name: 'Restore from a backup' }).click();
+    const tab = await opened;
+    await expect(tab).toHaveURL(/\/options\.html#\/settings\?section=backup$/);
+    await expect(tab.getByLabel('Choose a backup file')).toBeAttached();
+  });
 });
 
 test('the popup holds the whole app, one tab at a time', async ({ context, extensionUrl }) => {

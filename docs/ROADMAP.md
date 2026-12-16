@@ -48,7 +48,8 @@ Architecture, data model, storage strategy, JSON format, gamification rules, roa
   - **10b** Choosing a file (share import, backup restore, and so "replace everything") opens
     the options page in a tab; editors keep a draft when the popup closes (D65); the popup saves
     files through the downloads API (D66); the share card composer moves into the popup (D67).
-  - **10c** Onboarding in the popup on first open; no tab opens at install.
+  - **10c** The welcome in the popup on first open, with a link to restore a backup in a tab;
+    no tab opens at install (D68).
 - **Optional browser sync** with the CRDT merge rules.
 - **Achievements** (58 badges) and **quests** (daily, weekly, reroll).
 - **Mascot** moods and animations, **cosmetics** and the appearance screen.

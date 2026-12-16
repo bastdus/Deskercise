@@ -6,7 +6,7 @@ import { createDatabase } from '@/db/schema';
 import { dispatchCommand, isCommandRequest } from '@/messaging/server';
 import { createBrowserDownloads } from '@/platform/downloads';
 import { createBrowserReminderPlatform } from '@/platform/reminders';
-import { appVersion, openExtensionPage } from '@/platform/runtime';
+import { appVersion } from '@/platform/runtime';
 import { readLocal, writeLocal } from '@/platform/storage';
 import { createBackgroundApp } from './app';
 import { loadBuiltins } from './builtins';
@@ -35,13 +35,9 @@ export function startBackground(): void {
   });
   const { reminders } = app;
 
-  browser.runtime.onInstalled.addListener(({ reason }) => {
-    void app.ensureReady().then((status) => {
-      if (reason === 'install' && (status.diagnosis === 'fresh-install' || status.safeMode)) {
-        void openExtensionPage('/onboarding.html');
-      }
-      return reminders.onBrowserStart();
-    });
+  browser.runtime.onInstalled.addListener(() => {
+    // No tab at install: the popup shows the welcome on its first opening (D68).
+    void app.ensureReady().then(() => reminders.onBrowserStart());
   });
 
   browser.runtime.onStartup.addListener(() => {

@@ -71,7 +71,8 @@
     "workdayTitle": "O seu dia de trabalho",
     "workdayDescription": "Os lembretes só chegam nestes horários. Pode mudar tudo mais tarde nas Configurações.",
     "backupTitle": "Backups",
-    "backupDescription": "Uma vez por semana, o Deskercise cria um arquivo de backup do seu histórico na pasta de downloads. Nada é enviado para lugar nenhum."
+    "backupDescription": "Uma vez por semana, o Deskercise cria um arquivo de backup do seu histórico na pasta de downloads. Nada é enviado para lugar nenhum.",
+    "restore": "Já usa o Deskercise em outro computador?"
   },
   "errors": {
     "invalidRequest": "O Deskercise não entendeu este pedido.",

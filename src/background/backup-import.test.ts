@@ -4,6 +4,7 @@ import { importBatches } from '@/core/backup/batches';
 import { readBackupFile } from '@/core/backup/read';
 import { instantAt } from '@/core/time/zoned';
 import { getAggregate, getTotals } from '@/db/aggregates';
+import { getMeta } from '@/db/meta';
 import { TABLE_NAMES } from '@/db/names';
 import { backupChunks } from '@/db/read/backup';
 import { openReadStore } from '@/db/read/store';
@@ -101,9 +102,12 @@ describe('merging a backup', { timeout: 30_000 }, () => {
     const source = await profile(11);
     const text = await backupOf(source.db);
     const target = await profile();
+    expect(await getMeta(target.db, 'onboardingPending')).toBe(true);
 
     const result = await importText(target.app, text);
     expect(result.added).toBeGreaterThan(100);
+    // Restoring on a new device skips the welcome (D68).
+    expect(await getMeta(target.db, 'onboardingPending')).toBeUndefined();
 
     expect(await target.db.sessions.count()).toBe(await source.db.sessions.count());
     expect(await target.db.exerciseLogs.count()).toBe(await source.db.exerciseLogs.count());
