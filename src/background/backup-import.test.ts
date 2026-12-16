@@ -95,7 +95,8 @@ async function snapshot(db: DeskerciseDb) {
   );
 }
 
-describe('merging a backup', () => {
+// A year of history imported several times per test: slower under coverage on CI runners.
+describe('merging a backup', { timeout: 30_000 }, () => {
   it('brings a whole history to a new install, with the same totals and streak', async () => {
     const source = await profile(11);
     const text = await backupOf(source.db);
