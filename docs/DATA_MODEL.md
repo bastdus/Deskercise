@@ -133,7 +133,6 @@ const Settings = z.object({
     updatedAt: Instant,
   }),
   reminders: z.object({
-    intervalMinutes: z.int().min(15).max(240), // default 45
     maxPerDay: z.int().min(1).max(24), // default 10
     snoozeMinutes: z.int().min(5).max(60), // default 10
     skipWhenIdle: z.boolean(),
@@ -148,7 +147,7 @@ const Settings = z.object({
     rotation: z.enum(['sequential', 'random', 'balanced']),
     updatedAt: Instant,
   }),
-  goal: z.object({ dailyBreaks: z.int().min(1).max(16), updatedAt: Instant }), // default 6
+  goal: z.object({ dailyBreaks: z.int().min(1).max(16), updatedAt: Instant }), // default 6; also spaces reminders (D76)
   share: z.object({
     nickname: PlainText(40).optional(),
     showNickname: z.boolean(),

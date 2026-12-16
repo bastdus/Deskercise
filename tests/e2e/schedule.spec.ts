@@ -8,7 +8,9 @@ test('the workday and reminders are saved as they change', async ({ context, ext
   await expect(page.getByRole('checkbox', { name: 'Monday' })).toBeChecked();
   await expect(page.getByRole('checkbox', { name: 'Saturday' })).not.toBeChecked();
   await page.getByRole('checkbox', { name: 'Saturday' }).click();
-  await page.getByLabel('Remind me').selectOption({ label: 'Every 30 min' });
+  // One setting: the sessions a day space the reminders out (9:00–18:00, 1 h lunch).
+  await page.getByLabel('Sessions per day').selectOption('8');
+  await expect(page.getByText('A reminder about every 50 min')).toBeVisible();
   await page.getByLabel('Open sessions in').selectOption({ label: 'A browser tab' });
 
   // An impossible workday is explained and not saved.
@@ -21,9 +23,10 @@ test('the workday and reminders are saved as they change', async ({ context, ext
 
   await page.reload();
   await expect(page.getByRole('checkbox', { name: 'Saturday' })).toBeChecked();
-  await expect(page.getByLabel('Remind me')).toHaveValue('30');
-  // The daily goal is chosen in the welcome, not here.
-  await expect(page.getByLabel('Daily goal')).toHaveCount(0);
+  await expect(page.getByLabel('Sessions per day')).toHaveValue('8');
+  // 9:00–17:30 without lunch now.
+  await expect(page.getByText('A reminder about every 55 min')).toBeVisible();
+  await expect(page.getByLabel('Remind me')).toHaveCount(0);
   await expect(page.getByLabel('Open sessions in')).toHaveValue('tab');
   await expect(page.getByLabel('End', { exact: true })).toHaveValue('17:30');
   await expect(page.getByRole('checkbox', { name: 'Lunch break' })).not.toBeChecked();

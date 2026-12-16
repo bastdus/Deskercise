@@ -206,7 +206,7 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
         },
         opId,
       );
-      // Work hours, interval or idle threshold may have changed.
+      // Work hours, sessions a day or idle threshold may have changed.
       await reminders.reschedule();
       return { writeSeq };
     },

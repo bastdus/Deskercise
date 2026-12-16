@@ -9,7 +9,7 @@ describe('settings', () => {
   it('provides valid defaults', () => {
     const settings = createDefaultSettings(NOW, PROGRAMS);
     expect(settings.goal.dailyBreaks).toBe(6);
-    expect(settings.reminders).toMatchObject({ intervalMinutes: 45, maxPerDay: 10 });
+    expect(settings.reminders).toMatchObject({ maxPerDay: 10 });
     expect(settings.workday).toMatchObject({ start: '09:00', end: '18:00', lunch: { start: '12:30', end: '13:30' } });
     expect(settings.backup).toMatchObject({ auto: true, everyDays: 7 });
     expect(settings.sync.enabled).toBe(false);

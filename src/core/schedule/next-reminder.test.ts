@@ -2,7 +2,7 @@ import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { localDateOf, minuteOfDay } from '../time/local-date';
 import { instantAt, isoWeekday } from '../time/zoned';
-import { blockedReason, endOfLocalDay, nextReminderAt, type ScheduleInput } from './next-reminder';
+import { blockedReason, endOfLocalDay, nextReminderAt, reminderInterval, type ScheduleInput } from './next-reminder';
 
 const TZ = 'Europe/Paris';
 // Tuesday 2026-12-15.
@@ -144,5 +144,36 @@ describe('blocked reasons', () => {
 
   it('ends the pause at the next local midnight', () => {
     expect(show(endOfLocalDay(at('2026-12-15', '10:00'), TZ))).toBe('2026-12-16 00:00');
+  });
+});
+
+describe('reminder spacing (D76)', () => {
+  const workday = { days: [1, 2, 3, 4, 5], start: '09:00', end: '18:00', lunch: { start: '12:30', end: '13:30' } };
+  /** Reminders a day with no break taken: one interval after each segment starts, then every interval. */
+  const remindersPerDay = (day: typeof workday | ScheduleInput['workday'], interval: number) => {
+    const at = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
+    const segments = day.lunch
+      ? [at(day.lunch.start) - at(day.start), at(day.end) - at(day.lunch.end)]
+      : [at(day.end) - at(day.start)];
+    return segments.reduce((count, length) => count + Math.ceil(length / interval) - 1, 0);
+  };
+
+  it('fits the sessions of a day into the work hours, with room to spare', () => {
+    expect(reminderInterval(workday, 6)).toBe(65);
+    expect(reminderInterval({ ...workday, end: '17:30' }, 6)).toBe(60);
+    for (const sessions of [1, 2, 4, 6, 8, 10, 12, 16]) {
+      for (const day of [workday, { ...workday, lunch: null }, { ...workday, start: '13:00', lunch: null }]) {
+        const interval = reminderInterval(day, sessions);
+        expect(interval % 5).toBe(0);
+        expect(remindersPerDay(day, interval), `${sessions} sessions`).toBeGreaterThanOrEqual(
+          Math.min(sessions, remindersPerDay(day, 15)),
+        );
+      }
+    }
+  });
+
+  it('stays between 15 min and 4 h', () => {
+    expect(reminderInterval({ ...workday, start: '09:00', end: '10:00', lunch: null }, 16)).toBe(15);
+    expect(reminderInterval({ ...workday, start: '06:00', end: '23:00', lunch: null }, 1)).toBe(240);
   });
 });

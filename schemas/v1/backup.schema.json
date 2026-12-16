@@ -366,11 +366,6 @@
         "reminders": {
           "type": "object",
           "properties": {
-            "intervalMinutes": {
-              "type": "integer",
-              "minimum": 15,
-              "maximum": 240
-            },
             "maxPerDay": {
               "type": "integer",
               "minimum": 1,
@@ -409,7 +404,6 @@
             }
           },
           "required": [
-            "intervalMinutes",
             "maxPerDay",
             "snoozeMinutes",
             "skipWhenIdle",

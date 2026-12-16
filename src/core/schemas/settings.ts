@@ -53,7 +53,6 @@ function settingsSchema<I extends InstantKind>(instant: I) {
       })
       .refine((workday) => workday.start < workday.end, { error: 'time.endBeforeStart', path: ['end'] }),
     reminders: z.object({
-      intervalMinutes: z.int().min(15).max(240),
       maxPerDay: z.int().min(1).max(24),
       snoozeMinutes: z.int().min(5).max(60),
       skipWhenIdle: z.boolean(),
@@ -122,7 +121,6 @@ export function createDefaultSettings(now: Instant, activeProgramIds: readonly s
       updatedAt: now,
     },
     reminders: {
-      intervalMinutes: 45,
       maxPerDay: 10,
       snoozeMinutes: 10,
       skipWhenIdle: true,

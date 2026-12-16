@@ -11,10 +11,12 @@ export interface ScheduleInput {
   now: number;
   timeZone: string;
   workday: Pick<Settings['workday'], 'days' | 'start' | 'end' | 'lunch'>;
-  reminders: Pick<Settings['reminders'], 'intervalMinutes' | 'maxPerDay'>;
+  reminders: Pick<Settings['reminders'], 'maxPerDay'> & {
+    /** From the workday and the sessions a day (`reminderInterval`). */
+    intervalMinutes: number;
+  };
   /** Reminders already sent on the local date of `now`. */
   remindersToday: number;
-  /** Days off and vacations that are not deleted, inclusive local dates. */
   runtime: Pick<RuntimeState, 'activeSince' | 'lastRemindedAt' | 'lastBreakEndAt' | 'pausedUntil'>;
 }
 
@@ -36,6 +38,42 @@ function segments(date: LocalDate, input: ScheduleInput): [number, number][] {
     [start, lunchStart],
     [lunchEnd, end],
   ];
+}
+
+/** Shortest and longest spacing between reminders, in minutes, and its rounding step. */
+export const INTERVAL_LIMITS = { min: 15, max: 240, step: 5 } as const;
+
+/** Minutes of each working segment of a day: morning and afternoon around lunch. */
+function segmentMinutes(workday: ScheduleInput['workday']): number[] {
+  const start = minutesOfTime(workday.start);
+  const end = minutesOfTime(workday.end);
+  const lunch = workday.lunch;
+  if (!lunch || lunch.end <= workday.start || lunch.start >= workday.end) {
+    return [Math.max(0, end - start)];
+  }
+  return [
+    Math.max(0, Math.min(end, minutesOfTime(lunch.start)) - start),
+    Math.max(0, end - Math.max(start, minutesOfTime(lunch.end))),
+  ];
+}
+
+/**
+ * The spacing between reminders that fits `sessions` of them into a workday, with some room left
+ * for the sessions themselves: one interval after each segment starts, then every interval (D76).
+ * The workday's length divided by `sessions + 1`, rounded down to 5 min, shortened while the
+ * segments do not hold enough reminders; within 15 min and 4 h.
+ */
+export function reminderInterval(workday: ScheduleInput['workday'], sessions: number): number {
+  const { min, max, step } = INTERVAL_LIMITS;
+  const lengths = segmentMinutes(workday);
+  const total = lengths.reduce((sum, length) => sum + length, 0);
+  const fits = (interval: number) =>
+    lengths.reduce((count, length) => count + Math.max(0, Math.ceil(length / interval) - 1), 0) >= sessions;
+  let interval = Math.min(max, Math.max(min, Math.floor(total / (Math.max(1, sessions) + 1) / step) * step));
+  while (interval > min && !fits(interval)) {
+    interval -= step;
+  }
+  return interval;
 }
 
 /**

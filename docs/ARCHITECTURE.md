@@ -226,7 +226,9 @@ Rules every contributor must follow:
    click, where snooze is available.
 4. **Next reminder** (`core/schedule/next-reminder.ts`) = one interval after the latest of the
    last reminder, the last break's end, and the browser start or return from idle; also at least
-   one interval into each working segment (morning, afternoon). It skips lunch, days off,
+   one interval into each working segment (morning, afternoon). The interval is not a setting: it
+   fits the sessions a day (`goal.dailyBreaks`) into the work hours (`reminderInterval`: the
+   working minutes divided by sessions + 1, rounded down to 5 min, 15 min–4 h; D76). It skips lunch, days off,
    "pause for today" and days whose cap is reached. A snoozed reminder comes back at the end of the
    snooze, as the same pending session. Scheduler state (`RuntimeState`) lives in `storage.local`
    under `runtime`; the logic is in `background/reminders.ts`, the browser calls behind

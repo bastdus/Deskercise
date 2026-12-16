@@ -19,13 +19,14 @@ function ok<T>(response: { ok: true; result: T } | { ok: false; error: unknown }
   return response.result;
 }
 
-/** A worker started on Tuesday 2026-12-15 at 10:00 in Paris. */
+/** A worker started on Tuesday 2026-12-15 at 10:00 in Paris, 9 sessions a day: reminders 45 min apart. */
 async function started(time = '10:00') {
   const profile = createProfile();
   profile.clock.set(at('2026-12-15', time));
   profile.clock.setTimeZone(TZ);
   const { app, db } = profile.start();
   await app.ensureReady();
+  ok(await command(app, 'settings.update', { goal: { dailyBreaks: 9 } }));
   await app.reminders.onBrowserStart();
   const browser = profile.browser.state;
   const runtime = () => parseRuntimeState(browser.runtime);
@@ -169,8 +170,14 @@ describe('reminders', () => {
 
   it('follows settings changes at once', async () => {
     const { app, browser } = await started();
-    ok(await command(app, 'settings.update', { reminders: { intervalMinutes: 20, idleThresholdMinutes: 10 } }));
-    expect(browser.reminderAlarm).toBe(at('2026-12-15', '10:20'));
+    // 16 sessions a day space reminders 25 min apart.
+    ok(
+      await command(app, 'settings.update', {
+        goal: { dailyBreaks: 16 },
+        reminders: { maxPerDay: 16, idleThresholdMinutes: 10 },
+      }),
+    );
+    expect(browser.reminderAlarm).toBe(at('2026-12-15', '10:25'));
     expect(browser.idleThreshold).toBe(600);
   });
 

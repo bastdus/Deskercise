@@ -2,7 +2,7 @@ import Dexie from 'dexie';
 import { badgeText } from '@/core/gamification/days';
 import { localizeTexts } from '@/core/i18n/content';
 import { isLanguagePreference, type Language, resolveLanguage } from '@/core/i18n/languages';
-import { endOfLocalDay, nextReminderAt, type ScheduleInput } from '@/core/schedule/next-reminder';
+import { endOfLocalDay, nextReminderAt, reminderInterval, type ScheduleInput } from '@/core/schedule/next-reminder';
 import type { Session } from '@/core/schemas/history';
 import { SETTINGS_ROW_ID } from '@/core/schemas/keys';
 import type { Exercise } from '@/core/schemas/library';
@@ -90,7 +90,14 @@ export function createReminderService(context: BackgroundContext, platform: Remi
       now,
       timeZone,
       workday: current.workday,
-      reminders: current.reminders,
+      reminders: {
+        maxPerDay: current.reminders.maxPerDay,
+        // One setting: the sessions a day space the reminders out (D76).
+        intervalMinutes: reminderInterval(
+          current.workday,
+          Math.min(current.goal.dailyBreaks, current.reminders.maxPerDay),
+        ),
+      },
       remindersToday,
       runtime: state,
     };

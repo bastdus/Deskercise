@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { reminderInterval } from '@/core/schedule/next-reminder';
 import type { Settings } from '@/core/schemas/settings';
 import { readSettings } from '@/db/read/settings';
 import { Checkbox, Field, Input, Select } from '@/ui/components/ui/field';
@@ -8,13 +9,12 @@ import { useDbQuery } from '@/ui/hooks/use-db-query';
 import { type WorkdayDraft, weekdayNames, withCurrent, workdayProblem } from './workday';
 
 const TABLES = ['settings'] as const;
-const INTERVALS = [20, 30, 45, 60, 90, 120];
 const SNOOZES = [5, 10, 15, 30];
 const DEFAULT_LUNCH = { start: '12:30', end: '13:30' };
 
 type ReminderChoices = Pick<
   Settings['reminders'],
-  'intervalMinutes' | 'snoozeMinutes' | 'skipWhenIdle' | 'openIn' | 'requireInteraction' | 'maxPerDay'
+  'snoozeMinutes' | 'skipWhenIdle' | 'openIn' | 'requireInteraction' | 'maxPerDay'
 >;
 
 /** Work hours and reminders. Every valid change is saved at once, like the appearance choices. */
@@ -158,31 +158,31 @@ function ScheduleFields({ settings, compact }: { settings: Settings; compact: bo
       )}
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field id={`${id}-interval`} label={t('schedule.interval')}>
+        {/* One setting: the sessions a day also space the reminders out (D76). */}
+        <Field
+          id={`${id}-goal`}
+          label={t('schedule.goal')}
+          hint={
+            workdayProblem(workday)
+              ? undefined
+              : t('schedule.reminderEvery', {
+                  minutes: reminderInterval(workday, Math.min(goal, reminders.maxPerDay)),
+                })
+          }
+        >
           <Select
-            id={`${id}-interval`}
-            value={reminders.intervalMinutes}
-            onChange={(event) => changeReminders({ intervalMinutes: Number(event.target.value) })}
+            id={`${id}-goal`}
+            aria-describedby={`${id}-goal-hint`}
+            value={goal}
+            onChange={(event) => changeGoal(Number(event.target.value))}
           >
-            {withCurrent(INTERVALS, reminders.intervalMinutes).map((minutes) => (
-              <option key={minutes} value={minutes}>
-                {t('schedule.everyMinutes', { count: minutes })}
+            {Array.from({ length: Math.min(16, reminders.maxPerDay) }, (_, index) => index + 1).map((count) => (
+              <option key={count} value={count}>
+                {count}
               </option>
             ))}
           </Select>
         </Field>
-        {/* The daily goal is chosen in the welcome only (D71). */}
-        {compact && (
-          <Field id={`${id}-goal`} label={t('schedule.goal')}>
-            <Select id={`${id}-goal`} value={goal} onChange={(event) => changeGoal(Number(event.target.value))}>
-              {Array.from({ length: Math.min(16, reminders.maxPerDay) }, (_, index) => index + 1).map((count) => (
-                <option key={count} value={count}>
-                  {t('schedule.breaksPerDay', { count })}
-                </option>
-              ))}
-            </Select>
-          </Field>
-        )}
         {!compact && (
           <>
             <Field id={`${id}-snooze`} label={t('schedule.snooze')}>
