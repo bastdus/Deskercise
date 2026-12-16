@@ -171,15 +171,18 @@ function ScheduleFields({ settings, compact }: { settings: Settings; compact: bo
             ))}
           </Select>
         </Field>
-        <Field id={`${id}-goal`} label={t('schedule.goal')}>
-          <Select id={`${id}-goal`} value={goal} onChange={(event) => changeGoal(Number(event.target.value))}>
-            {Array.from({ length: Math.min(16, reminders.maxPerDay) }, (_, index) => index + 1).map((count) => (
-              <option key={count} value={count}>
-                {t('schedule.breaksPerDay', { count })}
-              </option>
-            ))}
-          </Select>
-        </Field>
+        {/* The daily goal is chosen in the welcome only (D71). */}
+        {compact && (
+          <Field id={`${id}-goal`} label={t('schedule.goal')}>
+            <Select id={`${id}-goal`} value={goal} onChange={(event) => changeGoal(Number(event.target.value))}>
+              {Array.from({ length: Math.min(16, reminders.maxPerDay) }, (_, index) => index + 1).map((count) => (
+                <option key={count} value={count}>
+                  {t('schedule.breaksPerDay', { count })}
+                </option>
+              ))}
+            </Select>
+          </Field>
+        )}
         {!compact && (
           <>
             <Field id={`${id}-snooze`} label={t('schedule.snooze')}>

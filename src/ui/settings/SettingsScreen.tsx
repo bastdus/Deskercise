@@ -5,7 +5,6 @@ import { PreferencesForm } from '@/ui/components/PreferencesForm';
 import { StorageCard } from '@/ui/components/StorageCard';
 import { Card, CardContent, CardHeader, CardTitle } from '@/ui/components/ui/card';
 import { ScheduleForm } from '@/ui/schedule/ScheduleForm';
-import { TimeOffCard } from '@/ui/schedule/TimeOffCard';
 
 /** Settings; `section` scrolls to one card, for links such as "choose a backup file in a tab". */
 export function SettingsScreen({ section }: { section?: 'backup' }) {
@@ -26,7 +25,6 @@ export function SettingsScreen({ section }: { section?: 'backup' }) {
           <ScheduleForm />
         </CardContent>
       </Card>
-      <TimeOffCard />
       <Card>
         <CardHeader>
           <CardTitle>{t('preferences.title')}</CardTitle>

@@ -468,8 +468,7 @@
   "home": {
     "title": "Votre programme",
     "current": "Programme actuel",
-    "start": "Lancer {{name}}",
-    "startShort": "Lancer"
+    "start": "Lancer {{name}}"
   },
   "reminder": {
     "title": "C'est l'heure d'une petite pause",
@@ -504,24 +503,6 @@
       "endBeforeStart": "La journée doit finir après son début.",
       "lunchEndBeforeStart": "Le déjeuner doit finir après son début.",
       "lunchOutside": "Le déjeuner doit être dans la journée de travail."
-    }
-  },
-  "timeOff": {
-    "title": "Congés",
-    "description": "Aucun rappel ces jours-là, et votre série est conservée.",
-    "empty": "Aucun congé prévu.",
-    "kind": "Type",
-    "from": "Du",
-    "to": "Au",
-    "add": "Ajouter",
-    "remove": "Retirer",
-    "removeLabel": "Retirer {{kind}}, {{dates}}",
-    "endBeforeStart": "Le dernier jour doit être le même jour ou après le premier.",
-    "kinds": {
-      "vacation": "Vacances",
-      "holiday": "Jour férié",
-      "sick": "Arrêt maladie",
-      "rest": "Jour de repos"
     }
   },
   "gamification": {

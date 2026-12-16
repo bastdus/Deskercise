@@ -468,8 +468,7 @@
   "home": {
     "title": "O seu programa",
     "current": "Programa atual",
-    "start": "Iniciar {{name}}",
-    "startShort": "Iniciar"
+    "start": "Iniciar {{name}}"
   },
   "reminder": {
     "title": "Hora de uma pequena pausa",
@@ -504,24 +503,6 @@
       "endBeforeStart": "O dia de trabalho deve terminar depois de começar.",
       "lunchEndBeforeStart": "O almoço deve terminar depois de começar.",
       "lunchOutside": "O almoço deve estar dentro do dia de trabalho."
-    }
-  },
-  "timeOff": {
-    "title": "Folgas",
-    "description": "Sem lembretes nesses dias, e a sua sequência é mantida.",
-    "empty": "Nenhuma folga prevista.",
-    "kind": "Tipo",
-    "from": "De",
-    "to": "Até",
-    "add": "Adicionar",
-    "remove": "Remover",
-    "removeLabel": "Remover {{kind}}, {{dates}}",
-    "endBeforeStart": "O último dia deve ser igual ou posterior ao primeiro.",
-    "kinds": {
-      "vacation": "Férias",
-      "holiday": "Feriado",
-      "sick": "Licença médica",
-      "rest": "Dia de folga"
     }
   },
   "gamification": {

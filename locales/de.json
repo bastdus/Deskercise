@@ -456,8 +456,7 @@
   "home": {
     "title": "Dein Programm",
     "current": "Aktuelles Programm",
-    "start": "{{name}} starten",
-    "startShort": "Starten"
+    "start": "{{name}} starten"
   },
   "reminder": {
     "title": "Zeit für eine kurze Pause",
@@ -490,24 +489,6 @@
       "endBeforeStart": "Der Arbeitstag muss nach seinem Beginn enden.",
       "lunchEndBeforeStart": "Die Mittagspause muss nach ihrem Beginn enden.",
       "lunchOutside": "Die Mittagspause muss im Arbeitstag liegen."
-    }
-  },
-  "timeOff": {
-    "title": "Freie Tage",
-    "description": "An diesen Tagen keine Erinnerungen, und deine Serie bleibt erhalten.",
-    "empty": "Keine freien Tage geplant.",
-    "kind": "Art",
-    "from": "Von",
-    "to": "Bis",
-    "add": "Hinzufügen",
-    "remove": "Entfernen",
-    "removeLabel": "{{kind}} entfernen, {{dates}}",
-    "endBeforeStart": "Der letzte Tag muss gleich oder nach dem ersten liegen.",
-    "kinds": {
-      "vacation": "Urlaub",
-      "holiday": "Feiertag",
-      "sick": "Krankheit",
-      "rest": "Freier Tag"
     }
   },
   "gamification": {

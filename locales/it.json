@@ -468,8 +468,7 @@
   "home": {
     "title": "Il tuo programma",
     "current": "Programma attuale",
-    "start": "Avvia {{name}}",
-    "startShort": "Avvia"
+    "start": "Avvia {{name}}"
   },
   "reminder": {
     "title": "È ora di una breve pausa",
@@ -504,24 +503,6 @@
       "endBeforeStart": "La giornata deve finire dopo l'inizio.",
       "lunchEndBeforeStart": "Il pranzo deve finire dopo l'inizio.",
       "lunchOutside": "Il pranzo deve essere dentro la giornata lavorativa."
-    }
-  },
-  "timeOff": {
-    "title": "Giorni liberi",
-    "description": "Nessun promemoria in quei giorni, e la tua serie viene mantenuta.",
-    "empty": "Nessun giorno libero previsto.",
-    "kind": "Tipo",
-    "from": "Dal",
-    "to": "Al",
-    "add": "Aggiungi",
-    "remove": "Rimuovi",
-    "removeLabel": "Rimuovi {{kind}}, {{dates}}",
-    "endBeforeStart": "L'ultimo giorno deve essere uguale o successivo al primo.",
-    "kinds": {
-      "vacation": "Ferie",
-      "holiday": "Festività",
-      "sick": "Malattia",
-      "rest": "Giorno di riposo"
     }
   },
   "gamification": {

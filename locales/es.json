@@ -468,8 +468,7 @@
   "home": {
     "title": "Tu programa",
     "current": "Programa actual",
-    "start": "Empezar {{name}}",
-    "startShort": "Empezar"
+    "start": "Empezar {{name}}"
   },
   "reminder": {
     "title": "Es hora de una pausa corta",
@@ -504,24 +503,6 @@
       "endBeforeStart": "La jornada debe terminar después de empezar.",
       "lunchEndBeforeStart": "La comida debe terminar después de empezar.",
       "lunchOutside": "La comida debe estar dentro de la jornada."
-    }
-  },
-  "timeOff": {
-    "title": "Días libres",
-    "description": "Sin recordatorios esos días, y tu racha se mantiene.",
-    "empty": "No hay días libres previstos.",
-    "kind": "Tipo",
-    "from": "Desde",
-    "to": "Hasta",
-    "add": "Añadir",
-    "remove": "Quitar",
-    "removeLabel": "Quitar {{kind}}, {{dates}}",
-    "endBeforeStart": "El último día debe ser igual o posterior al primero.",
-    "kinds": {
-      "vacation": "Vacaciones",
-      "holiday": "Festivo",
-      "sick": "Baja por enfermedad",
-      "rest": "Día libre"
     }
   },
   "gamification": {

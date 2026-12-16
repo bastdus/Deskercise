@@ -50,7 +50,7 @@ export function HomeScreen() {
       <ProfileSummary />
       <ReminderControls />
       {data ? (
-        <fieldset className="flex flex-col gap-2">
+        <fieldset className="flex min-w-0 flex-col gap-2">
           <legend className="mb-2 font-semibold">{t('home.title')}</legend>
           {error ? (
             <p role="alert" className="text-destructive text-sm">
@@ -81,17 +81,20 @@ export function HomeScreen() {
                         checked={isSelected}
                         onChange={() => void select(program.id)}
                       />
-                      <span className="truncate font-medium">{name}</span>
+                      <span className="min-w-0 truncate font-medium" title={name}>
+                        {name}
+                      </span>
                       {isSelected ? <CircleCheck aria-hidden="true" className="size-4 shrink-0 text-primary" /> : null}
                     </label>
                     {isSelected ? (
                       <Button
-                        size="sm"
+                        size="icon"
+                        className="shrink-0"
                         aria-label={t('home.start', { name })}
+                        title={t('home.start', { name })}
                         onClick={() => void openSessionPage(undefined, openIn ?? 'window').then(closeIfPopup)}
                       >
                         <Play aria-hidden="true" />
-                        {t('home.startShort')}
                       </Button>
                     ) : null}
                     <Button

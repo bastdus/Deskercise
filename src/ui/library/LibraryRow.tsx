@@ -107,7 +107,9 @@ export function LibraryRow({
             onClick={onToggle}
             className="flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-2 text-left outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
           >
-            <h2 className="truncate font-medium">{name}</h2>
+            <h2 className="min-w-0 truncate font-medium" title={name}>
+              {name}
+            </h2>
             {badge}
             <ChevronDown
               aria-hidden="true"

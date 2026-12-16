@@ -1,4 +1,5 @@
 import { expect, test } from './fixtures';
+import { rowAction } from './helpers';
 
 declare const chrome: typeof import('wxt/browser').browser;
 
@@ -77,4 +78,24 @@ test('files are chosen in a tab, and downloads go straight to Downloads', async 
     })),
   );
   expect(files).toEqual([{ state: 'complete', byExtension: true }]);
+});
+
+test('a long program name is cut, never wider than the popup', async ({ context, extensionUrl }) => {
+  const popup = await context.newPage();
+  await popup.setViewportSize(POPUP);
+  await popup.goto(extensionUrl('popup.html#/programs'));
+  await rowAction(popup, 'Full Body', 'Duplicate');
+  const name = 'An extraordinarily long program name that never fits';
+  await popup.getByLabel('Name').fill(name);
+  await popup.getByRole('button', { name: 'Save' }).click();
+  await expect(popup.getByRole('heading', { level: 1 })).toHaveText('Programs');
+
+  await popup.getByRole('link', { name: 'Home' }).click();
+  await popup.getByRole('radio', { name }).check({ force: true });
+  await expect(popup.getByRole('button', { name: `Start ${name}` })).toBeVisible();
+  const widths = await popup.evaluate(() => [
+    document.documentElement.scrollWidth,
+    document.querySelector('main')?.scrollWidth,
+  ]);
+  expect(widths).toEqual([400, 400]);
 });

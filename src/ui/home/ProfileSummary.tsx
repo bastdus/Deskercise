@@ -1,10 +1,10 @@
 import { Flame } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { levelOf, titleFor } from '@/core/gamification/levels';
+import { levelOf } from '@/core/gamification/levels';
 import { mascotMood, mascotStage } from '@/core/gamification/mascot';
 import { localDateOf } from '@/core/time/local-date';
 import { readProgress } from '@/db/read/progress';
-import { LEVEL_RULES, LEVEL_TITLES, SLEEPY_AFTER, STREAK_RULES } from '@/ui/gamification/data';
+import { LEVEL_RULES, SLEEPY_AFTER, STREAK_RULES } from '@/ui/gamification/data';
 import { GoalRing } from '@/ui/gamification/GoalRing';
 import { Mascot } from '@/ui/gamification/Mascot';
 import { useDbQuery } from '@/ui/hooks/use-db-query';
@@ -14,7 +14,7 @@ const TABLES = ['dailySummaries', 'aggregates', 'settings', 'timeOff'] as const;
 
 /** Today's goal, level, streak and mascot on one line; the Profile tab has the rest. */
 export function ProfileSummary() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const today = localDateOf(Date.now(), Intl.DateTimeFormat().resolvedOptions().timeZone);
   const progress = useDbQuery(
     TABLES,
@@ -39,10 +39,7 @@ export function ProfileSummary() {
       <GoalRing counted={progress.countedToday} goal={progress.goal} size={44} />
       <span className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="flex items-center gap-2 text-sm">
-          <span className="truncate">
-            <span className="font-semibold">{t('gamification.level', { level })}</span>
-            <span className="text-muted-foreground"> · {titleFor(level, LEVEL_TITLES, i18n.language)}</span>
-          </span>
+          <span className="truncate font-semibold">{t('gamification.level', { level })}</span>
           <span className="ml-auto inline-flex shrink-0 items-center gap-0.5 font-medium tabular-nums">
             <Flame aria-hidden="true" className="size-4 text-orange-500" />
             <span className="sr-only">{t('gamification.streak', { count: progress.streak })}</span>

@@ -456,8 +456,7 @@
   "home": {
     "title": "Your program",
     "current": "Current program",
-    "start": "Start {{name}}",
-    "startShort": "Start"
+    "start": "Start {{name}}"
   },
   "reminder": {
     "title": "Time for a short break",
@@ -490,24 +489,6 @@
       "endBeforeStart": "The workday must end after it starts.",
       "lunchEndBeforeStart": "Lunch must end after it starts.",
       "lunchOutside": "Lunch must be within the workday."
-    }
-  },
-  "timeOff": {
-    "title": "Time off",
-    "description": "No reminders on these days, and your streak is kept.",
-    "empty": "No time off planned.",
-    "kind": "Kind",
-    "from": "From",
-    "to": "To",
-    "add": "Add",
-    "remove": "Remove",
-    "removeLabel": "Remove {{kind}}, {{dates}}",
-    "endBeforeStart": "The last day must be on or after the first day.",
-    "kinds": {
-      "vacation": "Vacation",
-      "holiday": "Public holiday",
-      "sick": "Sick leave",
-      "rest": "Day off"
     }
   },
   "gamification": {
