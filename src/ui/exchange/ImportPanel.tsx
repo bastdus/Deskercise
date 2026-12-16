@@ -18,6 +18,7 @@ import { Field, Select, Textarea } from '@/ui/components/ui/field';
 import { useCommand } from '@/ui/hooks/use-command';
 import { cn } from '@/ui/lib/cn';
 import type { LibraryData } from '@/ui/library/use-library';
+import { isPopup, openInTab } from '@/ui/surface';
 import { issueMessage } from './issues';
 
 type Counts = Record<'added' | 'updated' | 'restored' | 'copied' | 'skipped', number>;
@@ -77,31 +78,42 @@ export function ImportPanel({ data }: { data: LibraryData }) {
         <CardDescription>{t('share.import.description')}</CardDescription>
       </CardHeader>
       <CardContent className="gap-4">
-        <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed p-6 text-center">
-          <FileUp aria-hidden="true" className="size-6 text-muted-foreground" />
-          {/* The native picker button would speak the system's language: it stays hidden, and
+        {isPopup() ? (
+          // A file picker would close the popup (D63): the file is chosen in a tab.
+          <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed p-4 text-center">
+            <FileUp aria-hidden="true" className="size-6 text-muted-foreground" />
+            <Button variant="outline" onClick={() => void openInTab({ screen: 'share' })}>
+              {t('share.import.file')}
+            </Button>
+            <p className="text-muted-foreground text-xs">{t('common.fileInTab')}</p>
+          </div>
+        ) : (
+          <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed p-6 text-center">
+            <FileUp aria-hidden="true" className="size-6 text-muted-foreground" />
+            {/* The native picker button would speak the system's language: it stays hidden, and
               its label (in the interface language) is the visible button. */}
-          <input
-            id={ids.file}
-            type="file"
-            accept=".json,application/json"
-            className="peer sr-only"
-            onChange={(event) => {
-              void readFile(event.target.files?.[0]);
-              event.target.value = '';
-            }}
-          />
-          <label
-            htmlFor={ids.file}
-            className={cn(
-              buttonVariants({ variant: 'outline' }),
-              'cursor-pointer peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring/50',
-            )}
-          >
-            {t('share.import.file')}
-          </label>
-          <p className="text-muted-foreground text-xs">{t('share.import.drop')}</p>
-        </div>
+            <input
+              id={ids.file}
+              type="file"
+              accept=".json,application/json"
+              className="peer sr-only"
+              onChange={(event) => {
+                void readFile(event.target.files?.[0]);
+                event.target.value = '';
+              }}
+            />
+            <label
+              htmlFor={ids.file}
+              className={cn(
+                buttonVariants({ variant: 'outline' }),
+                'cursor-pointer peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring/50',
+              )}
+            >
+              {t('share.import.file')}
+            </label>
+            <p className="text-muted-foreground text-xs">{t('share.import.drop')}</p>
+          </div>
+        )}
         <Field id={ids.paste} label={t('share.import.paste')}>
           <Textarea
             id={ids.paste}

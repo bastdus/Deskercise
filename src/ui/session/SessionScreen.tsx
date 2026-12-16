@@ -10,7 +10,7 @@ import { readLibrary } from '@/db/read/library';
 import { readSettings } from '@/db/read/settings';
 import { sendCommand } from '@/messaging/client';
 import type { BreakReward } from '@/messaging/contract';
-import { closeOwnPage, openExtensionPage } from '@/platform/runtime';
+import { closeOwnPage, showExtensionPage } from '@/platform/runtime';
 import { Logo } from '@/ui/components/Logo';
 import { Button } from '@/ui/components/ui/button';
 import { useCommand } from '@/ui/hooks/use-command';
@@ -135,7 +135,7 @@ export function SessionScreen() {
         <div className="flex flex-wrap gap-2">
           <Button onClick={() => void closeOwnPage()}>{t('session.close')}</Button>
           {session.counted && (
-            <Button variant="outline" onClick={() => void openExtensionPage('/share.html').then(closeOwnPage)}>
+            <Button variant="outline" onClick={() => showExtensionPage('/share.html')}>
               {t('shareCard.open')}
             </Button>
           )}

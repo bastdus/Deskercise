@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackupCard } from '@/ui/backup/BackupCard';
 import { PreferencesForm } from '@/ui/components/PreferencesForm';
@@ -6,8 +7,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui/
 import { ScheduleForm } from '@/ui/schedule/ScheduleForm';
 import { TimeOffCard } from '@/ui/schedule/TimeOffCard';
 
-export function SettingsScreen() {
+/** Settings; `section` scrolls to one card, for links such as "choose a backup file in a tab". */
+export function SettingsScreen({ section }: { section?: 'backup' }) {
   const { t } = useTranslation();
+  useEffect(() => {
+    if (section) {
+      document.getElementById(section)?.scrollIntoView({ block: 'start' });
+    }
+  }, [section]);
   return (
     <div className="flex flex-col gap-6">
       <h1 className="font-semibold text-2xl tracking-tight">{t('nav.settings')}</h1>

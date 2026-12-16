@@ -2,7 +2,8 @@
   "common": {
     "appName": "Deskercise",
     "tagline": "Pequenas pausas, grande diferença.",
-    "privacy": "Os seus dados ficam neste dispositivo. Sem conta e sem rastreamento."
+    "privacy": "Os seus dados ficam neste dispositivo. Sem conta e sem rastreamento.",
+    "fileInTab": "Abre o Deskercise em uma página separada para escolher o arquivo."
   },
   "preferences": {
     "title": "Aparência e idioma",
@@ -356,7 +357,8 @@
     "share": "Compartilhar",
     "shareNamed": "Compartilhar {{name}}",
     "backToPrograms": "Voltar aos programas",
-    "backToExercises": "Voltar aos exercícios"
+    "backToExercises": "Voltar aos exercícios",
+    "draftRestored": "As alterações que ainda não tinham sido guardadas foram mantidas."
   },
   "share": {
     "title": "Compartilhar",

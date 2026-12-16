@@ -161,7 +161,7 @@ deskercise/
 │       ├── options/       index.html · main.tsx (the same app in a tab)
 │       ├── session/       index.html · main.tsx
 │       ├── onboarding/    index.html · main.tsx
-│       └── share/         index.html · main.tsx ("Today's wins" composer, opened in a tab)
+│       └── share/         index.html · main.tsx ("Today's wins" composer, shown in the session window)
 ├── tests/   e2e/ · perf/ · fixtures/
 ├── assets/icon.svg                         # source of the store icons
 ├── public/icon/16.png … 128.png            # generated; the only image files in the repo

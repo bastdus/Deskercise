@@ -10,9 +10,10 @@ import { Button } from '@/ui/components/ui/button';
 import { Field, Input, Select, Textarea } from '@/ui/components/ui/field';
 import { useCommand } from '@/ui/hooks/use-command';
 import { cn } from '@/ui/lib/cn';
-import { navigate } from '@/ui/router';
+import { navigate, routeHash } from '@/ui/router';
 import { EditorLayout, MissingItem } from './EditorLayout';
 import { ACCENT_CLASSES, formatLength, formatMeasure } from './format';
+import { useDraft } from './use-draft';
 import { type LibraryData, useLibrary } from './use-library';
 
 type Step = Program['steps'][number] & { key: number };
@@ -48,17 +49,32 @@ export function ProgramEditorScreen({ id, copyOf }: { id: string; copyOf?: strin
   const byId = new Map(data.programs.map((program) => [program.id, program]));
   const existing = id === 'new' ? undefined : byId.get(id);
   const source = copyOf ? byId.get(copyOf) : undefined;
+  const route = routeHash({ screen: 'program', id, copyOf });
   if ((id !== 'new' && !existing) || (copyOf && !source)) {
-    return <MissingItem kind="programs" />;
+    return <MissingItem kind="programs" route={route} />;
   }
-  return <ProgramEditor key={`${id}:${copyOf ?? ''}`} data={data} existing={existing} source={source} />;
+  return <ProgramEditor key={route} route={route} data={data} existing={existing} source={source} />;
 }
 
-function ProgramEditor({ data, existing, source }: { data: LibraryData; existing?: ProgramRow; source?: ProgramRow }) {
+function ProgramEditor({
+  route,
+  data,
+  existing,
+  source,
+}: {
+  route: string;
+  data: LibraryData;
+  existing?: ProgramRow;
+  source?: ProgramRow;
+}) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
   const { run, pending, error } = useCommand();
-  const [form, setForm] = useState<ProgramForm>(() => {
+  const {
+    value: form,
+    setValue: setForm,
+    restored,
+  } = useDraft<ProgramForm>(route, () => {
     if (existing) {
       return formOf(existing, locale);
     }
@@ -138,6 +154,7 @@ function ProgramEditor({ data, existing, source }: { data: LibraryData; existing
       kind="programs"
       title={title}
       notice={existing?.origin === 'builtin' ? t('library.builtinNotice') : undefined}
+      restored={restored}
       error={error}
       pending={pending}
       onSubmit={() => void save()}

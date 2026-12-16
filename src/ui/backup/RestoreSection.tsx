@@ -11,6 +11,7 @@ import { issueMessage } from '@/ui/exchange/issues';
 import { useDbQuery } from '@/ui/hooks/use-db-query';
 import { cn } from '@/ui/lib/cn';
 import { downloadBlob } from '@/ui/lib/download';
+import { isPopup, openInTab } from '@/ui/surface';
 import { buildBackupFile } from './backup-file';
 import { BackupReader } from './backup-reader';
 
@@ -84,7 +85,7 @@ export function RestoreSection() {
     setState({ step: 'safety' });
     try {
       const safety = await buildBackupFile({ kind: 'full', since: null, compress: true, safety: true });
-      downloadBlob(safety.fileName, safety.file);
+      await downloadBlob(safety.fileName, safety.file);
       return true;
     } catch (error) {
       console.error('Deskercise: safety backup failed', error);
@@ -277,6 +278,20 @@ export function RestoreSection() {
           ) : (
             <p className="text-muted-foreground">{t('backup.replace.noStop')}</p>
           )}
+        </div>
+      ) : isPopup() ? (
+        // A file picker would close the popup (D63): the file is chosen in a tab.
+        <div className="flex flex-wrap items-center gap-3">
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={busy}
+            onClick={() => void openInTab({ screen: 'settings', section: 'backup' })}
+          >
+            <FileUp aria-hidden="true" className="size-4" />
+            {t('backup.restore.choose')}
+          </Button>
+          <span className="text-muted-foreground text-xs">{t('common.fileInTab')}</span>
         </div>
       ) : (
         <div className="flex flex-wrap items-center gap-3">

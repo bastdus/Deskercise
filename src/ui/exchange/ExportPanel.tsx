@@ -94,12 +94,17 @@ export function ExportPanel({
     }
   };
 
-  const download = () => {
+  const download = async () => {
     const file = build();
-    if (file) {
-      downloadText(file.fileName, file.text);
+    if (!file) {
+      return;
+    }
+    try {
+      await downloadText(file.fileName, file.text);
       remember();
       setStatus({ tone: 'ok', text: t('share.export.downloaded', { fileName: file.fileName }) });
+    } catch {
+      setStatus({ tone: 'error', text: t('errors.internal') });
     }
   };
   const copy = async () => {
@@ -181,7 +186,7 @@ export function ExportPanel({
           ) : null}
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button disabled={selected.size === 0} onClick={download}>
+          <Button disabled={selected.size === 0} onClick={() => void download()}>
             <Download aria-hidden="true" />
             {t('share.export.download')}
           </Button>

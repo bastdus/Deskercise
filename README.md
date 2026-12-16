@@ -59,14 +59,14 @@ Supported browsers: **Chrome and Edge 144+**, **Firefox 140+**.
 Deskercise asks only for what it needs, and has **no host permissions** (it cannot read the
 websites you visit).
 
-| Permission         | Why                                                                                                                                                |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `storage`          | Keep a small copy of your progress and settings that survives database problems, and (only if you turn it on) sync it through your browser account |
-| `unlimitedStorage` | Keep years of history on your device without running out of space                                                                                  |
-| `alarms`           | Schedule reminders reliably, even when the browser puts the extension to sleep                                                                     |
-| `notifications`    | Show break reminders                                                                                                                               |
-| `idle`             | Skip reminders when you are away or your screen is locked                                                                                          |
-| `downloads`        | Save automatic backups to `Downloads/Deskercise/` and keep only the latest ones                                                                    |
+| Permission         | Why                                                                                                                                                 |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `storage`          | Keep a small copy of your progress and settings that survives database problems, and (only if you turn it on) sync it through your browser account  |
+| `unlimitedStorage` | Keep years of history on your device without running out of space                                                                                   |
+| `alarms`           | Schedule reminders reliably, even when the browser puts the extension to sleep                                                                      |
+| `notifications`    | Show break reminders                                                                                                                                |
+| `idle`             | Skip reminders when you are away or your screen is locked                                                                                           |
+| `downloads`        | Save automatic backups to `Downloads/Deskercise/` and keep only the latest ones; save files from the popup, where a "Save as" dialog would close it |
 
 Read the full [privacy policy](docs/PRIVACY.md).
 

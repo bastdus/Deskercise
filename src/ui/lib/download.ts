@@ -1,10 +1,21 @@
-/** Save text as a file through the browser's normal download flow (no permission needed). */
-export function downloadText(fileName: string, text: string, type = 'application/json'): void {
-  downloadBlob(fileName, new Blob([text], { type }));
+import { createBrowserDownloads } from '@/platform/downloads';
+import { isPopup } from '@/ui/surface';
+
+/** Save text as a file (a share file, a rescue file). */
+export function downloadText(fileName: string, text: string, type = 'application/json'): Promise<void> {
+  return downloadBlob(fileName, new Blob([text], { type }));
 }
 
-/** Save a blob (a share card's PNG) through the normal download flow. */
-export function downloadBlob(fileName: string, blob: Blob): void {
+/**
+ * Save a file. A tab uses the browser's normal download flow (the user may be asked where to
+ * save). The popup cannot: a save dialog would close it and lose the file, so it saves straight
+ * into the Downloads folder and resolves once the file is written.
+ */
+export async function downloadBlob(fileName: string, blob: Blob): Promise<void> {
+  if (isPopup()) {
+    await createBrowserDownloads().save(blob, fileName);
+    return;
+  }
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;

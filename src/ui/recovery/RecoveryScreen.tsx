@@ -10,6 +10,7 @@ import { Button } from '@/ui/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui/components/ui/card';
 import type { PageHealth } from '@/ui/health';
 import { downloadText } from '@/ui/lib/download';
+import { isPopup } from '@/ui/surface';
 import { rescueDatabase } from './rescue';
 
 type Feedback = { tone: 'info' | 'error'; text: string } | undefined;
@@ -29,9 +30,13 @@ export function RecoveryScreen({ health }: { health: Extract<PageHealth, { ok: f
 
   const rescue = async () => {
     const now = new Date();
-    const dump = await rescueDatabase(appVersion(), now);
-    downloadText(`deskercise-rescue-${now.toISOString().slice(0, 10)}.json`, `${JSON.stringify(dump)}\n`);
-    setFeedback({ tone: 'info', text: t('recovery.rescue.done') });
+    try {
+      const dump = await rescueDatabase(appVersion(), now);
+      await downloadText(`deskercise-rescue-${now.toISOString().slice(0, 10)}.json`, `${JSON.stringify(dump)}\n`);
+      setFeedback({ tone: 'info', text: t('recovery.rescue.done') });
+    } catch {
+      setFeedback({ tone: 'error', text: t('errors.internal') });
+    }
   };
 
   const copyDiagnostics = async () => {
@@ -60,8 +65,10 @@ export function RecoveryScreen({ health }: { health: Extract<PageHealth, { ok: f
     setBusy(true);
     try {
       await sendCommand('recovery.resetDatabase', { confirm: true });
-      // Repaired: open Settings › Backups, where the rescue file or a backup can be imported.
-      const target = new URL('/options.html#/settings', window.location.href);
+      // Repaired: open Settings › Backups, where the rescue file or a backup can be imported. The
+      // popup stays the popup (D63); other pages go to the app's page.
+      const page = isPopup() ? '/popup.html' : '/options.html';
+      const target = new URL(`${page}#/settings?section=backup`, window.location.href);
       if (target.pathname === window.location.pathname) {
         window.location.hash = target.hash;
         window.location.reload();

@@ -1,8 +1,10 @@
 import { ArrowLeft } from 'lucide-react';
 import type * as React from 'react';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/ui/components/ui/button';
 import { routeHash } from '@/ui/router';
+import { discardDraft } from './use-draft';
 
 /** The list an editor returns to. */
 export type EditorKind = 'programs' | 'exercises';
@@ -14,6 +16,7 @@ export function EditorLayout({
   kind,
   title,
   notice,
+  restored = false,
   error,
   pending,
   onSubmit,
@@ -22,6 +25,8 @@ export function EditorLayout({
   kind: EditorKind;
   title: string;
   notice?: React.ReactNode;
+  /** The form comes from a draft left when the popup closed (D65). */
+  restored?: boolean;
   error?: string;
   pending: boolean;
   onSubmit: () => void;
@@ -46,6 +51,11 @@ export function EditorLayout({
         </a>
         <h1 className="font-semibold text-2xl tracking-tight">{title}</h1>
         {notice ? <p className="text-muted-foreground text-sm">{notice}</p> : null}
+        {restored ? (
+          <p role="status" className="rounded-md bg-secondary px-3 py-2 text-secondary-foreground text-sm">
+            {t('library.draftRestored')}
+          </p>
+        ) : null}
       </div>
       <div className="flex flex-col gap-5 rounded-xl border bg-card p-5 shadow-sm">{children}</div>
       {error ? (
@@ -66,8 +76,10 @@ export function EditorLayout({
 }
 
 /** Shown when an editor's item does not exist (deleted elsewhere, or a stale link). */
-export function MissingItem({ kind }: { kind: EditorKind }) {
+export function MissingItem({ kind, route }: { kind: EditorKind; route: string }) {
   const { t } = useTranslation();
+  // A draft of an item that is gone would bring the popup back here every time.
+  useEffect(() => discardDraft(route), [route]);
   return (
     <div className="flex flex-col items-start gap-3">
       <p>{t('library.missing')}</p>

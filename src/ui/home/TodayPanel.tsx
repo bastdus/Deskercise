@@ -6,7 +6,7 @@ import { mascotMood, mascotStage } from '@/core/gamification/mascot';
 import { localDateOf } from '@/core/time/local-date';
 import { readProgress } from '@/db/read/progress';
 import { readSettings } from '@/db/read/settings';
-import { openExtensionPage, openSessionPage } from '@/platform/runtime';
+import { openSessionPage } from '@/platform/runtime';
 import { onLocalChange, readLocal } from '@/platform/storage';
 import { Button } from '@/ui/components/ui/button';
 import { AwayCard } from '@/ui/gamification/AwayCard';
@@ -17,6 +17,8 @@ import { Mascot } from '@/ui/gamification/Mascot';
 import { useCommand } from '@/ui/hooks/use-command';
 import { useDbQuery } from '@/ui/hooks/use-db-query';
 import { formatWhen, type ReminderStatus, readReminderStatus } from '@/ui/popup/status';
+import { navigate } from '@/ui/router';
+import { closeIfPopup } from '@/ui/surface';
 
 const TABLES = ['dailySummaries', 'aggregates', 'settings', 'timeOff'] as const;
 const DISCREET_MINUTES = 120;
@@ -29,13 +31,6 @@ function useReminderStatus(): ReminderStatus {
     return onLocalChange('runtime', (raw) => setStatus(readReminderStatus(raw)));
   }, []);
   return status;
-}
-
-/** Close the popup after opening another window; a tab stays where it is. */
-function closeIfPopup(): void {
-  if (document.documentElement.dataset.surface === 'popup') {
-    window.close();
-  }
 }
 
 /**
@@ -144,7 +139,7 @@ export function TodayPanel() {
         </Button>
       </div>
       {progress && progress.countedToday > 0 && (
-        <Button variant="ghost" onClick={() => void openExtensionPage('/share.html').then(closeIfPopup)}>
+        <Button variant="ghost" onClick={() => navigate({ screen: 'wins' })}>
           <Share2 aria-hidden />
           {t('shareCard.open')}
         </Button>

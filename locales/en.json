@@ -2,7 +2,8 @@
   "common": {
     "appName": "Deskercise",
     "tagline": "Small breaks, big difference.",
-    "privacy": "Your data stays on this device. No account, no tracking."
+    "privacy": "Your data stays on this device. No account, no tracking.",
+    "fileInTab": "Opens Deskercise in a tab to choose the file."
   },
   "preferences": {
     "title": "Appearance and language",
@@ -347,7 +348,8 @@
     "share": "Share",
     "shareNamed": "Share {{name}}",
     "backToPrograms": "Back to programs",
-    "backToExercises": "Back to exercises"
+    "backToExercises": "Back to exercises",
+    "draftRestored": "Your unsaved changes were kept."
   },
   "share": {
     "title": "Share",

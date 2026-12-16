@@ -10,6 +10,8 @@ describe('options routes', () => {
       { screen: 'programs' },
       { screen: 'exercises' },
       { screen: 'settings' },
+      { screen: 'settings', section: 'backup' },
+      { screen: 'wins' },
       { screen: 'share' },
       { screen: 'share', program: ID },
       { screen: 'share', exercise: ID },
@@ -29,5 +31,6 @@ describe('options routes', () => {
     expect(parseRoute('#/exercises/<script>')).toEqual({ screen: 'exercises' });
     expect(parseRoute(`#/programs/${ID}?copy=${ID}`)).toEqual({ screen: 'program', id: ID });
     expect(parseRoute('#/programs/new?copy=x')).toEqual({ screen: 'program', id: 'new' });
+    expect(parseRoute('#/settings?section=nowhere')).toEqual({ screen: 'settings' });
   });
 });

@@ -62,7 +62,7 @@ export function BackupCard() {
     try {
       const since = kind === 'incremental' ? (data.lastBackupAt ?? null) : null;
       const { file, fileName, until } = await buildBackupFile({ kind, since, compress: data.compress });
-      downloadBlob(fileName, file);
+      await downloadBlob(fileName, file);
       await run('backup.recorded', { kind, until });
       setStatus({ tone: 'ok', text: t('backup.saved', { fileName, size: megabytes(file.size, i18n.language) }) });
     } catch (error) {
@@ -72,7 +72,7 @@ export function BackupCard() {
   };
 
   return (
-    <Card>
+    <Card id="backup" className="scroll-mt-4">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Archive aria-hidden="true" className="size-4 text-primary" />

@@ -8,7 +8,8 @@ export type Route =
   | { screen: 'program'; id: string | 'new'; copyOf?: string }
   | { screen: 'exercise'; id: string | 'new'; copyOf?: string }
   | { screen: 'share'; program?: string; exercise?: string }
-  | { screen: 'settings' };
+  | { screen: 'wins' }
+  | { screen: 'settings'; section?: 'backup' };
 
 const ID = /^[0-9a-f-]{36}$/i;
 
@@ -37,7 +38,9 @@ export function parseRoute(hash: string): Route {
       return program ? { screen: 'share', program } : exercise ? { screen: 'share', exercise } : { screen: 'share' };
     }
     case 'settings':
-      return { screen: 'settings' };
+      return params.get('section') === 'backup' ? { screen: 'settings', section: 'backup' } : { screen: 'settings' };
+    case 'wins':
+      return { screen: 'wins' };
     default:
       return { screen: 'home' };
   }
@@ -49,8 +52,10 @@ export function routeHash(route: Route): string {
       return '#/';
     case 'programs':
     case 'exercises':
-    case 'settings':
+    case 'wins':
       return `#/${route.screen}`;
+    case 'settings':
+      return route.section ? `#/settings?section=${route.section}` : '#/settings';
     case 'share':
       return route.program
         ? `#/share?program=${route.program}`

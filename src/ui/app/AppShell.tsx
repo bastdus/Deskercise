@@ -1,5 +1,5 @@
 import { Dumbbell, House, ListChecks, type LucideIcon, Settings, Share2 } from 'lucide-react';
-import { lazy, Suspense, useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackupReminder } from '@/ui/backup/BackupReminder';
 import { Logo } from '@/ui/components/Logo';
@@ -20,6 +20,7 @@ const ProgramEditorScreen = lazy(() =>
   import('@/ui/library/ProgramEditor').then((m) => ({ default: m.ProgramEditorScreen })),
 );
 const ShareScreen = lazy(() => import('@/ui/exchange/ShareScreen').then((m) => ({ default: m.ShareScreen })));
+const WinsScreen = lazy(() => import('@/ui/share/WinsScreen').then((m) => ({ default: m.WinsScreen })));
 const SettingsScreen = lazy(() => import('@/ui/settings/SettingsScreen').then((m) => ({ default: m.SettingsScreen })));
 
 const TABS = [
@@ -30,8 +31,14 @@ const TABS = [
   { route: { screen: 'settings' }, key: 'nav.settings', icon: Settings },
 ] as const satisfies readonly { route: Route; key: string; icon: LucideIcon }[];
 
+const PARENT_TABS: Partial<Record<Route['screen'], Route['screen']>> = {
+  program: 'programs',
+  exercise: 'exercises',
+  wins: 'home',
+};
+
 function tabOf(route: Route): Route['screen'] {
-  return route.screen === 'program' ? 'programs' : route.screen === 'exercise' ? 'exercises' : route.screen;
+  return PARENT_TABS[route.screen] ?? route.screen;
 }
 
 function Screen({ route }: { route: Route }) {
@@ -47,7 +54,9 @@ function Screen({ route }: { route: Route }) {
     case 'share':
       return <ShareScreen program={route.program} exercise={route.exercise} />;
     case 'settings':
-      return <SettingsScreen />;
+      return <SettingsScreen section={route.section} />;
+    case 'wins':
+      return <WinsScreen />;
     default:
       return <HomeScreen />;
   }
@@ -74,8 +83,10 @@ export function AppShell({ surface }: { surface: 'popup' | 'page' }) {
     document.title = tab ? `${t(tab.key)} · ${t('common.appName')}` : t('common.appName');
   }, [current, t]);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: each new screen starts at the top.
-  useEffect(() => {
+  // Each new screen starts at the top. A layout effect, so that a screen's own effect can still
+  // scroll to one of its sections afterwards.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs on every route change.
+  useLayoutEffect(() => {
     scroller.current?.scrollTo(0, 0);
   }, [route]);
 

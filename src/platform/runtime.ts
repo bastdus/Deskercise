@@ -7,8 +7,14 @@ export async function openOptionsPage(): Promise<void> {
   await browser.runtime.openOptionsPage();
 }
 
-export async function openExtensionPage(path: ExtensionPagePath): Promise<void> {
-  await browser.tabs.create({ url: browser.runtime.getURL(path) });
+/** Open an extension page in a new tab, at a screen of its own (`#/settings`) when given. */
+export async function openExtensionPage(path: ExtensionPagePath, hash = ''): Promise<void> {
+  await browser.tabs.create({ url: `${browser.runtime.getURL(path)}${hash}` });
+}
+
+/** Replace the current page (in its own tab or window) with another extension page. */
+export function showExtensionPage(path: ExtensionPagePath): void {
+  window.location.assign(browser.runtime.getURL(path));
 }
 
 const SESSION_WINDOW = { width: 440, height: 720 };

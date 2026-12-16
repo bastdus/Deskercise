@@ -45,8 +45,9 @@ Architecture, data model, storage strategy, JSON format, gamification rules, roa
   - **10a** The five tabs in a fixed 400 × 600 popup (tabs along the bottom), shared with the
     options page through `AppShell`; Home gathers today's summary and the program choice;
     every language loaded on demand (D64).
-  - **10b** File imports and "replace everything" open the options page in a tab; editors keep
-    a draft when the popup closes; the share card composer moves into the popup.
+  - **10b** Choosing a file (share import, backup restore, and so "replace everything") opens
+    the options page in a tab; editors keep a draft when the popup closes (D65); the popup saves
+    files through the downloads API (D66); the share card composer moves into the popup (D67).
   - **10c** Onboarding in the popup on first open; no tab opens at install.
 - **Optional browser sync** with the CRDT merge rules.
 - **Achievements** (58 badges) and **quests** (daily, weekly, reroll).

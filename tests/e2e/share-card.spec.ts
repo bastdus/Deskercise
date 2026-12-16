@@ -10,9 +10,10 @@ test("today's wins: a card in each format, saved as a PNG, and posted with the F
 }, testInfo) => {
   const page = await context.newPage();
   await doBreak(page, extensionUrl('session.html'));
-  const opened = context.waitForEvent('page');
+  // The composer replaces the finished break in its own window: no new tab.
   await page.getByRole('button', { name: "Share today's wins" }).click();
-  const share = await opened;
+  await expect(page).toHaveURL(/\/share\.html$/);
+  const share = page;
   await expect(share.getByRole('heading', { name: "Share today's wins" })).toBeVisible();
 
   const card = share.locator('canvas');

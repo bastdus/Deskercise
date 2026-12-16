@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { localizeTexts, withLocalizedTexts } from '@/core/i18n/content';
 import type { Exercise } from '@/core/schemas/library';
@@ -20,9 +20,10 @@ import {
 } from '@/core/schemas/vocabulary';
 import { Checkbox, Field, Input, Select, Textarea } from '@/ui/components/ui/field';
 import { useCommand } from '@/ui/hooks/use-command';
-import { navigate } from '@/ui/router';
+import { navigate, routeHash } from '@/ui/router';
 import { EditorLayout, MissingItem } from './EditorLayout';
 import { parseTags } from './format';
+import { useDraft } from './use-draft';
 import { type LibraryData, useLibrary } from './use-library';
 
 interface ExerciseForm {
@@ -120,19 +121,33 @@ export function ExerciseEditorScreen({ id, copyOf }: { id: string; copyOf?: stri
   if (!data) {
     return <p className="text-muted-foreground text-sm">{t('library.loading')}</p>;
   }
+  const route = routeHash({ screen: 'exercise', id, copyOf });
   const existing = id === 'new' ? undefined : data.exercisesById.get(id);
   const source = copyOf ? data.exercisesById.get(copyOf) : undefined;
   if ((id !== 'new' && (!existing || existing.deletedAt !== undefined)) || (copyOf && !source)) {
-    return <MissingItem kind="exercises" />;
+    return <MissingItem kind="exercises" route={route} />;
   }
-  return <ExerciseEditor key={`${id}:${copyOf ?? ''}`} data={data} existing={existing} source={source} />;
+  return <ExerciseEditor key={route} route={route} data={data} existing={existing} source={source} />;
 }
 
-function ExerciseEditor({ existing, source }: { data: LibraryData; existing?: ExerciseRow; source?: ExerciseRow }) {
+function ExerciseEditor({
+  route,
+  existing,
+  source,
+}: {
+  route: string;
+  data: LibraryData;
+  existing?: ExerciseRow;
+  source?: ExerciseRow;
+}) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
   const { run, pending, error } = useCommand();
-  const [form, setForm] = useState<ExerciseForm>(() => {
+  const {
+    value: form,
+    setValue: setForm,
+    restored,
+  } = useDraft<ExerciseForm>(route, () => {
     if (existing) {
       return formOf(existing, locale);
     }
@@ -166,6 +181,7 @@ function ExerciseEditor({ existing, source }: { data: LibraryData; existing?: Ex
       kind="exercises"
       title={title}
       notice={notice}
+      restored={restored}
       error={error}
       pending={pending}
       onSubmit={() => void save()}

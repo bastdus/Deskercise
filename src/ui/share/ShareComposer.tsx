@@ -305,7 +305,7 @@ export function ShareComposer({ view }: { view: ShareView }) {
                 variant="outline"
                 onClick={() =>
                   void withImage(async (blob) => {
-                    downloadBlob(fileName, blob);
+                    await downloadBlob(fileName, blob);
                     await done(t('shareCard.downloaded'));
                   })
                 }
