@@ -17,7 +17,7 @@ export type HistoryOptions = Pick<
   timeZone: string;
 };
 
-/** The app's own device is the dataset's first device; totals and the streak are written too. */
+/** The app's own device is the dataset's first device; totals are written too. */
 export async function seedHistory(db: DeskerciseDb, options: HistoryOptions): Promise<DatasetEnd> {
   const deviceId = (await getMeta(db, 'deviceId')) ?? '';
   const [exercises, programs] = await Promise.all([db.exercises.toArray(), db.programs.toArray()]);
@@ -58,9 +58,7 @@ export async function seedHistory(db: DeskerciseDb, options: HistoryOptions): Pr
   }
   await flush();
   const end = step.value;
-  await db.timeOff.bulkPut(end.timeOff);
   await setAggregate(db, 'totals', end.totals);
-  await setAggregate(db, 'streak', end.streak);
   return end;
 }
 
@@ -75,7 +73,7 @@ export async function importHistory(
 ): Promise<{ rows: number; batches: number }> {
   const deviceId = (await getMeta(db, 'deviceId')) ?? '';
   const [exercises, programs] = await Promise.all([db.exercises.toArray(), db.programs.toArray()]);
-  const { days, end } = collectDataset({
+  const { days } = collectDataset({
     ...options,
     deviceIds: [deviceId],
     exercises,
@@ -89,7 +87,6 @@ export async function importHistory(
     rows.dailySummaries.push(...day.dailySummaries);
     rows.xpEvents.push(...day.xpEvents);
   }
-  rows.timeOff.push(...end.timeOff);
   const data: BackupData = {
     source: 'backup',
     kind: 'full',

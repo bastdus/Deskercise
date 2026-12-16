@@ -159,20 +159,12 @@ describe('reminders', () => {
     expect(browser.reminderAlarm).toBe(at('2026-12-15', '14:25'));
   });
 
-  it('pauses for the day, resumes, and skips time off', async () => {
+  it('pauses for the day and resumes', async () => {
     const { app, browser } = await started();
     ok(await command(app, 'schedule.pauseToday', {}));
     expect(browser.reminderAlarm).toBe(at('2026-12-16', '09:45'));
     ok(await command(app, 'schedule.resume', {}));
     expect(browser.reminderAlarm).toBe(at('2026-12-15', '10:45'));
-
-    const { id } = ok(await command(app, 'timeOff.add', { from: '2026-12-15', to: '2026-12-18', kind: 'vacation' }));
-    expect(browser.reminderAlarm).toBe(at('2026-12-21', '09:45'));
-    ok(await command(app, 'timeOff.remove', { id }));
-    expect(browser.reminderAlarm).toBe(at('2026-12-15', '10:45'));
-    expect(await command(app, 'timeOff.add', { from: '2026-12-18', to: '2026-12-15', kind: 'rest' })).toMatchObject({
-      ok: false,
-    });
   });
 
   it('follows settings changes at once', async () => {

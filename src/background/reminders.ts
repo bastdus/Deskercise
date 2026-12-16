@@ -81,21 +81,17 @@ export function createReminderService(context: BackgroundContext, platform: Remi
     const now = clock.now();
     const timeZone = clock.timeZone();
     const today = localDateOf(now, timeZone);
-    const [remindersToday, timeOff] = await Promise.all([
-      db.sessions
-        .where('localDate')
-        .equals(today)
-        .filter((session) => session.trigger === 'reminder')
-        .count(),
-      db.timeOff.filter((range) => range.deletedAt === undefined).toArray(),
-    ]);
+    const remindersToday = await db.sessions
+      .where('localDate')
+      .equals(today)
+      .filter((session) => session.trigger === 'reminder')
+      .count();
     return {
       now,
       timeZone,
       workday: current.workday,
       reminders: current.reminders,
       remindersToday,
-      timeOff,
       runtime: state,
     };
   }
@@ -282,14 +278,11 @@ export function createReminderService(context: BackgroundContext, platform: Remi
         updates.push(outcome.session);
       }
     }
-    // Day rollover: yesterday's outcome is final. Nothing to write on most ticks.
-    if (updates.length > 0 || (await progress.streakBehind(today))) {
+    // Nothing to write on most ticks.
+    if (updates.length > 0) {
       await context.commit(PROGRESS_TABLES, async () => {
-        if (updates.length > 0) {
-          await db.sessions.bulkPut(updates);
-          await refreshDays(updates);
-        }
-        await progress.settleStreak(today);
+        await db.sessions.bulkPut(updates);
+        await refreshDays(updates);
       });
     }
     if (updates.length > 0) {
@@ -327,17 +320,13 @@ export function createReminderService(context: BackgroundContext, platform: Remi
       });
 
   return {
-    /** Progress writes, for other write units (time off changes fold the streak again). */
+    /** Progress writes, for other write units. */
     progress,
     /** Browser start or extension install: reminders wait one interval from now. */
     onBrowserStart: guarded(async () => {
       await platform.ensureAlarms();
       const current = await settings();
       platform.setIdleThreshold(current.reminders.idleThresholdMinutes * 60);
-      // Days that passed while the browser was closed are settled now.
-      if (await progress.streakBehind(today())) {
-        await context.commit(PROGRESS_TABLES, () => progress.settleStreak(today()));
-      }
       await reschedule({ ...(await readState()), activeSince: clock.now() });
     }),
     onIdleChange: guarded(async (idle: IdleState) => {
@@ -428,7 +417,6 @@ export function createReminderService(context: BackgroundContext, platform: Remi
           const rewarded = await progress.rewardBreak(ended, steps);
           await refreshDays([rewarded]);
           bonuses = await progress.grantDayBonuses(rewarded.localDate, rewarded.deviceId, clock.now());
-          await progress.settleStreak(today());
           return rewarded;
         });
         const xpAfter = await progress.totalXp();

@@ -40,7 +40,7 @@ open-plan office without anyone noticing.
 | Guided breaks: timer, step-by-step text instructions, done / skip / snooze           | Planned for v0.1                        |
 | Exercise library (34 safe, office-friendly exercises) and 5 programs, in 6 languages | Content ready; screens planned for v0.1 |
 | Import / export exercises and programs as JSON                                       | Planned for v0.1                        |
-| XP, levels, daily goal, streaks with freezes                                         | Planned for v0.1                        |
+| XP, levels, daily goal, week streaks and full weeks                                  | Planned for v0.1                        |
 | "Today's wins" share card (square, story, landscape)                                 | Planned for v0.1                        |
 | Backups, optional browser sync, history and heatmap, badges, quests, mascot          | Planned for v0.2–v0.4                   |
 | Challenges, seasonal events, store releases                                          | Planned for v1.0                        |

@@ -12,24 +12,16 @@ import {
   SessionSchema,
   XpEventSchema,
 } from '@/core/schemas/history';
-import {
-  ChallengeSchema,
-  ExerciseSchema,
-  ProgramSchema,
-  TEXT_LIMITS,
-  TIME_OFF_KINDS,
-  TimeOffSchema,
-} from '@/core/schemas/library';
-import { InstantSchema, LocalDateSchema, MeasureSchema, UuidSchema } from '@/core/schemas/primitives';
+import { ChallengeSchema, ExerciseSchema, ProgramSchema } from '@/core/schemas/library';
+import { InstantSchema, MeasureSchema, UuidSchema } from '@/core/schemas/primitives';
 import { SETTINGS_SECTIONS, SettingsSchema } from '@/core/schemas/settings';
 import { DailySummarySchema } from '@/core/schemas/summary';
-import { plainText } from '@/core/schemas/text';
 import { z } from '@/core/schemas/zod';
 import type { SessionPlan } from '@/core/session/plan';
 
 /** What a finished break earned, for the completion screen. */
 export interface BreakReward {
-  bonuses: { id: string; kind: 'goal' | 'perfect-day'; amount: number }[];
+  bonuses: { id: string; kind: 'goal' | 'perfect-day' | 'week'; amount: number }[];
   xpBefore: number;
   xpAfter: number;
   countedToday: number;
@@ -58,7 +50,6 @@ const ImportBatchPayload = z
       .object({
         exercises: batchRows(ExerciseSchema),
         programs: batchRows(ProgramSchema),
-        timeOff: batchRows(TimeOffSchema),
         challenges: batchRows(ChallengeSchema),
         sessions: batchRows(SessionSchema),
         exerciseLogs: batchRows(ExerciseLogSchema),
@@ -141,18 +132,6 @@ export const COMMAND_PAYLOADS = {
   'schedule.resume': EmptyPayload,
   /** Breaks keep only discreet exercises for a while ("I'm in a meeting room"). */
   'schedule.discreetFor': z.object({ minutes: z.int().min(15).max(480) }).strict(),
-  'timeOff.add': z
-    .object({
-      from: LocalDateSchema,
-      to: LocalDateSchema,
-      kind: z.enum(TIME_OFF_KINDS),
-      note: plainText(TEXT_LIMITS.note).optional(),
-    })
-    .strict()
-    .refine((range) => range.from <= range.to, { error: 'dates.endBeforeStart', path: ['to'] }),
-  'timeOff.remove': z.object({ id: UuidSchema }).strict(),
-  /** "Were you away?": mark recent missed workdays as days off; the streak is mended. */
-  'streak.markAway': z.object({ dates: z.array(LocalDateSchema).min(1).max(30) }).strict(),
   /** Development and E2E builds only: show a reminder now. Refused in release builds. */
   'dev.remindNow': EmptyPayload,
   /** A share card left the page (shared, copied, saved or posted): unlocks "First share" once. */
@@ -215,9 +194,6 @@ export interface CommandResults {
   'schedule.pauseToday': { until: number };
   'schedule.resume': Record<string, never>;
   'schedule.discreetFor': { until: number };
-  'timeOff.add': { id: string; writeSeq: number };
-  'timeOff.remove': { writeSeq: number };
-  'streak.markAway': { writeSeq: number };
   'dev.remindNow': Record<string, never>;
   'share.recorded': { firstShare: boolean; writeSeq: number };
   'backup.recorded': { firstBackup: boolean; lastBackupAt: number; writeSeq: number };

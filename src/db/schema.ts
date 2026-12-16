@@ -7,7 +7,7 @@ import type {
   Session,
   XpEvent,
 } from '@/core/schemas/history';
-import type { Challenge, TimeOff } from '@/core/schemas/library';
+import type { Challenge } from '@/core/schemas/library';
 import type { ExerciseRow, ProgramRow, SettingsRow } from '@/core/schemas/rows';
 import type { DailySummary } from '@/core/schemas/summary';
 import { DATABASE_NAME, type TableName } from './names';
@@ -51,7 +51,6 @@ export type DeskerciseDb = Dexie & {
   settings: EntityTable<SettingsRow, 'id'>;
   exercises: EntityTable<ExerciseRow, 'id'>;
   programs: EntityTable<ProgramRow, 'id'>;
-  timeOff: EntityTable<TimeOff, 'id'>;
   sessions: EntityTable<Session, 'id'>;
   exerciseLogs: EntityTable<ExerciseLog, 'id'>;
   dailySummaries: Table<DailySummary, DailySummaryKey>;
@@ -104,5 +103,9 @@ export function createDatabase(name: string = DATABASE_NAME): DeskerciseDb {
           ref.value = upgradeLegacyProgram(row);
         });
     });
+  // D73: streaks are counted per week from active days; time off and the stored streak are gone.
+  db.version(3)
+    .stores({ timeOff: null })
+    .upgrade((tx) => tx.table('aggregates').delete('streak'));
   return db;
 }

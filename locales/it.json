@@ -84,8 +84,6 @@
     "selectedProgram": "È il tuo programma attuale. Scegline un altro nella scheda Home prima di eliminarlo.",
     "sessionNotFound": "Questa pausa non esiste più.",
     "sessionAlreadyAnswered": "Questa pausa ha già ricevuto una risposta.",
-    "timeOffNotFound": "Questo giorno libero non esiste più.",
-    "awayDatesOutOfRange": "Solo i giorni recenti prima di oggi possono essere segnati come assenza.",
     "importStopped": "Questa importazione è stata interrotta. Riavviala dal file."
   },
   "recovery": {
@@ -506,15 +504,6 @@
     "streak_one": "Serie di {{count}} giorno",
     "streak_many": "Serie di {{count}} giorni",
     "streak_other": "Serie di {{count}} giorni",
-    "freezes_one": "{{count}} protezione della serie",
-    "freezes_many": "{{count}} protezioni della serie",
-    "freezes_other": "{{count}} protezioni della serie",
-    "away_one": "Eri assente il {{dates}}? Segnalo come giorno libero e la tua serie resta com'era.",
-    "away_many": "Eri assente nei giorni {{dates}}? Segnali come giorni liberi e la tua serie resta com'era.",
-    "away_other": "Eri assente nei giorni {{dates}}? Segnali come giorni liberi e la tua serie resta com'era.",
-    "markAway_one": "Segna come giorno libero",
-    "markAway_many": "Segna come giorni liberi",
-    "markAway_other": "Segna come giorni liberi",
     "lines": {
       "exercises": "Esercizi",
       "completion": "Tutti i passi completati",
@@ -610,21 +599,20 @@
     "levelLabel": "livello · {{title}}"
   },
   "profile": {
-    "streak": "Giorni di fila",
-    "best": "Record",
+    "streak": "Giorni di fila questa settimana",
     "breaks": "Pause",
     "exercises": "Esercizi",
     "activeTime": "Tempo attivo",
     "xp": "XP",
     "lifetime": "Dall'inizio",
-    "freezes": "Protezioni della serie",
     "help": {
       "title": "Come funziona",
       "goal": "Obiettivo del giorno: l’anello si riempie a ogni pausa che conta (fatta almeno a metà).",
-      "streak": "Serie: giorni di fila con almeno una pausa. Weekend e giorni liberi non la interrompono mai.",
-      "freeze": "Protezione: ne guadagni una ogni {{every}} giorni lavorativi attivi (fino a {{max}}). Salva la tua serie in un giorno lavorativo saltato.",
+      "streak": "Serie: giorni di fila con una pausa questa settimana. Riparte ogni lunedì; i giorni liberi non la interrompono mai.",
+      "fullWeek": "Settimana completa: una pausa in ogni giorno lavorativo di una settimana di almeno {{min}} giorni lavorativi vale {{xp}} XP.",
       "xp": "XP: {{perMinute}} punti per minuto di esercizio, più bonus per una pausa completata, un inizio entro {{minutes}} min dal promemoria, pause di fila e l’obiettivo raggiunto.",
       "level": "Livello: gli XP fanno salire il livello, e ogni livello chiede un po’ di più. La tua mascotte cresce con te."
-    }
+    },
+    "fullWeeks": "Settimane complete"
   }
 }

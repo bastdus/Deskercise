@@ -84,8 +84,6 @@
     "selectedProgram": "Este é o seu programa atual. Escolha outro em Início antes de o apagar.",
     "sessionNotFound": "Esta pausa já não existe.",
     "sessionAlreadyAnswered": "Esta pausa já foi respondida.",
-    "timeOffNotFound": "Este período de folga já não existe.",
-    "awayDatesOutOfRange": "Só é possível marcar como ausência dias recentes anteriores a hoje.",
     "importStopped": "Esta importação foi parada. Comece de novo a partir do arquivo."
   },
   "recovery": {
@@ -506,15 +504,6 @@
     "streak_one": "Sequência de {{count}} dia",
     "streak_many": "Sequência de {{count}} dias",
     "streak_other": "Sequência de {{count}} dias",
-    "freezes_one": "{{count}} proteção de sequência",
-    "freezes_many": "{{count}} proteções de sequência",
-    "freezes_other": "{{count}} proteções de sequência",
-    "away_one": "Esteve fora em {{dates}}? Marque como dia de folga e a sua sequência fica como estava.",
-    "away_many": "Esteve fora em {{dates}}? Marque-os como dias de folga e a sua sequência fica como estava.",
-    "away_other": "Esteve fora em {{dates}}? Marque-os como dias de folga e a sua sequência fica como estava.",
-    "markAway_one": "Marcar como dia de folga",
-    "markAway_many": "Marcar como dias de folga",
-    "markAway_other": "Marcar como dias de folga",
     "lines": {
       "exercises": "Exercícios",
       "completion": "Todos os passos feitos",
@@ -610,21 +599,20 @@
     "levelLabel": "nível · {{title}}"
   },
   "profile": {
-    "streak": "Dias seguidos",
-    "best": "Recorde",
+    "streak": "Dias seguidos esta semana",
     "breaks": "Pausas",
     "exercises": "Exercícios",
     "activeTime": "Tempo ativo",
     "xp": "XP",
     "lifetime": "Desde o início",
-    "freezes": "Proteções de sequência",
     "help": {
       "title": "Como funciona",
       "goal": "Objetivo do dia: o anel enche a cada pausa que conta (feita pelo menos até metade).",
-      "streak": "Sequência: dias seguidos com pelo menos uma pausa. Fins de semana e dias de folga nunca a interrompem.",
-      "freeze": "Proteção: ganha uma a cada {{every}} dias úteis ativos (até {{max}}). Protege a sua sequência num dia útil sem pausas.",
+      "streak": "Sequência: dias seguidos com uma pausa esta semana. Recomeça todas as segundas-feiras; os dias de folga nunca a interrompem.",
+      "fullWeek": "Semana completa: uma pausa em cada dia útil de uma semana com pelo menos {{min}} dias úteis dá {{xp}} XP.",
       "xp": "XP: {{perMinute}} pontos por minuto de exercício, e pontos extra por terminar uma pausa, começar até {{minutes}} min depois do lembrete, fazer pausas seguidas e alcançar o objetivo.",
       "level": "Nível: o XP faz subir o seu nível, e cada nível pede um pouco mais. A sua mascote cresce consigo."
-    }
+    },
+    "fullWeeks": "Semanas completas"
   }
 }

@@ -13,7 +13,6 @@ function mirror(writeSeq: number, deviceId = DEVICE): CriticalState {
     writeSeq,
     updatedAt: 0,
     progress: { xp: {}, breaks: {}, activeSeconds: {} },
-    streak: { evaluatedThrough: '2026-12-14', current: 0, best: 0, freezes: 0 },
     recentActivity: { anchor: '2026-12-15', bits: '' },
     badges: [],
     milestones: [],

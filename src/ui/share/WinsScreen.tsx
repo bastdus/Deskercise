@@ -14,7 +14,6 @@ export function WinsScreen() {
     [],
     (store) =>
       readTodayWins(store, today, {
-        retroDays: STREAK_RULES.retroTimeOffDays,
         minCountedBreaks: STREAK_RULES.minCountedBreaks,
         levels: LEVEL_RULES,
       }),

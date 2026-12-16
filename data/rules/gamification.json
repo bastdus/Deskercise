@@ -32,10 +32,11 @@
     "starEveryXp": 250000
   },
   "streak": {
-    "minCountedBreaks": 1,
-    "freezeEvery": 5,
-    "maxFreezes": 3,
-    "retroTimeOffDays": 14
+    "minCountedBreaks": 1
+  },
+  "fullWeek": {
+    "minWorkdays": 3,
+    "xp": 100
   },
   "quests": {
     "dailyCount": 3,

@@ -3,10 +3,10 @@ import { batchSize, type ImportBatch } from '@/core/backup/batches';
 import { earlierRow, keptSummary, mergeCarryOver, mergeQuest, mergeSettings, newerRow } from '@/core/backup/merge';
 import type { AchievementUnlock, ExerciseLog, Milestone, QuestInstance, Session } from '@/core/schemas/history';
 import { SETTINGS_ROW_ID } from '@/core/schemas/keys';
-import type { Challenge, Exercise, Program, TimeOff } from '@/core/schemas/library';
+import type { Challenge, Exercise, Program } from '@/core/schemas/library';
 import type { ExerciseRow, ProgramRow } from '@/core/schemas/rows';
 import type { DailySummary } from '@/core/schemas/summary';
-import { type LocalDate, localDateOf } from '@/core/time/local-date';
+import type { LocalDate } from '@/core/time/local-date';
 import { getCarryOver, getTotals, setAggregate } from '@/db/aggregates';
 import { getMeta } from '@/db/meta';
 import type { JobRow, TableName } from '@/db/schema';
@@ -72,8 +72,6 @@ export function createBackupImport(
   /** Back to a fresh install, inside the current write unit (`RESET_TABLES`). */
   resetUserData: () => Promise<void>,
 ) {
-  const today = () => localDateOf(clock.now(), clock.timeZone());
-
   async function runningJob(jobId: string): Promise<JobRow> {
     const job = await db.jobs.get(jobId);
     if (job?.kind !== 'import' || job.state !== 'running') {
@@ -172,7 +170,6 @@ export function createBackupImport(
             await setAggregate(db, 'carryOver', merged);
           }
         }
-        await mergeById<TimeOff, TimeOff>(db.timeOff, rows.timeOff, newerRow);
 
         // Library: local-only fields stay; a built-in the user never touched gives way.
         const libraryItem = <R extends ExerciseRow | ProgramRow>(local: R | undefined, item: Exercise | Program) => {
@@ -292,7 +289,7 @@ export function createBackupImport(
     }
   }
 
-  /** Done or cancelled: fold the streak again and close the job. Finishing twice is harmless. */
+  /** Done or cancelled: close the job. Finishing twice is harmless. */
   async function finish(jobId: string, state: 'done' | 'cancelled', opId?: string) {
     return commit(
       FINISH_TABLES,
@@ -303,7 +300,6 @@ export function createBackupImport(
         }
         const { added, updated, mode } = job.cursor as ImportCursor;
         if (job.state === 'running') {
-          await progress.rebuildStreak(today());
           // A replacement stopped half-way left only part of the backup: pages offer to finish it.
           const interrupted = mode === 'replace' && state === 'cancelled';
           await db.jobs.put({

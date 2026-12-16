@@ -1,6 +1,5 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { initialStreak } from '../schemas/aggregates';
 import { CriticalStateSchema, MAX_DEVICES } from '../schemas/critical-state';
 import { createDefaultSettings } from '../schemas/settings';
 import { addDays } from '../time/local-date';
@@ -70,7 +69,6 @@ describe('critical state', () => {
       },
     },
     carryOver: { '0199a8e0-0000-7000-8000-00000000bbbb': { xp: 1000, breaks: 30, activeSeconds: 5000 } },
-    streak: { ...initialStreak(TODAY), current: 3, best: 7, lastActiveDate: TODAY },
     activeDates: [TODAY, addDays(TODAY, -1)],
     badges: ['first-break', 'early-bird', 'first-break'],
     milestones: ['first-share'],

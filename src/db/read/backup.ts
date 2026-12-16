@@ -9,7 +9,7 @@ import type { TableName } from '../names';
 import type { ReadQuery, ReadStore } from './store';
 
 export const BACKUP_SECTIONS = {
-  library: ['exercises', 'programs', 'timeOff', 'challenges'],
+  library: ['exercises', 'programs', 'challenges'],
   history: ['sessions', 'exerciseLogs', 'dailySummaries', 'xpEvents'],
   progress: ['achievements', 'milestones', 'quests'],
 } as const satisfies Record<string, readonly (keyof typeof encodeBackupRow)[]>;
@@ -101,8 +101,6 @@ export async function* backupChunks(
   yield* array<ExerciseRow>('exercises', changed('updatedAt'), isBackedUp);
   yield ',';
   yield* array<ProgramRow>('programs', changed('updatedAt'), isBackedUp);
-  yield ',';
-  yield* array('timeOff', changed('updatedAt'));
   yield ',';
   yield* array('challenges', changed('updatedAt'));
 

@@ -22,7 +22,6 @@ function input(overrides: Partial<ScheduleInput> = {}): ScheduleInput {
     workday: { days: [1, 2, 3, 4, 5], start: '09:00', end: '18:00', lunch: { start: '12:30', end: '13:30' } },
     reminders: { intervalMinutes: 45, maxPerDay: 10 },
     remindersToday: 0,
-    timeOff: [],
     runtime: {},
     ...overrides,
   };
@@ -64,13 +63,11 @@ describe('next reminder', () => {
     expect(nextReminderAt(late)).toBe(at('2026-12-15', '11:00'));
   });
 
-  it('moves to the next workday after hours, on weekends and during time off', () => {
+  it('moves to the next workday after hours and on weekends', () => {
     const evening = input({ now: at('2026-12-15', '17:40'), runtime: { activeSince: at('2026-12-15', '17:40') } });
     expect(show(nextReminderAt(evening))).toBe('2026-12-16 09:45');
     const friday = input({ now: at('2026-12-18', '18:30'), runtime: {} });
     expect(show(nextReminderAt(friday))).toBe('2026-12-21 09:45');
-    const vacation = input({ timeOff: [{ from: '2026-12-15', to: '2026-12-31' }], runtime: {} });
-    expect(show(nextReminderAt(vacation))).toBe('2027-01-01 09:45');
   });
 
   it('respects the pause and the daily cap', () => {
@@ -87,7 +84,7 @@ describe('next reminder', () => {
   });
 
   it('returns undefined when there is no working moment at all', () => {
-    expect(nextReminderAt(input({ timeOff: [{ from: '2026-01-01', to: '2099-12-31' }] }))).toBeUndefined();
+    expect(nextReminderAt(input({ workday: { days: [], start: '09:00', end: '17:30', lunch: null } }))).toBeUndefined();
   });
 
   it('keeps wall-clock hours across DST changes and time-zone moves', () => {
@@ -138,7 +135,6 @@ describe('blocked reasons', () => {
   it('explains why no reminder can come now', () => {
     expect(blockedReason(input())).toBeUndefined();
     expect(blockedReason(input({ runtime: { pausedUntil: at('2026-12-16', '00:00') } }))).toBe('paused');
-    expect(blockedReason(input({ timeOff: [{ from: '2026-12-15', to: '2026-12-15' }] }))).toBe('time-off');
     expect(blockedReason(input({ now: at('2026-12-19', '10:00') }))).toBe('day-off');
     expect(blockedReason(input({ remindersToday: 10 }))).toBe('cap-reached');
     expect(blockedReason(input({ now: at('2026-12-15', '08:00') }))).toBe('before-hours');

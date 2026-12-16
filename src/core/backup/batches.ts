@@ -14,7 +14,6 @@ export interface ImportBatch {
 
 const HISTORY = ['sessions', 'exerciseLogs', 'dailySummaries', 'xpEvents'] as const satisfies readonly ImportTable[];
 const OTHERS = [
-  'timeOff',
   'exercises',
   'programs',
   'challenges',

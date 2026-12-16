@@ -166,10 +166,10 @@ increments ship (D30), so nothing is ever half-imported.
 
 Challenge goals (v1):
 
-| `goal.kind`        | Fields                                      | Meaning                                                                                                           |
-| ------------------ | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `program-days`     | `count` 1–30, `consecutiveWorkdays` boolean | Complete the program on `count` distinct days (consecutive workdays if set; weekends and time off never break it) |
-| `program-sessions` | `count` 1–50, `withinDays` 1–60             | Complete the program `count` times within `withinDays` days of accepting                                          |
+| `goal.kind`        | Fields                                      | Meaning                                                                                              |
+| ------------------ | ------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `program-days`     | `count` 1–30, `consecutiveWorkdays` boolean | Complete the program on `count` distinct days (consecutive workdays if set; weekends never break it) |
+| `program-sessions` | `count` 1–50, `withinDays` 1–60             | Complete the program `count` times within `withinDays` days of accepting                             |
 
 The **XP reward is never read from the file**: the app computes it from the goal
 (see GAMIFICATION §7), so a shared file can't inflate anyone's progress.
@@ -211,7 +211,7 @@ a newer version of the same program later updates it.
     "until": "2026-12-15T16:42:07.000Z",
     "device": { "deviceId": "019a0b1c-2d3e-7f40-8152-637485960a1b" },
     "settings": { "…": "all sections, each with updatedAt" },
-    "library": { "exercises": [], "programs": [], "timeOff": [], "challenges": [] },
+    "library": { "exercises": [], "programs": [], "challenges": [] },
     "history": { "sessions": [], "exerciseLogs": [], "dailySummaries": [], "xpEvents": [] },
     "progress": { "achievements": [], "milestones": [], "quests": [], "carryOver": {} }
   }
@@ -239,7 +239,7 @@ a newer version of the same program later updates it.
 - Large imports: a Web Worker of the options page (`ui/backup/import.worker.ts`) reads the file
   within the caps (gzip detected by its first bytes, decompressed size counted while streaming),
   parses and validates it (`core/backup/read.ts`), shows a preview, then hands out batches
-  (`core/backup/batches.ts`): settings, time off and the library first, then the history in
+  (`core/backup/batches.ts`): settings and the library first, then the history in
   ranges of whole days, ≤ 5,000 rows (about 2 MB) per message; a single very busy day may go
   over. The page sends each batch to the background (`import.batch`), which validates every row
   again and merges it in one write unit (`background/backup-import.ts`). A `jobs` row tracks

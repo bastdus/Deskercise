@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { exerciseWire, programWire } from '../../../tests/fixtures/exchange';
-import { ChallengeWire, ExerciseSchema, ExerciseWire, MAX_TRANSLATIONS, ProgramWire, TimeOffWire } from './library';
+import { ChallengeWire, ExerciseSchema, ExerciseWire, MAX_TRANSLATIONS, ProgramWire } from './library';
 import { z } from './zod';
 
 describe('exercise', () => {
@@ -64,14 +64,8 @@ describe('program', () => {
   });
 });
 
-describe('time off and challenges', () => {
+describe('challenges', () => {
   const base = { createdAt: '2026-12-15T00:00:00.000Z', updatedAt: '2026-12-15T00:00:00.000Z' };
-
-  it('requires date ranges in order', () => {
-    const timeOff = { ...base, id: '019b2183-5a3e-7c41-9d2f-3b8e6a0c1d23', kind: 'vacation', from: '2026-12-24' };
-    expect(TimeOffWire.safeParse({ ...timeOff, to: '2027-01-02' }).success).toBe(true);
-    expect(TimeOffWire.safeParse({ ...timeOff, to: '2026-12-23' }).success).toBe(false);
-  });
 
   it('accepts the two challenge goals', () => {
     const challenge = {

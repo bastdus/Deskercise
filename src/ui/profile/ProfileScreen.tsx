@@ -5,7 +5,6 @@ import { mascotMood, mascotStage } from '@/core/gamification/mascot';
 import { localDateOf } from '@/core/time/local-date';
 import { readProgress } from '@/db/read/progress';
 import { Button } from '@/ui/components/ui/button';
-import { AwayCard } from '@/ui/gamification/AwayCard';
 import { LEVEL_RULES, SLEEPY_AFTER, STREAK_RULES } from '@/ui/gamification/data';
 import { GoalRing } from '@/ui/gamification/GoalRing';
 import { LevelProgress } from '@/ui/gamification/LevelProgress';
@@ -14,7 +13,7 @@ import { useDbQuery } from '@/ui/hooks/use-db-query';
 import { navigate } from '@/ui/router';
 import { GamificationHelp } from './GamificationHelp';
 
-const TABLES = ['dailySummaries', 'aggregates', 'settings', 'timeOff'] as const;
+const TABLES = ['dailySummaries', 'aggregates', 'settings', 'xpEvents'] as const;
 
 /** "12 min", "3.5 h": active time in the unit that reads best. */
 function formatActiveTime(seconds: number, locale: string): string {
@@ -42,7 +41,6 @@ export function ProfileScreen() {
     TABLES,
     (store) =>
       readProgress(store, today, {
-        retroDays: STREAK_RULES.retroTimeOffDays,
         minCountedBreaks: STREAK_RULES.minCountedBreaks,
       }),
     [today],
@@ -71,21 +69,19 @@ export function ProfileScreen() {
             goal: progress.goal,
             today,
             lastActiveDate: progress.lastActiveDate,
-            calendar: { workdays: progress.workdays, timeOff: progress.timeOff },
+            calendar: { workdays: progress.workdays },
             sleepyAfter: SLEEPY_AFTER,
           })}
         />
       </section>
       <LevelProgress totalXp={progress.totalXp} />
-      <AwayCard dates={progress.recentMisses} />
       <section aria-labelledby="profile-lifetime" className="flex flex-col gap-2">
         <h2 id="profile-lifetime" className="font-semibold">
           {t('profile.lifetime')}
         </h2>
         <dl className="grid grid-cols-3 gap-2">
           <Stat value={number(progress.streak)} label={t('profile.streak')} />
-          <Stat value={number(progress.bestStreak)} label={t('profile.best')} />
-          <Stat value={number(progress.freezes)} label={t('profile.freezes')} />
+          <Stat value={number(progress.fullWeeks)} label={t('profile.fullWeeks')} />
           <Stat value={number(progress.lifetime.breaks)} label={t('profile.breaks')} />
           <Stat value={number(progress.lifetime.exercises)} label={t('profile.exercises')} />
           <Stat value={formatActiveTime(progress.lifetime.activeSeconds, locale)} label={t('profile.activeTime')} />

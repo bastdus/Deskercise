@@ -8,8 +8,8 @@
 
 - **No guilt, no punishment**: XP, levels and badges are never taken away. Missing a day is never
   called a failure. The mascot gets _sleepy_, never sad, sick or dead.
-- **Pausing is safe**: weekends, holidays, vacation and days off never break a streak. Freezes
-  cover accidental misses. Missed days can be marked as time off afterwards (§6.4).
+- **Pausing is safe**: the streak only spans the current week and starts again every Monday, and
+  non-working days never break it (§6.3).
 - **No dark patterns**: no "streak at risk" alarms, no countdown pressure, no FOMO copy, no
   notifications other than the reminders the user configured (plus an opt-in end-of-day recap).
 - **Health over grind**: breaks too close together earn less, and there is a daily XP cap (§3).
@@ -97,59 +97,36 @@ Titles, one every 5 levels (in `data/levels.json`, translated):
 
 ### 6.2 Day types
 
-| Day type       | Definition                                                                            |
-| -------------- | ------------------------------------------------------------------------------------- |
-| **Workday**    | A configured working weekday that is not time off                                     |
-| **Rest day**   | A non-working weekday, or any day covered by time off (vacation, holiday, sick, rest) |
-| **Active day** | Any day with ≥ 1 counted break (`streak.minCountedBreaks`)                            |
+| Day type       | Definition                                                 |
+| -------------- | ---------------------------------------------------------- |
+| **Workday**    | One of the working weekdays set in the settings            |
+| **Rest day**   | Any other weekday                                          |
+| **Active day** | Any day with ≥ 1 counted break (`streak.minCountedBreaks`) |
 
-The workday configuration is versioned by effective date, so changing your working days never
-re-interprets the past.
+Vacations are not recorded: a week with missed workdays simply earns no full-week bonus (D73).
 
-### 6.3 The streak fold
+### 6.3 Week streak and full weeks (D73)
 
-The streak is **derived**, never edited directly: a pure fold over dates, from the day after
-`evaluatedThrough` to yesterday.
+Nothing is stored: both are derived from active days (daily summaries, plus the days restored
+from the mirror after a data loss) and the working weekdays.
 
-```
-for each date d:
-  if active(d):
-      current += 1; best = max(best, current)
-      if workday(d): earnProgress += 1
-          if earnProgress == 5: earnProgress = 0; freezes = min(freezes + 1, 3)
-  else if workday(d):
-      if freezes > 0: freezes -= 1; frozenDates += d       # streak kept, not incremented
-      else:           current = 0; earnProgress = 0         # best is kept
-  # inactive rest day: nothing happens
-```
+- **Week streak**: days in a row with a break, counted back from today (or from yesterday while
+  today has no break yet: today never breaks anything) down to Monday. A workday without a break
+  ends it; a rest day without one is skipped, and a rest day with one counts. Every Monday it
+  starts again.
+- **Full week**: a break on every workday of a week (Monday to Sunday) that has at least
+  `fullWeek.minWorkdays` (3) workdays earns `fullWeek.xp` (100 XP), once, as the XP event
+  `week:<Monday>`. It is granted when the week's last missing workday gets its break. The Profile
+  counts these events as "Full weeks".
 
-- **Today** never breaks anything: the popup shows `current + 1` once today is active, otherwise
-  `current` with a calm "one break keeps it going".
-- Activity on rest days counts (+1), but missing a rest day never matters.
-- **Streak freezes**: earned automatically, one per 5 active workdays, 3 held at most, used
-  automatically on a missed workday ("❄ A freeze kept your streak safe on Tuesday").
-- Because the fold is a pure function of active days, day types and the rules, it is re-run after
-  imports, merges or time-off edits, from the earliest affected date. Results are identical
-  before and after rollups.
-
-### 6.4 Coming back
-
-When the fold used a freeze or reset the streak within the last 14 days, the popup shows a gentle
-card: "Were you away? Mark these days as time off." Doing so adds time-off rows and re-folds:
-freezes are refunded and the streak is restored. "Pause for today" offers two choices: _pause
-reminders_ (the day is still evaluated) or _take the day off_ (a rest day).
-
-### 6.5 Time edge cases (all unit-tested)
+### 6.4 Time edge cases (all unit-tested)
 
 | Case                           | Rule                                                                                                           |
 | ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
 | DST spring forward / fall back | Reminders are computed on instants; wall times in a gap move forward; no duplicate reminder in a repeated hour |
-| Time zone change (travel)      | Each break keeps the `localDate` where it happened; calendar dates skipped by the jump are rest days           |
-| Clock moved backwards          | `evaluatedThrough` is monotonic; nothing is evaluated twice                                                    |
-| Computer off for days          | The fold catches up on the next start (rest days and freezes apply normally, then §6.4)                        |
-| Before install                 | The fold starts on the install date                                                                            |
-| Rollups                        | The fold reads daily summaries: same result before and after                                                   |
-| Merging overlapping backups    | Active days are united, then the fold re-runs                                                                  |
+| Time zone change (travel)      | Each break keeps the `localDate` where it happened                                                             |
+| Rollups                        | Active days come from daily summaries: same result before and after                                            |
+| Merging overlapping backups    | Active days are united; full-week events merge by id                                                           |
 
 ## 7. Quests
 
@@ -284,7 +261,8 @@ turns suggestions off.
     "perfectDay": 25
   },
   "levels": { "base": 100, "exponent": 2.2, "max": 100, "starEveryXp": 250000 },
-  "streak": { "minCountedBreaks": 1, "freezeEvery": 5, "maxFreezes": 3, "retroTimeOffDays": 14 },
+  "streak": { "minCountedBreaks": 1 },
+  "fullWeek": { "minWorkdays": 3, "xp": 100 },
   "quests": {
     "dailyCount": 3,
     "weeklyCount": 2,

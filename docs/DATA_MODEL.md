@@ -19,7 +19,7 @@
   UTC strings in exchange files. A Zod codec converts between them.
 - **Local calendar**: `LocalDate` = `YYYY-MM-DD` in the user's time zone _at the time of the
   event_, stored on every history row together with `tz`.
-- **Soft delete**: user-deletable entities (exercises, programs, time off, challenges) get
+- **Soft delete**: user-deletable entities (exercises, programs, challenges) get
   `deletedAt` and a bumped `updatedAt`, so deletions travel in incremental backups and history keeps
   showing the names of deleted exercises.
 - **Devices**: each install has a `deviceId`. History rows and daily summaries carry it, which
@@ -370,7 +370,6 @@ A derived cache, updated in the same transaction as each write and fully rebuild
 | `exercise:<id>` · `zone:<zone>` · `program:<id>` · `tag:<tag>` | count, reps, seconds, last done date                                                                                                                    |
 | `records`                                                      | most breaks in a day, most active minutes in a day, most XP in a day, longest combo, longest streak, best reps per exercise in one session (with dates) |
 | `days`                                                         | counts of days matching named predicates (early bird, afternoon slump, night owl, all zones covered…) used by badges                                    |
-| `streak`                                                       | `{ evaluatedThrough, current, best, freezes, earnProgress, lastActiveDate, frozenDates[] }`                                                             |
 | `carryOver`                                                    | per-device XP and totals restored from the mirror/sync when the detailed history is missing                                                             |
 | `restoredActivity`                                             | active days restored from the mirror's 120-day bitmap (their summaries are gone)                                                                        |
 
@@ -411,7 +410,6 @@ db.version(1).stores({
   settings: 'id', // single row "settings"
   exercises: 'id, updatedAt', // version 2 (D72); version 1 also indexed bodyZone and *tags
   programs: 'id, updatedAt',
-  timeOff: 'id, from, to, updatedAt',
   sessions: 'id, localDate, [status+localDate], programId, updatedAt',
   exerciseLogs: 'id, sessionId, localDate, [exerciseId+localDate]',
   dailySummaries: '[localDate+deviceId], localDate, updatedAt',
@@ -444,13 +442,6 @@ const CriticalState = z.object({
     xp: z.record(Uuid, z.int()),
     breaks: z.record(Uuid, z.int()),
     activeSeconds: z.record(Uuid, z.int()),
-  }),
-  streak: z.object({
-    evaluatedThrough: LocalDate,
-    current: z.int(),
-    best: z.int(),
-    freezes: z.int(),
-    lastActiveDate: LocalDate.optional(),
   }),
   recentActivity: z.object({ anchor: LocalDate, bits: z.string() }), // last 120 days, 1 bit per day (hex)
   badges: z.array(z.string()), // unlocked ids (G-set)

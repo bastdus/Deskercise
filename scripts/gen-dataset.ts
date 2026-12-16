@@ -71,11 +71,7 @@ while (!step.done) {
   step = iterator.next();
 }
 const end = step.value;
-for (const range of end.timeOff) {
-  await write('timeOff', range);
-}
 await write('aggregates', { key: 'totals', value: end.totals });
-await write('aggregates', { key: 'streak', value: end.streak });
 await new Promise<void>((done) => (out ? out.end(done) : done()));
 
 const total = Object.values(end.counts).reduce((sum, count) => sum + count, 0);

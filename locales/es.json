@@ -84,8 +84,6 @@
     "selectedProgram": "Es tu programa actual. Elige otro en la pestaña Inicio antes de eliminarlo.",
     "sessionNotFound": "Esta pausa ya no existe.",
     "sessionAlreadyAnswered": "Esta pausa ya tiene respuesta.",
-    "timeOffNotFound": "Este día libre ya no existe.",
-    "awayDatesOutOfRange": "Solo se pueden marcar como ausencia días recientes anteriores a hoy.",
     "importStopped": "Esta importación se detuvo. Vuelve a empezarla desde el archivo."
   },
   "recovery": {
@@ -506,15 +504,6 @@
     "streak_one": "Racha de {{count}} día",
     "streak_many": "Racha de {{count}} días",
     "streak_other": "Racha de {{count}} días",
-    "freezes_one": "{{count}} protector de racha",
-    "freezes_many": "{{count}} protectores de racha",
-    "freezes_other": "{{count}} protectores de racha",
-    "away_one": "¿Estuviste fuera el {{dates}}? Márcalo como día libre y tu racha se queda como estaba.",
-    "away_many": "¿Estuviste fuera los días {{dates}}? Márcalos como días libres y tu racha se queda como estaba.",
-    "away_other": "¿Estuviste fuera los días {{dates}}? Márcalos como días libres y tu racha se queda como estaba.",
-    "markAway_one": "Marcar como día libre",
-    "markAway_many": "Marcar como días libres",
-    "markAway_other": "Marcar como días libres",
     "lines": {
       "exercises": "Ejercicios",
       "completion": "Todos los pasos hechos",
@@ -610,21 +599,20 @@
     "levelLabel": "nivel · {{title}}"
   },
   "profile": {
-    "streak": "Días seguidos",
-    "best": "Récord",
+    "streak": "Días seguidos esta semana",
     "breaks": "Pausas",
     "exercises": "Ejercicios",
     "activeTime": "Tiempo activo",
     "xp": "XP",
     "lifetime": "Desde el principio",
-    "freezes": "Protectores de racha",
     "help": {
       "title": "Cómo funciona",
       "goal": "Objetivo del día: el anillo se llena con cada pausa que cuenta (hecha al menos a la mitad).",
-      "streak": "Racha: días seguidos con al menos una pausa. Los fines de semana y los días libres nunca la rompen.",
-      "freeze": "Protector: ganas uno cada {{every}} días laborables activos (hasta {{max}}). Salva tu racha un día laborable sin pausas.",
+      "streak": "Racha: días seguidos con una pausa esta semana. Vuelve a empezar cada lunes; los días libres nunca la rompen.",
+      "fullWeek": "Semana completa: una pausa cada día laborable de una semana de al menos {{min}} días laborables da {{xp}} XP.",
       "xp": "XP: {{perMinute}} puntos por minuto de ejercicio, más bonus por terminar una pausa, empezar en menos de {{minutes}} min tras el aviso, encadenar pausas y alcanzar tu objetivo.",
       "level": "Nivel: la XP sube tu nivel, y cada nivel pide un poco más. Tu mascota crece contigo."
-    }
+    },
+    "fullWeeks": "Semanas completas"
   }
 }

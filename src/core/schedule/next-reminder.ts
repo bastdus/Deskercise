@@ -15,16 +15,10 @@ export interface ScheduleInput {
   /** Reminders already sent on the local date of `now`. */
   remindersToday: number;
   /** Days off and vacations that are not deleted, inclusive local dates. */
-  timeOff: readonly { from: LocalDate; to: LocalDate }[];
   runtime: Pick<RuntimeState, 'activeSince' | 'lastRemindedAt' | 'lastBreakEndAt' | 'pausedUntil'>;
 }
 
-export type BlockedReason =
-  'paused' | 'time-off' | 'day-off' | 'cap-reached' | 'before-hours' | 'lunch' | 'after-hours';
-
-function isTimeOff(date: LocalDate, timeOff: ScheduleInput['timeOff']): boolean {
-  return timeOff.some((range) => range.from <= date && date <= range.to);
-}
+export type BlockedReason = 'paused' | 'day-off' | 'cap-reached' | 'before-hours' | 'lunch' | 'after-hours';
 
 /** The working segments of a day: morning and afternoon around lunch, as instants. */
 function segments(date: LocalDate, input: ScheduleInput): [number, number][] {
@@ -63,7 +57,7 @@ export function nextReminderAt(input: ScheduleInput): number | undefined {
   const today = localDateOf(now, input.timeZone);
   for (let offset = 0; offset < HORIZON_DAYS; offset++) {
     const date = addDays(today, offset);
-    if (!input.workday.days.includes(isoWeekday(date)) || isTimeOff(date, input.timeOff)) {
+    if (!input.workday.days.includes(isoWeekday(date))) {
       continue;
     }
     if (offset === 0 && input.remindersToday >= input.reminders.maxPerDay) {
@@ -86,9 +80,6 @@ export function blockedReason(input: ScheduleInput): BlockedReason | undefined {
     return 'paused';
   }
   const today = localDateOf(now, timeZone);
-  if (isTimeOff(today, input.timeOff)) {
-    return 'time-off';
-  }
   if (!workday.days.includes(isoWeekday(today))) {
     return 'day-off';
   }

@@ -17,7 +17,7 @@ test('a finished break earns XP and moves the ring, the streak and the toolbar b
   const popup = await context.newPage();
   await popup.goto(extensionUrl('popup.html#/profile'));
   await expect(popup.getByRole('img', { name: '1 of 6 breaks today' })).toBeVisible();
-  await expect(stat(popup, 'Day streak')).toHaveText('1');
+  await expect(stat(popup, 'Days in a row this week')).toHaveText('1');
   await expect(stat(popup, 'Breaks')).toHaveText('1');
   await expect(stat(popup, 'Exercises')).toHaveText('8');
   await expect(popup.getByRole('img', { name: /^Sprout the plant: a seed, happy$/ })).toBeVisible();

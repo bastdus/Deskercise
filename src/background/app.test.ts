@@ -84,7 +84,6 @@ describe('durability', () => {
     profile.setMirror({
       ...mirror,
       progress: { xp: { [oldDevice]: 4200 }, breaks: { [oldDevice]: 180 }, activeSeconds: { [oldDevice]: 20_000 } },
-      streak: { ...mirror.streak, current: 12, best: 30 },
       badges: ['first-break'],
     });
     await first.db.delete();
@@ -99,7 +98,6 @@ describe('durability', () => {
     expect(await getAggregate(db, 'carryOver')).toEqual({
       [oldDevice]: { xp: 4200, breaks: 180, activeSeconds: 20_000 },
     });
-    expect(await getAggregate(db, 'streak')).toMatchObject({ current: 12, best: 30 });
     expect((await db.settings.get('settings'))?.goal.dailyBreaks).toBe(9);
     expect(await db.achievements.get('first-break')).toBeDefined();
     expect(await getMeta(db, 'recoveryNotice')).toEqual({ kind: 'evicted', at: NOW + 60_000 });

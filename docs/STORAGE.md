@@ -74,15 +74,15 @@ Why per-device summaries: the user may merge a backup that overlaps with local h
 history from a second computer. Daily summaries keyed by `(localDate, deviceId)` make that exact,
 even for days whose detailed rows were already rolled up on one side.
 
-| Data                                      | Merge rule                                                                                                    |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Sessions, exercise logs                   | Union by id; same id → newest `updatedAt` wins                                                                |
-| Daily summary `(date, device)`            | If either side still has the detailed rows → recompute from their union; otherwise keep the higher `revision` |
-| Bonus XP events                           | Union by fact id (`goal:<date>`…); duplicates keep the earliest `at`                                          |
-| Achievements, milestones                  | Union; earliest unlock date wins                                                                              |
-| Exercises, programs, time off, challenges | By id, newest `updatedAt` wins (soft deletes are updates)                                                     |
-| Settings                                  | Per section, newest `updatedAt` wins                                                                          |
-| Quests                                    | Progress is recomputed from aggregates; `completed` is never undone                                           |
+| Data                            | Merge rule                                                                                                    |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Sessions, exercise logs         | Union by id; same id → newest `updatedAt` wins                                                                |
+| Daily summary `(date, device)`  | If either side still has the detailed rows → recompute from their union; otherwise keep the higher `revision` |
+| Bonus XP events                 | Union by fact id (`goal:<date>`…); duplicates keep the earliest `at`                                          |
+| Achievements, milestones        | Union; earliest unlock date wins                                                                              |
+| Exercises, programs, challenges | By id, newest `updatedAt` wins (soft deletes are updates)                                                     |
+| Settings                        | Per section, newest `updatedAt` wins                                                                          |
+| Quests                          | Progress is recomputed from aggregates; `completed` is never undone                                           |
 
 After a merge, the aggregate cache is rebuilt from summaries (≈ 3,000 × devices rows) and the
 streak is re-folded from the earliest affected date, as a background job with a progress bar.

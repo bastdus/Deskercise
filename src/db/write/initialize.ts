@@ -1,4 +1,4 @@
-import { EMPTY_TOTALS, initialStreak } from '@/core/schemas/aggregates';
+import { EMPTY_TOTALS } from '@/core/schemas/aggregates';
 import { SETTINGS_ROW_ID } from '@/core/schemas/keys';
 import { createDefaultSettings } from '@/core/schemas/settings';
 import type { LocalDate } from '@/core/time/local-date';
@@ -30,8 +30,5 @@ export async function initializeDatabase(db: DeskerciseDb, context: InitializeCo
   }
   if ((await getAggregate(db, 'totals')) === undefined) {
     await setAggregate(db, 'totals', EMPTY_TOTALS);
-  }
-  if ((await getAggregate(db, 'streak')) === undefined) {
-    await setAggregate(db, 'streak', initialStreak(context.today));
   }
 }

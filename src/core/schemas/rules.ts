@@ -31,11 +31,11 @@ export const GamificationRulesSchema = z.object({
     starEveryXp: Positive,
   }),
   streak: z.object({
+    /** Counted breaks that make a day active. */
     minCountedBreaks: Positive,
-    freezeEvery: Positive,
-    maxFreezes: z.int().min(0).max(10),
-    retroTimeOffDays: z.int().min(0).max(60),
   }),
+  /** A break every workday of a week with at least `minWorkdays` workdays (D73). */
+  fullWeek: z.object({ minWorkdays: z.int().min(1).max(7), xp: Xp }),
   quests: z.object({
     dailyCount: z.int().min(0).max(10),
     weeklyCount: z.int().min(0).max(10),

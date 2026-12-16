@@ -1,16 +1,16 @@
 /**
  * Synthetic history for performance tests (docs/STORAGE.md §10): deterministic for a seed, built
- * with the real core functions (XP, summaries, bonuses, streak), so it is what the extension
+ * with the real core functions (XP, summaries, bonuses, full weeks), so it is what the extension
  * itself would have written. Pure: runs in Node (`pnpm gen:dataset`) and in the browser (perf).
  */
 import { buildDailySummary } from '../../src/core/aggregates/daily-summary';
 import { rollupCutoff } from '../../src/core/aggregates/rollup';
 import { applyBonus, applySummaryChange } from '../../src/core/aggregates/totals';
-import { foldStreak } from '../../src/core/gamification/streak';
+import { fullWeekId, isFullWeek, weekDates } from '../../src/core/gamification/week';
 import { type DoneStep, dayBonuses, exerciseXp, sessionReward } from '../../src/core/gamification/xp';
-import { EMPTY_TOTALS, initialStreak, type StreakState, type Totals } from '../../src/core/schemas/aggregates';
+import { EMPTY_TOTALS, type Totals } from '../../src/core/schemas/aggregates';
 import type { ExerciseLog, Session, XpEvent } from '../../src/core/schemas/history';
-import type { Exercise, Program, TimeOff } from '../../src/core/schemas/library';
+import type { Exercise, Program } from '../../src/core/schemas/library';
 import type { GamificationRules } from '../../src/core/schemas/rules';
 import type { DailySummary } from '../../src/core/schemas/summary';
 import { isCounted } from '../../src/core/session/lifecycle';
@@ -78,11 +78,11 @@ export interface DayBatch {
 
 export interface DatasetEnd {
   deviceIds: string[];
-  timeOff: TimeOff[];
   totals: Totals;
-  streak: StreakState;
+  /** Weeks that earned the full-week bonus. */
+  fullWeeks: number;
   workdays: number[];
-  counts: Record<'sessions' | 'exerciseLogs' | 'dailySummaries' | 'xpEvents' | 'timeOff', number>;
+  counts: Record<'sessions' | 'exerciseLogs' | 'dailySummaries' | 'xpEvents', number>;
 }
 
 /** mulberry32: small, fast and good enough for synthetic data. */
@@ -123,37 +123,26 @@ export function* generateDataset(options: DatasetOptions): Generator<DayBatch, D
   const start = addDays(options.today, -Math.round(options.years * 365.25));
   const cutoff = options.detailMonths === 'all' ? undefined : rollupCutoff(options.today, options.detailMonths);
 
-  // Vacations: one or two weeks off, a few times a year.
-  const timeOff: TimeOff[] = [];
+  // Vacations: one or two weeks without breaks, a few times a year (the app does not record them).
+  const offDays = new Set<LocalDate>();
   for (let year = 0; year < Math.ceil(options.years); year++) {
     let left = profile.vacationDays;
     while (left > 0) {
       const length = Math.min(left, next() < 0.5 ? 5 : 10);
       const from = addDays(start, year * 365 + Math.floor(next() * 340));
-      const at = instantAt(from, 8 * 60, tz);
-      timeOff.push({
-        id: uuid(next),
-        from,
-        to: addDays(from, length - 1),
-        kind: 'vacation',
-        createdAt: at,
-        updatedAt: at,
-      });
+      for (let day = 0; day < length; day++) {
+        offDays.add(addDays(from, day));
+      }
       left -= length;
     }
   }
-  const offDays = new Set<LocalDate>();
-  for (const range of timeOff) {
-    for (let date = range.from; date <= range.to; date = addDays(date, 1)) {
-      offDays.add(date);
-    }
-  }
-  const isWorkday = (date: LocalDate) =>
-    (profile.workdays as readonly number[]).includes(isoWeekday(date)) && !offDays.has(date);
+  const isWeekday = (date: LocalDate) => (profile.workdays as readonly number[]).includes(isoWeekday(date));
+  const isWorkday = (date: LocalDate) => isWeekday(date) && !offDays.has(date);
+  let fullWeeks = 0;
 
   let totals = EMPTY_TOTALS;
   const active = new Set<LocalDate>();
-  const counts = { sessions: 0, exerciseLogs: 0, dailySummaries: 0, xpEvents: 0, timeOff: timeOff.length };
+  const counts = { sessions: 0, exerciseLogs: 0, dailySummaries: 0, xpEvents: 0 };
   const goal = 6;
 
   for (let date = start; date < options.today; date = addDays(date, 1)) {
@@ -299,6 +288,16 @@ export function* generateDataset(options: DatasetOptions): Generator<DayBatch, D
       batch.xpEvents.push({ id: bonus.id, kind: bonus.kind, amount: bonus.amount, localDate: date, deviceId, at });
       totals = applyBonus(totals, deviceId, bonus.amount);
     }
+    const week = { isActive: (day: LocalDate) => active.has(day), isWorkday: isWeekday };
+    // Granted on the week's last workday, as the app does when that day gets its break.
+    const lastWorkday = !weekDates(date).some((day) => day > date && isWeekday(day));
+    if (lastWorkday && isWeekday(date) && isFullWeek(date, week, rules.fullWeek.minWorkdays)) {
+      const deviceId = devices[0] ?? '';
+      const amount = rules.fullWeek.xp;
+      batch.xpEvents.push({ id: fullWeekId(date), kind: 'week', amount, localDate: date, deviceId, at });
+      totals = applyBonus(totals, deviceId, amount);
+      fullWeeks += 1;
+    }
     counts.sessions += batch.sessions.length;
     counts.exerciseLogs += batch.exerciseLogs.length;
     counts.dailySummaries += batch.dailySummaries.length;
@@ -306,13 +305,7 @@ export function* generateDataset(options: DatasetOptions): Generator<DayBatch, D
     yield batch;
   }
 
-  const streak = foldStreak(
-    initialStreak(start),
-    addDays(options.today, -1),
-    { isActive: (date) => active.has(date), isWorkday },
-    rules.streak,
-  );
-  return { deviceIds: devices, timeOff, totals, streak, workdays: [...profile.workdays], counts };
+  return { deviceIds: devices, totals, fullWeeks, workdays: [...profile.workdays], counts };
 }
 
 /** The whole dataset in memory (fine for the steady state; stream the batches for pre-rollup). */

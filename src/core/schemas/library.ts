@@ -11,14 +11,7 @@ import {
   UuidSchema,
 } from './primitives';
 import { plainText } from './text';
-import {
-  MAX_PROGRAM_STEPS,
-  MAX_TRANSLATIONS,
-  MAX_ZONES,
-  REST_SECONDS,
-  TEXT_LIMITS,
-  TIME_OFF_KINDS,
-} from './vocabulary';
+import { MAX_PROGRAM_STEPS, MAX_TRANSLATIONS, MAX_ZONES, REST_SECONDS, TEXT_LIMITS } from './vocabulary';
 import { z } from './zod';
 
 export { MAX_PROGRAM_STEPS, MAX_TRANSLATIONS, TEXT_LIMITS };
@@ -83,27 +76,6 @@ function programSchema<I extends InstantKind>(instant: I) {
 export const ProgramSchema = programSchema(InstantSchema);
 export const ProgramWire = programSchema(InstantCodec);
 export type Program = z.output<typeof ProgramSchema>;
-
-export { TIME_OFF_KINDS };
-
-function timeOffSchema<I extends InstantKind>(instant: I) {
-  return z
-    .object({
-      id: UuidSchema,
-      from: LocalDateSchema,
-      to: LocalDateSchema,
-      kind: z.enum(TIME_OFF_KINDS),
-      note: plainText(TEXT_LIMITS.note).optional(),
-      createdAt: instant,
-      updatedAt: instant,
-      deletedAt: instant.optional(),
-    })
-    .refine((timeOff) => timeOff.from <= timeOff.to, { error: 'dates.endBeforeStart', path: ['to'] });
-}
-
-export const TimeOffSchema = timeOffSchema(InstantSchema);
-export const TimeOffWire = timeOffSchema(InstantCodec);
-export type TimeOff = z.output<typeof TimeOffSchema>;
 
 export const ChallengeGoalSchema = z.discriminatedUnion('kind', [
   z.object({

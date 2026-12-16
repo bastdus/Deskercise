@@ -2,9 +2,8 @@ import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { criticalState, DEVICE_A, DEVICE_B, emptyLocalState, NOW } from '../../../tests/fixtures/durability';
 import { displayProgress } from '../aggregates/totals';
-import { initialStreak } from '../schemas/aggregates';
 import { createDefaultSettings } from '../schemas/settings';
-import { type LocalDurableState, mergeSettings, mergeStreaks, planMirrorMerge } from './restore';
+import { type LocalDurableState, mergeSettings, planMirrorMerge } from './restore';
 
 describe('mirror merge after an eviction', () => {
   const plan = planMirrorMerge(emptyLocalState(), criticalState(), 'Europe/Paris');
@@ -15,8 +14,7 @@ describe('mirror merge after an eviction', () => {
     expect(displayProgress({ devices: {} }, plan.carryOver).xp).toBe(1200);
   });
 
-  it('restores the streak, badges, milestones, settings and recent activity', () => {
-    expect(plan.streak).toMatchObject({ current: 5, best: 9, freezes: 1, evaluatedThrough: '2026-12-14' });
+  it('restores badges, milestones, settings and recent activity', () => {
     expect(plan.achievements).toEqual([
       { id: 'first-break', unlockedAt: NOW, localDate: '2026-12-15', deviceId: DEVICE_A },
       { id: 'early-bird', unlockedAt: NOW, localDate: '2026-12-15', deviceId: DEVICE_A },
@@ -86,21 +84,5 @@ describe('settings merge', () => {
     const merged = mergeSettings(local, incoming);
     expect(merged.goal.dailyBreaks).toBe(9);
     expect(merged.programs.activeIds).toEqual([DEVICE_A]);
-  });
-});
-
-describe('streak merge', () => {
-  const incoming = criticalState().streak;
-
-  it('takes the later checkpoint and keeps the best streak', () => {
-    const local = { ...initialStreak('2026-12-10'), best: 20 };
-    expect(mergeStreaks(local, incoming)).toMatchObject({ current: 5, best: 20, evaluatedThrough: '2026-12-14' });
-  });
-
-  it('keeps the local checkpoint when it is later, or equal with a higher streak', () => {
-    const later = { ...initialStreak('2026-12-16'), current: 2, best: 2 };
-    expect(mergeStreaks(later, incoming)).toMatchObject({ current: 2, best: 9 });
-    const tie = { ...initialStreak('2026-12-15'), current: 6, best: 6 };
-    expect(mergeStreaks(tie, incoming)).toMatchObject({ current: 6, best: 9 });
   });
 });

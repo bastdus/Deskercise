@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { instantAt } from '@/core/time/zoned';
-import { getAggregate, getTotals } from '@/db/aggregates';
+import { getTotals } from '@/db/aggregates';
 import { command, createProfile, deleteProfiles } from '../../tests/fixtures/background';
 
 afterEach(deleteProfiles);
@@ -120,26 +120,21 @@ describe('progress', () => {
     expect(reward.bonuses.map((bonus) => bonus.kind)).toEqual(['goal']);
   });
 
-  it('settles the streak each day and mends it when missed days are marked as time off', async () => {
-    const { app, db, profile, browser, doBreak } = await started('2026-12-15');
-    await doBreak();
-    // Wednesday passes without a break; on Thursday the tick settles it.
-    profile.clock.set(at('2026-12-17', '09:00'));
-    await app.reminders.onAlarm('tick');
-    let streak = await getAggregate(db, 'streak');
-    expect(streak).toMatchObject({ evaluatedThrough: '2026-12-16', current: 0, best: 1, resetDates: ['2026-12-16'] });
-    expect(browser.badge).toBe('0/6');
-
-    expect(await command(app, 'streak.markAway', { dates: ['2026-12-17'] })).toMatchObject({
-      ok: false,
-      error: { messageKey: 'errors.awayDatesOutOfRange' },
-    });
-    ok(await command(app, 'streak.markAway', { dates: ['2026-12-16'] }));
-    streak = await getAggregate(db, 'streak');
-    expect(streak).toMatchObject({ current: 1, best: 1, resetDates: [] });
-    expect((await db.timeOff.toArray())[0]).toMatchObject({ from: '2026-12-16', to: '2026-12-16', kind: 'rest' });
-
-    const { reward } = await doBreak();
-    expect(reward.streak).toBe(2);
+  it('counts days in a row this week, and rewards a full week once', async () => {
+    const { profile, doBreak } = await started('2026-12-14');
+    const week = ['2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18'];
+    const rewards = [];
+    for (const day of week) {
+      profile.clock.set(at(day, '10:00'));
+      rewards.push((await doBreak()).reward);
+    }
+    expect(rewards.map((reward) => reward.streak)).toEqual([1, 2, 3, 4, 5]);
+    expect(rewards.map((reward) => reward.bonuses.map((bonus) => bonus.kind))).toEqual([[], [], [], [], ['week']]);
+    expect(rewards[4]?.bonuses[0]).toMatchObject({ id: 'week:2026-12-14', amount: 100 });
+    // Once only, and a new week starts again on Monday.
+    profile.clock.set(at('2026-12-18', '14:00'));
+    expect((await doBreak()).reward.bonuses).toEqual([]);
+    profile.clock.set(at('2026-12-21', '10:00'));
+    expect((await doBreak()).reward.streak).toBe(1);
   });
 });

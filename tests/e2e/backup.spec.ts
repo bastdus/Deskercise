@@ -80,7 +80,7 @@ test('restore a backup on another browser, after refusing a share file', async (
     const popup = await other.newPage();
     await popup.goto(url('popup.html#/profile'));
     await expect(popup.getByRole('img', { name: '1 of 6 breaks today' })).toBeVisible();
-    await expect(stat(popup, 'Day streak')).toHaveText('1');
+    await expect(stat(popup, 'Days in a row this week')).toHaveText('1');
   } finally {
     await other.close();
   }

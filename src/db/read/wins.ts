@@ -18,7 +18,7 @@ const count = (value: unknown) => (typeof value === 'number' && Number.isFinite(
 export async function readTodayWins(
   store: ReadStore,
   today: LocalDate,
-  rules: { retroDays: number; minCountedBreaks: number; levels: LevelRules },
+  rules: { minCountedBreaks: number; levels: LevelRules },
 ): Promise<ShareView | undefined> {
   const range = IDBKeyRange.only(today);
   const [progress, summaries, events, settings] = await Promise.all([

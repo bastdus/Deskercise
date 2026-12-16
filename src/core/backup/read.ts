@@ -25,8 +25,6 @@ import {
   ExerciseSchema,
   type Program,
   ProgramSchema,
-  type TimeOff,
-  TimeOffSchema,
 } from '../schemas/library';
 import { UuidSchema } from '../schemas/primitives';
 import { type Settings, SettingsSchema } from '../schemas/settings';
@@ -45,7 +43,6 @@ const FORMAT_KEYS = new Set(['sounds', 'soundSet']);
 export interface ImportRows {
   exercises: Exercise[];
   programs: Program[];
-  timeOff: TimeOff[];
   challenges: Challenge[];
   sessions: Session[];
   exerciseLogs: ExerciseLog[];
@@ -61,7 +58,6 @@ export type ImportTable = keyof ImportRows;
 export const IMPORT_TABLES = [
   'exercises',
   'programs',
-  'timeOff',
   'challenges',
   'sessions',
   'exerciseLogs',
@@ -97,7 +93,6 @@ export function emptyRows(): ImportRows {
   return {
     exercises: [],
     programs: [],
-    timeOff: [],
     challenges: [],
     sessions: [],
     exerciseLogs: [],
@@ -183,7 +178,6 @@ function upgradeLegacyBackup(raw: unknown): unknown {
 const RESCUE_SCHEMAS = {
   exercises: ExerciseSchema,
   programs: ProgramSchema,
-  timeOff: TimeOffSchema,
   challenges: ChallengeSchema,
   sessions: SessionSchema,
   exerciseLogs: ExerciseLogSchema,

@@ -83,8 +83,6 @@
     "selectedProgram": "Das ist dein aktuelles Programm. Wähle im Tab Start ein anderes, bevor du es löschst.",
     "sessionNotFound": "Diese Pause gibt es nicht mehr.",
     "sessionAlreadyAnswered": "Diese Pause wurde bereits beantwortet.",
-    "timeOffNotFound": "Diese freie Zeit gibt es nicht mehr.",
-    "awayDatesOutOfRange": "Nur kürzlich vergangene Tage vor heute können als abwesend markiert werden.",
     "importStopped": "Dieser Import wurde angehalten. Starte ihn erneut mit der Datei."
   },
   "recovery": {
@@ -489,12 +487,6 @@
     },
     "streak_one": "{{count}} Tag in Folge",
     "streak_other": "{{count}} Tage in Folge",
-    "freezes_one": "{{count}} Serienschutz",
-    "freezes_other": "{{count}} Serienschutz",
-    "away_one": "Warst du am {{dates}} weg? Markiere ihn als freien Tag, dann bleibt deine Serie, wie sie war.",
-    "away_other": "Warst du am {{dates}} weg? Markiere sie als freie Tage, dann bleibt deine Serie, wie sie war.",
-    "markAway_one": "Als freien Tag markieren",
-    "markAway_other": "Als freie Tage markieren",
     "lines": {
       "exercises": "Übungen",
       "completion": "Alle Schritte erledigt",
@@ -582,21 +574,20 @@
     "levelLabel": "Level · {{title}}"
   },
   "profile": {
-    "streak": "Tage in Folge",
-    "best": "Rekord",
+    "streak": "Tage in Folge diese Woche",
     "breaks": "Pausen",
     "exercises": "Übungen",
     "activeTime": "Aktive Zeit",
     "xp": "XP",
     "lifetime": "Seit Beginn",
-    "freezes": "Serienschutz",
     "help": {
       "title": "So funktioniert’s",
       "goal": "Tagesziel: Der Ring füllt sich mit jeder Pause, die zählt (mindestens zur Hälfte gemacht).",
-      "streak": "Serie: Tage in Folge mit mindestens einer Pause. Wochenenden und freie Tage unterbrechen sie nie.",
-      "freeze": "Serienschutz: Du bekommst einen alle {{every}} aktiven Arbeitstage (bis zu {{max}}). Er rettet deine Serie an einem verpassten Arbeitstag.",
+      "streak": "Serie: Tage in Folge mit einer Pause in dieser Woche. Sie beginnt jeden Montag neu; freie Tage unterbrechen sie nie.",
+      "fullWeek": "Volle Woche: eine Pause an jedem Arbeitstag einer Woche mit mindestens {{min}} Arbeitstagen bringt {{xp}} XP.",
       "xp": "XP: {{perMinute}} Punkte pro Übungsminute, dazu Boni für eine beendete Pause, einen Start innerhalb von {{minutes}} Min. nach der Erinnerung, Pausen in Folge und das erreichte Ziel.",
       "level": "Level: XP lassen dein Level steigen, und jedes Level verlangt etwas mehr. Dein Maskottchen wächst mit."
-    }
+    },
+    "fullWeeks": "Volle Wochen"
   }
 }

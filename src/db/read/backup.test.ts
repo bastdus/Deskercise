@@ -61,7 +61,6 @@ describe('backup files', () => {
     expect(file.data.history.exerciseLogs).toHaveLength(await db.exerciseLogs.count());
     expect(file.data.history.dailySummaries).toHaveLength(await db.dailySummaries.count());
     expect(file.data.history.xpEvents).toHaveLength(await db.xpEvents.count());
-    expect(file.data.library.timeOff).toHaveLength(await db.timeOff.count());
     expect(counts.sessions).toBe(file.data.history.sessions.length);
     expect(file.data.history.sessions.length).toBeGreaterThan(100);
     // Instants come back to the stored values.

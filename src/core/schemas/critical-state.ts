@@ -24,13 +24,6 @@ export const CriticalStateSchema = z.object({
     breaks: GCounterSchema,
     activeSeconds: GCounterSchema,
   }),
-  streak: z.object({
-    evaluatedThrough: LocalDateSchema,
-    current: CountSchema,
-    best: CountSchema,
-    freezes: z.int().min(0).max(10),
-    lastActiveDate: LocalDateSchema.optional(),
-  }),
   /** Last 120 days, one bit per day, as hex; bit 0 is `anchor`, the most recent day. */
   recentActivity: z.object({
     anchor: LocalDateSchema,

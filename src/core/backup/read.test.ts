@@ -22,7 +22,7 @@ function backup(overrides: Record<string, unknown> = {}, data: Record<string, un
       until: '2026-12-15T09:00:00.000Z',
       device: { deviceId: DEVICE },
       settings: encodeBackupSettings(createDefaultSettings(AT, [PROGRAM])),
-      library: { exercises: [], programs: [], timeOff: [], challenges: [] },
+      library: { exercises: [], programs: [], challenges: [] },
       history: { sessions: [], exerciseLogs: [], dailySummaries: [], xpEvents: [] },
       progress: { achievements: [], milestones: [], quests: [], carryOver: {} },
       ...data,

@@ -50,7 +50,6 @@ export async function restoreFromMirror(
   }
 
   await setAggregate(db, 'carryOver', plan.carryOver);
-  await setAggregate(db, 'streak', plan.streak);
   await setAggregate(db, 'restoredActivity', plan.restoredActivity);
   await db.achievements.bulkPut(plan.achievements);
   await db.milestones.bulkPut(plan.milestones);

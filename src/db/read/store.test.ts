@@ -68,17 +68,14 @@ describe('page read store', () => {
     // 23 rows, `updatedAt` shared by groups of five, ids not in `updatedAt` order.
     const rows = Array.from({ length: 23 }, (_, index) => ({
       id: `0199a8e0-0000-7000-8000-${String((index * 7) % 23).padStart(12, '0')}`,
-      from: '2026-01-01',
-      to: '2026-01-01',
-      kind: 'vacation',
       createdAt: 1,
       updatedAt: 100 + Math.floor(index / 5),
     }));
-    await db.timeOff.bulkPut(rows as never[]);
+    await db.challenges.bulkPut(rows as never[]);
     const store = await reader(db);
     const collect = async (query: Parameters<ReadStore['scan']>[1], pageSize: number) => {
       const pages: string[][] = [];
-      for await (const page of store.scan<{ id: string }>('timeOff', query, pageSize)) {
+      for await (const page of store.scan<{ id: string }>('challenges', query, pageSize)) {
         pages.push(page.map((row) => row.id));
       }
       return pages;

@@ -26,7 +26,7 @@ export async function rowAction(page: Page, name: string, action: 'Edit' | 'Dupl
   }
 }
 
-/** A number on the Profile tab, by its label ("Day streak"). */
+/** A number on the Profile tab, by its label ("Days in a row this week"). */
 export function stat(page: Page, label: string) {
   return page
     .locator('dl > div')

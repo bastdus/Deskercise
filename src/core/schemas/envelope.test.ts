@@ -99,7 +99,7 @@ describe('backup', () => {
     until: '2026-12-15T16:42:07.000Z',
     device: { deviceId: DEVICE_ID },
     settings: z.encode(SettingsWire, createDefaultSettings(Date.UTC(2026, 11, 1), [PROGRAM_ID])),
-    library: { exercises: [exerciseWire()], programs: [], timeOff: [], challenges: [] },
+    library: { exercises: [exerciseWire()], programs: [], challenges: [] },
     history: { sessions: [], exerciseLogs: [], dailySummaries: [], xpEvents: [] },
     progress: { achievements: [], milestones: [], quests: [], carryOver: {} },
   });

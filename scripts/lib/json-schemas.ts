@@ -24,7 +24,6 @@ import {
   ExerciseWire,
   ProgramStepSchema,
   ProgramWire,
-  TimeOffWire,
   TranslationSchema,
 } from '../../src/core/schemas/library';
 import { MeasureSchema } from '../../src/core/schemas/primitives';
@@ -45,7 +44,6 @@ function definitions() {
     [TranslationSchema, 'Translation', 'Translated texts; missing fields fall back to the main text.'],
     [ChallengeWire, 'Challenge', 'A program plus a goal. The XP reward is computed by the app.'],
     [ChallengeGoalSchema, 'ChallengeGoal', 'What a challenge asks for.'],
-    [TimeOffWire, 'TimeOff', 'Vacation, holiday, sick day or rest day.'],
     [SettingsWire, 'Settings', 'All settings, one section per topic, each with its own updatedAt.'],
     [SessionWire, 'Session', 'One break or reminder outcome.'],
     [ExerciseLogSchema, 'ExerciseLog', 'One exercise done or skipped during a break.'],

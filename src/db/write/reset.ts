@@ -9,7 +9,6 @@ export const USER_DATA_TABLES = [
   'settings',
   'exercises',
   'programs',
-  'timeOff',
   'challenges',
   'sessions',
   'exerciseLogs',

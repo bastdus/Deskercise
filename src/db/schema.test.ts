@@ -42,3 +42,23 @@ describe('database upgrades', () => {
     db.close();
   });
 });
+
+describe('weekly streaks (D73)', () => {
+  it('drops time off and the stored streak', async () => {
+    const old = new Dexie(NAME);
+    old.version(2).stores({ timeOff: 'id, from, to, updatedAt', aggregates: 'key' });
+    await old.table('timeOff').add({ id: 't', from: '2026-12-24', to: '2026-12-26' });
+    await old.table('aggregates').bulkAdd([
+      { key: 'streak', value: { current: 3 } },
+      { key: 'restoredActivity', value: ['2026-12-14'] },
+    ]);
+    old.close();
+
+    const db = createDatabase(NAME);
+    await db.open();
+    expect(db.tables.map((table) => table.name)).not.toContain('timeOff');
+    expect(await db.aggregates.get('streak')).toBeUndefined();
+    expect(await db.aggregates.get('restoredActivity')).toEqual({ key: 'restoredActivity', value: ['2026-12-14'] });
+    db.close();
+  });
+});

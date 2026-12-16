@@ -94,7 +94,6 @@ describe(`budgets on the ${dataset} history`, () => {
   it('popup data', async () => {
     const result = await measure('popup data (progress)', budget('popupData'), () =>
       readProgress(store, TODAY, {
-        retroDays: rules.streak.retroTimeOffDays,
         minCountedBreaks: rules.streak.minCountedBreaks,
       }),
     );
@@ -105,7 +104,6 @@ describe(`budgets on the ${dataset} history`, () => {
   it('share data', async () => {
     const result = await measure("share data (today's wins)", budget('shareData'), () =>
       readTodayWins(store, addDays(TODAY, -1), {
-        retroDays: rules.streak.retroTimeOffDays,
         minCountedBreaks: rules.streak.minCountedBreaks,
         levels: rules.levels,
       }),

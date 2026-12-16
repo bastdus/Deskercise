@@ -10,7 +10,7 @@ import { Mascot } from '@/ui/gamification/Mascot';
 import { useDbQuery } from '@/ui/hooks/use-db-query';
 import { routeHash } from '@/ui/router';
 
-const TABLES = ['dailySummaries', 'aggregates', 'settings', 'timeOff'] as const;
+const TABLES = ['dailySummaries', 'aggregates', 'settings', 'xpEvents'] as const;
 
 /** Today's goal, level, streak and mascot on one line; the Profile tab has the rest. */
 export function ProfileSummary() {
@@ -20,7 +20,6 @@ export function ProfileSummary() {
     TABLES,
     (store) =>
       readProgress(store, today, {
-        retroDays: STREAK_RULES.retroTimeOffDays,
         minCountedBreaks: STREAK_RULES.minCountedBreaks,
       }),
     [today],
@@ -61,7 +60,7 @@ export function ProfileSummary() {
           goal: progress.goal,
           today,
           lastActiveDate: progress.lastActiveDate,
-          calendar: { workdays: progress.workdays, timeOff: progress.timeOff },
+          calendar: { workdays: progress.workdays },
           sleepyAfter: SLEEPY_AFTER,
         })}
       />

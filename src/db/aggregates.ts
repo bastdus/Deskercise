@@ -2,8 +2,6 @@ import {
   type CarryOverMap,
   CarryOverMapSchema,
   EMPTY_TOTALS,
-  type StreakState,
-  StreakStateSchema,
   type Totals,
   TotalsSchema,
 } from '@/core/schemas/aggregates';
@@ -19,7 +17,6 @@ import type { DeskerciseDb } from './schema';
 const AGGREGATE_SCHEMAS = {
   totals: TotalsSchema,
   carryOver: CarryOverMapSchema,
-  streak: StreakStateSchema,
   /** Active days restored from the mirror after a data loss (their summaries are gone). */
   restoredActivity: z.array(LocalDateSchema).max(366),
 } as const;
@@ -27,7 +24,6 @@ const AGGREGATE_SCHEMAS = {
 export interface AggregateValues {
   totals: Totals;
   carryOver: CarryOverMap;
-  streak: StreakState;
   restoredActivity: LocalDate[];
 }
 

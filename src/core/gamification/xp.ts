@@ -109,7 +109,7 @@ export interface DayBonusInput {
 
 export interface BonusFact {
   id: string;
-  kind: 'goal' | 'perfect-day';
+  kind: 'goal' | 'perfect-day' | 'week';
   amount: number;
 }
 

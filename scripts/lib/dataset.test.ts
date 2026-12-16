@@ -3,7 +3,6 @@ import { loadBuiltins } from '../../src/background/builtins';
 import { loadRules } from '../../src/background/rules';
 import { totalsFromHistory } from '../../src/core/aggregates/totals';
 import { ExerciseLogSchema, SessionSchema, XpEventSchema } from '../../src/core/schemas/history';
-import { TimeOffSchema } from '../../src/core/schemas/library';
 import { DailySummarySchema } from '../../src/core/schemas/summary';
 import { collectDataset, type DatasetOptions } from './dataset';
 
@@ -38,9 +37,6 @@ describe('synthetic dataset', () => {
         XpEventSchema.parse(event);
       }
     }
-    for (const range of end.timeOff) {
-      TimeOffSchema.parse(range);
-    }
     expect(end.deviceIds).toHaveLength(2);
   });
 
@@ -55,7 +51,7 @@ describe('synthetic dataset', () => {
     const summaries = days.flatMap((day) => day.dailySummaries);
     const bonuses = days.flatMap((day) => day.xpEvents);
     expect(end.totals).toEqual(totalsFromHistory(summaries, bonuses));
-    expect(end.streak.best).toBeGreaterThan(5);
+    expect(end.fullWeeks).toBeGreaterThan(5);
   });
 
   it('has the volume of a power user (STORAGE §1)', () => {
@@ -72,7 +68,7 @@ describe('synthetic dataset', () => {
     const dates = steady.days.flatMap((day) => day.sessions.map((session) => session.localDate));
     expect(dates.every((date) => date >= '2025-12-15')).toBe(true);
     expect(steady.end.totals).toEqual(all.end.totals);
-    expect(steady.end.streak).toEqual(all.end.streak);
+    expect(steady.end.fullWeeks).toEqual(all.end.fullWeeks);
     const rolled = steady.days.flatMap((day) => day.dailySummaries).filter((summary) => summary.detail === 'rolled-up');
     expect(rolled.length).toBeGreaterThan(250);
   });

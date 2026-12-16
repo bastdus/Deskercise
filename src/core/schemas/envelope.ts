@@ -6,7 +6,7 @@ import {
   SessionWire,
   XpEventWire,
 } from './history';
-import { ChallengeWire, ExerciseWire, MAX_PROGRAM_STEPS, ProgramWire, TEXT_LIMITS, TimeOffWire } from './library';
+import { ChallengeWire, ExerciseWire, MAX_PROGRAM_STEPS, ProgramWire, TEXT_LIMITS } from './library';
 import { InstantCodec, SemverSchema, UuidSchema } from './primitives';
 import { SettingsWire } from './settings';
 import { CarryOverSchema, DailySummaryWire } from './summary';
@@ -33,7 +33,6 @@ export const SHARE_LIMITS = { exercises: 200, programs: 50 } as const;
 export const BACKUP_LIMITS = {
   exercises: 10_000,
   programs: 2_000,
-  timeOff: 10_000,
   challenges: 1_000,
   historyRows: 2_000_000,
 } as const;
@@ -158,7 +157,6 @@ export const BackupDataSchema = z
     library: z.object({
       exercises: z.array(ExerciseWire).max(BACKUP_LIMITS.exercises),
       programs: z.array(ProgramWire).max(BACKUP_LIMITS.programs),
-      timeOff: z.array(TimeOffWire).max(BACKUP_LIMITS.timeOff),
       challenges: z.array(ChallengeWire).max(BACKUP_LIMITS.challenges),
     }),
     history: z.object({

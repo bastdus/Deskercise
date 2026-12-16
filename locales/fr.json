@@ -84,8 +84,6 @@
     "selectedProgram": "C'est votre programme actuel. Choisissez-en un autre dans l'onglet Accueil avant de le supprimer.",
     "sessionNotFound": "Cette pause n'existe plus.",
     "sessionAlreadyAnswered": "Cette pause a déjà reçu une réponse.",
-    "timeOffNotFound": "Ce congé n'existe plus.",
-    "awayDatesOutOfRange": "Seuls les jours récents avant aujourd'hui peuvent être marqués comme absence.",
     "importStopped": "Cet import a été arrêté. Relancez-le depuis le fichier."
   },
   "recovery": {
@@ -506,15 +504,6 @@
     "streak_one": "Série de {{count}} jour",
     "streak_many": "Série de {{count}} jours",
     "streak_other": "Série de {{count}} jours",
-    "freezes_one": "{{count}} gel de série",
-    "freezes_many": "{{count}} gels de série",
-    "freezes_other": "{{count}} gels de série",
-    "away_one": "Étiez-vous absent le {{dates}} ? Marquez-le comme jour de repos et votre série reste intacte.",
-    "away_many": "Étiez-vous absent les {{dates}} ? Marquez-les comme jours de repos et votre série reste intacte.",
-    "away_other": "Étiez-vous absent les {{dates}} ? Marquez-les comme jours de repos et votre série reste intacte.",
-    "markAway_one": "Marquer comme jour de repos",
-    "markAway_many": "Marquer comme jours de repos",
-    "markAway_other": "Marquer comme jours de repos",
     "lines": {
       "exercises": "Exercices",
       "completion": "Toutes les étapes faites",
@@ -610,21 +599,20 @@
     "levelLabel": "niveau · {{title}}"
   },
   "profile": {
-    "streak": "Jours d'affilée",
-    "best": "Record",
+    "streak": "Jours d’affilée cette semaine",
     "breaks": "Pauses",
     "exercises": "Exercices",
     "activeTime": "Temps actif",
     "xp": "XP",
     "lifetime": "Depuis le début",
-    "freezes": "Gels de série",
     "help": {
       "title": "Comment ça marche",
       "goal": "Objectif du jour : l’anneau se remplit à chaque pause qui compte (au moins à moitié faite).",
-      "streak": "Série : jours d’affilée avec au moins une pause. Les week-ends et les jours off ne la cassent jamais.",
-      "freeze": "Gel de série : vous en gagnez un tous les {{every}} jours travaillés actifs (jusqu’à {{max}}). Il protège votre série un jour travaillé manqué.",
+      "streak": "Série : jours d’affilée avec une pause cette semaine. Elle repart chaque lundi ; les jours non travaillés ne la cassent jamais.",
+      "fullWeek": "Semaine complète : une pause chaque jour travaillé d’une semaine d’au moins {{min}} jours rapporte {{xp}} XP.",
       "xp": "XP : {{perMinute}} points par minute d’exercice, plus des bonus pour une pause terminée, un départ moins de {{minutes}} min après le rappel, des pauses enchaînées et l’objectif atteint.",
       "level": "Niveau : l’XP fait monter votre niveau, et chaque niveau en demande un peu plus. Votre mascotte grandit avec."
-    }
+    },
+    "fullWeeks": "Semaines complètes"
   }
 }

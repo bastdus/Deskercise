@@ -83,8 +83,6 @@
     "selectedProgram": "This is your current program. Choose another one on the Home tab before deleting it.",
     "sessionNotFound": "This break no longer exists.",
     "sessionAlreadyAnswered": "This break has already been answered.",
-    "timeOffNotFound": "This time off no longer exists.",
-    "awayDatesOutOfRange": "Only recent days before today can be marked as away.",
     "importStopped": "This import was stopped. Start it again from the file."
   },
   "recovery": {
@@ -489,12 +487,6 @@
     },
     "streak_one": "{{count}}-day streak",
     "streak_other": "{{count}}-day streak",
-    "freezes_one": "{{count}} streak freeze",
-    "freezes_other": "{{count}} streak freezes",
-    "away_one": "Were you away on {{dates}}? Mark it as a day off and your streak stays as it was.",
-    "away_other": "Were you away on {{dates}}? Mark them as days off and your streak stays as it was.",
-    "markAway_one": "Mark as a day off",
-    "markAway_other": "Mark as days off",
     "lines": {
       "exercises": "Exercises",
       "completion": "Every step done",
@@ -582,21 +574,20 @@
     "levelLabel": "level · {{title}}"
   },
   "profile": {
-    "streak": "Day streak",
-    "best": "Best streak",
+    "streak": "Days in a row this week",
     "breaks": "Breaks",
     "exercises": "Exercises",
     "activeTime": "Active time",
     "xp": "XP",
     "lifetime": "Since the start",
-    "freezes": "Streak freezes",
     "help": {
       "title": "How it works",
       "goal": "Daily goal: the ring fills with each break that counts (at least half of it done).",
-      "streak": "Streak: days in a row with at least one break. Weekends and days off never break it.",
-      "freeze": "Streak freeze: you earn one every {{every}} active workdays (up to {{max}}). It saves your streak on a missed workday.",
+      "streak": "Streak: days in a row with a break this week. It starts again every Monday; days off never break it.",
+      "fullWeek": "Full week: a break on every workday of a week with at least {{min}} workdays earns {{xp}} XP.",
       "xp": "XP: {{perMinute}} points per minute of exercise, plus bonuses for finishing a break, starting within {{minutes}} min of the reminder, breaks in a row and reaching your goal.",
       "level": "Level: XP raises your level, and each level asks a little more. Your mascot grows with it."
-    }
+    },
+    "fullWeeks": "Full weeks"
   }
 }

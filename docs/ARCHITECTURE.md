@@ -226,7 +226,7 @@ Rules every contributor must follow:
    click, where snooze is available.
 4. **Next reminder** (`core/schedule/next-reminder.ts`) = one interval after the latest of the
    last reminder, the last break's end, and the browser start or return from idle; also at least
-   one interval into each working segment (morning, afternoon). It skips lunch, days off, time off,
+   one interval into each working segment (morning, afternoon). It skips lunch, days off,
    "pause for today" and days whose cap is reached. A snoozed reminder comes back at the end of the
    snooze, as the same pending session. Scheduler state (`RuntimeState`) lives in `storage.local`
    under `runtime`; the logic is in `background/reminders.ts`, the browser calls behind
@@ -248,7 +248,7 @@ Rules every contributor must follow:
 | settings   | `settings.update` (partial, per section; an empty text clears an optional text field)                                                                                             |
 | library    | `exercise.save` · `exercise.delete` · `program.save` · `program.delete` (refused for the current program) · `program.select` (duplicating opens the editor on a copy, then saves) |
 | session    | `session.start` · `session.complete` · `session.skip` · `session.snooze` · `session.abandon`                                                                                      |
-| schedule   | `schedule.pauseToday` · `schedule.resume` · `schedule.discreetFor` · `timeOff.add` · `timeOff.remove` · `streak.markAway` ("Were you away?")                                      |
+| schedule   | `schedule.pauseToday` · `schedule.resume` · `schedule.discreetFor`                                                                                                                |
 | exchange   | `exchange.import` (file text + choices; the background parses and plans again) · `exchange.recordExport` · `share.recorded` (a card was shared: "First share")                    |
 | backup     | `backup.recorded` (a page saved a backup file: `lastBackupAt`, "First backup")                                                                                                    |
 | dev        | `dev.remindNow`: development and E2E builds only (`wxt build --mode e2e`), refused in release builds                                                                              |
@@ -366,8 +366,8 @@ toggled; the nickname is off by default. Nothing is ever shared automatically.
 
 | Level          | Tool                                                              | Scope                                                                                                                             |
 | -------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Unit           | Vitest (Node) + `manualClock`                                     | All of `core`: scheduler, XP, levels, streak fold, bonuses, quests, achievements, codec, migrations, merges, mirror, share layout |
-| Property       | fast-check                                                        | Merge is commutative and idempotent, rollup invariance, streak fold vs naive reference                                            |
+| Unit           | Vitest (Node) + `manualClock`                                     | All of `core`: scheduler, XP, levels, week streak, bonuses, quests, achievements, codec, migrations, merges, mirror, share layout |
+| Property       | fast-check                                                        | Merge is commutative and idempotent, rollup invariance                                                                            |
 | DB integration | Vitest + fake-indexeddb                                           | Write units, aggregate consistency, idempotency, migrations, jobs resuming after a simulated kill                                 |
 | Performance    | Vitest browser mode (Chromium via Playwright), **real IndexedDB** | Budgets on the synthetic 10-year dataset (STORAGE §10)                                                                            |
 | E2E            | Playwright with the built extension (Chromium)                    | Onboarding, reminder → session → XP, import/export, share card, recovery screen, axe scans                                        |

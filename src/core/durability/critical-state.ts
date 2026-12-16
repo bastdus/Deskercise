@@ -1,11 +1,11 @@
 import { progressCounters } from '../aggregates/totals';
-import type { CarryOverMap, StreakState, Totals } from '../schemas/aggregates';
+import type { CarryOverMap, Totals } from '../schemas/aggregates';
 import { type CriticalState, CriticalStateSchema, MAX_DEVICES } from '../schemas/critical-state';
 import type { Settings } from '../schemas/settings';
 import { addDays, daysBetween, type LocalDate } from '../time/local-date';
 import { unionSorted } from './crdt';
 
-/** Days of activity kept in the mirror: enough to rebuild a recent streak on a fresh install. */
+/** Days of activity kept in the mirror: enough to rebuild the week streak on a fresh install. */
 export const ACTIVITY_DAYS = 120;
 
 export interface ActivityBits {
@@ -85,7 +85,6 @@ export interface CriticalStateInput {
   today: LocalDate;
   totals: Totals;
   carryOver: CarryOverMap;
-  streak: StreakState;
   /** Days with at least one counted break, from daily summaries and restored activity. */
   activeDates: Iterable<LocalDate>;
   badges: readonly string[];
@@ -103,13 +102,6 @@ export function buildCriticalState(input: CriticalStateInput): CriticalState {
     writeSeq: input.writeSeq,
     updatedAt: input.now,
     progress: counters,
-    streak: {
-      evaluatedThrough: input.streak.evaluatedThrough,
-      current: input.streak.current,
-      best: input.streak.best,
-      freezes: input.streak.freezes,
-      ...(input.streak.lastActiveDate === undefined ? {} : { lastActiveDate: input.streak.lastActiveDate }),
-    },
     recentActivity: encodeActivity(input.activeDates, input.today),
     badges: unionSorted(input.badges),
     milestones: unionSorted(input.milestones),

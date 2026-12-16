@@ -3,7 +3,7 @@ import { totalsFromHistory } from '@/core/aggregates/totals';
 import { importBatches } from '@/core/backup/batches';
 import { readBackupFile } from '@/core/backup/read';
 import { instantAt } from '@/core/time/zoned';
-import { getAggregate, getTotals } from '@/db/aggregates';
+import { getTotals } from '@/db/aggregates';
 import { getMeta } from '@/db/meta';
 import { TABLE_NAMES } from '@/db/names';
 import { backupChunks } from '@/db/read/backup';
@@ -121,14 +121,6 @@ describe('merging a backup', { timeout: 30_000 }, () => {
     expect(totals).toEqual(
       totalsFromHistory(await target.db.dailySummaries.toArray(), await target.db.xpEvents.toArray()),
     );
-    const [sourceStreak, targetStreak] = await Promise.all([
-      getAggregate(source.db, 'streak'),
-      getAggregate(target.db, 'streak'),
-    ]);
-    expect({ current: targetStreak?.current, best: targetStreak?.best }).toEqual({
-      current: sourceStreak?.current,
-      best: sourceStreak?.best,
-    });
     // Days whose rows came along are rebuilt here and stay live; older ones arrive rolled up.
     const live = await target.db.dailySummaries.filter((summary) => summary.detail === 'live').count();
     expect(live).toBeGreaterThan(0);
@@ -244,7 +236,7 @@ describe('merging a backup', { timeout: 30_000 }, () => {
 
     await importText(target.app, text, 500, 'replace');
 
-    for (const table of ['sessions', 'exerciseLogs', 'dailySummaries', 'xpEvents', 'timeOff'] as const) {
+    for (const table of ['sessions', 'exerciseLogs', 'dailySummaries', 'xpEvents'] as const) {
       expect(await target.db.table(table).count(), table).toBe(await source.db.table(table).count());
     }
     expect((await target.db.sessions.toArray()).some((session) => before.has(session.id))).toBe(false);

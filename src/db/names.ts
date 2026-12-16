@@ -17,7 +17,6 @@ export const TABLE_NAMES = [
   'settings',
   'exercises',
   'programs',
-  'timeOff',
   'sessions',
   'exerciseLogs',
   'dailySummaries',

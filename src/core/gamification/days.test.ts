@@ -1,21 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { badgeText, isWorkday, toRanges } from './days';
+import { badgeText, isWorkday } from './days';
 import { mascotMood, mascotStage } from './mascot';
 
-const calendar = { workdays: [1, 2, 3, 4, 5], timeOff: [{ from: '2026-12-24', to: '2026-12-26' }] };
+const calendar = { workdays: [1, 2, 3, 4, 5] };
 
 describe('days, badge and mascot', () => {
-  it('knows workdays and time off', () => {
+  it('knows workdays', () => {
     expect(isWorkday('2026-12-15', calendar)).toBe(true);
     expect(isWorkday('2026-12-19', calendar)).toBe(false);
-    expect(isWorkday('2026-12-24', calendar)).toBe(false);
-  });
-
-  it('groups dates into ranges', () => {
-    expect(toRanges(['2026-12-10', '2026-12-08', '2026-12-09', '2026-12-14', '2026-12-10'])).toEqual([
-      { from: '2026-12-08', to: '2026-12-10' },
-      { from: '2026-12-14', to: '2026-12-14' },
-    ]);
   });
 
   it('writes the toolbar badge', () => {

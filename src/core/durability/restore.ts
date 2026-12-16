@@ -1,5 +1,5 @@
 import { progressCounters } from '../aggregates/totals';
-import type { CarryOverMap, StreakState, Totals } from '../schemas/aggregates';
+import type { CarryOverMap, Totals } from '../schemas/aggregates';
 import type { CriticalState } from '../schemas/critical-state';
 import type { AchievementUnlock, Milestone } from '../schemas/history';
 import type { Settings, SettingsSection } from '../schemas/settings';
@@ -12,7 +12,6 @@ export interface LocalDurableState {
   deviceId: string | undefined;
   totals: Totals;
   carryOver: CarryOverMap;
-  streak: StreakState | undefined;
   badgeIds: readonly string[];
   milestoneIds: readonly string[];
   settings: Settings | undefined;
@@ -23,7 +22,6 @@ export interface MirrorMergePlan {
   /** Present when writes must continue under a fresh device id (docs/STORAGE.md §7.5). */
   newEpoch: boolean;
   carryOver: CarryOverMap;
-  streak: StreakState;
   achievements: AchievementUnlock[];
   milestones: Milestone[];
   settings: Settings;
@@ -39,27 +37,6 @@ export function mergeSettings(local: Settings, incoming: Settings): Settings {
     }
   }
   return merged;
-}
-
-/** The later checkpoint wins (tie: the higher current streak); the best streak never decreases. */
-export function mergeStreaks(local: StreakState | undefined, incoming: CriticalState['streak']): StreakState {
-  const restored: StreakState = {
-    evaluatedThrough: incoming.evaluatedThrough,
-    current: incoming.current,
-    best: incoming.best,
-    freezes: incoming.freezes,
-    earnProgress: 0,
-    frozenDates: [],
-    ...(incoming.lastActiveDate === undefined ? {} : { lastActiveDate: incoming.lastActiveDate }),
-  };
-  if (!local) {
-    return restored;
-  }
-  const incomingWins =
-    incoming.evaluatedThrough > local.evaluatedThrough ||
-    (incoming.evaluatedThrough === local.evaluatedThrough && incoming.current > local.current);
-  const winner = incomingWins ? restored : local;
-  return { ...winner, best: Math.max(local.best, incoming.best, winner.current) };
 }
 
 /**
@@ -106,7 +83,6 @@ export function planMirrorMerge(local: LocalDurableState, mirror: CriticalState,
   return {
     newEpoch,
     carryOver,
-    streak: mergeStreaks(local.streak, mirror.streak),
     achievements: mirror.badges
       .filter((id) => !knownBadges.has(id))
       .map((id) => ({ id, unlockedAt, localDate, deviceId: mirror.deviceId })),

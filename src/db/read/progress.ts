@@ -1,9 +1,7 @@
 import { isWorkday } from '@/core/gamification/days';
-import { displayedStreak, recentMisses } from '@/core/gamification/streak';
-import type { StreakState } from '@/core/schemas/aggregates';
-import type { TimeOff } from '@/core/schemas/library';
+import { weekStreak } from '@/core/gamification/week';
 import type { DailySummary } from '@/core/schemas/summary';
-import type { LocalDate } from '@/core/time/local-date';
+import { addDays, type LocalDate } from '@/core/time/local-date';
 import { readSettings } from './settings';
 import type { ReadStore } from './store';
 
@@ -16,14 +14,12 @@ export interface ProgressView {
   countedToday: number;
   goal: number;
   workday: boolean;
+  /** Days in a row with a break, this week (D73). */
   streak: number;
-  bestStreak: number;
-  freezes: number;
+  /** Weeks with a break every workday. */
+  fullWeeks: number;
   lastActiveDate: LocalDate | undefined;
-  /** Recent workdays a freeze covered or that ended the streak ("Were you away?"). */
-  recentMisses: LocalDate[];
   workdays: number[];
-  timeOff: { from: LocalDate; to: LocalDate }[];
   /** Counted breaks, exercises done and active seconds, over every device (the Profile tab). */
   lifetime: { breaks: number; exercises: number; activeSeconds: number };
 }
@@ -64,53 +60,51 @@ export function totalXpOf(totals: Record<string, unknown>, carryOver: Record<str
   return total;
 }
 
+/** Days looked back for the last active one (the mascot gets sleepy after a few quiet workdays). */
+const LOOK_BACK_DAYS = 60;
+
 export async function readProgress(
   store: ReadStore,
   today: LocalDate,
-  options: { retroDays: number; minCountedBreaks: number },
+  options: { minCountedBreaks: number },
 ): Promise<ProgressView | undefined> {
-  const [settings, totals, carryOver, streakRaw, summaries, timeOffRows] = await Promise.all([
+  const [settings, totals, carryOver, restoredRow, summaries, weeks] = await Promise.all([
     readSettings(store),
     aggregate(store, 'totals'),
     aggregate(store, 'carryOver'),
-    aggregate(store, 'streak'),
-    store.getAll<DailySummary>('dailySummaries', { index: 'localDate', range: IDBKeyRange.only(today) }),
-    store.getAll<TimeOff>('timeOff'),
+    store.get<{ value: unknown }>('aggregates', 'restoredActivity'),
+    store.getAll<DailySummary>('dailySummaries', {
+      index: 'localDate',
+      range: IDBKeyRange.bound(addDays(today, -LOOK_BACK_DAYS), today),
+    }),
+    store.getAll<{ id: string }>('xpEvents', { range: IDBKeyRange.bound('week:', 'week:\uffff') }),
   ]);
   if (!settings) {
     return undefined;
   }
-  const countedToday = summaries.reduce((sum, summary) => sum + count(summary.counted), 0);
+  const counted = new Map<LocalDate, number>();
+  for (const summary of summaries) {
+    counted.set(summary.localDate, (counted.get(summary.localDate) ?? 0) + count(summary.counted));
+  }
+  const restored = new Set(dates(restoredRow?.value));
+  const isActive = (date: LocalDate) => (counted.get(date) ?? 0) >= options.minCountedBreaks || restored.has(date);
+  const countedToday = counted.get(today) ?? 0;
+  const todays = summaries.filter((summary) => summary.localDate === today);
   const goal = Math.min(
-    summaries.find((summary) => count(summary.counted) > 0)?.goalSnapshot ?? settings.goal.dailyBreaks,
+    todays.find((summary) => count(summary.counted) > 0)?.goalSnapshot ?? settings.goal.dailyBreaks,
     settings.reminders.maxPerDay,
   );
-  const timeOff = timeOffRows.filter((range) => range.deletedAt === undefined);
-  const lastActive = typeof streakRaw.lastActiveDate === 'string' ? streakRaw.lastActiveDate : undefined;
-  const streak: StreakState = {
-    evaluatedThrough: typeof streakRaw.evaluatedThrough === 'string' ? streakRaw.evaluatedThrough : today,
-    current: count(streakRaw.current),
-    best: count(streakRaw.best),
-    freezes: count(streakRaw.freezes),
-    earnProgress: count(streakRaw.earnProgress),
-    frozenDates: dates(streakRaw.frozenDates),
-    resetDates: dates(streakRaw.resetDates),
-    ...(lastActive ? { lastActiveDate: lastActive } : {}),
-  };
-  const calendar = { workdays: settings.workday.days, timeOff };
+  const calendar = { workdays: settings.workday.days };
+  const activeDates = [...new Set([...counted.keys(), ...restored])].filter((date) => date <= today && isActive(date));
   return {
     totalXp: totalXpOf(totals, carryOver),
     countedToday,
     goal,
     workday: isWorkday(today, calendar),
-    streak: displayedStreak(streak, countedToday >= options.minCountedBreaks),
-    bestStreak: Math.max(streak.best, displayedStreak(streak, countedToday >= options.minCountedBreaks)),
-    freezes: streak.freezes,
-    lastActiveDate: countedToday > 0 ? today : streak.lastActiveDate,
-    // Days marked as time off since are no longer misses.
-    recentMisses: recentMisses(streak, today, options.retroDays).filter((date) => isWorkday(date, calendar)),
+    streak: weekStreak(today, { isActive, isWorkday: (date) => isWorkday(date, calendar) }),
+    fullWeeks: weeks.length,
+    lastActiveDate: activeDates.sort().at(-1),
     workdays: settings.workday.days,
-    timeOff,
     lifetime: lifetimeOf(totals),
   };
 }

@@ -95,7 +95,7 @@ export const ExerciseLogSchema = z.object({
 });
 export type ExerciseLog = z.infer<typeof ExerciseLogSchema>;
 
-export const XP_EVENT_KINDS = ['goal', 'perfect-day', 'quest', 'badge', 'challenge', 'event'] as const;
+export const XP_EVENT_KINDS = ['goal', 'perfect-day', 'week', 'quest', 'badge', 'challenge', 'event'] as const;
 
 function xpEventSchema<I extends InstantKind>(instant: I) {
   return z.object({

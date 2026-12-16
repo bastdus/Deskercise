@@ -5,7 +5,7 @@ import { applySummaryChange } from '@/core/aggregates/totals';
 import type { Session } from '@/core/schemas/history';
 import { addDays } from '@/core/time/local-date';
 import { instantAt } from '@/core/time/zoned';
-import { getAggregate, getTotals, setAggregate } from '@/db/aggregates';
+import { getTotals, setAggregate } from '@/db/aggregates';
 import type { DeskerciseDb } from '@/db/schema';
 import { command, createProfile, deleteProfiles } from '../../tests/fixtures/background';
 
@@ -53,7 +53,6 @@ async function visible(db: DeskerciseDb) {
   const summaries = await db.dailySummaries.toArray();
   return {
     totals: await getTotals(db),
-    streak: await getAggregate(db, 'streak'),
     xpEvents: await db.xpEvents.toArray(),
     summaries: summaries.map(({ detail: _detail, updatedAt: _updatedAt, ...counts }) => counts),
   };

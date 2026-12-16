@@ -1,5 +1,5 @@
 import type { AchievementUnlock, ExerciseLog, Milestone, QuestInstance, Session, XpEvent } from '../schemas/history';
-import type { Challenge, TimeOff } from '../schemas/library';
+import type { Challenge } from '../schemas/library';
 import type { ExerciseRow, ProgramRow } from '../schemas/rows';
 import type { Settings } from '../schemas/settings';
 import type { DailySummary } from '../schemas/summary';
@@ -37,7 +37,6 @@ function libraryItem(row: ExerciseRow | ProgramRow): Row {
 export const encodeBackupRow = {
   exercises: (row: ExerciseRow) => libraryItem(row),
   programs: (row: ProgramRow) => libraryItem(row),
-  timeOff: (row: TimeOff) => isoFields(row, ITEM_INSTANTS),
   challenges: (row: Challenge) => isoFields(row, ITEM_INSTANTS),
   sessions: (row: Session) => isoFields(row, SESSION_INSTANTS),
   exerciseLogs: (row: ExerciseLog): Row => row,
