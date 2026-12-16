@@ -19,7 +19,6 @@
     }
   },
   "popup": {
-    "title": "Aujourd'hui",
     "progress": "Séances du jour : {{done}} sur {{goal}}",
     "next": "Prochaine séance vers {{time}}",
     "paused": "Rappels suspendus jusqu'à demain.",

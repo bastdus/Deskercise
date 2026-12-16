@@ -19,7 +19,6 @@
     }
   },
   "popup": {
-    "title": "Oggi",
     "progress": "Sessioni oggi: {{done}} su {{goal}}",
     "next": "Prossima sessione verso le {{time}}",
     "paused": "Promemoria sospesi fino a domani.",

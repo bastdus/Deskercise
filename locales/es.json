@@ -19,7 +19,6 @@
     }
   },
   "popup": {
-    "title": "Hoy",
     "progress": "Sesiones hoy: {{done}} de {{goal}}",
     "next": "Próxima sesión hacia las {{time}}",
     "paused": "Recordatorios en pausa hasta mañana.",

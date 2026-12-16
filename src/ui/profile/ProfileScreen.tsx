@@ -45,12 +45,9 @@ export function ProfileScreen() {
       <h1 className="font-semibold text-2xl tracking-tight">{t('nav.profile')}</h1>
       <section aria-labelledby="profile-today" className="flex items-center gap-3">
         <GoalRing counted={progress.countedToday} goal={progress.goal} />
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <h2 id="profile-today" className="font-semibold">
-            {t('popup.title')}
-          </h2>
-          <p className="text-sm">{t('popup.progress', { done: progress.countedToday, goal: progress.goal })}</p>
-        </div>
+        <h2 id="profile-today" className="min-w-0 flex-1 font-semibold">
+          {t('popup.progress', { done: progress.countedToday, goal: progress.goal })}
+        </h2>
         <Mascot
           size={72}
           stage={mascotStage(levelOf(progress.totalXp, LEVEL_RULES).level)}

@@ -19,7 +19,6 @@
     }
   },
   "popup": {
-    "title": "Heute",
     "progress": "Einheiten heute: {{done}} von {{goal}}",
     "next": "Nächste Einheit gegen {{time}}",
     "paused": "Erinnerungen bis morgen pausiert.",

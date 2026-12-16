@@ -1,14 +1,13 @@
 import { expect, test } from './fixtures';
 import { badgeText, command, doBreak, stat } from './helpers';
 
-test('a finished break earns XP and moves the ring, the streak and the toolbar badge', async ({
+test('a finished session earns XP and moves the ring, the streak and the toolbar badge', async ({
   context,
   extensionUrl,
 }) => {
   const page = await context.newPage();
   await doBreak(page, extensionUrl('session.html'));
-  await expect(page.getByText(/^\+\d+ XP$/)).toBeVisible();
-  await expect(page.getByText('+50', { exact: true })).toBeVisible();
+  await expect(page.getByText('+50 XP', { exact: true })).toBeVisible();
   await expect(page.getByText('Sessions today: 1 of 6')).toBeVisible();
   await expect(page.getByText(/^Level 1/)).toBeVisible();
   await expect.poll(() => badgeText(context)).toBe('1/6');

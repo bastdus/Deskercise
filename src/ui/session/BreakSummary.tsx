@@ -43,7 +43,8 @@ export function BreakSummary({ session, reward }: { session: Session; reward: Br
           {t('gamification.earned', { xp: earned })}
         </p>
       )}
-      {lines.length > 0 && (
+      {/* One line would only repeat the total above. */}
+      {lines.length > 1 && (
         <dl className="flex flex-col gap-1 text-sm">
           {lines.map((line) => (
             <div key={line.key} className="flex justify-between gap-3">

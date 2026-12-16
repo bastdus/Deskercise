@@ -19,7 +19,6 @@
     }
   },
   "popup": {
-    "title": "Today",
     "progress": "Sessions today: {{done}} of {{goal}}",
     "next": "Next session around {{time}}",
     "paused": "Reminders paused until tomorrow.",
