@@ -5,6 +5,5 @@
     "maintenanceHours": 6,
     "maintenanceDelayMinutes": 1
   },
-  "discreetForMinutes": 120,
   "abandonAfterMinutes": 30
 }

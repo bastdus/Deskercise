@@ -24,11 +24,9 @@
     "next": "Prochaine séance vers {{time}}",
     "paused": "Rappels suspendus jusqu'à demain.",
     "noneScheduled": "Aucun rappel prévu pour le moment.",
-    "discreetUntil": "Mode discret jusqu'à {{time}}",
     "breakNow": "Lancer une séance maintenant",
     "pauseToday": "Suspendre aujourd'hui",
-    "resume": "Reprendre les rappels",
-    "discreet": "Discret pendant 2 h"
+    "resume": "Reprendre les rappels"
   },
   "session": {
     "title": "C'est l'heure de la séance",
@@ -53,7 +51,6 @@
     "stop": "Arrêter",
     "shortcuts": "Espace : pause · Entrée : fait · S : passer · Échap : arrêter",
     "stopIfItHurts": "Arrêtez si ça fait mal.",
-    "discreetOnly": "Mode discret : uniquement des exercices discrets.",
     "announceRest": "Repos. Ensuite : {{name}}",
     "doneTitle": "Séance terminée",
     "stoppedTitle": "Séance arrêtée",
@@ -66,8 +63,6 @@
     "safety": "Ces exercices sont doux et sans impact. Arrêtez si quelque chose vous fait mal, et demandez d'abord l'avis d'un professionnel de santé si vous avez un problème de santé ou une blessure.",
     "continue": "Continuer",
     "workdayTitle": "Votre journée de travail",
-    "backupTitle": "Sauvegardes",
-    "backupDescription": "Une fois par semaine, Deskercise enregistre un fichier de sauvegarde de votre historique dans vos téléchargements. Rien n’est envoyé nulle part.",
     "restore": "Vous utilisez déjà Deskercise sur un autre ordinateur ?"
   },
   "errors": {
@@ -123,13 +118,6 @@
     "partialLoss": "Des modifications récentes ont été perdues dans les données de Deskercise. Votre niveau, vos XP, votre série, vos badges et vos réglages ont été restaurés à partir d'une copie enregistrée sur cet appareil.",
     "dismiss": "OK"
   },
-  "storage": {
-    "title": "Stockage",
-    "persisted": "Votre navigateur conserve les données de Deskercise même quand l'espace manque.",
-    "notPersisted": "Votre navigateur peut supprimer les données de Deskercise si l'espace vient à manquer.",
-    "usage": "Deskercise utilise {{size}}.",
-    "ask": "Demander au navigateur de les conserver"
-  },
   "backup": {
     "title": "Sauvegardes",
     "description": "Un fichier de sauvegarde contient votre historique, votre progression, vos exercices, vos programmes et vos réglages. Gardez-en une copie en lieu sûr, par exemple sur un autre disque.",
@@ -175,19 +163,7 @@
     },
     "auto": {
       "label": "Sauvegarder automatiquement",
-      "frequency": "Fréquence",
-      "everyDay": "Tous les jours",
-      "everyWeek": "Toutes les semaines",
-      "everyTwoWeeks": "Toutes les 2 semaines",
-      "everyMonth": "Tous les mois",
-      "everyDays_one": "Tous les jours",
-      "everyDays_many": "Tous les {{count}} jours",
-      "everyDays_other": "Tous les {{count}} jours",
-      "keepLabel": "Fichiers à garder",
-      "keep_one": "Garder le dernier fichier",
-      "keep_many": "Garder les {{count}} derniers fichiers",
-      "keep_other": "Garder les {{count}} derniers fichiers",
-      "where": "Les sauvegardes automatiques vont dans le dossier Deskercise de vos téléchargements, quand vous êtes devant votre ordinateur.",
+      "where": "Une fois par semaine, dans le dossier Deskercise de vos Téléchargements. Les 5 derniers fichiers sont gardés.",
       "failed": "La dernière sauvegarde automatique n’a pas fonctionné ({{when}}). Elle sera retentée plus tard."
     },
     "reminder": {
@@ -442,12 +418,7 @@
     "lunchEnd": "Déjeuner jusqu'à",
     "goal": "Séances par jour",
     "reminderEvery": "Un rappel environ toutes les {{minutes}} min",
-    "snooze": "Reporter de",
-    "openIn": "Ouvrir les séances dans",
-    "openInWindow": "Une petite fenêtre",
-    "openInTab": "Un onglet",
     "skipWhenIdle": "Pas de rappel quand je ne suis pas devant l'ordinateur",
-    "requireInteraction": "Garder les rappels à l'écran jusqu'à ma réponse",
     "errors": {
       "noDays": "Choisissez au moins un jour de travail.",
       "endBeforeStart": "La journée doit finir après son début.",

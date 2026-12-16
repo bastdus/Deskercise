@@ -6,16 +6,12 @@ import { readSettings } from '@/db/read/settings';
 import { Checkbox, Field, Input, Select } from '@/ui/components/ui/field';
 import { useCommand } from '@/ui/hooks/use-command';
 import { useDbQuery } from '@/ui/hooks/use-db-query';
-import { type WorkdayDraft, weekdayNames, withCurrent, workdayProblem } from './workday';
+import { type WorkdayDraft, weekdayNames, workdayProblem } from './workday';
 
 const TABLES = ['settings'] as const;
-const SNOOZES = [5, 10, 15, 30];
 const DEFAULT_LUNCH = { start: '12:30', end: '13:30' };
 
-type ReminderChoices = Pick<
-  Settings['reminders'],
-  'snoozeMinutes' | 'skipWhenIdle' | 'openIn' | 'requireInteraction' | 'maxPerDay'
->;
+type ReminderChoices = Pick<Settings['reminders'], 'skipWhenIdle'>;
 
 /** Work hours and reminders. Every valid change is saved at once, like the appearance choices. */
 export function ScheduleForm({ compact = false }: { compact?: boolean }) {
@@ -166,7 +162,7 @@ function ScheduleFields({ settings, compact }: { settings: Settings; compact: bo
             workdayProblem(workday)
               ? undefined
               : t('schedule.reminderEvery', {
-                  minutes: reminderInterval(workday, Math.min(goal, reminders.maxPerDay)),
+                  minutes: reminderInterval(workday, goal),
                 })
           }
         >
@@ -176,40 +172,13 @@ function ScheduleFields({ settings, compact }: { settings: Settings; compact: bo
             value={goal}
             onChange={(event) => changeGoal(Number(event.target.value))}
           >
-            {Array.from({ length: Math.min(16, reminders.maxPerDay) }, (_, index) => index + 1).map((count) => (
+            {Array.from({ length: 16 }, (_, index) => index + 1).map((count) => (
               <option key={count} value={count}>
                 {count}
               </option>
             ))}
           </Select>
         </Field>
-        {!compact && (
-          <>
-            <Field id={`${id}-snooze`} label={t('schedule.snooze')}>
-              <Select
-                id={`${id}-snooze`}
-                value={reminders.snoozeMinutes}
-                onChange={(event) => changeReminders({ snoozeMinutes: Number(event.target.value) })}
-              >
-                {withCurrent(SNOOZES, reminders.snoozeMinutes).map((minutes) => (
-                  <option key={minutes} value={minutes}>
-                    {t('library.units.minutes', { count: minutes })}
-                  </option>
-                ))}
-              </Select>
-            </Field>
-            <Field id={`${id}-open`} label={t('schedule.openIn')}>
-              <Select
-                id={`${id}-open`}
-                value={reminders.openIn}
-                onChange={(event) => changeReminders({ openIn: event.target.value === 'tab' ? 'tab' : 'window' })}
-              >
-                <option value="window">{t('schedule.openInWindow')}</option>
-                <option value="tab">{t('schedule.openInTab')}</option>
-              </Select>
-            </Field>
-          </>
-        )}
       </div>
 
       {!compact && (
@@ -219,13 +188,6 @@ function ScheduleFields({ settings, compact }: { settings: Settings; compact: bo
             checked={reminders.skipWhenIdle}
             onChange={(event) => changeReminders({ skipWhenIdle: event.target.checked })}
           />
-          {!import.meta.env.FIREFOX && (
-            <Checkbox
-              label={t('schedule.requireInteraction')}
-              checked={reminders.requireInteraction}
-              onChange={(event) => changeReminders({ requireInteraction: event.target.checked })}
-            />
-          )}
         </div>
       )}
 

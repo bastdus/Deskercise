@@ -1,18 +1,8 @@
 import type { Instant } from '../time/instant';
-import {
-  ContentIdSchema,
-  InstantCodec,
-  type InstantKind,
-  InstantSchema,
-  LocaleSchema,
-  TimeOfDaySchema,
-  UuidSchema,
-} from './primitives';
+import { InstantCodec, type InstantKind, InstantSchema, LocaleSchema, TimeOfDaySchema, UuidSchema } from './primitives';
 import { z } from './zod';
 
 export const THEMES = ['system', 'light', 'dark'] as const;
-export const MOTION_PREFERENCES = ['system', 'reduced', 'full'] as const;
-export const PROGRAM_ROTATIONS = ['sequential', 'random', 'balanced'] as const;
 
 const TimeRangeSchema = z
   .object({ start: TimeOfDaySchema, end: TimeOfDaySchema })
@@ -28,8 +18,6 @@ function settingsSchema<I extends InstantKind>(instant: I) {
       /** `auto` follows the browser. Unknown languages fall back to English at runtime. */
       language: z.union([z.literal('auto'), LocaleSchema]),
       theme: z.enum(THEMES),
-      motion: z.enum(MOTION_PREFERENCES),
-      sounds: z.boolean(),
       updatedAt: instant,
     }),
     workday: z
@@ -47,46 +35,21 @@ function settingsSchema<I extends InstantKind>(instant: I) {
       })
       .refine((workday) => workday.start < workday.end, { error: 'time.endBeforeStart', path: ['end'] }),
     reminders: z.object({
-      maxPerDay: z.int().min(1).max(24),
-      snoozeMinutes: z.int().min(5).max(60),
+      /** No reminder while the computer is idle (D79: the other reminder options are fixed). */
       skipWhenIdle: z.boolean(),
-      idleThresholdMinutes: z.int().min(1).max(60),
-      openIn: z.enum(['window', 'tab']),
-      requireInteraction: z.boolean(),
-      endOfDayRecap: z.boolean(),
       updatedAt: instant,
     }),
     programs: z.object({
       activeIds: z.array(UuidSchema).min(1).max(10),
-      rotation: z.enum(PROGRAM_ROTATIONS),
       updatedAt: instant,
     }),
     goal: z.object({
-      /** Counted breaks per workday. The effective goal never exceeds `reminders.maxPerDay`. */
+      /** Sessions a day: the goal, which also spaces the reminders out (D76). */
       dailyBreaks: z.int().min(1).max(16),
       updatedAt: instant,
     }),
-    cosmetics: z.object({
-      pot: ContentIdSchema,
-      accessory: ContentIdSchema.nullable(),
-      cardTheme: ContentIdSchema,
-      confetti: ContentIdSchema,
-      soundSet: ContentIdSchema,
-      updatedAt: instant,
-    }),
-    backup: z.object({
-      auto: z.boolean(),
-      everyDays: z.int().min(1).max(30),
-      keep: z.int().min(1).max(20),
-      compress: z.boolean(),
-      updatedAt: instant,
-    }),
-    sync: z.object({ enabled: z.boolean(), updatedAt: instant }),
-    retention: z.object({
-      /** Months of detailed history kept before daily roll-up. */
-      detailMonths: z.union([z.int().min(3).max(120), z.literal('forever')]),
-      updatedAt: instant,
-    }),
+    /** Weekly automatic backups, keeping the last 5 files (D79). */
+    backup: z.object({ auto: z.boolean(), updatedAt: instant }),
   });
 }
 
@@ -99,7 +62,7 @@ export const SETTINGS_SECTIONS = Object.keys(SettingsSchema.shape) as [SettingsS
 /** Default settings. `activeProgramIds` come from the built-in content (core never reads files). */
 export function createDefaultSettings(now: Instant, activeProgramIds: readonly string[]): Settings {
   return SettingsSchema.parse({
-    general: { language: 'auto', theme: 'system', motion: 'system', sounds: false, updatedAt: now },
+    general: { language: 'auto', theme: 'system', updatedAt: now },
     workday: {
       days: [1, 2, 3, 4, 5],
       start: '09:00',
@@ -107,28 +70,9 @@ export function createDefaultSettings(now: Instant, activeProgramIds: readonly s
       lunch: { start: '12:30', end: '13:30' },
       updatedAt: now,
     },
-    reminders: {
-      maxPerDay: 10,
-      snoozeMinutes: 10,
-      skipWhenIdle: true,
-      idleThresholdMinutes: 5,
-      openIn: 'window',
-      requireInteraction: false,
-      endOfDayRecap: false,
-      updatedAt: now,
-    },
-    programs: { activeIds: [...activeProgramIds], rotation: 'balanced', updatedAt: now },
+    reminders: { skipWhenIdle: true, updatedAt: now },
+    programs: { activeIds: [...activeProgramIds], updatedAt: now },
     goal: { dailyBreaks: 6, updatedAt: now },
-    cosmetics: {
-      pot: 'terracotta',
-      accessory: null,
-      cardTheme: 'classic',
-      confetti: 'classic',
-      soundSet: 'chime',
-      updatedAt: now,
-    },
-    backup: { auto: true, everyDays: 7, keep: 5, compress: true, updatedAt: now },
-    sync: { enabled: false, updatedAt: now },
-    retention: { detailMonths: 12, updatedAt: now },
+    backup: { auto: true, updatedAt: now },
   });
 }

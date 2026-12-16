@@ -102,10 +102,7 @@ export async function readProgress(store: ReadStore, today: LocalDate): Promise<
   const isActive = (date: LocalDate) => (counted.get(date) ?? 0) > 0 || restored.has(date);
   const countedToday = counted.get(today) ?? 0;
   const todays = summaries.filter((summary) => summary.localDate === today);
-  const goal = Math.min(
-    todays.find((summary) => count(summary.counted) > 0)?.goalSnapshot ?? settings.goal.dailyBreaks,
-    settings.reminders.maxPerDay,
-  );
+  const goal = todays.find((summary) => count(summary.counted) > 0)?.goalSnapshot ?? settings.goal.dailyBreaks;
   const calendar = { workdays: settings.workday.days };
   const activeDates = [...new Set([...counted.keys(), ...restored])].filter((date) => date <= today && isActive(date));
   return {

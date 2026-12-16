@@ -1,4 +1,5 @@
 import { datesToRollUp, ROLLUP_CHUNK_SESSIONS, rollupCutoff } from '@/core/aggregates/rollup';
+import { DETAIL_MONTHS } from '@/core/schedule/options';
 import { SETTINGS_ROW_ID } from '@/core/schemas/keys';
 import { type LocalDate, localDateOf } from '@/core/time/local-date';
 import type { JobRow } from '@/db/schema';
@@ -31,7 +32,7 @@ export function createMaintenance(
     if (!settings) {
       return undefined;
     }
-    return rollupCutoff(localDateOf(clock.now(), clock.timeZone()), settings.retention.detailMonths);
+    return rollupCutoff(localDateOf(clock.now(), clock.timeZone()), DETAIL_MONTHS);
   }
 
   /**

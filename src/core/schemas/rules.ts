@@ -39,8 +39,6 @@ export const SchedulerRulesSchema = z.object({
     maintenanceHours: z.int().min(1).max(24),
     maintenanceDelayMinutes: z.int().min(1).max(60),
   }),
-  /** "Discreet for a while" duration. */
-  discreetForMinutes: z.int().min(15).max(480),
   /** A break that started but was neither finished nor closed is abandoned after this delay. */
   abandonAfterMinutes: z.int().min(5).max(240),
 });

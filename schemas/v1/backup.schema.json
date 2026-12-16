@@ -276,17 +276,6 @@
                 "dark"
               ]
             },
-            "motion": {
-              "type": "string",
-              "enum": [
-                "system",
-                "reduced",
-                "full"
-              ]
-            },
-            "sounds": {
-              "type": "boolean"
-            },
             "updatedAt": {
               "type": "string",
               "format": "date-time",
@@ -296,8 +285,6 @@
           "required": [
             "language",
             "theme",
-            "motion",
-            "sounds",
             "updatedAt"
           ],
           "additionalProperties": false
@@ -366,35 +353,7 @@
         "reminders": {
           "type": "object",
           "properties": {
-            "maxPerDay": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 24
-            },
-            "snoozeMinutes": {
-              "type": "integer",
-              "minimum": 5,
-              "maximum": 60
-            },
             "skipWhenIdle": {
-              "type": "boolean"
-            },
-            "idleThresholdMinutes": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 60
-            },
-            "openIn": {
-              "type": "string",
-              "enum": [
-                "window",
-                "tab"
-              ]
-            },
-            "requireInteraction": {
-              "type": "boolean"
-            },
-            "endOfDayRecap": {
               "type": "boolean"
             },
             "updatedAt": {
@@ -404,13 +363,7 @@
             }
           },
           "required": [
-            "maxPerDay",
-            "snoozeMinutes",
             "skipWhenIdle",
-            "idleThresholdMinutes",
-            "openIn",
-            "requireInteraction",
-            "endOfDayRecap",
             "updatedAt"
           ],
           "additionalProperties": false
@@ -428,14 +381,6 @@
                 "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
               }
             },
-            "rotation": {
-              "type": "string",
-              "enum": [
-                "sequential",
-                "random",
-                "balanced"
-              ]
-            },
             "updatedAt": {
               "type": "string",
               "format": "date-time",
@@ -444,7 +389,6 @@
           },
           "required": [
             "activeIds",
-            "rotation",
             "updatedAt"
           ],
           "additionalProperties": false
@@ -469,74 +413,10 @@
           ],
           "additionalProperties": false
         },
-        "cosmetics": {
-          "type": "object",
-          "properties": {
-            "pot": {
-              "type": "string",
-              "maxLength": 60,
-              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-            },
-            "accessory": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "maxLength": 60,
-                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "cardTheme": {
-              "type": "string",
-              "maxLength": 60,
-              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-            },
-            "confetti": {
-              "type": "string",
-              "maxLength": 60,
-              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-            },
-            "soundSet": {
-              "type": "string",
-              "maxLength": 60,
-              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-            },
-            "updatedAt": {
-              "type": "string",
-              "format": "date-time",
-              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
-            }
-          },
-          "required": [
-            "pot",
-            "accessory",
-            "cardTheme",
-            "confetti",
-            "soundSet",
-            "updatedAt"
-          ],
-          "additionalProperties": false
-        },
         "backup": {
           "type": "object",
           "properties": {
             "auto": {
-              "type": "boolean"
-            },
-            "everyDays": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 30
-            },
-            "keep": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 20
-            },
-            "compress": {
               "type": "boolean"
             },
             "updatedAt": {
@@ -547,55 +427,6 @@
           },
           "required": [
             "auto",
-            "everyDays",
-            "keep",
-            "compress",
-            "updatedAt"
-          ],
-          "additionalProperties": false
-        },
-        "sync": {
-          "type": "object",
-          "properties": {
-            "enabled": {
-              "type": "boolean"
-            },
-            "updatedAt": {
-              "type": "string",
-              "format": "date-time",
-              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
-            }
-          },
-          "required": [
-            "enabled",
-            "updatedAt"
-          ],
-          "additionalProperties": false
-        },
-        "retention": {
-          "type": "object",
-          "properties": {
-            "detailMonths": {
-              "anyOf": [
-                {
-                  "type": "integer",
-                  "minimum": 3,
-                  "maximum": 120
-                },
-                {
-                  "type": "string",
-                  "const": "forever"
-                }
-              ]
-            },
-            "updatedAt": {
-              "type": "string",
-              "format": "date-time",
-              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
-            }
-          },
-          "required": [
-            "detailMonths",
             "updatedAt"
           ],
           "additionalProperties": false
@@ -607,10 +438,7 @@
         "reminders",
         "programs",
         "goal",
-        "cosmetics",
-        "backup",
-        "sync",
-        "retention"
+        "backup"
       ],
       "description": "All settings, one section per topic, each with its own updatedAt.",
       "additionalProperties": false

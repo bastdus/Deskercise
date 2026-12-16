@@ -58,16 +58,17 @@ describe('automatic backups', () => {
     expect(await app.autoBackup.run()).toBe('not-due');
   });
 
-  it('keep only the last N files they saved', async () => {
+  it('run once a week and keep only the last 5 files they saved', async () => {
     const { app, db, browser, clock } = await profile();
-    await command(app, 'settings.update', { backup: { everyDays: 1, keep: 2 } });
     await doBreak(app);
-    for (let day = 0; day < 4; day++) {
+    for (let week = 0; week < 6; week++) {
       expect(await app.autoBackup.run()).toBe('saved');
+      clock.advance(6 * DAY);
+      expect(await app.autoBackup.run()).toBe('not-due');
       clock.advance(DAY);
     }
-    expect([...browser.state.files.keys()]).toEqual([3, 4]);
-    expect((await getMeta(db, 'autoBackups'))?.map((file) => file.downloadId)).toEqual([3, 4]);
+    expect([...browser.state.files.keys()]).toEqual([2, 3, 4, 5, 6]);
+    expect((await getMeta(db, 'autoBackups'))?.map((file) => file.downloadId)).toEqual([2, 3, 4, 5, 6]);
   });
 
   it('wait while the user is away, and a few hours after a failure', async () => {

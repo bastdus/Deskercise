@@ -1,6 +1,7 @@
 import { Archive } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { BACKUP_OPTIONS } from '@/core/schedule/options';
 import { daysBetween, localDateOf } from '@/core/time/local-date';
 import { readSettings } from '@/db/read/settings';
 import { Button } from '@/ui/components/ui/button';
@@ -47,7 +48,7 @@ export function BackupCard() {
       return {
         lastBackupAt: last?.value,
         autoFailedAt: settings?.backup.auto ? failed?.value : undefined,
-        compress: settings?.backup.compress ?? true,
+        compress: BACKUP_OPTIONS.compress,
       };
     },
     [],
@@ -91,7 +92,7 @@ export function BackupCard() {
             {t('backup.auto.failed', { when: ago(data.autoFailedAt, i18n.language) })}
           </p>
         )}
-        <AutoBackupSettings details />
+        <AutoBackupSettings />
         <div className="flex flex-wrap gap-2">
           <Button size="sm" disabled={!data || busy} onClick={() => void download('full')}>
             {t('backup.download')}

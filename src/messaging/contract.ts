@@ -130,8 +130,6 @@ export const COMMAND_PAYLOADS = {
   /** No reminders until midnight. */
   'schedule.pauseToday': EmptyPayload,
   'schedule.resume': EmptyPayload,
-  /** Breaks keep only discreet exercises for a while ("I'm in a meeting room"). */
-  'schedule.discreetFor': z.object({ minutes: z.int().min(15).max(480) }).strict(),
   /** Development and E2E builds only: show a reminder now. Refused in release builds. */
   'dev.remindNow': EmptyPayload,
   /** A backup file was saved; `until` is the instant it covers up to (its `data.until`). */
@@ -191,7 +189,6 @@ export interface CommandResults {
   'session.snooze': { until: number };
   'schedule.pauseToday': { until: number };
   'schedule.resume': Record<string, never>;
-  'schedule.discreetFor': { until: number };
   'dev.remindNow': Record<string, never>;
   'backup.recorded': { firstBackup: boolean; lastBackupAt: number; writeSeq: number };
   'backup.reminder': { writeSeq: number };

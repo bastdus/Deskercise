@@ -11,7 +11,8 @@ export interface ScheduleInput {
   now: number;
   timeZone: string;
   workday: Pick<Settings['workday'], 'days' | 'start' | 'end' | 'lunch'>;
-  reminders: Pick<Settings['reminders'], 'maxPerDay'> & {
+  reminders: {
+    maxPerDay: number;
     /** From the workday and the sessions a day (`reminderInterval`). */
     intervalMinutes: number;
   };

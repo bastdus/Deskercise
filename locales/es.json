@@ -24,11 +24,9 @@
     "next": "Próxima sesión hacia las {{time}}",
     "paused": "Recordatorios en pausa hasta mañana.",
     "noneScheduled": "No hay recordatorios previstos por ahora.",
-    "discreetUntil": "Modo discreto hasta las {{time}}",
     "breakNow": "Empezar una sesión ahora",
     "pauseToday": "Pausar por hoy",
-    "resume": "Reanudar recordatorios",
-    "discreet": "Discreto 2 h"
+    "resume": "Reanudar recordatorios"
   },
   "session": {
     "title": "Hora de la sesión",
@@ -53,7 +51,6 @@
     "stop": "Detener",
     "shortcuts": "Espacio: pausar · Intro: hecho · S: omitir · Esc: detener",
     "stopIfItHurts": "Para si te duele.",
-    "discreetOnly": "Modo discreto: solo ejercicios discretos.",
     "announceRest": "Descanso. Siguiente: {{name}}",
     "doneTitle": "Sesión completada",
     "stoppedTitle": "Sesión detenida",
@@ -66,8 +63,6 @@
     "safety": "Estos ejercicios son suaves y de bajo impacto. Detente si algo te duele y consulta primero a un profesional de la salud si tienes alguna afección o lesión.",
     "continue": "Continuar",
     "workdayTitle": "Tu jornada",
-    "backupTitle": "Copias de seguridad",
-    "backupDescription": "Una vez por semana, Deskercise guarda una copia de seguridad de tu historial en tu carpeta de descargas. No se envía nada a ningún sitio.",
     "restore": "¿Ya usas Deskercise en otro equipo?"
   },
   "errors": {
@@ -123,13 +118,6 @@
     "partialLoss": "Se han perdido algunos cambios recientes en los datos de Deskercise. Tu nivel, tus XP, tu racha, tus insignias y tus ajustes se han restaurado a partir de una copia guardada en este dispositivo.",
     "dismiss": "Entendido"
   },
-  "storage": {
-    "title": "Almacenamiento",
-    "persisted": "Tu navegador conserva los datos de Deskercise incluso cuando falta espacio.",
-    "notPersisted": "Tu navegador puede borrar los datos de Deskercise si falta espacio.",
-    "usage": "Deskercise usa {{size}}.",
-    "ask": "Pedir al navegador que los conserve"
-  },
   "backup": {
     "title": "Copias de seguridad",
     "description": "Una copia de seguridad contiene tu historial, tu progreso, tus ejercicios, tus programas y tus ajustes. Guarda una copia en un lugar seguro, por ejemplo en otro disco.",
@@ -175,19 +163,7 @@
     },
     "auto": {
       "label": "Guardar una copia de seguridad automáticamente",
-      "frequency": "Frecuencia",
-      "everyDay": "Cada día",
-      "everyWeek": "Cada semana",
-      "everyTwoWeeks": "Cada 2 semanas",
-      "everyMonth": "Cada mes",
-      "everyDays_one": "Cada día",
-      "everyDays_many": "Cada {{count}} días",
-      "everyDays_other": "Cada {{count}} días",
-      "keepLabel": "Archivos que conservar",
-      "keep_one": "Conservar el último archivo",
-      "keep_many": "Conservar los últimos {{count}} archivos",
-      "keep_other": "Conservar los últimos {{count}} archivos",
-      "where": "Las copias automáticas se guardan en la carpeta Deskercise de tus descargas, cuando estás frente al ordenador.",
+      "where": "Una vez por semana, en la carpeta Deskercise de tus Descargas. Se guardan los 5 últimos archivos.",
       "failed": "La última copia automática no funcionó ({{when}}). Se volverá a intentar más tarde."
     },
     "reminder": {
@@ -442,12 +418,7 @@
     "lunchEnd": "Comida hasta",
     "goal": "Sesiones al día",
     "reminderEvery": "Un aviso cada {{minutes}} min, más o menos",
-    "snooze": "Posponer",
-    "openIn": "Abrir las sesiones en",
-    "openInWindow": "Una ventana pequeña",
-    "openInTab": "Una pestaña",
     "skipWhenIdle": "Sin recordatorios cuando no estoy frente al ordenador",
-    "requireInteraction": "Mantener los recordatorios en pantalla hasta que responda",
     "errors": {
       "noDays": "Elige al menos un día laborable.",
       "endBeforeStart": "La jornada debe terminar después de empezar.",

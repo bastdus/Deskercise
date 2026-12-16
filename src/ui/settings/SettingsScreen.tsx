@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackupCard } from '@/ui/backup/BackupCard';
 import { PreferencesForm } from '@/ui/components/PreferencesForm';
-import { StorageCard } from '@/ui/components/StorageCard';
 import { Card, CardContent, CardHeader, CardTitle } from '@/ui/components/ui/card';
 import { ScheduleForm } from '@/ui/schedule/ScheduleForm';
 
@@ -34,7 +33,6 @@ export function SettingsScreen({ section }: { section?: 'backup' }) {
         </CardContent>
       </Card>
       <BackupCard />
-      <StorageCard />
       <p className="text-muted-foreground text-xs">{t('common.privacy')}</p>
     </div>
   );

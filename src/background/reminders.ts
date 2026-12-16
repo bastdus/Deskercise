@@ -3,6 +3,7 @@ import { badgeText } from '@/core/gamification/days';
 import { localizeTexts } from '@/core/i18n/content';
 import { isLanguagePreference, type Language, resolveLanguage } from '@/core/i18n/languages';
 import { endOfLocalDay, nextReminderAt, reminderInterval, type ScheduleInput } from '@/core/schedule/next-reminder';
+import { REMINDER_OPTIONS } from '@/core/schedule/options';
 import type { Session } from '@/core/schemas/history';
 import { SETTINGS_ROW_ID } from '@/core/schemas/keys';
 import type { Exercise } from '@/core/schemas/library';
@@ -91,12 +92,9 @@ export function createReminderService(context: BackgroundContext, platform: Remi
       timeZone,
       workday: current.workday,
       reminders: {
-        maxPerDay: current.reminders.maxPerDay,
+        maxPerDay: REMINDER_OPTIONS.maxPerDay,
         // One setting: the sessions a day space the reminders out (D76).
-        intervalMinutes: reminderInterval(
-          current.workday,
-          Math.min(current.goal.dailyBreaks, current.reminders.maxPerDay),
-        ),
+        intervalMinutes: reminderInterval(current.workday, current.goal.dailyBreaks),
       },
       remindersToday,
       runtime: state,
@@ -136,25 +134,25 @@ export function createReminderService(context: BackgroundContext, platform: Remi
     return (await db.programs.toArray()).find((row) => row.deletedAt === undefined);
   }
 
-  async function planFor(program: ProgramRow, state: RuntimeState): Promise<SessionPlan> {
+  async function planFor(program: ProgramRow): Promise<SessionPlan> {
     const exercises = await db.exercises.bulkGet(program.steps.map((step) => step.exerciseId));
     const byId = new Map<string, Exercise>(
       exercises.flatMap((exercise) => (exercise ? [[exercise.id, exercise] as const] : [])),
     );
-    return planSession(program, byId, { discreet: (state.discreetUntil ?? 0) > clock.now() });
+    return planSession(program, byId);
   }
 
-  async function notify(session: Session, current: Settings, state: RuntimeState): Promise<void> {
+  async function notify(session: Session, current: Settings, _state: RuntimeState): Promise<void> {
     const { t, language } = await languageOf(current);
     const program = await programFor(current, session.programId);
-    const plan = program ? await planFor(program, state) : undefined;
+    const plan = program ? await planFor(program) : undefined;
     const seconds = (plan?.steps ?? []).reduce((total, step) => total + step.seconds, 0);
     const name = program ? localizeTexts(program, language).name : '';
     await platform.showNotification(session.id, {
       title: t('reminder.title'),
       message: t('reminder.message', { program: name, minutes: Math.max(1, Math.ceil(seconds / 60)) }),
-      buttons: [t('reminder.start'), t('reminder.snooze', { minutes: current.reminders.snoozeMinutes })],
-      requireInteraction: current.reminders.requireInteraction,
+      buttons: [t('reminder.start'), t('reminder.snooze', { minutes: REMINDER_OPTIONS.snoozeMinutes })],
+      requireInteraction: REMINDER_OPTIONS.requireInteraction,
     });
   }
 
@@ -193,7 +191,7 @@ export function createReminderService(context: BackgroundContext, platform: Remi
     if (!program) {
       return state;
     }
-    const plan = await planFor(program, state);
+    const plan = await planFor(program);
     const deviceId = (await getMeta(db, 'deviceId')) ?? '';
     const session = createSession({
       id: context.newId(),
@@ -245,7 +243,7 @@ export function createReminderService(context: BackgroundContext, platform: Remi
     const due = nextReminderAt(await scheduleInput(state, current));
     if (due !== undefined && due <= now + DUE_TOLERANCE) {
       if (current.reminders.skipWhenIdle) {
-        const idle = await platform.idleState(current.reminders.idleThresholdMinutes * 60);
+        const idle = await platform.idleState(REMINDER_OPTIONS.idleThresholdMinutes * 60);
         if (idle !== 'active') {
           // Away from the desk: no reminder and nothing missed. The next one comes one interval
           // after the user is back (`onIdleChange`).
@@ -332,8 +330,8 @@ export function createReminderService(context: BackgroundContext, platform: Remi
     /** Browser start or extension install: reminders wait one interval from now. */
     onBrowserStart: guarded(async () => {
       await platform.ensureAlarms();
-      const current = await settings();
-      platform.setIdleThreshold(current.reminders.idleThresholdMinutes * 60);
+      const _current = await settings();
+      platform.setIdleThreshold(REMINDER_OPTIONS.idleThresholdMinutes * 60);
       await reschedule({ ...(await readState()), activeSince: clock.now() });
     }),
     onIdleChange: guarded(async (idle: IdleState) => {
@@ -350,13 +348,13 @@ export function createReminderService(context: BackgroundContext, platform: Remi
     }),
     /** Settings, time off or the pause changed. */
     reschedule: guarded(async () => {
-      const current = await settings();
-      platform.setIdleThreshold(current.reminders.idleThresholdMinutes * 60);
+      const _current = await settings();
+      platform.setIdleThreshold(REMINDER_OPTIONS.idleThresholdMinutes * 60);
       await reschedule(await readState());
     }),
     /** Open the break page where the user wants it (a small window by default). */
     openBreak: guarded(async (sessionId?: string) => {
-      await platform.openSession(sessionId, (await settings()).reminders.openIn);
+      await platform.openSession(sessionId, REMINDER_OPTIONS.openIn);
     }),
     /** Dev and E2E builds only: remind now, whatever the schedule says. */
     remindNow: guarded(async () => {
@@ -375,7 +373,7 @@ export function createReminderService(context: BackgroundContext, platform: Remi
           if (!program) {
             throw new CommandFailure({ code: 'invalid', messageKey: 'errors.programNotFound' });
           }
-          const plan = await planFor(program, state);
+          const plan = await planFor(program);
           session = createSession({
             id: context.newId(),
             deviceId: (await getMeta(db, 'deviceId')) ?? '',
@@ -399,9 +397,7 @@ export function createReminderService(context: BackgroundContext, platform: Remi
           await reschedule(rest);
         }
         const program = await programFor(current, session.programId);
-        const plan = program
-          ? await planFor(program, state)
-          : { programId: '', steps: [], restSeconds: 0, discreetOnly: false };
+        const plan = program ? await planFor(program) : { programId: '', steps: [], restSeconds: 0 };
         return { session, plan };
       }),
 
@@ -453,11 +449,11 @@ export function createReminderService(context: BackgroundContext, platform: Remi
     snooze: (sessionId: string): Promise<{ until: number }> =>
       queue(async () => {
         await context.writable();
-        const current = await settings();
+        const _current = await settings();
         const now = clock.now();
         await answer(sessionId, { type: 'snooze', at: now });
         await platform.clearNotification(sessionId);
-        const until = now + current.reminders.snoozeMinutes * MINUTE;
+        const until = now + REMINDER_OPTIONS.snoozeMinutes * MINUTE;
         await reschedule({ ...(await readState()), pendingSessionId: sessionId, snoozedUntil: until });
         return { until };
       }),
@@ -475,14 +471,6 @@ export function createReminderService(context: BackgroundContext, platform: Remi
         await context.writable();
         const { pausedUntil: _paused, ...rest } = await readState();
         await reschedule(rest);
-      }),
-
-    discreetFor: (minutes: number): Promise<{ until: number }> =>
-      queue(async () => {
-        await context.writable();
-        const until = clock.now() + minutes * MINUTE;
-        await platform.writeRuntime({ ...(await readState()), discreetUntil: until });
-        return { until };
       }),
   };
 }

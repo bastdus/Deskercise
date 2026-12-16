@@ -3,6 +3,7 @@ import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { localizeTexts } from '@/core/i18n/content';
 import { programSeconds } from '@/core/library/duration';
+import { REMINDER_OPTIONS } from '@/core/schedule/options';
 import type { Session } from '@/core/schemas/history';
 import type { ExerciseRow, ProgramRow } from '@/core/schemas/rows';
 import type { SessionPlan } from '@/core/session/plan';
@@ -169,7 +170,7 @@ export function SessionScreen() {
   const program = programId ? programs.get(programId) : undefined;
   const available = program?.steps.filter((step) => exercises.get(step.exerciseId)?.deletedAt === undefined) ?? [];
   const seconds = program ? programSeconds({ ...program, steps: available }, exercises) : 0;
-  const snoozeMinutes = data.settings?.reminders.snoozeMinutes ?? 10;
+  const snoozeMinutes = REMINDER_OPTIONS.snoozeMinutes;
 
   return (
     <Frame>
@@ -347,8 +348,6 @@ function Running({ runner, dispatch, exercises, programName, onStop, error }: Ru
         </p>
         {paused && <p className="font-medium text-sm">{t('session.paused')}</p>}
       </div>
-
-      {plan.discreetOnly && <p className="text-muted-foreground text-sm">{t('session.discreetOnly')}</p>}
 
       <div className="flex flex-wrap gap-2">
         <Button onClick={() => act(isRest ? 'skip' : 'done')}>{t(isRest ? 'session.skipRest' : 'session.done')}</Button>

@@ -24,11 +24,9 @@
     "next": "Nächste Einheit gegen {{time}}",
     "paused": "Erinnerungen bis morgen pausiert.",
     "noneScheduled": "Gerade ist keine Erinnerung geplant.",
-    "discreetUntil": "Diskreter Modus bis {{time}}",
     "breakNow": "Jetzt eine Einheit starten",
     "pauseToday": "Heute pausieren",
-    "resume": "Erinnerungen fortsetzen",
-    "discreet": "2 Std. diskret"
+    "resume": "Erinnerungen fortsetzen"
   },
   "session": {
     "title": "Zeit für eine Einheit",
@@ -52,7 +50,6 @@
     "stop": "Beenden",
     "shortcuts": "Leertaste: anhalten · Eingabe: fertig · S: überspringen · Esc: beenden",
     "stopIfItHurts": "Hör auf, wenn es wehtut.",
-    "discreetOnly": "Diskreter Modus: nur unauffällige Übungen.",
     "announceRest": "Erholung. Als Nächstes: {{name}}",
     "doneTitle": "Einheit geschafft",
     "stoppedTitle": "Einheit beendet",
@@ -65,8 +62,6 @@
     "safety": "Diese Übungen sind sanft und gelenkschonend. Hör auf, wenn etwas schmerzt, und sprich vorher mit medizinischem Fachpersonal, wenn du eine Erkrankung oder Verletzung hast.",
     "continue": "Weiter",
     "workdayTitle": "Dein Arbeitstag",
-    "backupTitle": "Sicherungen",
-    "backupDescription": "Einmal pro Woche speichert Deskercise eine Sicherungsdatei deines Verlaufs in deinen Downloads. Nichts wird irgendwohin gesendet.",
     "restore": "Du nutzt Deskercise schon auf einem anderen Computer?"
   },
   "errors": {
@@ -122,13 +117,6 @@
     "partialLoss": "Einige neuere Änderungen an den Daten von Deskercise gingen verloren. Level, XP, Serie, Abzeichen und Einstellungen wurden aus einer auf diesem Gerät gespeicherten Kopie wiederhergestellt.",
     "dismiss": "OK"
   },
-  "storage": {
-    "title": "Speicher",
-    "persisted": "Dein Browser behält die Daten von Deskercise auch bei knappem Speicherplatz.",
-    "notPersisted": "Dein Browser kann die Daten von Deskercise löschen, wenn der Speicherplatz knapp wird.",
-    "usage": "Deskercise belegt {{size}}.",
-    "ask": "Browser bitten, sie zu behalten"
-  },
   "backup": {
     "title": "Sicherungen",
     "description": "Eine Sicherungsdatei enthält deinen Verlauf, deinen Fortschritt, deine Übungen, Programme und Einstellungen. Bewahre eine Kopie an einem sicheren Ort auf, zum Beispiel auf einem anderen Laufwerk.",
@@ -174,17 +162,7 @@
     },
     "auto": {
       "label": "Automatisch eine Sicherung speichern",
-      "frequency": "Wie oft",
-      "everyDay": "Jeden Tag",
-      "everyWeek": "Jede Woche",
-      "everyTwoWeeks": "Alle 2 Wochen",
-      "everyMonth": "Jeden Monat",
-      "everyDays_one": "Jeden Tag",
-      "everyDays_other": "Alle {{count}} Tage",
-      "keepLabel": "Aufzubewahrende Dateien",
-      "keep_one": "Die letzte Datei behalten",
-      "keep_other": "Die letzten {{count}} Dateien behalten",
-      "where": "Automatische Sicherungen landen im Ordner Deskercise in deinen Downloads, wenn du am Computer bist.",
+      "where": "Einmal pro Woche, im Ordner Deskercise in deinen Downloads. Die letzten 5 Dateien bleiben erhalten.",
       "failed": "Die letzte automatische Sicherung hat nicht geklappt ({{when}}). Sie wird später erneut versucht."
     },
     "reminder": {
@@ -431,12 +409,7 @@
     "lunchEnd": "Mittag bis",
     "goal": "Einheiten pro Tag",
     "reminderEvery": "Etwa alle {{minutes}} Min. eine Erinnerung",
-    "snooze": "Verschieben um",
-    "openIn": "Einheiten öffnen in",
-    "openInWindow": "Einem kleinen Fenster",
-    "openInTab": "Einem Browser-Tab",
     "skipWhenIdle": "Keine Erinnerungen, wenn ich nicht am Computer bin",
-    "requireInteraction": "Erinnerungen sichtbar lassen, bis ich antworte",
     "errors": {
       "noDays": "Wähle mindestens einen Arbeitstag.",
       "endBeforeStart": "Der Arbeitstag muss nach seinem Beginn enden.",

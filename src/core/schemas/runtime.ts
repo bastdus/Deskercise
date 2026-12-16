@@ -15,8 +15,6 @@ export const RuntimeStateSchema = z.object({
   lastBreakEndAt: InstantSchema.optional(),
   /** "Pause for today": no reminders before this instant. */
   pausedUntil: InstantSchema.optional(),
-  /** "Discreet for 2 hours": sessions keep only discreet exercises until then. */
-  discreetUntil: InstantSchema.optional(),
   /** The reminder waiting for an answer, and when a snoozed one comes back. */
   pendingSessionId: UuidSchema.optional(),
   snoozedUntil: InstantSchema.optional(),

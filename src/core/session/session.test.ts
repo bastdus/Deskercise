@@ -43,21 +43,11 @@ describe('session plan', () => {
   };
 
   it('keeps existing exercises with their measure and length', () => {
-    const plan = planSession(program, exercises, { discreet: false });
+    const plan = planSession(program, exercises);
     expect(plan.steps).toEqual([
       { index: 0, exerciseId: 'a', measure: { kind: 'duration', seconds: 30 }, seconds: 30 },
       { index: 1, exerciseId: 'b', measure: { kind: 'duration', seconds: 10 }, seconds: 10 },
     ]);
-    expect(plan.discreetOnly).toBe(false);
-  });
-
-  it('keeps only discreet exercises in discreet mode, but never empties a break', () => {
-    const plan = planSession(program, exercises, { discreet: true });
-    expect(plan.steps.map((step) => step.exerciseId)).toEqual(['a']);
-    expect(plan.discreetOnly).toBe(true);
-    const loud = planSession({ ...program, steps: [{ exerciseId: 'b' }] }, exercises, { discreet: true });
-    expect(loud.steps.map((step) => step.exerciseId)).toEqual(['b']);
-    expect(loud.discreetOnly).toBe(false);
   });
 });
 

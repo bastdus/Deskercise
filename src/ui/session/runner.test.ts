@@ -5,7 +5,6 @@ import { runnerReducer, runnerReport, startRunner } from './runner';
 const plan: SessionPlan = {
   programId: 'p',
   restSeconds: 5,
-  discreetOnly: false,
   steps: [
     { index: 0, exerciseId: 'a', measure: { kind: 'duration', seconds: 10 }, seconds: 10 },
     { index: 1, exerciseId: 'b', measure: { kind: 'duration', seconds: 10 }, seconds: 10 },

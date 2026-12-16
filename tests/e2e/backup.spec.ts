@@ -131,19 +131,19 @@ test('automatic backups: saved by the background, old files deleted, reminder wh
   await doBreak(page, extensionUrl('session.html'));
   await page.goto(extensionUrl('options.html#/settings'));
   await expect(page.getByLabel('Save a backup automatically')).toBeChecked();
-  await expect(page.getByLabel('How often')).toHaveValue('7');
+  await expect(
+    page.getByText('Once a week, in the Deskercise folder of your Downloads.', { exact: false }),
+  ).toBeVisible();
 
-  // Keep one file: the second automatic backup deletes the first one's file.
-  expect(await command(page, 'settings.update', { backup: { keep: 1 } })).toMatchObject({ ok: true });
+  // Each automatic backup is a file in Downloads.
   expect(await command(page, 'dev.autoBackup', {})).toMatchObject({ ok: true, result: { outcome: 'saved' } });
   expect(await command(page, 'dev.autoBackup', {})).toMatchObject({ ok: true, result: { outcome: 'saved' } });
   const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent('serviceworker'));
   const files = await worker.evaluate(async () =>
     (await chrome.downloads.search({})).map((item) => ({ state: item.state, size: item.fileSize })),
   );
-  expect(files).toHaveLength(1);
-  expect(files[0]?.state).toBe('complete');
-  expect(files[0]?.size).toBeGreaterThan(0);
+  expect(files).toHaveLength(2);
+  expect(files.every((file) => file.state === 'complete' && (file.size ?? 0) > 0)).toBe(true);
   await expect(page.getByText('Last backup: today.')).toBeVisible();
 
   // Turned off: the reminder shows on every tab until answered.

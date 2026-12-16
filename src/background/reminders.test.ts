@@ -140,13 +140,6 @@ describe('reminders', () => {
     expect(await db.sessions.count()).toBe(1);
   });
 
-  it('keeps only discreet exercises while discreet mode is on', async () => {
-    const { app } = await started();
-    ok(await command(app, 'schedule.discreetFor', { minutes: 120 }));
-    const { plan } = ok(await command(app, 'session.start', {}));
-    expect(plan.discreetOnly).toBe(true);
-  });
-
   it('does not remind someone away from the desk, and waits an interval after they return', async () => {
     const { app, db, browser, fireReminder, profile } = await started();
     browser.idle = 'locked';
@@ -171,14 +164,9 @@ describe('reminders', () => {
   it('follows settings changes at once', async () => {
     const { app, browser } = await started();
     // 16 sessions a day space reminders 25 min apart.
-    ok(
-      await command(app, 'settings.update', {
-        goal: { dailyBreaks: 16 },
-        reminders: { maxPerDay: 16, idleThresholdMinutes: 10 },
-      }),
-    );
+    ok(await command(app, 'settings.update', { goal: { dailyBreaks: 16 } }));
     expect(browser.reminderAlarm).toBe(at('2026-12-15', '10:25'));
-    expect(browser.idleThreshold).toBe(600);
+    expect(browser.idleThreshold).toBe(300);
   });
 
   it('closes forgotten breaks on the next tick', async () => {

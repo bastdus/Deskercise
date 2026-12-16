@@ -24,11 +24,9 @@
     "next": "Próxima sessão por volta das {{time}}",
     "paused": "Lembretes pausados até amanhã.",
     "noneScheduled": "Nenhum lembrete previsto por agora.",
-    "discreetUntil": "Modo discreto até às {{time}}",
     "breakNow": "Começar uma sessão agora",
     "pauseToday": "Pausar por hoje",
-    "resume": "Retomar lembretes",
-    "discreet": "Discreto por 2 h"
+    "resume": "Retomar lembretes"
   },
   "session": {
     "title": "Hora da sessão",
@@ -53,7 +51,6 @@
     "stop": "Parar",
     "shortcuts": "Espaço: pausar · Enter: feito · S: avançar · Esc: parar",
     "stopIfItHurts": "Pare se doer.",
-    "discreetOnly": "Modo discreto: apenas exercícios discretos.",
     "announceRest": "Descanso. A seguir: {{name}}",
     "doneTitle": "Sessão concluída",
     "stoppedTitle": "Sessão interrompida",
@@ -66,8 +63,6 @@
     "safety": "Estes exercícios são suaves e de baixo impacto. Pare se algo doer e fale primeiro com um profissional de saúde se tiver alguma doença ou lesão.",
     "continue": "Continuar",
     "workdayTitle": "O seu dia de trabalho",
-    "backupTitle": "Backups",
-    "backupDescription": "Uma vez por semana, o Deskercise cria um arquivo de backup do seu histórico na pasta de downloads. Nada é enviado para lugar nenhum.",
     "restore": "Já usa o Deskercise em outro computador?"
   },
   "errors": {
@@ -123,13 +118,6 @@
     "partialLoss": "Algumas alterações recentes nos dados do Deskercise foram perdidas. O seu nível, XP, sequência, medalhas e configurações foram restaurados a partir de uma cópia guardada neste dispositivo.",
     "dismiss": "OK"
   },
-  "storage": {
-    "title": "Armazenamento",
-    "persisted": "O navegador mantém os dados do Deskercise mesmo quando falta espaço.",
-    "notPersisted": "O navegador pode apagar os dados do Deskercise se faltar espaço.",
-    "usage": "O Deskercise usa {{size}}.",
-    "ask": "Pedir ao navegador que mantenha os dados"
-  },
   "backup": {
     "title": "Backups",
     "description": "Um backup guarda o seu histórico, o seu progresso, os seus exercícios, programas e configurações. Guarde uma cópia em lugar seguro, por exemplo em outro disco.",
@@ -175,19 +163,7 @@
     },
     "auto": {
       "label": "Fazer backup automaticamente",
-      "frequency": "Frequência",
-      "everyDay": "Todos os dias",
-      "everyWeek": "Toda semana",
-      "everyTwoWeeks": "A cada 2 semanas",
-      "everyMonth": "Todo mês",
-      "everyDays_one": "Todos os dias",
-      "everyDays_many": "A cada {{count}} dias",
-      "everyDays_other": "A cada {{count}} dias",
-      "keepLabel": "Arquivos a manter",
-      "keep_one": "Manter o último arquivo",
-      "keep_many": "Manter os últimos {{count}} arquivos",
-      "keep_other": "Manter os últimos {{count}} arquivos",
-      "where": "Os backups automáticos vão para a pasta Deskercise dos seus downloads, quando você está no computador.",
+      "where": "Uma vez por semana, na pasta Deskercise dos seus downloads. Os últimos 5 arquivos são guardados.",
       "failed": "O último backup automático não funcionou ({{when}}). Ele vai ser tentado de novo mais tarde."
     },
     "reminder": {
@@ -442,12 +418,7 @@
     "lunchEnd": "Almoço até",
     "goal": "Sessões por dia",
     "reminderEvery": "Um lembrete a cada {{minutes}} min, mais ou menos",
-    "snooze": "Adiar por",
-    "openIn": "Abrir as sessões em",
-    "openInWindow": "Uma janela pequena",
-    "openInTab": "Uma aba do navegador",
     "skipWhenIdle": "Sem lembretes quando não estiver no computador",
-    "requireInteraction": "Manter os lembretes na tela até eu responder",
     "errors": {
       "noDays": "Escolha pelo menos um dia de trabalho.",
       "endBeforeStart": "O dia de trabalho deve terminar depois de começar.",

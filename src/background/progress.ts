@@ -53,10 +53,7 @@ export function createProgress({ db, clock }: BackgroundContext, rules: Rules) {
   const calendar = (current: Settings): DayCalendar => ({ workdays: current.workday.days });
 
   const effectiveGoal = (summary: DailySummary | undefined, current: Settings) =>
-    Math.min(
-      summary && summary.counted > 0 ? summary.goalSnapshot : current.goal.dailyBreaks,
-      current.reminders.maxPerDay,
-    );
+    summary && summary.counted > 0 ? summary.goalSnapshot : current.goal.dailyBreaks;
 
   /** Rebuild one day's summary from its rows, and move the lifetime totals by the difference. */
   async function refreshDay(localDate: LocalDate, deviceId: string): Promise<DailySummary> {
@@ -265,10 +262,7 @@ export function createProgress({ db, clock }: BackgroundContext, rules: Rules) {
       streakFactsOf(current),
     ]);
     const counted = summaries.reduce((sum, summary) => sum + summary.counted, 0);
-    const goal = Math.min(
-      summaries.find((summary) => summary.counted > 0)?.goalSnapshot ?? current.goal.dailyBreaks,
-      current.reminders.maxPerDay,
-    );
+    const goal = summaries.find((summary) => summary.counted > 0)?.goalSnapshot ?? current.goal.dailyBreaks;
     return { counted, goal, workday: isWorkday(localDate, calendar(current)), streak: goalStreak(localDate, facts) };
   }
 

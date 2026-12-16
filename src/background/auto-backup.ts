@@ -1,5 +1,6 @@
 import { autoBackupDue, pruneAutoBackups } from '@/core/backup/auto';
 import { backupFileName } from '@/core/backup/encode';
+import { BACKUP_OPTIONS } from '@/core/schedule/options';
 import { SETTINGS_ROW_ID } from '@/core/schemas/keys';
 import { localDateOf } from '@/core/time/local-date';
 import { getMeta, getMetaValues, setMeta } from '@/db/meta';
@@ -87,7 +88,7 @@ export function createAutoBackup({ db, clock, commit, writable }: BackgroundCont
       }
       const meta = await getMetaValues(db, ['lastBackupAt', 'autoBackupFailedAt']);
       const due = autoBackupDue({
-        settings,
+        settings: { auto: settings.auto, everyDays: BACKUP_OPTIONS.everyDays },
         lastBackupAt: meta.lastBackupAt,
         lastFailureAt: meta.autoBackupFailedAt,
         hasHistory: (await db.sessions.count()) > 0 || (await db.dailySummaries.count()) > 0,
@@ -102,7 +103,7 @@ export function createAutoBackup({ db, clock, commit, writable }: BackgroundCont
       await writable();
       let saved: { downloadId: number; at: number };
       try {
-        saved = await save(settings.compress);
+        saved = await save(BACKUP_OPTIONS.compress);
       } catch (error) {
         console.warn('Deskercise: automatic backup failed', error);
         await commit(['meta'], () => setMeta(db, 'autoBackupFailedAt', clock.now()));
@@ -111,7 +112,7 @@ export function createAutoBackup({ db, clock, commit, writable }: BackgroundCont
       const { result: removed } = await commit(RECORD_BACKUP_TABLES, async () => {
         await recordBackup(db, { until: saved.at, now: clock.now(), timeZone: clock.timeZone() });
         await db.meta.delete('autoBackupFailedAt');
-        const files = pruneAutoBackups([...((await getMeta(db, 'autoBackups')) ?? []), saved], settings.keep);
+        const files = pruneAutoBackups([...((await getMeta(db, 'autoBackups')) ?? []), saved], BACKUP_OPTIONS.keep);
         await setMeta(db, 'autoBackups', files.kept);
         return files.removed;
       });

@@ -3,11 +3,10 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { localizeTexts } from '@/core/i18n/content';
 import { compareNames } from '@/core/library/filter';
-import { readSettings } from '@/db/read/settings';
+import { REMINDER_OPTIONS } from '@/core/schedule/options';
 import { openSessionPage } from '@/platform/runtime';
 import { Button } from '@/ui/components/ui/button';
 import { useCommand } from '@/ui/hooks/use-command';
-import { useDbQuery } from '@/ui/hooks/use-db-query';
 import { cn } from '@/ui/lib/cn';
 import { ACCENT_CLASSES } from '@/ui/library/format';
 import { ProgramDetails } from '@/ui/library/ProgramDetails';
@@ -25,7 +24,6 @@ export function HomeScreen() {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
   const data = useLibrary();
-  const openIn = useDbQuery(['settings'], async (store) => (await readSettings(store))?.reminders.openIn, []);
   const { run, error } = useCommand();
   const [open, toggle] = useToggleSet();
   // The card moves at once; the database read that follows the write confirms it.
@@ -93,7 +91,7 @@ export function HomeScreen() {
                         className="shrink-0"
                         aria-label={t('home.start', { name })}
                         title={t('home.start', { name })}
-                        onClick={() => void openSessionPage(undefined, openIn ?? 'window').then(closeIfPopup)}
+                        onClick={() => void openSessionPage(undefined, REMINDER_OPTIONS.openIn).then(closeIfPopup)}
                       >
                         <Play aria-hidden="true" />
                       </Button>

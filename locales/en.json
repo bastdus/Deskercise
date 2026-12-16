@@ -24,11 +24,9 @@
     "next": "Next session around {{time}}",
     "paused": "Reminders paused until tomorrow.",
     "noneScheduled": "No reminder planned for now.",
-    "discreetUntil": "Discreet mode until {{time}}",
     "breakNow": "Start a session now",
     "pauseToday": "Pause for today",
-    "resume": "Resume reminders",
-    "discreet": "Discreet for 2 h"
+    "resume": "Resume reminders"
   },
   "session": {
     "title": "Session time",
@@ -52,7 +50,6 @@
     "stop": "Stop",
     "shortcuts": "Space: pause · Enter: done · S: skip · Esc: stop",
     "stopIfItHurts": "Stop if it hurts.",
-    "discreetOnly": "Discreet mode: only exercises you can do discreetly.",
     "announceRest": "Rest. Next: {{name}}",
     "doneTitle": "Session done",
     "stoppedTitle": "Session stopped",
@@ -65,8 +62,6 @@
     "safety": "These exercises are gentle and low impact. Stop if anything hurts, and talk to a health professional first if you have a medical condition or an injury.",
     "continue": "Continue",
     "workdayTitle": "Your workday",
-    "backupTitle": "Backups",
-    "backupDescription": "Once a week, Deskercise saves a backup file of your history to your Downloads folder. Nothing is sent anywhere.",
     "restore": "Already using Deskercise on another computer?"
   },
   "errors": {
@@ -122,13 +117,6 @@
     "partialLoss": "Some recent changes were lost from Deskercise's storage. Your level, XP, streak, badges and settings were restored from a copy saved on this device.",
     "dismiss": "OK"
   },
-  "storage": {
-    "title": "Storage",
-    "persisted": "Your browser keeps Deskercise's data even when space runs low.",
-    "notPersisted": "Your browser may delete Deskercise's data if space runs low.",
-    "usage": "Deskercise uses {{size}}.",
-    "ask": "Ask the browser to keep it"
-  },
   "backup": {
     "title": "Backups",
     "description": "A backup file holds your history, progress, exercises, programs and settings. Keep a copy somewhere safe, such as another drive.",
@@ -174,17 +162,7 @@
     },
     "auto": {
       "label": "Save a backup automatically",
-      "frequency": "How often",
-      "everyDay": "Every day",
-      "everyWeek": "Every week",
-      "everyTwoWeeks": "Every 2 weeks",
-      "everyMonth": "Every month",
-      "everyDays_one": "Every day",
-      "everyDays_other": "Every {{count}} days",
-      "keepLabel": "Files to keep",
-      "keep_one": "Keep the last file",
-      "keep_other": "Keep the last {{count}} files",
-      "where": "Automatic backups go to the Deskercise folder in your Downloads, when you are at your computer.",
+      "where": "Once a week, in the Deskercise folder of your Downloads. The last 5 files are kept.",
       "failed": "The last automatic backup did not work ({{when}}). It will try again later."
     },
     "reminder": {
@@ -431,12 +409,7 @@
     "lunchEnd": "Lunch until",
     "goal": "Sessions per day",
     "reminderEvery": "A reminder about every {{minutes}} min",
-    "snooze": "Snooze for",
-    "openIn": "Open sessions in",
-    "openInWindow": "A small window",
-    "openInTab": "A browser tab",
     "skipWhenIdle": "No reminders when I'm away from the computer",
-    "requireInteraction": "Keep reminders on screen until I answer",
     "errors": {
       "noDays": "Choose at least one work day.",
       "endBeforeStart": "The workday must end after it starts.",

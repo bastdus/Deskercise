@@ -181,7 +181,7 @@ export function* generateDataset(options: DatasetOptions): Generator<DayBatch, D
         if (!program) {
           throw new Error('No program to plan breaks from.');
         }
-        const plan = planSession(program, exercises, { discreet: false });
+        const plan = planSession(program, exercises);
         const id = uuid(next);
         const base: Session = {
           id,

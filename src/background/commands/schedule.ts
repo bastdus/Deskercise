@@ -2,9 +2,9 @@ import type { CommandHandlers } from '@/messaging/server';
 import type { BackgroundContext } from '../context';
 import type { ReminderService } from '../reminders';
 
-type ScheduleCommands = 'schedule.pauseToday' | 'schedule.resume' | 'schedule.discreetFor';
+type ScheduleCommands = 'schedule.pauseToday' | 'schedule.resume';
 
-/** Pause and discreet mode. Each change re-arms the next reminder. */
+/** Pausing reminders for today. Each change re-arms the next reminder. */
 export function scheduleHandlers(
   _context: BackgroundContext,
   reminders: ReminderService,
@@ -15,6 +15,5 @@ export function scheduleHandlers(
       await reminders.resume();
       return {};
     },
-    'schedule.discreetFor': ({ minutes }) => reminders.discreetFor(minutes),
   };
 }

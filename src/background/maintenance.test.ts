@@ -101,15 +101,13 @@ describe('rollup', () => {
     expect((await visible(db)).totals).toEqual(expected.totals);
   });
 
-  it('keeps detail forever when asked, and follows a shorter retention', async () => {
+  it('keeps 12 months of detail', async () => {
     const { profile, app, db } = await history([{ date: '2025-01-06', breaks: 1 }]);
-    ok(await command(app, 'settings.update', { retention: { detailMonths: 'forever' } }));
-    profile.clock.set(instantAt('2030-01-01', 10 * 60, TZ));
+    profile.clock.set(instantAt('2025-12-01', 10 * 60, TZ));
     expect(await app.maintenance.run()).toBe(0);
     expect(await db.sessions.count()).toBe(1);
 
-    profile.clock.set(instantAt('2025-05-01', 10 * 60, TZ));
-    ok(await command(app, 'settings.update', { retention: { detailMonths: 3 } }));
+    profile.clock.set(instantAt('2026-03-01', 10 * 60, TZ));
     expect(await app.maintenance.run()).toBe(1);
     expect(await db.sessions.count()).toBe(0);
   });
