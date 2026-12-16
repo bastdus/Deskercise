@@ -8,14 +8,11 @@ type XpRules = Pick<GamificationRules, 'xp' | 'bonuses'>;
 /** A step done in a break, with what its XP depends on. */
 export interface DoneStep {
   measure: Measure;
-  perSide: boolean;
-  difficulty: 1 | 2 | 3;
 }
 
-/** XP of one exercise done: its planned length, scaled by difficulty, within bounds (docs/GAMIFICATION.md §3). */
+/** XP of one exercise done: its planned length, within bounds (docs/GAMIFICATION.md §3). */
 export function exerciseXp(step: DoneStep, rules: XpRules): number {
-  const seconds = measureSeconds(step.measure) * (step.perSide ? 2 : 1);
-  const raw = Math.round((seconds / 60) * rules.xp.perMinute * rules.xp.difficulty[step.difficulty]);
+  const raw = Math.round((measureSeconds(step.measure) / 60) * rules.xp.perMinute);
   return Math.min(rules.xp.maxPerExercise, Math.max(rules.xp.minPerExercise, raw));
 }
 

@@ -15,16 +15,10 @@
       "instructions": "Raise one arm, bend the elbow and let your hand drop behind your head.\nWith the other hand, gently press the elbow back until you feel a stretch at the back of the arm.\nHold, then switch sides. Stop if it hurts.",
       "measure": {
         "kind": "duration",
-        "seconds": 20
+        "seconds": 40
       },
-      "perSide": true,
-      "difficulty": 1,
-      "bodyZone": "arms",
-      "secondaryZones": ["shoulders"],
+      "zones": ["arms", "shoulders"],
       "discreet": false,
-      "position": "either",
-      "equipment": [],
-      "tags": ["stretch"],
       "translations": {
         "fr": {
           "name": "Étirement des triceps",

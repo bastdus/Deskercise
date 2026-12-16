@@ -42,8 +42,6 @@
     "answered": "Cette pause est déjà terminée.",
     "close": "Fermer",
     "progress": "{{current}} sur {{total}}",
-    "firstSide": "Premier côté",
-    "secondSide": "Second côté",
     "rest": "Repos",
     "next": "Ensuite : {{name}}",
     "skipRest": "Passer le repos",
@@ -241,37 +239,27 @@
     },
     "filters": {
       "search": "Rechercher",
-      "searchPlaceholder": "Nom ou étiquette",
+      "searchPlaceholder": "Nom",
       "discreetOnly": "Discrets uniquement",
-      "zone": "Zone",
-      "level": "Niveau"
+      "zone": "Zone"
     },
     "fields": {
       "name": "Nom",
       "instructions": "Instructions",
       "instructionsHint": "Une étape par ligne.",
-      "safetyNote": "Conseil de sécurité (facultatif)",
-      "description": "Description (facultative)",
       "measure": "Mesure",
       "measureKind": "Type",
       "seconds": "Secondes",
       "reps": "Répétitions",
       "secondsPerRep": "Secondes par répétition",
-      "perSide": "À faire de chaque côté",
-      "bodyZone": "Zone du corps",
-      "position": "Position",
-      "difficulty": "Difficulté",
-      "secondaryZones": "Autres zones travaillées (jusqu'à {{max}})",
-      "equipment": "Matériel",
       "discreet": "Discret",
       "discreetLong": "Discret : faisable en open space sans se faire remarquer",
-      "tags": "Étiquettes",
-      "tagsHint": "Séparées par des virgules, jusqu'à {{max}}.",
       "restSeconds": "Repos entre les exercices (secondes)",
       "accent": "Couleur",
       "steps_one": "Étapes ({{count}} sur {{max}})",
       "steps_many": "Étapes ({{count}} sur {{max}})",
-      "steps_other": "Étapes ({{count}} sur {{max}})"
+      "steps_other": "Étapes ({{count}} sur {{max}})",
+      "zones": "Zones du corps"
     },
     "measureKinds": {
       "duration": "Durée",
@@ -286,8 +274,7 @@
       "reps_other": "{{count}} répétitions",
       "minutes_one": "{{count}} min",
       "minutes_many": "{{count}} min",
-      "minutes_other": "{{count}} min",
-      "perSide": "{{value}} de chaque côté"
+      "minutes_other": "{{count}} min"
     },
     "exerciseEditor": {
       "newTitle": "Nouvel exercice",
@@ -329,21 +316,6 @@
       "ankles-feet": "Chevilles et pieds",
       "eyes": "Yeux",
       "full-body": "Corps entier"
-    },
-    "positions": {
-      "seated": "Assis",
-      "standing": "Debout",
-      "either": "Assis ou debout"
-    },
-    "difficulties": {
-      "1": "Facile",
-      "2": "Moyen",
-      "3": "Difficile"
-    },
-    "equipment": {
-      "chair": "Chaise",
-      "desk": "Bureau",
-      "wall": "Mur"
     },
     "accents": {
       "green": "Vert",
@@ -645,6 +617,14 @@
     "activeTime": "Temps actif",
     "xp": "XP",
     "lifetime": "Depuis le début",
-    "freezes": "Gels de série"
+    "freezes": "Gels de série",
+    "help": {
+      "title": "Comment ça marche",
+      "goal": "Objectif du jour : l’anneau se remplit à chaque pause qui compte (au moins à moitié faite).",
+      "streak": "Série : jours d’affilée avec au moins une pause. Les week-ends et les jours off ne la cassent jamais.",
+      "freeze": "Gel de série : vous en gagnez un tous les {{every}} jours travaillés actifs (jusqu’à {{max}}). Il protège votre série un jour travaillé manqué.",
+      "xp": "XP : {{perMinute}} points par minute d’exercice, plus des bonus pour une pause terminée, un départ moins de {{minutes}} min après le rappel, des pauses enchaînées et l’objectif atteint.",
+      "level": "Niveau : l’XP fait monter votre niveau, et chaque niveau en demande un peu plus. Votre mascotte grandit avec."
+    }
   }
 }

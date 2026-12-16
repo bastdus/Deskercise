@@ -10,7 +10,6 @@ export const GamificationRulesSchema = z.object({
   version: z.literal(1),
   xp: z.object({
     perMinute: Positive,
-    difficulty: z.object({ '1': z.number().positive(), '2': z.number().positive(), '3': z.number().positive() }),
     minPerExercise: Xp,
     maxPerExercise: Xp,
     completionBonus: Xp,

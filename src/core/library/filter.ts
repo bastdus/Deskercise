@@ -1,20 +1,16 @@
 import { localizeTexts } from '../i18n/content';
 import type { Exercise } from '../schemas/library';
-import type { BodyZone, Difficulty, Position } from '../schemas/vocabulary';
+import type { BodyZone } from '../schemas/vocabulary';
 
 export interface ExerciseFilters {
   query: string;
   zone: BodyZone | 'all';
-  position: Position | 'all';
-  difficulty: Difficulty | 'all';
   discreetOnly: boolean;
 }
 
 export const NO_FILTERS: ExerciseFilters = {
   query: '',
   zone: 'all',
-  position: 'all',
-  difficulty: 'all',
   discreetOnly: false,
 };
 
@@ -27,9 +23,8 @@ export function searchKey(text: string): string {
 }
 
 /**
- * Exercises matching the filters, in the displayed language. A zone matches the main zone or a
- * secondary one; "seated" and "standing" also match exercises doable either way; the search looks
- * at the name and tags.
+ * Exercises matching the filters, in the displayed language: any of their zones, and the words
+ * of the search in their name.
  */
 export function filterExercises<T extends Exercise>(
   exercises: readonly T[],
@@ -41,17 +36,7 @@ export function filterExercises<T extends Exercise>(
     if (exercise.deletedAt !== undefined) {
       return false;
     }
-    if (
-      filters.zone !== 'all' &&
-      exercise.bodyZone !== filters.zone &&
-      !exercise.secondaryZones.includes(filters.zone)
-    ) {
-      return false;
-    }
-    if (filters.position !== 'all' && exercise.position !== filters.position && exercise.position !== 'either') {
-      return false;
-    }
-    if (filters.difficulty !== 'all' && exercise.difficulty !== filters.difficulty) {
+    if (filters.zone !== 'all' && !exercise.zones.includes(filters.zone)) {
       return false;
     }
     if (filters.discreetOnly && !exercise.discreet) {
@@ -60,7 +45,13 @@ export function filterExercises<T extends Exercise>(
     if (words.length === 0) {
       return true;
     }
-    const haystack = searchKey([localizeTexts(exercise, locale).name, exercise.name, ...exercise.tags].join(' '));
+    const haystack = searchKey([localizeTexts(exercise, locale).name, exercise.name].join(' '));
     return words.every((word) => haystack.includes(word));
   });
+}
+
+/** Compare names for display, ignoring a leading emoji or symbol ("⚡ Full Body" sorts as "Full Body"). */
+export function compareNames(a: string, b: string, locale?: string): number {
+  const key = (name: string) => name.replace(/^[^\p{L}\p{N}]+/u, '');
+  return key(a).localeCompare(key(b), locale);
 }

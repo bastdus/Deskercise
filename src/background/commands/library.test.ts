@@ -8,10 +8,8 @@ const draft = {
   name: 'Wrist circles',
   instructions: 'Circle both wrists slowly.',
   measure: { kind: 'duration', seconds: 30 },
-  difficulty: 1,
-  bodyZone: 'wrists-hands',
+  zones: ['wrists-hands'],
   discreet: true,
-  position: 'either',
 };
 
 async function started() {
@@ -53,8 +51,12 @@ describe('exercises', () => {
       throw new Error('built-ins expected');
     }
     const { id: _id, createdAt: _c, updatedAt: _u, ...fields } = builtin;
-    ok(await command(app, 'exercise.save', { id: builtin.id, exercise: { ...fields, difficulty: 3 } }));
-    expect(await db.exercises.get(builtin.id)).toMatchObject({ origin: 'builtin', userModified: true, difficulty: 3 });
+    ok(await command(app, 'exercise.save', { id: builtin.id, exercise: { ...fields, discreet: false } }));
+    expect(await db.exercises.get(builtin.id)).toMatchObject({
+      origin: 'builtin',
+      userModified: true,
+      discreet: false,
+    });
   });
 
   it('refuses to delete an exercise that a program uses', async () => {

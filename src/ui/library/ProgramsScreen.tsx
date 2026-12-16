@@ -1,6 +1,7 @@
 import { Check, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { localizeTexts } from '@/core/i18n/content';
+import { compareNames } from '@/core/library/filter';
 import { Button } from '@/ui/components/ui/button';
 import { useCommand } from '@/ui/hooks/use-command';
 import { navigate } from '@/ui/router';
@@ -21,7 +22,7 @@ export function ProgramsScreen() {
     return <p className="text-muted-foreground text-sm">{t('library.loading')}</p>;
   }
   const programs = [...data.programs].sort((a, b) =>
-    localizeTexts(a, i18n.language).name.localeCompare(localizeTexts(b, i18n.language).name),
+    compareNames(localizeTexts(a, i18n.language).name, localizeTexts(b, i18n.language).name, i18n.language),
   );
 
   return (

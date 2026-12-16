@@ -6,8 +6,7 @@ export interface PlannedStep {
   index: number;
   exerciseId: string;
   measure: Measure;
-  perSide: boolean;
-  /** Estimated active seconds, both sides included. */
+  /** Estimated active seconds. */
   seconds: number;
 }
 
@@ -43,7 +42,6 @@ export function planSession(
       index,
       exerciseId: exercise.id,
       measure: step.measure ?? exercise.measure,
-      perSide: exercise.perSide,
       seconds: exerciseSeconds(exercise, step.measure),
     })),
   };

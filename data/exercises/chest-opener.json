@@ -17,14 +17,8 @@
         "kind": "duration",
         "seconds": 20
       },
-      "perSide": false,
-      "difficulty": 1,
-      "bodyZone": "chest",
-      "secondaryZones": ["shoulders"],
+      "zones": ["chest", "shoulders"],
       "discreet": false,
-      "position": "standing",
-      "equipment": [],
-      "tags": ["stretch", "posture"],
       "translations": {
         "fr": {
           "name": "Ouverture de la poitrine",

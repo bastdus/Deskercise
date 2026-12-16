@@ -77,8 +77,6 @@ const Measure = z.discriminatedUnion('kind', [
 const Translation = z.object({
   name: PlainText(80).optional(),
   instructions: PlainText(1000, { multiline: true }).optional(),
-  description: PlainText(500).optional(),
-  safetyNote: PlainText(200).optional(),
 });
 
 const Exercise = z.object({
@@ -89,15 +87,8 @@ const Exercise = z.object({
   name: PlainText(80),
   instructions: PlainText(1000, { multiline: true }), // step-by-step text, no media
   measure: Measure,
-  perSide: z.boolean().default(false), // done on both sides → time × 2
-  difficulty: Difficulty,
-  bodyZone: BodyZone,
-  secondaryZones: z.array(BodyZone).max(3).default([]),
+  zones: z.array(BodyZone).min(1).max(4), // the main one first; no duplicates (D72)
   discreet: z.boolean(), // doable in an open space without standing out
-  position: z.enum(['seated', 'standing', 'either']),
-  equipment: z.array(Equipment).max(3).default([]),
-  tags: z.array(Tag).max(10).default([]), // e.g. "squat", "stretch" (used by badges & quests)
-  safetyNote: PlainText(200).optional(),
   translations: z.record(Locale, Translation).optional(), // ≤ 20 locales
 });
 
@@ -109,10 +100,8 @@ const Program = z.object({
   updatedAt: Instant,
   deletedAt: Instant.optional(),
   name: PlainText(80),
-  description: PlainText(500).optional(),
   steps: z.array(ProgramStep).min(1).max(30),
   restSeconds: z.int().min(0).max(60).default(5),
-  tags: z.array(Tag).max(10).default([]),
   accent: z.enum(['green', 'blue', 'violet', 'amber', 'rose', 'slate']).default('green'), // UI token, not an image
   translations: z.record(Locale, Translation).optional(),
 });
@@ -420,7 +409,7 @@ const Job = z.object({
 db.version(1).stores({
   meta: 'key',
   settings: 'id', // single row "settings"
-  exercises: 'id, updatedAt, bodyZone, *tags',
+  exercises: 'id, updatedAt', // version 2 (D72); version 1 also indexed bodyZone and *tags
   programs: 'id, updatedAt',
   timeOff: 'id, from, to, updatedAt',
   sessions: 'id, localDate, [status+localDate], programId, updatedAt',

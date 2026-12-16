@@ -9,41 +9,41 @@ test('the tabs are in order and Home selects the program reminders use', async (
   await expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Home');
-  await expect(page.getByRole('button', { name: 'Start Full Body' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Start ⚡ Full Body' })).toBeVisible();
   await expect(page.getByRole('group', { name: 'Your program' })).toBeVisible();
   // Each program opens and closes on its own, whether chosen or not.
   const steps = page.getByRole('group', { name: 'Your program' }).getByRole('listitem');
   await expect(steps).toHaveCount(0);
-  await page.getByRole('button', { name: 'Details: Full Body' }).click();
+  await page.getByRole('button', { name: 'Details: ⚡ Full Body' }).click();
   await expect(steps).toHaveCount(8);
-  await page.getByRole('button', { name: 'Details: Lower Body' }).click();
+  await page.getByRole('button', { name: 'Details: 🦵 Lower Body' }).click();
   await expect(steps).not.toHaveCount(8);
-  await page.getByRole('button', { name: 'Details: Full Body' }).click();
-  await page.getByRole('button', { name: 'Details: Lower Body' }).click();
+  await page.getByRole('button', { name: 'Details: ⚡ Full Body' }).click();
+  await page.getByRole('button', { name: 'Details: 🦵 Lower Body' }).click();
   await expect(steps).toHaveCount(0);
-  await expect(page.getByRole('radio', { name: /^Full Body/ })).toBeChecked();
+  await expect(page.getByRole('radio', { name: /^⚡ Full Body/ })).toBeChecked();
   await expect(page.getByRole('radio')).toHaveCount(5);
 
   // Choose by keyboard: arrows move the choice inside the radio group.
-  await page.getByRole('radio', { name: /^Full Body/ }).focus();
+  await page.getByRole('radio', { name: /^⚡ Full Body/ }).focus();
   await page.keyboard.press('ArrowDown');
-  await expect(page.getByRole('radio', { name: /^Lower Body/ })).toBeChecked();
-  await expect(page.getByRole('radio', { name: /^Full Body/ })).not.toBeChecked();
+  await expect(page.getByRole('radio', { name: /^🦵 Lower Body/ })).toBeChecked();
+  await expect(page.getByRole('radio', { name: /^⚡ Full Body/ })).not.toBeChecked();
 
   // The choice is saved: it survives a reload and shows in the Programs tab.
   await page.reload();
-  await expect(page.getByRole('radio', { name: /^Lower Body/ })).toBeChecked();
+  await expect(page.getByRole('radio', { name: /^🦵 Lower Body/ })).toBeChecked();
   await nav.getByRole('link', { name: 'Programs' }).click();
-  const lower = page.getByRole('listitem').filter({ hasText: 'Lower Body' });
+  const lower = page.getByRole('listitem').filter({ hasText: '🦵 Lower Body' });
   await expect(lower.getByLabel('Current program')).toBeVisible();
   // A program unfolds to show its description and every exercise.
   await expect(lower.getByRole('listitem')).toHaveCount(0);
-  await lower.getByRole('button', { name: /^Lower Body/ }).click();
+  await lower.getByRole('button', { name: /^🦵 Lower Body/ }).click();
   await expect(lower.getByRole('listitem')).not.toHaveCount(0);
   await expect(page.getByText('Built-in')).toHaveCount(0);
 
   // The current program cannot be deleted.
-  await rowAction(page, 'Lower Body', 'Delete');
+  await rowAction(page, '🦵 Lower Body', 'Delete');
   await expect(page.getByRole('alert')).toHaveText(
     'This is your current program. Choose another one on the Home tab before deleting it.',
   );
@@ -62,15 +62,17 @@ test('create an exercise and a program, reorder steps by keyboard, and protect u
   await page.getByLabel('Name').fill('Pen twirls');
   await page.getByLabel('Instructions').fill('Twirl a pen between your fingers.\nSwitch hands.');
   await page.getByLabel('Seconds', { exact: true }).fill('20');
-  await page.getByLabel('Body zone').selectOption('wrists-hands');
-  await page.getByLabel('Tags').fill('Fingers, desk fun');
+  // At least one zone: the last one cannot be unchecked.
+  await page.getByRole('checkbox', { name: 'Wrists and hands' }).check();
+  await page.getByRole('checkbox', { name: 'Neck', exact: true }).uncheck();
+  await expect(page.getByRole('checkbox', { name: 'Wrists and hands' })).toBeDisabled();
   await page.getByRole('button', { name: 'Save' }).click();
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Exercises');
   await page.getByLabel('Search').fill('pen twirl');
   await expect(page.getByText('1 exercise', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Pen twirls', exact: true }).click();
-  await expect(page.getByText('Wrists and hands · 20 s · Easy · Seated · Discreet · Yours')).toBeVisible();
+  await expect(page.getByText('Wrists and hands · 20 s · Discreet · Yours')).toBeVisible();
 
   // The name keeps the row: every action is in the menu at its right end.
   const row = page.getByRole('listitem').filter({ hasText: 'Pen twirls' });

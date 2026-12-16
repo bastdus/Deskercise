@@ -33,10 +33,10 @@ describe('import issue messages', () => {
       throw new Error('fixture');
     }
     first.instructions = 'x '.repeat(600);
-    first.secondaryZones = ['neck', 'neck'];
+    first.zones = ['neck', 'neck'];
     expect(issuesOf(file)).toEqual([
       'Exercise 1 “Chair squats” › Instructions: is too long (at most 1000 characters)',
-      'Exercise 1 “Chair squats” › Other zones worked: contains the same value twice',
+      'Exercise 1 “Chair squats” › Body zones: contains the same value twice',
     ]);
   });
 

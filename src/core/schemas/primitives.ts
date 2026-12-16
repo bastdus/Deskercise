@@ -1,8 +1,8 @@
 import { instantToIso, isoToInstant } from '../time/instant';
-import { ACCENTS, BODY_ZONES, EQUIPMENT, MEASURE_LIMITS, POSITIONS } from './vocabulary';
+import { ACCENTS, BODY_ZONES, MEASURE_LIMITS } from './vocabulary';
 import { z } from './zod';
 
-export { ACCENTS, BODY_ZONES, EQUIPMENT, POSITIONS };
+export { ACCENTS, BODY_ZONES };
 
 /** UUID (the app generates v7, which sorts by creation time; any RFC 9562 version is accepted). */
 export const UuidSchema = z.uuid();
@@ -62,17 +62,6 @@ export const CountSchema = z.int().nonnegative();
 
 export const BodyZoneSchema = z.enum(BODY_ZONES);
 export type BodyZone = z.infer<typeof BodyZoneSchema>;
-
-/** 1 = easy, 2 = medium, 3 = hard. */
-export const DifficultySchema = z.union([z.literal(1), z.literal(2), z.literal(3)]);
-export type Difficulty = z.infer<typeof DifficultySchema>;
-
-/** Office furniture an exercise uses. An empty list means no equipment at all. */
-export const EquipmentSchema = z.enum(EQUIPMENT);
-export type Equipment = z.infer<typeof EquipmentSchema>;
-
-export const PositionSchema = z.enum(POSITIONS);
-export type Position = z.infer<typeof PositionSchema>;
 
 /** Colour tokens for programs (a UI token, never an image). */
 export const AccentSchema = z.enum(ACCENTS);

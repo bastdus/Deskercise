@@ -17,14 +17,8 @@
         "kind": "duration",
         "seconds": 30
       },
-      "perSide": false,
-      "difficulty": 1,
-      "bodyZone": "eyes",
-      "secondaryZones": [],
+      "zones": ["eyes"],
       "discreet": true,
-      "position": "seated",
-      "equipment": [],
-      "tags": ["eyes", "relax"],
       "translations": {
         "fr": {
           "name": "Palming et clignements lents",

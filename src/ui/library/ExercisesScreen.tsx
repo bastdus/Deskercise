@@ -1,10 +1,10 @@
-import { Armchair, ChevronDown, EyeOff, Gauge, type LucideIcon, PersonStanding, Plus, Search } from 'lucide-react';
+import { ChevronDown, EyeOff, type LucideIcon, PersonStanding, Plus, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { localizeTexts } from '@/core/i18n/content';
-import { type ExerciseFilters, filterExercises, NO_FILTERS } from '@/core/library/filter';
+import { compareNames, type ExerciseFilters, filterExercises, NO_FILTERS } from '@/core/library/filter';
 import type { ExerciseRow } from '@/core/schemas/rows';
-import { BODY_ZONES, DIFFICULTIES, POSITIONS } from '@/core/schemas/vocabulary';
+import { BODY_ZONES } from '@/core/schemas/vocabulary';
 import { Button } from '@/ui/components/ui/button';
 import { Input, Select } from '@/ui/components/ui/field';
 import { useCommand } from '@/ui/hooks/use-command';
@@ -18,15 +18,12 @@ import { useToggleSet } from './use-toggle-set';
 function IconSelect({
   icon: Icon,
   label,
-  placeholder = label,
   value,
   options,
   onChange,
 }: {
   icon: LucideIcon;
   label: string;
-  /** Shown while nothing is chosen, when the label is too long for the select. */
-  placeholder?: string;
   value: string;
   options: [value: string, label: string][];
   onChange: (value: string) => void;
@@ -48,7 +45,7 @@ function IconSelect({
         value={value}
         onChange={(event) => onChange(event.target.value)}
       >
-        <option value="all">{placeholder}</option>
+        <option value="all">{label}</option>
         {options.map(([option, text]) => (
           <option key={option} value={option}>
             {text}
@@ -79,7 +76,7 @@ function ExerciseList({ exercises }: { exercises: ExerciseRow[] }) {
   const shown = useMemo(
     () =>
       filterExercises(exercises, filters, i18n.language).sort((a, b) =>
-        localizeTexts(a, i18n.language).name.localeCompare(localizeTexts(b, i18n.language).name),
+        compareNames(localizeTexts(a, i18n.language).name, localizeTexts(b, i18n.language).name, i18n.language),
       ),
     [exercises, filters, i18n.language],
   );
@@ -116,29 +113,10 @@ function ExerciseList({ exercises }: { exercises: ExerciseRow[] }) {
         <div className="flex gap-2">
           <IconSelect
             icon={PersonStanding}
-            label={t('library.fields.bodyZone')}
-            placeholder={t('library.filters.zone')}
+            label={t('library.filters.zone')}
             value={filters.zone}
             onChange={(value) => update({ zone: value as ExerciseFilters['zone'] })}
             options={BODY_ZONES.map((zone) => [zone, t(`library.zones.${zone}`)])}
-          />
-          <IconSelect
-            icon={Armchair}
-            label={t('library.fields.position')}
-            value={filters.position}
-            onChange={(value) => update({ position: value as ExerciseFilters['position'] })}
-            options={POSITIONS.filter((position) => position !== 'either').map((position) => [
-              position,
-              t(`library.positions.${position}`),
-            ])}
-          />
-          <IconSelect
-            icon={Gauge}
-            label={t('library.fields.difficulty')}
-            placeholder={t('library.filters.level')}
-            value={String(filters.difficulty)}
-            onChange={(value) => update({ difficulty: value === 'all' ? 'all' : (Number(value) as 1 | 2 | 3) })}
-            options={DIFFICULTIES.map((difficulty) => [String(difficulty), t(`library.difficulties.${difficulty}`)])}
           />
           <Button
             variant={filters.discreetOnly ? 'secondary' : 'outline'}

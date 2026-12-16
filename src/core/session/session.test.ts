@@ -19,14 +19,8 @@ function exercise(id: string, overrides: Partial<Exercise> = {}): Exercise {
     name: id,
     instructions: 'Do it.',
     measure: { kind: 'duration', seconds: 30 },
-    perSide: false,
-    difficulty: 1,
-    bodyZone: 'neck',
-    secondaryZones: [],
+    zones: ['neck'],
     discreet: true,
-    position: 'seated',
-    equipment: [],
-    tags: [],
     ...overrides,
   };
 }
@@ -34,7 +28,7 @@ function exercise(id: string, overrides: Partial<Exercise> = {}): Exercise {
 describe('session plan', () => {
   const exercises = new Map([
     ['a', exercise('a')],
-    ['b', exercise('b', { discreet: false, perSide: true })],
+    ['b', exercise('b', { discreet: false })],
     ['c', exercise('c', { deletedAt: 5 })],
   ]);
   const program = {
@@ -51,8 +45,8 @@ describe('session plan', () => {
   it('keeps existing exercises with their measure and length', () => {
     const plan = planSession(program, exercises, { discreet: false });
     expect(plan.steps).toEqual([
-      { index: 0, exerciseId: 'a', measure: { kind: 'duration', seconds: 30 }, perSide: false, seconds: 30 },
-      { index: 1, exerciseId: 'b', measure: { kind: 'duration', seconds: 10 }, perSide: true, seconds: 20 },
+      { index: 0, exerciseId: 'a', measure: { kind: 'duration', seconds: 30 }, seconds: 30 },
+      { index: 1, exerciseId: 'b', measure: { kind: 'duration', seconds: 10 }, seconds: 10 },
     ]);
     expect(plan.discreetOnly).toBe(false);
   });

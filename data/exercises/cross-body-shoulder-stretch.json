@@ -15,16 +15,10 @@
       "instructions": "Bring one arm across your chest.\nWith the other hand, gently press it toward you just above the elbow until you feel a stretch in the shoulder.\nHold and breathe, then switch sides. Stop if it hurts.",
       "measure": {
         "kind": "duration",
-        "seconds": 20
+        "seconds": 40
       },
-      "perSide": true,
-      "difficulty": 1,
-      "bodyZone": "shoulders",
-      "secondaryZones": ["upper-back", "arms"],
+      "zones": ["shoulders", "upper-back", "arms"],
       "discreet": true,
-      "position": "either",
-      "equipment": [],
-      "tags": ["stretch"],
       "translations": {
         "fr": {
           "name": "Étirement de l'épaule bras croisé",

@@ -42,8 +42,6 @@
     "answered": "Esta pausa ya terminó.",
     "close": "Cerrar",
     "progress": "{{current}} de {{total}}",
-    "firstSide": "Primer lado",
-    "secondSide": "Segundo lado",
     "rest": "Descanso",
     "next": "Siguiente: {{name}}",
     "skipRest": "Omitir descanso",
@@ -241,37 +239,27 @@
     },
     "filters": {
       "search": "Buscar",
-      "searchPlaceholder": "Nombre o etiqueta",
+      "searchPlaceholder": "Nombre",
       "discreetOnly": "Solo discretos",
-      "zone": "Zona",
-      "level": "Nivel"
+      "zone": "Zona"
     },
     "fields": {
       "name": "Nombre",
       "instructions": "Instrucciones",
       "instructionsHint": "Un paso por línea.",
-      "safetyNote": "Consejo de seguridad (opcional)",
-      "description": "Descripción (opcional)",
       "measure": "Medida",
       "measureKind": "Tipo",
       "seconds": "Segundos",
       "reps": "Repeticiones",
       "secondsPerRep": "Segundos por repetición",
-      "perSide": "Se hace en cada lado",
-      "bodyZone": "Zona del cuerpo",
-      "position": "Posición",
-      "difficulty": "Dificultad",
-      "secondaryZones": "Otras zonas trabajadas (hasta {{max}})",
-      "equipment": "Material",
       "discreet": "Discreto",
       "discreetLong": "Discreto: se puede hacer en una oficina abierta sin llamar la atención",
-      "tags": "Etiquetas",
-      "tagsHint": "Separadas por comas, hasta {{max}}.",
       "restSeconds": "Descanso entre ejercicios (segundos)",
       "accent": "Color",
       "steps_one": "Pasos ({{count}} de {{max}})",
       "steps_many": "Pasos ({{count}} de {{max}})",
-      "steps_other": "Pasos ({{count}} de {{max}})"
+      "steps_other": "Pasos ({{count}} de {{max}})",
+      "zones": "Zonas del cuerpo"
     },
     "measureKinds": {
       "duration": "Duración",
@@ -286,8 +274,7 @@
       "reps_other": "{{count}} repeticiones",
       "minutes_one": "{{count}} min",
       "minutes_many": "{{count}} min",
-      "minutes_other": "{{count}} min",
-      "perSide": "{{value}} por lado"
+      "minutes_other": "{{count}} min"
     },
     "exerciseEditor": {
       "newTitle": "Nuevo ejercicio",
@@ -329,21 +316,6 @@
       "ankles-feet": "Tobillos y pies",
       "eyes": "Ojos",
       "full-body": "Cuerpo entero"
-    },
-    "positions": {
-      "seated": "Sentado",
-      "standing": "De pie",
-      "either": "Sentado o de pie"
-    },
-    "difficulties": {
-      "1": "Fácil",
-      "2": "Media",
-      "3": "Difícil"
-    },
-    "equipment": {
-      "chair": "Silla",
-      "desk": "Escritorio",
-      "wall": "Pared"
     },
     "accents": {
       "green": "Verde",
@@ -645,6 +617,14 @@
     "activeTime": "Tiempo activo",
     "xp": "XP",
     "lifetime": "Desde el principio",
-    "freezes": "Protectores de racha"
+    "freezes": "Protectores de racha",
+    "help": {
+      "title": "Cómo funciona",
+      "goal": "Objetivo del día: el anillo se llena con cada pausa que cuenta (hecha al menos a la mitad).",
+      "streak": "Racha: días seguidos con al menos una pausa. Los fines de semana y los días libres nunca la rompen.",
+      "freeze": "Protector: ganas uno cada {{every}} días laborables activos (hasta {{max}}). Salva tu racha un día laborable sin pausas.",
+      "xp": "XP: {{perMinute}} puntos por minuto de ejercicio, más bonus por terminar una pausa, empezar en menos de {{minutes}} min tras el aviso, encadenar pausas y alcanzar tu objetivo.",
+      "level": "Nivel: la XP sube tu nivel, y cada nivel pide un poco más. Tu mascota crece contigo."
+    }
   }
 }

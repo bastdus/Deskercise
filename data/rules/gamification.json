@@ -2,11 +2,6 @@
   "version": 1,
   "xp": {
     "perMinute": 12,
-    "difficulty": {
-      "1": 1,
-      "2": 1.25,
-      "3": 1.5
-    },
     "minPerExercise": 2,
     "maxPerExercise": 30,
     "completionBonus": 10,

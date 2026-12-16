@@ -3,11 +3,12 @@ import { useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { localizeTexts, withLocalizedTexts } from '@/core/i18n/content';
 import { exerciseSeconds, programSeconds } from '@/core/library/duration';
+import { compareNames } from '@/core/library/filter';
 import type { Program } from '@/core/schemas/library';
 import type { ProgramRow } from '@/core/schemas/rows';
 import { ACCENTS, type Accent, MAX_PROGRAM_STEPS, REST_SECONDS, TEXT_LIMITS } from '@/core/schemas/vocabulary';
 import { Button } from '@/ui/components/ui/button';
-import { Field, Input, Select, Textarea } from '@/ui/components/ui/field';
+import { Field, Input, Select } from '@/ui/components/ui/field';
 import { useCommand } from '@/ui/hooks/use-command';
 import { cn } from '@/ui/lib/cn';
 import { navigate, routeHash } from '@/ui/router';
@@ -20,7 +21,6 @@ type Step = Program['steps'][number] & { key: number };
 
 interface ProgramForm {
   name: string;
-  description: string;
   accent: Accent;
   restSeconds: number;
   steps: Step[];
@@ -33,7 +33,6 @@ function formOf(program: Program, locale: string): ProgramForm {
   const texts = localizeTexts(program, locale);
   return {
     name: texts.name,
-    description: texts.description ?? '',
     accent: program.accent,
     restSeconds: program.restSeconds,
     steps: keyed(program.steps),
@@ -82,7 +81,7 @@ function ProgramEditor({
       const copy = formOf(source, locale);
       return { ...copy, name: t('library.copyName', { name: copy.name }).slice(0, TEXT_LIMITS.name) };
     }
-    return { name: '', description: '', accent: 'green', restSeconds: 5, steps: [] };
+    return { name: '', accent: 'green', restSeconds: 5, steps: [] };
   });
   const set = (patch: Partial<ProgramForm>) => setForm((current) => ({ ...current, ...patch }));
   const id = useId();
@@ -97,7 +96,7 @@ function ProgramEditor({
       data.exercises
         .filter((exercise) => exercise.deletedAt === undefined)
         .map((exercise) => ({ id: exercise.id, name: localizeTexts(exercise, locale).name }))
-        .sort((a, b) => a.name.localeCompare(b.name)),
+        .sort((a, b) => compareNames(a.name, b.name)),
     [data.exercises, locale],
   );
   const [toAdd, setToAdd] = useState('');
@@ -120,18 +119,16 @@ function ProgramEditor({
   };
 
   const save = async () => {
-    const texts = { name: form.name.trim(), description: form.description.trim() };
-    const located: Pick<ProgramRow, 'name' | 'description' | 'translations'> = existing
+    const texts = { name: form.name.trim() };
+    const located: Pick<ProgramRow, 'name' | 'translations'> = existing
       ? withLocalizedTexts(existing, locale, texts)
       : texts;
     const draft = {
       name: located.name,
-      ...(located.description ? { description: located.description } : {}),
       ...(located.translations ? { translations: located.translations } : {}),
       steps: form.steps.map(({ key: _key, ...step }) => step),
       restSeconds: form.restSeconds,
       accent: form.accent,
-      tags: existing?.tags ?? source?.tags ?? [],
     };
     const result = await run('program.save', existing ? { id: existing.id, program: draft } : { program: draft });
     if (result) {
@@ -166,15 +163,6 @@ function ProgramEditor({
           maxLength={TEXT_LIMITS.name}
           value={form.name}
           onChange={(event) => set({ name: event.target.value })}
-        />
-      </Field>
-      <Field id={field('description')} label={t('library.fields.description')}>
-        <Textarea
-          id={field('description')}
-          className="min-h-16"
-          maxLength={TEXT_LIMITS.description}
-          value={form.description}
-          onChange={(event) => set({ description: event.target.value })}
         />
       </Field>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -244,9 +232,9 @@ function ProgramEditor({
                     </span>
                     {exercise ? (
                       <span className="text-muted-foreground text-xs">
-                        {formatMeasure(t, step.measure ?? exercise.measure, exercise.perSide)}
+                        {formatMeasure(t, step.measure ?? exercise.measure)}
                         {step.measure ? ` · ${t('library.programEditor.custom')}` : null}
-                        {(step.measure ?? exercise.measure).kind === 'reps' || exercise.perSide
+                        {(step.measure ?? exercise.measure).kind === 'reps'
                           ? ` · ${formatLength(t, exerciseSeconds(exercise, step.measure))}`
                           : null}
                       </span>

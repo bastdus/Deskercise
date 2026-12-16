@@ -26,21 +26,14 @@ pnpm data:new exercise "Neck side tilt"   # → data/exercises/neck-side-tilt.js
 
 Fill in the `TODO`s. Each field:
 
-| Field            | Rules                                                                                                                                                                      |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`           | ≤ 80 characters, sentence case ("Seated spinal twist"). The file name is its slug.                                                                                         |
-| `instructions`   | ≤ 1,000 characters, 2–4 short lines separated by `\n`. Start with the position, then the movement, then how to finish. End with a safety line, usually "Stop if it hurts." |
-| `measure`        | `{ "kind": "duration", "seconds": 5–600 }` or `{ "kind": "reps", "reps": 1–100, "secondsPerRep": 1–20 }` (`secondsPerRep` is used for timing and XP).                      |
-| `perSide`        | `true` if the measure applies to each side (the timer doubles).                                                                                                            |
-| `difficulty`     | `1` easy, `2` medium, `3` hard. Most desk exercises are 1.                                                                                                                 |
-| `bodyZone`       | The main zone: `neck`, `shoulders`, `upper-back`, `lower-back`, `chest`, `arms`, `wrists-hands`, `core`, `hips`, `legs`, `ankles-feet`, `eyes`, `full-body`.               |
-| `secondaryZones` | Up to 3 other zones.                                                                                                                                                       |
-| `discreet`       | See §1.                                                                                                                                                                    |
-| `position`       | `seated`, `standing` or `either`.                                                                                                                                          |
-| `equipment`      | Any of `chair`, `desk`, `wall`; empty if none.                                                                                                                             |
-| `tags`           | Up to 10 kebab-case tags. Badges and quests use some of them: `squat`, `stretch`, `strength`, `mobility`, `posture`, `cardio`, `breathing`, `eyes`, `relax`.               |
-| `safetyNote`     | Optional, ≤ 200 characters, for a specific caution.                                                                                                                        |
-| `translations`   | One entry per supported language other than English (see §4).                                                                                                              |
+| Field          | Rules                                                                                                                                                                                                                                                                               |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`         | ≤ 80 characters, sentence case ("Seated spinal twist"). The file name is its slug.                                                                                                                                                                                                  |
+| `instructions` | ≤ 1,000 characters, 2–4 short lines separated by `\n`. Start with the position, then the movement, then how to finish. End with a safety line, usually "Stop if it hurts."                                                                                                          |
+| `measure`      | `{ "kind": "duration", "seconds": 5–600 }` or `{ "kind": "reps", "reps": 1–100, "secondsPerRep": 1–20 }` (`secondsPerRep` is used for timing and XP).                                                                                                                               |
+| `zones`        | 1 to 4 zones, the main one first: `neck`, `shoulders`, `upper-back`, `lower-back`, `chest`, `arms`, `wrists-hands`, `core`, `hips`, `legs`, `ankles-feet`, `eyes`, `full-body`. A move done on each side gives the time for both sides and says "switch sides" in its instructions. |
+| `discreet`     | See §1.                                                                                                                                                                                                                                                                             |
+| `translations` | One entry per supported language other than English (see §4).                                                                                                                                                                                                                       |
 
 Keep `id` and `createdAt` as generated. When you change an existing built-in exercise, bump
 `updatedAt` so installed copies are updated (unless the user edited theirs).
@@ -52,8 +45,8 @@ pnpm data:new program "Morning wake-up"   # → data/programs/morning-wake-up.js
 ```
 
 A program is 1–30 `steps`, each pointing to a built-in exercise by `exerciseId` (copy the ids from
-`data/exercises/`). A step may override the exercise's `measure`. Add a one-sentence
-`description`, an `accent` colour (`green`, `blue`, `violet`, `amber`, `rose`, `slate`) and
+`data/exercises/`). A step may override the exercise's `measure`. Start the name with
+one emoji ("⚡ Full Body"), and add an `accent` colour (`green`, `blue`, `violet`, `amber`, `rose`, `slate`) and
 `restSeconds` between steps (0–60, default 5).
 
 Built-in program files leave out the `exercises` list that shared program files carry: the
@@ -71,8 +64,7 @@ German and Portuguese. English is the main text; the others go in `translations`
 }
 ```
 
-Exercises translate `name`, `instructions` and `safetyNote` (if any); programs translate `name`
-and `description`. Use the same form of address as the interface: _vous_ in French, _tú_ in
+Exercises translate `name` and `instructions`; programs translate `name`. Use the same form of address as the interface: _vous_ in French, _tú_ in
 Spanish, _tu_ in Italian, _du_ in German, _você_ in Portuguese (wording that reads naturally in
 both Brazil and Portugal). Prefer gender-neutral phrasing ("Sit with your back straight" rather
 than an adjective that agrees with the reader).

@@ -18,14 +18,8 @@
         "reps": 10,
         "secondsPerRep": 2
       },
-      "perSide": true,
-      "difficulty": 1,
-      "bodyZone": "ankles-feet",
-      "secondaryZones": [],
+      "zones": ["ankles-feet"],
       "discreet": true,
-      "position": "seated",
-      "equipment": [],
-      "tags": ["mobility"],
       "translations": {
         "fr": {
           "name": "Cercles des chevilles",

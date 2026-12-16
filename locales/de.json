@@ -41,8 +41,6 @@
     "answered": "Diese Pause ist bereits vorbei.",
     "close": "Schließen",
     "progress": "{{current}} von {{total}}",
-    "firstSide": "Erste Seite",
-    "secondSide": "Zweite Seite",
     "rest": "Erholung",
     "next": "Als Nächstes: {{name}}",
     "skipRest": "Erholung überspringen",
@@ -236,36 +234,26 @@
     },
     "filters": {
       "search": "Suchen",
-      "searchPlaceholder": "Name oder Schlagwort",
+      "searchPlaceholder": "Name",
       "discreetOnly": "Nur unauffällige",
-      "zone": "Bereich",
-      "level": "Stufe"
+      "zone": "Bereich"
     },
     "fields": {
       "name": "Name",
       "instructions": "Anleitung",
       "instructionsHint": "Ein Schritt pro Zeile.",
-      "safetyNote": "Sicherheitshinweis (optional)",
-      "description": "Beschreibung (optional)",
       "measure": "Umfang",
       "measureKind": "Art",
       "seconds": "Sekunden",
       "reps": "Wiederholungen",
       "secondsPerRep": "Sekunden pro Wiederholung",
-      "perSide": "Auf jeder Seite",
-      "bodyZone": "Körperbereich",
-      "position": "Haltung",
-      "difficulty": "Schwierigkeit",
-      "secondaryZones": "Weitere trainierte Bereiche (bis zu {{max}})",
-      "equipment": "Hilfsmittel",
       "discreet": "Unauffällig",
       "discreetLong": "Unauffällig: im Großraumbüro machbar, ohne aufzufallen",
-      "tags": "Schlagwörter",
-      "tagsHint": "Durch Kommas getrennt, bis zu {{max}}.",
       "restSeconds": "Pause zwischen den Übungen (Sekunden)",
       "accent": "Farbe",
       "steps_one": "Schritte ({{count}} von {{max}})",
-      "steps_other": "Schritte ({{count}} von {{max}})"
+      "steps_other": "Schritte ({{count}} von {{max}})",
+      "zones": "Körperbereiche"
     },
     "measureKinds": {
       "duration": "Dauer",
@@ -277,8 +265,7 @@
       "reps_one": "{{count}} Wiederholung",
       "reps_other": "{{count}} Wiederholungen",
       "minutes_one": "{{count}} Min.",
-      "minutes_other": "{{count}} Min.",
-      "perSide": "{{value}} pro Seite"
+      "minutes_other": "{{count}} Min."
     },
     "exerciseEditor": {
       "newTitle": "Neue Übung",
@@ -320,21 +307,6 @@
       "ankles-feet": "Knöchel und Füße",
       "eyes": "Augen",
       "full-body": "Ganzer Körper"
-    },
-    "positions": {
-      "seated": "Sitzend",
-      "standing": "Stehend",
-      "either": "Sitzend oder stehend"
-    },
-    "difficulties": {
-      "1": "Leicht",
-      "2": "Mittel",
-      "3": "Schwer"
-    },
-    "equipment": {
-      "chair": "Stuhl",
-      "desk": "Schreibtisch",
-      "wall": "Wand"
     },
     "accents": {
       "green": "Grün",
@@ -617,6 +589,14 @@
     "activeTime": "Aktive Zeit",
     "xp": "XP",
     "lifetime": "Seit Beginn",
-    "freezes": "Serienschutz"
+    "freezes": "Serienschutz",
+    "help": {
+      "title": "So funktioniert’s",
+      "goal": "Tagesziel: Der Ring füllt sich mit jeder Pause, die zählt (mindestens zur Hälfte gemacht).",
+      "streak": "Serie: Tage in Folge mit mindestens einer Pause. Wochenenden und freie Tage unterbrechen sie nie.",
+      "freeze": "Serienschutz: Du bekommst einen alle {{every}} aktiven Arbeitstage (bis zu {{max}}). Er rettet deine Serie an einem verpassten Arbeitstag.",
+      "xp": "XP: {{perMinute}} Punkte pro Übungsminute, dazu Boni für eine beendete Pause, einen Start innerhalb von {{minutes}} Min. nach der Erinnerung, Pausen in Folge und das erreichte Ziel.",
+      "level": "Level: XP lassen dein Level steigen, und jedes Level verlangt etwas mehr. Dein Maskottchen wächst mit."
+    }
   }
 }

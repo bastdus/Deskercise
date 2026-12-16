@@ -119,7 +119,7 @@ export function validateContent(files: readonly ContentFile[], languages: readon
         exercises.push(exercise);
         claimId(exercise.id, file.path);
         checkFileName(file.path, exercise.name, problems);
-        checkTranslations(file.path, exercise, ['name', 'instructions', 'safetyNote'], languages, problems);
+        checkTranslations(file.path, exercise, ['name', 'instructions'], languages, problems);
         if (exercise.deletedAt !== undefined || exercise.createdAt > exercise.updatedAt) {
           problems.push({ path: file.path, message: 'built-in content cannot be deleted or updated before creation' });
         }
@@ -130,7 +130,7 @@ export function validateContent(files: readonly ContentFile[], languages: readon
         programs.push({ ...program, path: file.path });
         claimId(program.id, file.path);
         checkFileName(file.path, program.name, problems);
-        checkTranslations(file.path, program, ['name', 'description'], languages, problems);
+        checkTranslations(file.path, program, ['name'], languages, problems);
         if (program.deletedAt !== undefined || program.createdAt > program.updatedAt) {
           problems.push({ path: file.path, message: 'built-in content cannot be deleted or updated before creation' });
         }

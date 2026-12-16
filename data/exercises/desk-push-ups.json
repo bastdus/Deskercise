@@ -18,14 +18,8 @@
         "reps": 10,
         "secondsPerRep": 3
       },
-      "perSide": false,
-      "difficulty": 2,
-      "bodyZone": "chest",
-      "secondaryZones": ["arms", "core"],
+      "zones": ["chest", "arms", "core"],
       "discreet": false,
-      "position": "standing",
-      "equipment": ["desk"],
-      "tags": ["strength"],
       "translations": {
         "fr": {
           "name": "Pompes au bureau",

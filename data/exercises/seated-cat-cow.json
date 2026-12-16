@@ -18,14 +18,8 @@
         "reps": 8,
         "secondsPerRep": 4
       },
-      "perSide": false,
-      "difficulty": 1,
-      "bodyZone": "lower-back",
-      "secondaryZones": ["upper-back"],
+      "zones": ["lower-back", "upper-back"],
       "discreet": false,
-      "position": "seated",
-      "equipment": ["chair"],
-      "tags": ["mobility", "posture"],
       "translations": {
         "fr": {
           "name": "Chat-vache assis",

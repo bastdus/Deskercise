@@ -17,14 +17,8 @@
         "kind": "duration",
         "seconds": 30
       },
-      "perSide": false,
-      "difficulty": 2,
-      "bodyZone": "core",
-      "secondaryZones": ["lower-back"],
+      "zones": ["core", "lower-back"],
       "discreet": true,
-      "position": "seated",
-      "equipment": [],
-      "tags": ["strength"],
       "translations": {
         "fr": {
           "name": "Gainage assis",

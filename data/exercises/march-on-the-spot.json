@@ -17,14 +17,8 @@
         "kind": "duration",
         "seconds": 45
       },
-      "perSide": false,
-      "difficulty": 1,
-      "bodyZone": "full-body",
-      "secondaryZones": ["legs", "core"],
+      "zones": ["full-body", "legs", "core"],
       "discreet": false,
-      "position": "standing",
-      "equipment": [],
-      "tags": ["cardio"],
       "translations": {
         "fr": {
           "name": "Marche sur place",

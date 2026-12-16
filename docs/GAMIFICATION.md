@@ -24,21 +24,20 @@ A break **counts** (for the daily goal, streaks, combos and quests) if it is `co
 ## 3. XP
 
 ```
-activeSeconds(step) = duration seconds, or reps × secondsPerRep   (× 2 if perSide)
-exerciseXp          = clamp(round(activeSeconds / 60 × 12 × difficulty), 2, 30)
-difficulty          = 1.0 (easy) · 1.25 (medium) · 1.5 (hard)
+activeSeconds(step) = duration seconds, or reps × secondsPerRep
+exerciseXp          = clamp(round(activeSeconds / 60 × 12), 2, 30)
 completionBonus     = +10 when every step is done
 paceFactor          = 0.5 if the break starts < 10 min after the previous counted break, else 1
 breakXp             = round((Σ exerciseXp + completionBonus) × paceFactor)
 daily cap           = after 24 XP-earning breaks in a day, breaks still count for stats but earn 0 XP
 ```
 
-| Example                                        | XP  |
-| ---------------------------------------------- | --- |
-| 30 s neck stretch, easy                        | 6   |
-| 10 chair squats (3 s/rep), medium              | 8   |
-| 20 s wall sit, hard                            | 6   |
-| Typical 6-step medium break (~3 min), all done | ~58 |
+| Example                                 | XP  |
+| --------------------------------------- | --- |
+| 30 s neck stretch                       | 6   |
+| 10 chair squats (3 s/rep)               | 6   |
+| 20 s wall sit                           | 4   |
+| Typical 6-step break (~3 min), all done | ~46 |
 
 ## 4. Bonuses
 
@@ -271,7 +270,6 @@ turns suggestions off.
   "version": 1,
   "xp": {
     "perMinute": 12,
-    "difficulty": { "1": 1, "2": 1.25, "3": 1.5 },
     "minPerExercise": 2,
     "maxPerExercise": 30,
     "completionBonus": 10,

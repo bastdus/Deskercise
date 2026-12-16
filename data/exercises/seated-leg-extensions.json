@@ -18,14 +18,8 @@
         "reps": 10,
         "secondsPerRep": 4
       },
-      "perSide": true,
-      "difficulty": 1,
-      "bodyZone": "legs",
-      "secondaryZones": [],
+      "zones": ["legs"],
       "discreet": true,
-      "position": "seated",
-      "equipment": ["chair"],
-      "tags": ["strength"],
       "translations": {
         "fr": {
           "name": "Extensions de jambe assis",

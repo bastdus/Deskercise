@@ -12,6 +12,7 @@ import { LevelProgress } from '@/ui/gamification/LevelProgress';
 import { Mascot } from '@/ui/gamification/Mascot';
 import { useDbQuery } from '@/ui/hooks/use-db-query';
 import { navigate } from '@/ui/router';
+import { GamificationHelp } from './GamificationHelp';
 
 const TABLES = ['dailySummaries', 'aggregates', 'settings', 'timeOff'] as const;
 
@@ -90,6 +91,7 @@ export function ProfileScreen() {
           <Stat value={formatActiveTime(progress.lifetime.activeSeconds, locale)} label={t('profile.activeTime')} />
         </dl>
       </section>
+      <GamificationHelp />
       {progress.countedToday > 0 ? (
         <Button variant="outline" onClick={() => navigate({ screen: 'wins' })}>
           <Share2 aria-hidden />

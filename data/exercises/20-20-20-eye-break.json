@@ -17,14 +17,8 @@
         "kind": "duration",
         "seconds": 20
       },
-      "perSide": false,
-      "difficulty": 1,
-      "bodyZone": "eyes",
-      "secondaryZones": [],
+      "zones": ["eyes"],
       "discreet": true,
-      "position": "seated",
-      "equipment": [],
-      "tags": ["eyes", "relax"],
       "translations": {
         "fr": {
           "name": "Pause visuelle 20-20-20",

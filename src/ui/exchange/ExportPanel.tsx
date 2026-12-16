@@ -3,7 +3,7 @@ import { useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ExportError, exportExercises, exportPrograms, type ShareExport } from '@/core/exchange/export';
 import { localizeTexts } from '@/core/i18n/content';
-import { filterExercises, NO_FILTERS } from '@/core/library/filter';
+import { compareNames, filterExercises, NO_FILTERS } from '@/core/library/filter';
 import { TEXT_LIMITS } from '@/core/schemas/vocabulary';
 import { appVersion } from '@/platform/runtime';
 import { Button } from '@/ui/components/ui/button';
@@ -42,7 +42,7 @@ export function ExportPanel({
       kind === 'programs' ? data.programs : filterExercises(data.exercises, { ...NO_FILTERS, query }, locale);
     return list
       .map((item) => ({ id: item.id, name: localizeTexts(item, locale).name }))
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .sort((a, b) => compareNames(a.name, b.name));
   }, [kind, data, query, locale]);
 
   const switchKind = (next: Kind) => {

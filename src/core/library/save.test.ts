@@ -6,10 +6,8 @@ const draft = {
   name: 'Wrist circles',
   instructions: 'Circle both wrists slowly.',
   measure: { kind: 'duration', seconds: 30 },
-  difficulty: 1,
-  bodyZone: 'wrists-hands',
+  zones: ['wrists-hands'],
   discreet: true,
-  position: 'either',
 };
 const context = { now: 1000, newId: () => '0199a8e0-0000-7000-8000-0000000000aa' };
 
@@ -22,8 +20,7 @@ describe('saving library items', () => {
       updatedAt: 1000,
       origin: 'user',
       userModified: false,
-      perSide: false,
-      tags: [],
+      zones: ['wrists-hands'],
     });
   });
 

@@ -2,6 +2,7 @@ import { ChevronDown, CircleCheck, Play } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { localizeTexts } from '@/core/i18n/content';
+import { compareNames } from '@/core/library/filter';
 import { readSettings } from '@/db/read/settings';
 import { openSessionPage } from '@/platform/runtime';
 import { Button } from '@/ui/components/ui/button';
@@ -35,7 +36,7 @@ export function HomeScreen() {
 
   const selected = chosen ?? data?.activeIds[0];
   const programs = [...(data?.programs ?? [])].sort((a, b) =>
-    localizeTexts(a, locale).name.localeCompare(localizeTexts(b, locale).name),
+    compareNames(localizeTexts(a, locale).name, localizeTexts(b, locale).name, locale),
   );
   const select = async (id: string) => {
     setChosen(id);

@@ -78,8 +78,8 @@ describe('validateContent', () => {
     expect(problemsOf(files({ exercise: { deletedAt: '2026-12-16T00:00:00.000Z' } }))).toEqual([
       'data/exercises/chair-squats.json: built-in content cannot be deleted or updated before creation',
     ]);
-    expect(problemsOf(files({ exercise: { difficulty: 9 } }))[0]).toMatch(
-      /^data\/exercises\/chair-squats\.json: data\.exercise\.difficulty: /,
+    expect(problemsOf(files({ exercise: { zones: ['tail'] } }))[0]).toMatch(
+      /^data\/exercises\/chair-squats\.json: data\.exercise\.zones/,
     );
     expect(problemsOf(files({ extra: [{ path: 'data/notes.json', json: {} }] }))).toEqual([
       'data/notes.json: unexpected file in data/',

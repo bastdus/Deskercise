@@ -10,8 +10,7 @@
       "id": "0199a8e0-0000-7000-8000-100000000004",
       "createdAt": "2026-12-15T00:00:00.000Z",
       "updatedAt": "2026-12-15T00:00:00.000Z",
-      "name": "Stretch & Posture",
-      "description": "Gentle stretches to undo the desk slouch.",
+      "name": "🧘 Stretch & Posture",
       "steps": [
         {
           "exerciseId": "0199a8e0-0000-7000-8000-000000000002"
@@ -33,28 +32,22 @@
         }
       ],
       "restSeconds": 5,
-      "tags": ["stretch", "posture"],
       "accent": "violet",
       "translations": {
         "fr": {
-          "name": "Étirements et posture",
-          "description": "Des étirements doux pour effacer la posture voûtée du bureau."
+          "name": "🧘 Étirements et posture"
         },
         "es": {
-          "name": "Estiramientos y postura",
-          "description": "Estiramientos suaves para deshacer la postura encorvada del escritorio."
+          "name": "🧘 Estiramientos y postura"
         },
         "it": {
-          "name": "Allungamenti e postura",
-          "description": "Allungamenti dolci per correggere la postura curva da scrivania."
+          "name": "🧘 Allungamenti e postura"
         },
         "de": {
-          "name": "Dehnen & Haltung",
-          "description": "Sanfte Dehnungen gegen die typische Schreibtischhaltung."
+          "name": "🧘 Dehnen & Haltung"
         },
         "pt": {
-          "name": "Alongamentos e postura",
-          "description": "Alongamentos suaves para corrigir a postura curvada de quem trabalha sentado."
+          "name": "🧘 Alongamentos e postura"
         }
       }
     }

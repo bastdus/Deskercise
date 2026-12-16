@@ -10,8 +10,7 @@
       "id": "0199a8e0-0000-7000-8000-100000000001",
       "createdAt": "2026-12-15T00:00:00.000Z",
       "updatedAt": "2026-12-15T00:00:00.000Z",
-      "name": "Full Body",
-      "description": "Eight moves to wake up your whole body.",
+      "name": "⚡ Full Body",
       "steps": [
         {
           "exerciseId": "0199a8e0-0000-7000-8000-000000000032"
@@ -39,28 +38,22 @@
         }
       ],
       "restSeconds": 5,
-      "tags": ["full-body", "energy"],
       "accent": "green",
       "translations": {
         "fr": {
-          "name": "Corps entier",
-          "description": "Huit mouvements pour réveiller tout le corps."
+          "name": "⚡ Corps entier"
         },
         "es": {
-          "name": "Cuerpo completo",
-          "description": "Ocho movimientos para despertar todo el cuerpo."
+          "name": "⚡ Cuerpo completo"
         },
         "it": {
-          "name": "Corpo intero",
-          "description": "Otto movimenti per risvegliare tutto il corpo."
+          "name": "⚡ Corpo intero"
         },
         "de": {
-          "name": "Ganzkörper",
-          "description": "Acht Übungen, die den ganzen Körper aufwecken."
+          "name": "⚡ Ganzkörper"
         },
         "pt": {
-          "name": "Corpo inteiro",
-          "description": "Oito movimentos para acordar o corpo todo."
+          "name": "⚡ Corpo inteiro"
         }
       }
     }

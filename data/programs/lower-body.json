@@ -10,8 +10,7 @@
       "id": "0199a8e0-0000-7000-8000-100000000003",
       "createdAt": "2026-12-15T00:00:00.000Z",
       "updatedAt": "2026-12-15T00:00:00.000Z",
-      "name": "Lower Body",
-      "description": "Get your legs moving and your blood flowing.",
+      "name": "🦵 Lower Body",
       "steps": [
         {
           "exerciseId": "0199a8e0-0000-7000-8000-000000000022"
@@ -33,28 +32,22 @@
         }
       ],
       "restSeconds": 5,
-      "tags": ["lower-body"],
       "accent": "amber",
       "translations": {
         "fr": {
-          "name": "Bas du corps",
-          "description": "Faites bouger vos jambes et relancez la circulation."
+          "name": "🦵 Bas du corps"
         },
         "es": {
-          "name": "Tren inferior",
-          "description": "Pon tus piernas en marcha y activa la circulación."
+          "name": "🦵 Tren inferior"
         },
         "it": {
-          "name": "Parte inferiore",
-          "description": "Rimetti in moto le gambe e riattiva la circolazione."
+          "name": "🦵 Parte inferiore"
         },
         "de": {
-          "name": "Unterkörper",
-          "description": "Bringt deine Beine in Schwung und den Kreislauf in Gang."
+          "name": "🦵 Unterkörper"
         },
         "pt": {
-          "name": "Parte inferior",
-          "description": "Ponha as pernas em movimento e ative a circulação."
+          "name": "🦵 Parte inferior"
         }
       }
     }

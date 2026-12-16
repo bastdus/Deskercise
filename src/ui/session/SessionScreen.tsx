@@ -262,13 +262,13 @@ interface RunningProps {
 function Running({ runner, dispatch, exercises, programName, onStop, error }: RunningProps) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
-  const { plan, phase, index, side, remaining, paused } = runner;
+  const { plan, phase, index, remaining, paused } = runner;
   const total = plan.steps.length;
   const step = plan.steps[index];
   const nextStep = plan.steps[index + 1];
   const textsOf = (id: string | undefined) => {
     const exercise = id ? exercises.get(id) : undefined;
-    return exercise ? localizeTexts(exercise, locale) : { name: '', instructions: '', safetyNote: undefined };
+    return exercise ? localizeTexts(exercise, locale) : { name: '', instructions: '' };
   };
   const texts = textsOf(step?.exerciseId);
   const isRest = phase === 'rest';
@@ -310,11 +310,11 @@ function Running({ runner, dispatch, exercises, programName, onStop, error }: Ru
     return () => window.removeEventListener('keydown', onKey);
   }, [act, onStop]);
 
-  // Said once per exercise, side or rest, not every second.
+  // Said once per exercise or rest, not every second.
   const announcement = isRest
     ? t('session.announceRest', { name: textsOf(nextStep?.exerciseId).name })
     : step
-      ? `${texts.name}. ${side === 1 ? t('session.secondSide') : formatMeasure(t, step.measure, step.perSide)}`
+      ? `${texts.name}. ${formatMeasure(t, step.measure)}`
       : '';
 
   const done = runner.results.length;
@@ -342,13 +342,7 @@ function Running({ runner, dispatch, exercises, programName, onStop, error }: Ru
       ) : (
         <section className="flex flex-col gap-2">
           <h1 className="font-semibold text-2xl leading-tight">{texts.name}</h1>
-          {step?.perSide && (
-            <p className="font-medium text-primary text-sm">
-              {t(side === 0 ? 'session.firstSide' : 'session.secondSide')}
-            </p>
-          )}
           <p className="whitespace-pre-line text-sm">{texts.instructions}</p>
-          {texts.safetyNote && <p className="text-muted-foreground text-sm">{texts.safetyNote}</p>}
         </section>
       )}
 

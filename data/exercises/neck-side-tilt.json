@@ -15,16 +15,10 @@
       "instructions": "Sit tall with your shoulders relaxed.\nSlowly tilt your head to bring one ear toward your shoulder, without lifting the shoulder.\nHold and breathe calmly, then switch sides. Stop if it hurts.",
       "measure": {
         "kind": "duration",
-        "seconds": 20
+        "seconds": 40
       },
-      "perSide": true,
-      "difficulty": 1,
-      "bodyZone": "neck",
-      "secondaryZones": ["shoulders"],
+      "zones": ["neck", "shoulders"],
       "discreet": true,
-      "position": "seated",
-      "equipment": [],
-      "tags": ["stretch"],
       "translations": {
         "fr": {
           "name": "Inclinaison latérale du cou",

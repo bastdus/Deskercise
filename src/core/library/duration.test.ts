@@ -2,15 +2,15 @@ import { describe, expect, it } from 'vitest';
 import type { Exercise } from '../schemas/library';
 import { exerciseSeconds, measureSeconds, programSeconds } from './duration';
 
-type Timed = Pick<Exercise, 'measure' | 'perSide'>;
-const plank: Timed = { measure: { kind: 'duration', seconds: 30 }, perSide: false };
-const lunge: Timed = { measure: { kind: 'reps', reps: 8, secondsPerRep: 3 }, perSide: true };
+type Timed = Pick<Exercise, 'measure'>;
+const plank: Timed = { measure: { kind: 'duration', seconds: 30 } };
+const lunge: Timed = { measure: { kind: 'reps', reps: 8, secondsPerRep: 3 } };
 
 describe('durations', () => {
   it('measures durations and repetitions', () => {
     expect(measureSeconds(plank.measure)).toBe(30);
     expect(measureSeconds(lunge.measure)).toBe(24);
-    expect(exerciseSeconds(lunge)).toBe(48);
+    expect(exerciseSeconds(lunge)).toBe(24);
     expect(exerciseSeconds(plank, { kind: 'duration', seconds: 45 })).toBe(45);
   });
 
@@ -20,7 +20,7 @@ describe('durations', () => {
       ['l', lunge],
     ]);
     const steps = [{ exerciseId: 'p' }, { exerciseId: 'l' }, { exerciseId: 'gone' }];
-    expect(programSeconds({ steps, restSeconds: 5 }, exercises)).toBe(30 + 48 + 2 * 5);
+    expect(programSeconds({ steps, restSeconds: 5 }, exercises)).toBe(30 + 24 + 2 * 5);
     expect(programSeconds({ steps: steps.slice(0, 1), restSeconds: 5 }, exercises)).toBe(30);
   });
 });

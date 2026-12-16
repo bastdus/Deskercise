@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { localizeTexts } from '@/core/i18n/content';
+import { compareNames } from '@/core/library/filter';
 import { Field, Select } from '@/ui/components/ui/field';
 import { useCommand } from '@/ui/hooks/use-command';
 import { useLibrary } from '@/ui/library/use-library';
@@ -16,7 +17,7 @@ export function ProgramSelect() {
   }
   const programs = data.programs
     .map((program) => ({ id: program.id, name: localizeTexts(program, i18n.language).name }))
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .sort((a, b) => compareNames(a.name, b.name));
   return (
     <Field id={id} label={t('home.title')} hint={error}>
       <Select

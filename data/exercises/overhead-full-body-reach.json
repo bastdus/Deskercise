@@ -17,14 +17,8 @@
         "kind": "duration",
         "seconds": 20
       },
-      "perSide": false,
-      "difficulty": 1,
-      "bodyZone": "full-body",
-      "secondaryZones": ["shoulders", "core"],
+      "zones": ["full-body", "shoulders", "core"],
       "discreet": false,
-      "position": "standing",
-      "equipment": [],
-      "tags": ["stretch", "posture"],
       "translations": {
         "fr": {
           "name": "Grand étirement vers le haut",

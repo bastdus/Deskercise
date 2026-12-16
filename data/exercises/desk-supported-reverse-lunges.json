@@ -18,14 +18,8 @@
         "reps": 8,
         "secondsPerRep": 4
       },
-      "perSide": true,
-      "difficulty": 2,
-      "bodyZone": "legs",
-      "secondaryZones": ["hips", "core"],
+      "zones": ["legs", "hips", "core"],
       "discreet": false,
-      "position": "standing",
-      "equipment": ["desk"],
-      "tags": ["strength"],
       "translations": {
         "fr": {
           "name": "Fentes arrière avec appui",

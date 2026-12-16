@@ -7,22 +7,20 @@ const plan: SessionPlan = {
   restSeconds: 5,
   discreetOnly: false,
   steps: [
-    { index: 0, exerciseId: 'a', measure: { kind: 'duration', seconds: 10 }, perSide: false, seconds: 10 },
-    { index: 1, exerciseId: 'b', measure: { kind: 'duration', seconds: 5 }, perSide: true, seconds: 10 },
-    { index: 2, exerciseId: 'c', measure: { kind: 'reps', reps: 8, secondsPerRep: 3 }, perSide: false, seconds: 24 },
+    { index: 0, exerciseId: 'a', measure: { kind: 'duration', seconds: 10 }, seconds: 10 },
+    { index: 1, exerciseId: 'b', measure: { kind: 'duration', seconds: 10 }, seconds: 10 },
+    { index: 2, exerciseId: 'c', measure: { kind: 'reps', reps: 8, secondsPerRep: 3 }, seconds: 24 },
   ],
 };
 
 describe('session runner', () => {
-  it('runs timed steps, both sides and rests on its own', () => {
+  it('runs timed steps and rests on its own', () => {
     let state = startRunner(plan, 0);
     expect(state).toMatchObject({ phase: 'exercise', index: 0, remaining: 10_000 });
     state = runnerReducer(state, { type: 'tick', now: 10_000 });
     expect(state).toMatchObject({ phase: 'rest', remaining: 5000 });
     state = runnerReducer(state, { type: 'tick', now: 15_000 });
-    expect(state).toMatchObject({ phase: 'exercise', index: 1, side: 0, remaining: 5000 });
-    state = runnerReducer(state, { type: 'tick', now: 20_000 });
-    expect(state).toMatchObject({ phase: 'exercise', index: 1, side: 1, remaining: 5000 });
+    expect(state).toMatchObject({ phase: 'exercise', index: 1, remaining: 10_000 });
     state = runnerReducer(state, { type: 'tick', now: 25_500 });
     expect(state).toMatchObject({ phase: 'rest' });
     state = runnerReducer(state, { type: 'done', now: 26_000 });
@@ -36,7 +34,7 @@ describe('session runner', () => {
       activeSeconds: 10 + 10 + 94,
       steps: [
         { index: 0, exerciseId: 'a', status: 'done', measure: { kind: 'duration', seconds: 10 }, activeSeconds: 10 },
-        { index: 1, exerciseId: 'b', status: 'done', measure: { kind: 'duration', seconds: 5 }, activeSeconds: 10 },
+        { index: 1, exerciseId: 'b', status: 'done', measure: { kind: 'duration', seconds: 10 }, activeSeconds: 10 },
         {
           index: 2,
           exerciseId: 'c',
@@ -65,9 +63,10 @@ describe('session runner', () => {
     state = runnerReducer(state, { type: 'skip', now: 3000 });
     expect(state).toMatchObject({ phase: 'exercise', index: 1 });
     state = runnerReducer(state, { type: 'done', now: 4000 });
-    expect(state).toMatchObject({ index: 1, side: 1 });
+    expect(state).toMatchObject({ index: 2 });
     expect(runnerReport(state).steps).toEqual([
       { index: 0, exerciseId: 'a', status: 'skipped', measure: { kind: 'duration', seconds: 10 }, activeSeconds: 0 },
+      { index: 1, exerciseId: 'b', status: 'done', measure: { kind: 'duration', seconds: 10 }, activeSeconds: 1 },
     ]);
     const withRest = runnerReducer(runnerReducer(startRunner(plan, 0), { type: 'done', now: 1 }), {
       type: 'skip',

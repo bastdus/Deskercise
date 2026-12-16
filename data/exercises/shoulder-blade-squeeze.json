@@ -18,14 +18,8 @@
         "reps": 10,
         "secondsPerRep": 3
       },
-      "perSide": false,
-      "difficulty": 1,
-      "bodyZone": "upper-back",
-      "secondaryZones": ["shoulders"],
+      "zones": ["upper-back", "shoulders"],
       "discreet": true,
-      "position": "seated",
-      "equipment": [],
-      "tags": ["posture", "strength"],
       "translations": {
         "fr": {
           "name": "Serrage des omoplates",

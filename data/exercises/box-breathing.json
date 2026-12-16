@@ -17,14 +17,8 @@
         "kind": "duration",
         "seconds": 60
       },
-      "perSide": false,
-      "difficulty": 1,
-      "bodyZone": "full-body",
-      "secondaryZones": [],
+      "zones": ["full-body"],
       "discreet": true,
-      "position": "seated",
-      "equipment": [],
-      "tags": ["breathing", "relax"],
       "translations": {
         "fr": {
           "name": "Respiration carrée",

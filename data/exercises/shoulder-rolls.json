@@ -18,14 +18,8 @@
         "reps": 10,
         "secondsPerRep": 3
       },
-      "perSide": false,
-      "difficulty": 1,
-      "bodyZone": "shoulders",
-      "secondaryZones": ["upper-back"],
+      "zones": ["shoulders", "upper-back"],
       "discreet": true,
-      "position": "either",
-      "equipment": [],
-      "tags": ["mobility"],
       "translations": {
         "fr": {
           "name": "Rotations des épaules",

@@ -60,7 +60,7 @@ test('files are chosen in a tab, and downloads go straight to Downloads', async 
 
   // Exporting from the popup saves without a dialog that would close it.
   popup = await openPopup('#/share');
-  await popup.getByLabel('Full Body').check();
+  await popup.getByLabel('⚡ Full Body').check();
   const [download] = await Promise.all([
     popup.waitForEvent('download'),
     popup.getByRole('button', { name: 'Download the file' }).click(),
@@ -84,7 +84,7 @@ test('a long program name is cut, never wider than the popup', async ({ context,
   const popup = await context.newPage();
   await popup.setViewportSize(POPUP);
   await popup.goto(extensionUrl('popup.html#/programs'));
-  await rowAction(popup, 'Full Body', 'Duplicate');
+  await rowAction(popup, '⚡ Full Body', 'Duplicate');
   const name = 'An extraordinarily long program name that never fits';
   await popup.getByLabel('Name').fill(name);
   await popup.getByRole('button', { name: 'Save' }).click();

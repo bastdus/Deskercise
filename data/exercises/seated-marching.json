@@ -18,14 +18,8 @@
         "reps": 20,
         "secondsPerRep": 2
       },
-      "perSide": false,
-      "difficulty": 1,
-      "bodyZone": "core",
-      "secondaryZones": ["hips", "legs"],
+      "zones": ["core", "hips", "legs"],
       "discreet": true,
-      "position": "seated",
-      "equipment": ["chair"],
-      "tags": ["cardio"],
       "translations": {
         "fr": {
           "name": "Marche assise",

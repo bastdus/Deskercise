@@ -17,14 +17,8 @@
         "kind": "duration",
         "seconds": 20
       },
-      "perSide": false,
-      "difficulty": 1,
-      "bodyZone": "lower-back",
-      "secondaryZones": ["legs"],
+      "zones": ["lower-back", "legs"],
       "discreet": false,
-      "position": "seated",
-      "equipment": ["chair"],
-      "tags": ["stretch"],
       "translations": {
         "fr": {
           "name": "Flexion avant assise",

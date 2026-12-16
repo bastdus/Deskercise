@@ -18,14 +18,8 @@
         "reps": 10,
         "secondsPerRep": 3
       },
-      "perSide": false,
-      "difficulty": 1,
-      "bodyZone": "wrists-hands",
-      "secondaryZones": [],
+      "zones": ["wrists-hands"],
       "discreet": true,
-      "position": "either",
-      "equipment": [],
-      "tags": ["mobility"],
       "translations": {
         "fr": {
           "name": "Cercles des poignets",

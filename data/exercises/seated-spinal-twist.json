@@ -15,16 +15,10 @@
       "instructions": "Sit tall with both feet flat on the floor.\nTurn your upper body to one side, holding the back or the side of your chair for gentle support.\nGrow taller as you breathe in, then switch sides. Stop if it hurts.",
       "measure": {
         "kind": "duration",
-        "seconds": 20
+        "seconds": 40
       },
-      "perSide": true,
-      "difficulty": 1,
-      "bodyZone": "upper-back",
-      "secondaryZones": ["lower-back", "core"],
+      "zones": ["upper-back", "lower-back", "core"],
       "discreet": true,
-      "position": "seated",
-      "equipment": ["chair"],
-      "tags": ["stretch", "mobility"],
       "translations": {
         "fr": {
           "name": "Torsion assise",

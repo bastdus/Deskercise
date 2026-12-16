@@ -18,14 +18,8 @@
         "reps": 8,
         "secondsPerRep": 3
       },
-      "perSide": true,
-      "difficulty": 1,
-      "bodyZone": "core",
-      "secondaryZones": ["lower-back"],
+      "zones": ["core", "lower-back"],
       "discreet": false,
-      "position": "standing",
-      "equipment": [],
-      "tags": ["stretch", "mobility"],
       "translations": {
         "fr": {
           "name": "Inclinaison latérale debout",

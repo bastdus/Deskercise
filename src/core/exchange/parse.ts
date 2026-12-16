@@ -1,3 +1,4 @@
+import { upgradeLegacyLibrary } from '../library/legacy';
 import { FILE_SCHEMAS, type FileType, FORMAT, SCHEMA_VERSION } from '../schemas/envelope';
 import type { Exercise, Program } from '../schemas/library';
 import type { z } from '../schemas/zod';
@@ -99,6 +100,9 @@ export function parseShareText(text: string): ParseResult {
     raw = JSON.parse(text);
   } catch {
     return fail({ key: 'import.notJson' });
+  }
+  if (isRecord(raw) && isRecord(raw.data)) {
+    raw = { ...raw, data: upgradeLegacyLibrary(raw.data) };
   }
   if (!isRecord(raw) || raw.format !== FORMAT) {
     return fail({ key: 'import.notDeskercise' });

@@ -228,11 +228,7 @@ export function* generateDataset(options: DatasetOptions): Generator<DayBatch, D
           if (!exercise) {
             continue;
           }
-          const doneStep: DoneStep = {
-            measure: step.measure,
-            perSide: step.perSide,
-            difficulty: exercise.difficulty as DoneStep['difficulty'],
-          };
+          const doneStep: DoneStep = { measure: step.measure };
           if (done) {
             doneSteps.push(doneStep);
             activeSeconds += step.seconds;
@@ -248,8 +244,8 @@ export function* generateDataset(options: DatasetOptions): Generator<DayBatch, D
             measure: step.measure,
             activeSeconds: done ? step.seconds : 0,
             xp: done ? exerciseXp(doneStep, rules) : 0,
-            zone: exercise.bodyZone,
-            tags: exercise.tags,
+            zone: exercise.zones[0] ?? 'full-body',
+            tags: [],
             discreet: exercise.discreet,
           });
         }

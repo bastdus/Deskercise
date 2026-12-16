@@ -14,8 +14,6 @@ export interface RunnerState {
   plan: SessionPlan;
   phase: 'exercise' | 'rest' | 'finished';
   index: number;
-  /** 0 for the only or first side, 1 for the second side. */
-  side: 0 | 1;
   /** Milliseconds left in a timed part or a rest; undefined for repetitions (the user says when). */
   remaining: number | undefined;
   paused: boolean;
@@ -43,7 +41,7 @@ function startStep(state: RunnerState, index: number): RunnerState {
   if (!step) {
     return { ...state, phase: 'finished', remaining: undefined };
   }
-  return { ...state, phase: 'exercise', index, side: 0, remaining: partLength(step), stepActiveMs: 0 };
+  return { ...state, phase: 'exercise', index, remaining: partLength(step), stepActiveMs: 0 };
 }
 
 export function startRunner(plan: SessionPlan, now: number): RunnerState {
@@ -52,7 +50,6 @@ export function startRunner(plan: SessionPlan, now: number): RunnerState {
       plan,
       phase: 'exercise',
       index: 0,
-      side: 0,
       remaining: undefined,
       paused: false,
       lastNow: now,
@@ -86,12 +83,8 @@ function endStep(state: RunnerState, status: StepResult['status']): RunnerState 
     : startStep(next, state.index + 1);
 }
 
-/** The current part is over: the second side comes next, or the step ends. */
+/** The current exercise is over. */
 function partDone(state: RunnerState): RunnerState {
-  const step = state.plan.steps[state.index];
-  if (step?.perSide && state.side === 0) {
-    return { ...state, side: 1, remaining: partLength(step) };
-  }
   return endStep(state, 'done');
 }
 

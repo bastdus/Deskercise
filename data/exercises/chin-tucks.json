@@ -18,14 +18,8 @@
         "reps": 10,
         "secondsPerRep": 3
       },
-      "perSide": false,
-      "difficulty": 1,
-      "bodyZone": "neck",
-      "secondaryZones": ["upper-back"],
+      "zones": ["neck", "upper-back"],
       "discreet": true,
-      "position": "seated",
-      "equipment": [],
-      "tags": ["posture", "mobility"],
       "translations": {
         "fr": {
           "name": "Rentrées de menton",

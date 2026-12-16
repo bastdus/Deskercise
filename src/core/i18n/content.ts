@@ -3,8 +3,6 @@ import type { Translation } from '../schemas/library';
 interface Translatable {
   name: string;
   instructions?: string;
-  description?: string;
-  safetyNote?: string;
   translations?: Record<string, Translation>;
 }
 
@@ -20,7 +18,7 @@ export function localizeTexts<T extends Translatable>(item: T, locale: string): 
   const base = primary === locale ? undefined : item.translations?.[primary];
   const pick = <K extends keyof Translation>(key: K) => exact?.[key] ?? base?.[key] ?? item[key];
   const texts: Partial<Translation> = { name: pick('name') };
-  for (const key of ['instructions', 'description', 'safetyNote'] as const) {
+  for (const key of ['instructions'] as const) {
     const value = pick(key);
     if (value !== undefined) {
       texts[key] = value;
@@ -42,7 +40,7 @@ export function withLocalizedTexts<T extends Translatable>(item: T, locale: stri
   const target: Record<string, unknown> = slot
     ? { ...item.translations?.[slot] }
     : { ...(item as Record<string, unknown>) };
-  for (const key of ['name', 'instructions', 'description', 'safetyNote'] as const) {
+  for (const key of ['name', 'instructions'] as const) {
     if (!(key in texts) && key !== 'name') {
       continue;
     }

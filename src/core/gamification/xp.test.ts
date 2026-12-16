@@ -37,24 +37,22 @@ function session(overrides: Partial<Session> = {}): Session {
 
 describe('exercise XP', () => {
   it('matches the documented examples', () => {
-    expect(exerciseXp({ measure: { kind: 'duration', seconds: 30 }, perSide: false, difficulty: 1 }, rules)).toBe(6);
-    expect(
-      exerciseXp({ measure: { kind: 'reps', reps: 10, secondsPerRep: 3 }, perSide: false, difficulty: 2 }, rules),
-    ).toBe(8);
-    expect(exerciseXp({ measure: { kind: 'duration', seconds: 20 }, perSide: false, difficulty: 3 }, rules)).toBe(6);
+    expect(exerciseXp({ measure: { kind: 'duration', seconds: 30 } }, rules)).toBe(6);
+    expect(exerciseXp({ measure: { kind: 'reps', reps: 10, secondsPerRep: 3 } }, rules)).toBe(6);
+    expect(exerciseXp({ measure: { kind: 'duration', seconds: 20 } }, rules)).toBe(4);
   });
 
-  it('stays within bounds and counts both sides', () => {
-    expect(exerciseXp({ measure: { kind: 'duration', seconds: 5 }, perSide: false, difficulty: 1 }, rules)).toBe(2);
-    expect(exerciseXp({ measure: { kind: 'duration', seconds: 600 }, perSide: true, difficulty: 3 }, rules)).toBe(30);
-    expect(exerciseXp({ measure: { kind: 'duration', seconds: 30 }, perSide: true, difficulty: 1 }, rules)).toBe(12);
+  it('stays within bounds', () => {
+    expect(exerciseXp({ measure: { kind: 'duration', seconds: 5 } }, rules)).toBe(2);
+    expect(exerciseXp({ measure: { kind: 'duration', seconds: 600 } }, rules)).toBe(30);
+    expect(exerciseXp({ measure: { kind: 'duration', seconds: 60 } }, rules)).toBe(12);
   });
 });
 
 describe('break XP', () => {
   const steps = [
-    { measure: { kind: 'duration' as const, seconds: 30 }, perSide: false, difficulty: 1 as const },
-    { measure: { kind: 'duration' as const, seconds: 30 }, perSide: false, difficulty: 1 as const },
+    { measure: { kind: 'duration' as const, seconds: 30 } },
+    { measure: { kind: 'duration' as const, seconds: 30 } },
   ];
 
   it('adds completion, quick reflex and combo', () => {

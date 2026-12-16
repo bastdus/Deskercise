@@ -18,14 +18,8 @@
         "reps": 15,
         "secondsPerRep": 2
       },
-      "perSide": false,
-      "difficulty": 1,
-      "bodyZone": "legs",
-      "secondaryZones": ["ankles-feet"],
+      "zones": ["legs", "ankles-feet"],
       "discreet": false,
-      "position": "standing",
-      "equipment": ["desk"],
-      "tags": ["strength"],
       "translations": {
         "fr": {
           "name": "Montées sur la pointe des pieds",

@@ -11,22 +11,16 @@ describe('exercise', () => {
     expect(z.encode(ExerciseWire, row)).toEqual(exerciseWire());
   });
 
-  it('fills in defaults', () => {
-    const { perSide, secondaryZones, equipment, tags, ...minimal } = exerciseWire();
-    expect(ExerciseWire.parse(minimal)).toMatchObject({ perSide: false, secondaryZones: [], equipment: [], tags: [] });
-  });
-
   it('strips unknown fields', () => {
     expect(ExerciseWire.parse(exerciseWire({ image: 'pic.png' }))).not.toHaveProperty('image');
   });
 
   it('rejects invalid values', () => {
     const invalid = [
-      { difficulty: 4 },
-      { bodyZone: 'tail' },
-      { tags: ['squat', 'squat'] },
-      { secondaryZones: ['hips', 'core', 'legs', 'arms'] },
-      { equipment: ['dumbbell'] },
+      { zones: [] },
+      { zones: ['tail'] },
+      { zones: ['legs', 'legs'] },
+      { zones: ['hips', 'core', 'legs', 'arms', 'neck'] },
       { name: 'x'.repeat(81) },
       { instructions: 'x'.repeat(1001) },
       { createdAt: 1_790_812_800_000 },

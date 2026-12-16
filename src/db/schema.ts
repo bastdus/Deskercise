@@ -14,6 +14,7 @@ import { DATABASE_NAME, type TableName } from './names';
 
 export type { TableName } from './names';
 
+import { upgradeLegacyExercise, upgradeLegacyProgram } from '@/core/library/legacy';
 import type { LocalDate } from '@/core/time/local-date';
 
 /** Key/value rows of the `meta` table. Values are typed per key in `db/meta.ts`. */
@@ -85,5 +86,23 @@ export function createDatabase(name: string = DATABASE_NAME): DeskerciseDb {
     challenges: 'id, updatedAt',
     jobs: 'id, state',
   });
+  // D72: one list of zones; difficulty, position, equipment, tags, safety notes, "per side" and
+  // program descriptions are gone. Existing rows are rewritten once.
+  db.version(2)
+    .stores({ exercises: 'id, updatedAt' })
+    .upgrade(async (tx) => {
+      await tx
+        .table('exercises')
+        .toCollection()
+        .modify((row: Record<string, unknown>, ref: { value: unknown }) => {
+          ref.value = upgradeLegacyExercise(row);
+        });
+      await tx
+        .table('programs')
+        .toCollection()
+        .modify((row: Record<string, unknown>, ref: { value: unknown }) => {
+          ref.value = upgradeLegacyProgram(row);
+        });
+    });
   return db;
 }

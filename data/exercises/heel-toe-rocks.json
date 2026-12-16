@@ -18,14 +18,8 @@
         "reps": 20,
         "secondsPerRep": 2
       },
-      "perSide": false,
-      "difficulty": 1,
-      "bodyZone": "ankles-feet",
-      "secondaryZones": ["legs"],
+      "zones": ["ankles-feet", "legs"],
       "discreet": true,
-      "position": "seated",
-      "equipment": [],
-      "tags": ["mobility"],
       "translations": {
         "fr": {
           "name": "Bascule talons-pointes",

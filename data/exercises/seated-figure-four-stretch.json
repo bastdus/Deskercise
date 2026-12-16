@@ -15,16 +15,10 @@
       "instructions": "Sit tall and rest one ankle on the opposite knee.\nKeep your back straight and lean forward slightly until you feel a stretch in the hip.\nHold, then switch sides. Stop if it hurts.",
       "measure": {
         "kind": "duration",
-        "seconds": 30
+        "seconds": 60
       },
-      "perSide": true,
-      "difficulty": 1,
-      "bodyZone": "hips",
-      "secondaryZones": ["lower-back"],
+      "zones": ["hips", "lower-back"],
       "discreet": true,
-      "position": "seated",
-      "equipment": ["chair"],
-      "tags": ["stretch"],
       "translations": {
         "fr": {
           "name": "Étirement en figure 4 assis",

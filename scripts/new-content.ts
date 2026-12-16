@@ -42,15 +42,10 @@ const data =
           name,
           instructions: 'TODO: step 1.\nTODO: step 2.\nTODO: last step. Stop if it hurts.',
           measure: { kind: 'duration', seconds: 30 },
-          perSide: false,
-          difficulty: 1,
-          bodyZone:
-            'TODO: neck | shoulders | upper-back | lower-back | chest | arms | wrists-hands | core | hips | legs | ankles-feet | eyes | full-body',
-          secondaryZones: [],
+          zones: [
+            'TODO: 1 to 4 of neck | shoulders | upper-back | lower-back | chest | arms | wrists-hands | core | hips | legs | ankles-feet | eyes | full-body',
+          ],
           discreet: false,
-          position: 'TODO: seated | standing | either',
-          equipment: [],
-          tags: [],
           translations: Object.fromEntries(
             otherLanguages.map((language) => [language, { name: 'TODO', instructions: 'TODO' }]),
           ),
@@ -62,14 +57,10 @@ const data =
           createdAt: now,
           updatedAt: now,
           name,
-          description: 'TODO: one short sentence.',
           steps: [{ exerciseId: 'TODO: id of a built-in exercise (see data/exercises)' }],
           restSeconds: 5,
-          tags: [],
           accent: 'green',
-          translations: Object.fromEntries(
-            otherLanguages.map((language) => [language, { name: 'TODO', description: 'TODO' }]),
-          ),
+          translations: Object.fromEntries(otherLanguages.map((language) => [language, { name: 'TODO' }])),
         },
       };
 

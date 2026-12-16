@@ -15,16 +15,10 @@
       "instructions": "Stand next to your desk and hold it with one hand for balance.\nBend the opposite knee and hold your foot or ankle behind you, bringing the heel toward your buttock.\nKeep your knees close together and stand tall. Switch sides. Stop if it hurts.",
       "measure": {
         "kind": "duration",
-        "seconds": 20
+        "seconds": 40
       },
-      "perSide": true,
-      "difficulty": 1,
-      "bodyZone": "legs",
-      "secondaryZones": ["hips"],
+      "zones": ["legs", "hips"],
       "discreet": false,
-      "position": "standing",
-      "equipment": ["desk"],
-      "tags": ["stretch"],
       "translations": {
         "fr": {
           "name": "Étirement des quadriceps debout",

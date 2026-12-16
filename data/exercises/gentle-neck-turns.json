@@ -18,14 +18,8 @@
         "reps": 8,
         "secondsPerRep": 3
       },
-      "perSide": true,
-      "difficulty": 1,
-      "bodyZone": "neck",
-      "secondaryZones": [],
+      "zones": ["neck"],
       "discreet": true,
-      "position": "seated",
-      "equipment": [],
-      "tags": ["mobility"],
       "translations": {
         "fr": {
           "name": "Rotations douces du cou",

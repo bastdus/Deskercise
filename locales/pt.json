@@ -42,8 +42,6 @@
     "answered": "Esta pausa já terminou.",
     "close": "Fechar",
     "progress": "{{current}} de {{total}}",
-    "firstSide": "Primeiro lado",
-    "secondSide": "Segundo lado",
     "rest": "Descanso",
     "next": "A seguir: {{name}}",
     "skipRest": "Terminar o descanso",
@@ -241,37 +239,27 @@
     },
     "filters": {
       "search": "Pesquisar",
-      "searchPlaceholder": "Nome ou etiqueta",
+      "searchPlaceholder": "Nome",
       "discreetOnly": "Só discretos",
-      "zone": "Zona",
-      "level": "Nível"
+      "zone": "Zona"
     },
     "fields": {
       "name": "Nome",
       "instructions": "Instruções",
       "instructionsHint": "Um passo por linha.",
-      "safetyNote": "Conselho de segurança (opcional)",
-      "description": "Descrição (opcional)",
       "measure": "Medida",
       "measureKind": "Tipo",
       "seconds": "Segundos",
       "reps": "Repetições",
       "secondsPerRep": "Segundos por repetição",
-      "perSide": "Feito de cada lado",
-      "bodyZone": "Zona do corpo",
-      "position": "Posição",
-      "difficulty": "Dificuldade",
-      "secondaryZones": "Outras zonas trabalhadas (até {{max}})",
-      "equipment": "Equipamento",
       "discreet": "Discreto",
       "discreetLong": "Discreto: pode ser feito num escritório aberto sem chamar a atenção",
-      "tags": "Etiquetas",
-      "tagsHint": "Separadas por vírgulas, até {{max}}.",
       "restSeconds": "Descanso entre exercícios (segundos)",
       "accent": "Cor",
       "steps_one": "Passos ({{count}} de {{max}})",
       "steps_many": "Passos ({{count}} de {{max}})",
-      "steps_other": "Passos ({{count}} de {{max}})"
+      "steps_other": "Passos ({{count}} de {{max}})",
+      "zones": "Zonas do corpo"
     },
     "measureKinds": {
       "duration": "Duração",
@@ -286,8 +274,7 @@
       "reps_other": "{{count}} repetições",
       "minutes_one": "{{count}} min",
       "minutes_many": "{{count}} min",
-      "minutes_other": "{{count}} min",
-      "perSide": "{{value}} de cada lado"
+      "minutes_other": "{{count}} min"
     },
     "exerciseEditor": {
       "newTitle": "Novo exercício",
@@ -329,21 +316,6 @@
       "ankles-feet": "Tornozelos e pés",
       "eyes": "Olhos",
       "full-body": "Corpo inteiro"
-    },
-    "positions": {
-      "seated": "Sentado",
-      "standing": "De pé",
-      "either": "Sentado ou de pé"
-    },
-    "difficulties": {
-      "1": "Fácil",
-      "2": "Média",
-      "3": "Difícil"
-    },
-    "equipment": {
-      "chair": "Cadeira",
-      "desk": "Mesa",
-      "wall": "Parede"
     },
     "accents": {
       "green": "Verde",
@@ -645,6 +617,14 @@
     "activeTime": "Tempo ativo",
     "xp": "XP",
     "lifetime": "Desde o início",
-    "freezes": "Proteções de sequência"
+    "freezes": "Proteções de sequência",
+    "help": {
+      "title": "Como funciona",
+      "goal": "Objetivo do dia: o anel enche a cada pausa que conta (feita pelo menos até metade).",
+      "streak": "Sequência: dias seguidos com pelo menos uma pausa. Fins de semana e dias de folga nunca a interrompem.",
+      "freeze": "Proteção: ganha uma a cada {{every}} dias úteis ativos (até {{max}}). Protege a sua sequência num dia útil sem pausas.",
+      "xp": "XP: {{perMinute}} pontos por minuto de exercício, e pontos extra por terminar uma pausa, começar até {{minutes}} min depois do lembrete, fazer pausas seguidas e alcançar o objetivo.",
+      "level": "Nível: o XP faz subir o seu nível, e cada nível pede um pouco mais. A sua mascote cresce consigo."
+    }
   }
 }

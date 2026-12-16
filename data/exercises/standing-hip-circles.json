@@ -18,14 +18,8 @@
         "reps": 10,
         "secondsPerRep": 3
       },
-      "perSide": false,
-      "difficulty": 1,
-      "bodyZone": "hips",
-      "secondaryZones": ["lower-back"],
+      "zones": ["hips", "lower-back"],
       "discreet": false,
-      "position": "standing",
-      "equipment": [],
-      "tags": ["mobility"],
       "translations": {
         "fr": {
           "name": "Cercles de hanches debout",

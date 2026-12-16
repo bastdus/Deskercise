@@ -18,14 +18,8 @@
         "reps": 10,
         "secondsPerRep": 4
       },
-      "perSide": false,
-      "difficulty": 1,
-      "bodyZone": "hips",
-      "secondaryZones": ["legs"],
+      "zones": ["hips", "legs"],
       "discreet": true,
-      "position": "seated",
-      "equipment": [],
-      "tags": ["strength"],
       "translations": {
         "fr": {
           "name": "Contraction des fessiers assis",

@@ -1,25 +1,20 @@
 import {
   AccentSchema,
   BodyZoneSchema,
-  DifficultySchema,
-  EquipmentSchema,
+  hasNoDuplicates,
   InstantCodec,
   type InstantKind,
   InstantSchema,
   LocalDateSchema,
   LocaleSchema,
   MeasureSchema,
-  PositionSchema,
-  setOf,
-  TagSchema,
   UuidSchema,
 } from './primitives';
 import { plainText } from './text';
 import {
   MAX_PROGRAM_STEPS,
-  MAX_SECONDARY_ZONES,
-  MAX_TAGS,
   MAX_TRANSLATIONS,
+  MAX_ZONES,
   REST_SECONDS,
   TEXT_LIMITS,
   TIME_OFF_KINDS,
@@ -32,8 +27,6 @@ export { MAX_PROGRAM_STEPS, MAX_TRANSLATIONS, TEXT_LIMITS };
 export const TranslationSchema = z.object({
   name: plainText(TEXT_LIMITS.name).optional(),
   instructions: plainText(TEXT_LIMITS.instructions, { multiline: true }).optional(),
-  description: plainText(TEXT_LIMITS.description).optional(),
-  safetyNote: plainText(TEXT_LIMITS.safetyNote).optional(),
 });
 export type Translation = z.infer<typeof TranslationSchema>;
 
@@ -54,17 +47,10 @@ function exerciseSchema<I extends InstantKind>(instant: I) {
     /** Step-by-step text; line breaks separate the steps. */
     instructions: plainText(TEXT_LIMITS.instructions, { multiline: true }),
     measure: MeasureSchema,
-    /** Done on both sides: the measure applies to each side. */
-    perSide: z.boolean().default(false),
-    difficulty: DifficultySchema,
-    bodyZone: BodyZoneSchema,
-    secondaryZones: setOf(BodyZoneSchema, MAX_SECONDARY_ZONES),
+    /** The body zones it works, the main one first (D72). */
+    zones: z.array(BodyZoneSchema).min(1).max(MAX_ZONES).refine(hasNoDuplicates, { error: 'list.duplicates' }),
     /** Doable in an open-plan office without standing out. */
     discreet: z.boolean(),
-    position: PositionSchema,
-    equipment: setOf(EquipmentSchema, 3),
-    tags: setOf(TagSchema, MAX_TAGS),
-    safetyNote: plainText(TEXT_LIMITS.safetyNote).optional(),
     translations: TranslationsSchema.optional(),
   });
 }
@@ -87,10 +73,8 @@ function programSchema<I extends InstantKind>(instant: I) {
     updatedAt: instant,
     deletedAt: instant.optional(),
     name: plainText(TEXT_LIMITS.name),
-    description: plainText(TEXT_LIMITS.description).optional(),
     steps: z.array(ProgramStepSchema).min(1).max(MAX_PROGRAM_STEPS),
     restSeconds: z.int().min(REST_SECONDS.min).max(REST_SECONDS.max).default(5),
-    tags: setOf(TagSchema, MAX_TAGS),
     accent: AccentSchema.default('green'),
     translations: TranslationsSchema.optional(),
   });

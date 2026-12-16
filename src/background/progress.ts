@@ -173,11 +173,7 @@ export function createProgress({ db, clock }: BackgroundContext, rules: Rules) {
       if (!exercise) {
         return [];
       }
-      const done: DoneStep = {
-        measure: step.measure,
-        perSide: exercise.perSide,
-        difficulty: exercise.difficulty as DoneStep['difficulty'],
-      };
+      const done: DoneStep = { measure: step.measure };
       if (step.status === 'done') {
         doneSteps.push(done);
       }
@@ -194,8 +190,8 @@ export function createProgress({ db, clock }: BackgroundContext, rules: Rules) {
           activeSeconds: step.activeSeconds,
           xp: step.status === 'done' ? exerciseXp(done, rules.gamification) : 0,
           // Snapshots keep stats right after the exercise is edited or deleted.
-          zone: exercise.bodyZone,
-          tags: exercise.tags,
+          zone: exercise.zones[0] ?? 'full-body',
+          tags: [],
           discreet: exercise.discreet,
         },
       ];

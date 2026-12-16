@@ -1,6 +1,7 @@
 import { jsonDepth, MAX_JSON_DEPTH } from '../exchange/limits';
 import { firstMediaProblems } from '../exchange/media-guard';
 import { describeIssue, type ImportIssue, SHARE_TYPES } from '../exchange/parse';
+import { upgradeLegacyLibrary } from '../library/legacy';
 import { type CarryOverMap, CarryOverMapSchema } from '../schemas/aggregates';
 import { BackupFileSchema, FORMAT, SCHEMA_VERSION } from '../schemas/envelope';
 import {
@@ -113,7 +114,8 @@ export function emptyRows(): ImportRows {
  * envelope, the depth and the media guard come first, then strict validation, which strips
  * unknown fields and turns ISO instants into milliseconds.
  */
-export function readBackupFile(raw: unknown): BackupReadResult {
+export function readBackupFile(input: unknown): BackupReadResult {
+  const raw = upgradeLegacyBackup(input);
   if (isRecord(raw) && raw.format === 'deskercise-rescue') {
     return raw.version === 1 && isRecord(raw.tables)
       ? readRescue(raw.tables, raw.exportedAt)
@@ -163,6 +165,19 @@ export function readBackupFile(raw: unknown): BackupReadResult {
       skipped: 0,
     },
   };
+}
+
+/** A backup or rescue file from before D72, its library brought to today's shape. */
+function upgradeLegacyBackup(raw: unknown): unknown {
+  if (!isRecord(raw)) {
+    return raw;
+  }
+  if (isRecord(raw.tables)) {
+    return { ...raw, tables: upgradeLegacyLibrary(raw.tables) };
+  }
+  return isRecord(raw.data) && isRecord(raw.data.library)
+    ? { ...raw, data: { ...raw.data, library: upgradeLegacyLibrary(raw.data.library) } }
+    : raw;
 }
 
 const RESCUE_SCHEMAS = {

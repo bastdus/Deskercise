@@ -10,8 +10,7 @@
       "id": "0199a8e0-0000-7000-8000-100000000005",
       "createdAt": "2026-12-15T00:00:00.000Z",
       "updatedAt": "2026-12-15T00:00:00.000Z",
-      "name": "Discreet Mode",
-      "description": "Six seated moves nobody will notice in an open-plan office.",
+      "name": "🤫 Discreet Mode",
       "steps": [
         {
           "exerciseId": "0199a8e0-0000-7000-8000-000000000002"
@@ -33,28 +32,22 @@
         }
       ],
       "restSeconds": 5,
-      "tags": ["discreet"],
       "accent": "slate",
       "translations": {
         "fr": {
-          "name": "Mode discret",
-          "description": "Six mouvements assis que personne ne remarquera en open space."
+          "name": "🤫 Mode discret"
         },
         "es": {
-          "name": "Modo discreto",
-          "description": "Seis movimientos sentados que nadie notará en la oficina."
+          "name": "🤫 Modo discreto"
         },
         "it": {
-          "name": "Modalità discreta",
-          "description": "Sei movimenti da seduti che nessuno noterà in open space."
+          "name": "🤫 Modalità discreta"
         },
         "de": {
-          "name": "Diskreter Modus",
-          "description": "Sechs Übungen im Sitzen, die im Großraumbüro niemand bemerkt."
+          "name": "🤫 Diskreter Modus"
         },
         "pt": {
-          "name": "Modo discreto",
-          "description": "Seis movimentos sentados que ninguém vai notar no escritório."
+          "name": "🤫 Modo discreto"
         }
       }
     }

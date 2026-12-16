@@ -80,14 +80,8 @@ increments ship (D30), so nothing is ever half-imported.
       "name": "Chair squats",
       "instructions": "Stand in front of your chair with your feet hip-width apart. If it has wheels, push it against the desk or a wall first.\nSit back slowly until you lightly touch the seat, then stand up.\nKeep your knees in line with your toes. Stop if it hurts.",
       "measure": { "kind": "reps", "reps": 10, "secondsPerRep": 3 },
-      "perSide": false,
-      "difficulty": 2,
-      "bodyZone": "legs",
-      "secondaryZones": ["hips", "core"],
+      "zones": ["legs", "hips", "core"],
       "discreet": false,
-      "position": "standing",
-      "equipment": ["chair"],
-      "tags": ["squat", "strength"],
       "translations": {
         "fr": {
           "name": "Squats sur chaise",
@@ -116,7 +110,6 @@ increments ship (D30), so nothing is ever half-imported.
       "createdAt": "2026-12-01T09:12:44.000Z",
       "updatedAt": "2026-12-15T16:40:00.000Z",
       "name": "Leg Burner",
-      "description": "Five minutes to wake up your legs after a long meeting.",
       "steps": [
         { "exerciseId": "0199a8e0-0000-7000-8000-000000000022" },
         {
@@ -125,7 +118,6 @@ increments ship (D30), so nothing is ever half-imported.
         }
       ],
       "restSeconds": 5,
-      "tags": ["legs", "energy"],
       "accent": "amber"
     },
     "exercises": [
@@ -137,14 +129,8 @@ increments ship (D30), so nothing is ever half-imported.
         "name": "Desk wall sit",
         "instructions": "Lean your back against a wall and slide down until your knees are bent at a comfortable angle.\nHold, breathing calmly. Come up slowly.",
         "measure": { "kind": "duration", "seconds": 20 },
-        "perSide": false,
-        "difficulty": 3,
-        "bodyZone": "legs",
-        "secondaryZones": [],
-        "discreet": false,
-        "position": "standing",
-        "equipment": ["wall"],
-        "tags": ["strength"]
+        "zones": ["legs"],
+        "discreet": false
       }
     ]
   }
@@ -334,7 +320,6 @@ A 10-year power user with the default 12-month retention produces a ~20 MB backu
 | `name`         | 80                          |
 | `instructions` | 1,000 (line breaks allowed) |
 | `description`  | 500                         |
-| `safetyNote`   | 200                         |
 | `nickname`     | 40                          |
 | `tag`          | 30, `kebab-case`            |
 

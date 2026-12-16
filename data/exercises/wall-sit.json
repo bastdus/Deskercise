@@ -17,14 +17,8 @@
         "kind": "duration",
         "seconds": 20
       },
-      "perSide": false,
-      "difficulty": 3,
-      "bodyZone": "legs",
-      "secondaryZones": ["core"],
+      "zones": ["legs", "core"],
       "discreet": false,
-      "position": "standing",
-      "equipment": ["wall"],
-      "tags": ["strength"],
       "translations": {
         "fr": {
           "name": "Chaise contre le mur",

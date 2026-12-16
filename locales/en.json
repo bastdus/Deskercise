@@ -41,8 +41,6 @@
     "answered": "This break is already over.",
     "close": "Close",
     "progress": "{{current}} of {{total}}",
-    "firstSide": "First side",
-    "secondSide": "Second side",
     "rest": "Rest",
     "next": "Next: {{name}}",
     "skipRest": "Skip rest",
@@ -236,36 +234,26 @@
     },
     "filters": {
       "search": "Search",
-      "searchPlaceholder": "Name or tag",
+      "searchPlaceholder": "Name",
       "discreetOnly": "Discreet only",
-      "zone": "Zone",
-      "level": "Level"
+      "zone": "Zone"
     },
     "fields": {
       "name": "Name",
       "instructions": "Instructions",
       "instructionsHint": "One step per line.",
-      "safetyNote": "Safety note (optional)",
-      "description": "Description (optional)",
       "measure": "Measure",
       "measureKind": "Type",
       "seconds": "Seconds",
       "reps": "Repetitions",
       "secondsPerRep": "Seconds per repetition",
-      "perSide": "Done on each side",
-      "bodyZone": "Body zone",
-      "position": "Position",
-      "difficulty": "Difficulty",
-      "secondaryZones": "Other zones worked (up to {{max}})",
-      "equipment": "Equipment",
       "discreet": "Discreet",
       "discreetLong": "Discreet: can be done in an open-plan office without standing out",
-      "tags": "Tags",
-      "tagsHint": "Separated by commas, up to {{max}}.",
       "restSeconds": "Rest between exercises (seconds)",
       "accent": "Colour",
       "steps_one": "Steps ({{count}} of {{max}})",
-      "steps_other": "Steps ({{count}} of {{max}})"
+      "steps_other": "Steps ({{count}} of {{max}})",
+      "zones": "Body zones"
     },
     "measureKinds": {
       "duration": "Duration",
@@ -277,8 +265,7 @@
       "reps_one": "{{count}} rep",
       "reps_other": "{{count}} reps",
       "minutes_one": "{{count}} min",
-      "minutes_other": "{{count}} min",
-      "perSide": "{{value}} per side"
+      "minutes_other": "{{count}} min"
     },
     "exerciseEditor": {
       "newTitle": "New exercise",
@@ -320,21 +307,6 @@
       "ankles-feet": "Ankles and feet",
       "eyes": "Eyes",
       "full-body": "Full body"
-    },
-    "positions": {
-      "seated": "Seated",
-      "standing": "Standing",
-      "either": "Seated or standing"
-    },
-    "difficulties": {
-      "1": "Easy",
-      "2": "Medium",
-      "3": "Hard"
-    },
-    "equipment": {
-      "chair": "Chair",
-      "desk": "Desk",
-      "wall": "Wall"
     },
     "accents": {
       "green": "Green",
@@ -617,6 +589,14 @@
     "activeTime": "Active time",
     "xp": "XP",
     "lifetime": "Since the start",
-    "freezes": "Streak freezes"
+    "freezes": "Streak freezes",
+    "help": {
+      "title": "How it works",
+      "goal": "Daily goal: the ring fills with each break that counts (at least half of it done).",
+      "streak": "Streak: days in a row with at least one break. Weekends and days off never break it.",
+      "freeze": "Streak freeze: you earn one every {{every}} active workdays (up to {{max}}). It saves your streak on a missed workday.",
+      "xp": "XP: {{perMinute}} points per minute of exercise, plus bonuses for finishing a break, starting within {{minutes}} min of the reminder, breaks in a row and reaching your goal.",
+      "level": "Level: XP raises your level, and each level asks a little more. Your mascot grows with it."
+    }
   }
 }

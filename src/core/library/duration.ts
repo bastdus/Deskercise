@@ -7,8 +7,8 @@ export function measureSeconds(measure: Measure): number {
 }
 
 /** Seconds an exercise takes, on both sides when it is done per side. */
-export function exerciseSeconds(exercise: Pick<Exercise, 'measure' | 'perSide'>, override?: Measure): number {
-  return measureSeconds(override ?? exercise.measure) * (exercise.perSide ? 2 : 1);
+export function exerciseSeconds(exercise: Pick<Exercise, 'measure'>, override?: Measure): number {
+  return measureSeconds(override ?? exercise.measure);
 }
 
 /**
@@ -17,7 +17,7 @@ export function exerciseSeconds(exercise: Pick<Exercise, 'measure' | 'perSide'>,
  */
 export function programSeconds(
   program: Pick<Program, 'steps' | 'restSeconds'>,
-  exercises: ReadonlyMap<string, Pick<Exercise, 'measure' | 'perSide'>>,
+  exercises: ReadonlyMap<string, Pick<Exercise, 'measure'>>,
 ): number {
   let total = 0;
   for (const step of program.steps) {
