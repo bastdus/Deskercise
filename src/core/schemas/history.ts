@@ -34,10 +34,6 @@ export type SessionStatus = (typeof SESSION_STATUSES)[number];
 
 export const SessionXpSchema = z.object({
   exercises: CountSchema,
-  completion: CountSchema,
-  reflex: CountSchema,
-  combo: CountSchema,
-  paceFactor: z.number().min(0).max(1),
   total: CountSchema,
 });
 export type SessionXp = z.infer<typeof SessionXpSchema>;
@@ -64,7 +60,6 @@ function sessionSchema<I extends InstantKind>(instant: I) {
     /** Completed, or partial with enough steps done: counts for the goal, the streak and combos. */
     counted: z.boolean(),
     xp: SessionXpSchema.nullable(),
-    comboIndex: CountSchema.optional(),
     createdAt: instant,
     updatedAt: instant,
   });
@@ -95,7 +90,8 @@ export const ExerciseLogSchema = z.object({
 });
 export type ExerciseLog = z.infer<typeof ExerciseLogSchema>;
 
-export const XP_EVENT_KINDS = ['goal', 'perfect-day', 'streak', 'quest', 'badge', 'challenge', 'event'] as const;
+/** `perfect-day` is no longer granted (D77): older histories keep theirs, and their XP. */
+export const XP_EVENT_KINDS = ['goal', 'streak', 'perfect-day'] as const;
 
 function xpEventSchema<I extends InstantKind>(instant: I) {
   return z.object({

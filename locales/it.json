@@ -499,15 +499,8 @@
     "streak_many": "Serie di {{count}} giorni",
     "streak_other": "Serie di {{count}} giorni",
     "lines": {
-      "exercises": "Esercizi",
-      "completion": "Tutti i passi completati",
-      "pace": "Vicino alla sessione precedente",
-      "reflex": "Riflesso rapido",
-      "combo_one": "Combo ×{{count}}",
-      "combo_many": "Combo ×{{count}}",
-      "combo_other": "Combo ×{{count}}",
+      "exercises": "Sessione",
       "goal": "Obiettivo giornaliero raggiunto",
-      "perfect": "Giornata perfetta",
       "streak_one": "{{count}} giorni di fila",
       "streak_other": "{{count}} giorni di fila",
       "streak_many": "{{count}} giorni di fila"
@@ -526,9 +519,9 @@
     "lifetime": "Dall'inizio",
     "help": {
       "title": "Come funziona",
-      "goal": "Obiettivo del giorno: l’anello si riempie a ogni sessione che conta (fatta almeno a metà).",
+      "goal": "Obiettivo del giorno: l’anello si riempie con ogni sessione fatta almeno a metà. Raggiungerlo vale {{xp}} XP.",
       "streak": "Serie: giorni lavorativi di fila con l’obiettivo del giorno raggiunto. I giorni liberi non la interrompono mai. Dal {{from}}° giorno: +{{xp}} XP, poi +{{xp}} in più ogni giorno, fino a {{max}} XP al giorno.",
-      "xp": "XP: {{xp}} per sessione, meno ogni esercizio saltato, più bonus per tutti gli esercizi completati, l’inizio entro {{minutes}} min dal promemoria, sessioni di fila e l’obiettivo raggiunto.",
+      "xp": "XP: {{xp}} per sessione, meno una parte per ogni esercizio saltato.",
       "level": "Livello: gli XP fanno salire il livello, e ogni livello chiede un po’ di più. La tua mascotte cresce con te."
     }
   }

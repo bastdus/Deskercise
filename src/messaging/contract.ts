@@ -21,7 +21,7 @@ import type { SessionPlan } from '@/core/session/plan';
 
 /** What a finished break earned, for the completion screen. */
 export interface BreakReward {
-  bonuses: { id: string; kind: 'goal' | 'perfect-day' | 'streak'; amount: number }[];
+  bonuses: { id: string; kind: 'goal' | 'streak'; amount: number }[];
   xpBefore: number;
   xpAfter: number;
   countedToday: number;

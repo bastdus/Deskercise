@@ -195,7 +195,6 @@ export function createProgress({ db, clock }: BackgroundContext, rules: Rules) {
     const session: Session = {
       ...ended,
       xp: reward.xp,
-      ...(reward.comboIndex > 0 ? { comboIndex: reward.comboIndex } : {}),
     };
     await db.exerciseLogs.bulkPut(logs);
     await db.sessions.put(session);
@@ -213,7 +212,6 @@ export function createProgress({ db, clock }: BackgroundContext, rules: Rules) {
         localDate,
         countedToday: summaries.reduce((sum, summary) => sum + summary.counted, 0),
         goal: effectiveGoal(own, current),
-        interruptions: summaries.reduce((sum, summary) => sum + summary.skipped + summary.missed, 0),
         granted,
       },
       rules.gamification,

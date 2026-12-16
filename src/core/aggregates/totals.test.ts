@@ -21,8 +21,6 @@ function summary(localDate: string, deviceId: string, completed: number, session
     exercisesDone: completed * 4,
     activeSeconds: completed * 120,
     sessionXp,
-    quickReflexes: 0,
-    maxCombo: 0,
     discreetBreaks: 0,
     byZone: {},
     byExercise: {},

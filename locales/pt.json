@@ -499,15 +499,8 @@
     "streak_many": "Sequência de {{count}} dias",
     "streak_other": "Sequência de {{count}} dias",
     "lines": {
-      "exercises": "Exercícios",
-      "completion": "Todos os passos feitos",
-      "pace": "Perto da sessão anterior",
-      "reflex": "Reflexo rápido",
-      "combo_one": "Combo ×{{count}}",
-      "combo_many": "Combo ×{{count}}",
-      "combo_other": "Combo ×{{count}}",
+      "exercises": "Sessão",
       "goal": "Meta diária alcançada",
-      "perfect": "Dia perfeito",
       "streak_one": "{{count}} dias seguidos",
       "streak_other": "{{count}} dias seguidos",
       "streak_many": "{{count}} dias seguidos"
@@ -526,9 +519,9 @@
     "lifetime": "Desde o início",
     "help": {
       "title": "Como funciona",
-      "goal": "Objetivo do dia: o anel enche a cada sessão que conta (feita pelo menos até metade).",
+      "goal": "Objetivo do dia: o anel enche-se com cada sessão feita pelo menos até metade. Cumpri-lo dá {{xp}} XP.",
       "streak": "Sequência: dias de trabalho seguidos com o objetivo do dia cumprido. Os dias de folga nunca a interrompem. A partir do {{from}}.º dia: +{{xp}} XP, e +{{xp}} a mais a cada dia, até {{max}} XP por dia.",
-      "xp": "XP: {{xp}} por sessão, menos cada exercício saltado, mais pontos extra por fazer todos os exercícios, começar até {{minutes}} min após o lembrete, sessões seguidas e cumprir o objetivo.",
+      "xp": "XP: {{xp}} por sessão, menos uma parte por cada exercício saltado.",
       "level": "Nível: o XP faz subir o seu nível, e cada nível pede um pouco mais. A sua mascote cresce consigo."
     }
   }

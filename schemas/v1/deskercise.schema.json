@@ -1499,26 +1499,6 @@
                   "minimum": 0,
                   "maximum": 9007199254740991
                 },
-                "completion": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 9007199254740991
-                },
-                "reflex": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 9007199254740991
-                },
-                "combo": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 9007199254740991
-                },
-                "paceFactor": {
-                  "type": "number",
-                  "minimum": 0,
-                  "maximum": 1
-                },
                 "total": {
                   "type": "integer",
                   "minimum": 0,
@@ -1527,10 +1507,6 @@
               },
               "required": [
                 "exercises",
-                "completion",
-                "reflex",
-                "combo",
-                "paceFactor",
                 "total"
               ],
               "additionalProperties": false
@@ -1539,11 +1515,6 @@
               "type": "null"
             }
           ]
-        },
-        "comboIndex": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 9007199254740991
         },
         "createdAt": {
           "type": "string",
@@ -1739,16 +1710,6 @@
           "minimum": 0,
           "maximum": 9007199254740991
         },
-        "quickReflexes": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 9007199254740991
-        },
-        "maxCombo": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 9007199254740991
-        },
         "discreetBreaks": {
           "type": "integer",
           "minimum": 0,
@@ -1925,8 +1886,6 @@
         "exercisesDone",
         "activeSeconds",
         "sessionXp",
-        "quickReflexes",
-        "maxCombo",
         "discreetBreaks",
         "byZone",
         "byExercise",
@@ -1953,12 +1912,8 @@
           "type": "string",
           "enum": [
             "goal",
-            "perfect-day",
             "streak",
-            "quest",
-            "badge",
-            "challenge",
-            "event"
+            "perfect-day"
           ]
         },
         "amount": {

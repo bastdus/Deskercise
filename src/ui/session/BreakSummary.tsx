@@ -19,35 +19,13 @@ export function BreakSummary({ session, reward }: { session: Session; reward: Br
   const lines: { key: string; label: string; amount: number }[] = [];
   if (xp) {
     lines.push({ key: 'exercises', label: t('gamification.lines.exercises'), amount: xp.exercises });
-    if (xp.completion > 0) {
-      lines.push({ key: 'completion', label: t('gamification.lines.completion'), amount: xp.completion });
-    }
-    if (xp.paceFactor < 1) {
-      const reduced = Math.round((xp.exercises + xp.completion) * xp.paceFactor) - (xp.exercises + xp.completion);
-      lines.push({ key: 'pace', label: t('gamification.lines.pace'), amount: reduced });
-    }
-    if (xp.reflex > 0) {
-      lines.push({ key: 'reflex', label: t('gamification.lines.reflex'), amount: xp.reflex });
-    }
-    if (xp.combo > 0) {
-      lines.push({
-        key: 'combo',
-        label: t('gamification.lines.combo', { count: session.comboIndex ?? 0 }),
-        amount: xp.combo,
-      });
-    }
   }
   for (const bonus of reward.bonuses) {
     lines.push({
       key: bonus.id,
-      label: t(
-        bonus.kind === 'goal'
-          ? 'gamification.lines.goal'
-          : bonus.kind === 'streak'
-            ? 'gamification.lines.streak'
-            : 'gamification.lines.perfect',
-        { count: reward.streak },
-      ),
+      label: t(bonus.kind === 'goal' ? 'gamification.lines.goal' : 'gamification.lines.streak', {
+        count: reward.streak,
+      }),
       amount: bonus.amount,
     });
   }

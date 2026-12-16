@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import rulesFile from '../../../data/rules/gamification.json';
 import type { Session } from '../schemas/history';
 import { GamificationRulesSchema } from '../schemas/rules';
-import { comboIndex, dayBonuses, exerciseShare, sessionReward } from './xp';
+import { dayBonuses, exerciseShare, sessionReward } from './xp';
 
 const rules = GamificationRulesSchema.parse(rulesFile);
 const MIN = 60_000;
@@ -53,67 +53,29 @@ describe('exercise XP', () => {
   });
 });
 
-describe('break XP', () => {
+describe('session XP', () => {
   const steps = [{ index: 0 }, { index: 1 }];
 
-  it('adds completion, quick reflex and combo', () => {
-    const first = session({ remindedAt: T0 - 60 * MIN, startedAt: T0 - 59 * MIN, endedAt: T0 - 55 * MIN });
-    const current = session();
-    const reward = sessionReward(current, steps, [first], rules);
-    expect(reward.comboIndex).toBe(2);
-    expect(reward.xp).toEqual({ exercises: 50, completion: 10, reflex: 10, combo: 5, paceFactor: 1, total: 75 });
-  });
-
-  it('gives no reflex after a snooze or a slow start; a skipped exercise takes its share off', () => {
-    const snoozed = sessionReward(session({ snoozeCount: 1 }), steps, [], rules);
-    expect(snoozed.xp.reflex).toBe(0);
-    const slow = sessionReward(session({ startedAt: T0 + 3 * MIN }), steps, [], rules);
-    expect(slow.xp.reflex).toBe(0);
+  it('earns the session XP, less the share of a skipped exercise', () => {
+    expect(sessionReward(session(), steps, [], rules).xp).toEqual({ exercises: 50, total: 50 });
     const partial = sessionReward(session({ status: 'partial', stepsDone: 1 }), steps.slice(1), [], rules);
-    expect(partial.xp).toMatchObject({ exercises: 25, completion: 0 });
+    expect(partial.xp).toEqual({ exercises: 25, total: 25 });
   });
 
-  it('halves XP for breaks too close together', () => {
-    const previous = session({ trigger: 'manual', startedAt: T0 - 5 * MIN, endedAt: T0 - 2 * MIN });
-    const reward = sessionReward(session({ trigger: 'manual', startedAt: T0 }), steps, [previous], rules);
-    expect(reward.xp).toMatchObject({ paceFactor: 0.5, total: 30 });
-  });
-
-  it('earns nothing past the daily cap, but the break still counts', () => {
-    const earned = Array.from({ length: 24 }, () =>
-      session({ xp: { exercises: 6, completion: 0, reflex: 0, combo: 0, paceFactor: 1, total: 6 } }),
-    );
+  it('earns nothing past the daily cap, but the session still counts', () => {
+    const earned = Array.from({ length: 24 }, () => session({ xp: { exercises: 50, total: 50 } }));
     expect(sessionReward(session(), steps, earned, rules).xp.total).toBe(0);
-  });
-
-  it('counts a combo of answered reminders, broken by a skipped one but not by manual breaks', () => {
-    const at = (minutes: number) => T0 + minutes * MIN;
-    const a = session({ remindedAt: at(0) });
-    const skipped = session({ remindedAt: at(45), status: 'skipped', counted: false });
-    const b = session({ remindedAt: at(90) });
-    const manual = session({ trigger: 'manual', remindedAt: undefined, createdAt: at(100) });
-    const c = session({ remindedAt: at(135) });
-    expect(comboIndex(c, [a, skipped, b, manual])).toBe(2);
-    expect(comboIndex(c, [a, b])).toBe(3);
-    expect(comboIndex(session({ trigger: 'manual' }), [a])).toBe(0);
   });
 });
 
 describe('day bonuses', () => {
-  const base = { localDate: '2026-12-15', goal: 3, interruptions: 0, granted: new Set<string>() };
+  const base = { localDate: '2026-12-15', goal: 3, granted: new Set<string>() };
 
-  it('grants the goal and a perfect day once', () => {
+  it('grants the goal once', () => {
     expect(dayBonuses({ ...base, countedToday: 2 }, rules)).toEqual([]);
     expect(dayBonuses({ ...base, countedToday: 3 }, rules)).toEqual([
       { id: 'goal:2026-12-15', kind: 'goal', amount: 25 },
-      { id: 'perfect:2026-12-15', kind: 'perfect-day', amount: 25 },
     ]);
     expect(dayBonuses({ ...base, countedToday: 4, granted: new Set(['goal:2026-12-15']) }, rules)).toEqual([]);
-  });
-
-  it('gives no perfect day after a skipped or missed reminder', () => {
-    expect(dayBonuses({ ...base, countedToday: 3, interruptions: 1 }, rules).map((fact) => fact.kind)).toEqual([
-      'goal',
-    ]);
   });
 });

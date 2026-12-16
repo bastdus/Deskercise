@@ -8,7 +8,7 @@ test('a finished break earns XP and moves the ring, the streak and the toolbar b
   const page = await context.newPage();
   await doBreak(page, extensionUrl('session.html'));
   await expect(page.getByText(/^\+\d+ XP$/)).toBeVisible();
-  await expect(page.getByText('Every step done')).toBeVisible();
+  await expect(page.getByText('+50', { exact: true })).toBeVisible();
   await expect(page.getByText('Sessions today: 1 of 6')).toBeVisible();
   await expect(page.getByText(/^Level 1/)).toBeVisible();
   await expect.poll(() => badgeText(context)).toBe('1/6');
@@ -34,6 +34,5 @@ test('reaching the daily goal is celebrated and the badge shows a check mark', a
   await expect(page.getByText('Daily goal reached. Well done!')).toBeVisible();
   await expect(page.getByText('1-day streak')).toBeVisible();
   await expect(page.getByText('Daily goal reached', { exact: true })).toBeVisible();
-  await expect(page.getByText('Perfect day')).toBeVisible();
   await expect.poll(() => badgeText(context)).toBe('✓');
 });

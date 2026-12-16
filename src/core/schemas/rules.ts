@@ -1,4 +1,4 @@
-import { LocaleSchema, TimeOfDaySchema } from './primitives';
+import { LocaleSchema } from './primitives';
 import { plainText } from './text';
 import { z } from './zod';
 
@@ -11,18 +11,13 @@ export const GamificationRulesSchema = z.object({
   xp: z.object({
     /** A session with every exercise done; each skipped one takes its share off (D75). */
     perSession: Xp,
-    completionBonus: Xp,
     /** Share of steps done for a partial break to count. */
     countedThreshold: z.number().min(0).max(1),
-    pace: z.object({ minGapMinutes: Positive, factor: z.number().min(0).max(1) }),
+    /** Sessions a day that earn XP; later ones still count for the goal (anti-farming). */
     maxXpBreaksPerDay: Positive,
   }),
-  bonuses: z.object({
-    quickReflex: z.object({ withinSeconds: Positive, xp: Xp, afterSnooze: z.boolean() }),
-    combo: z.object({ xpPerStep: Xp, maxSteps: Positive }),
-    dailyGoal: Xp,
-    perfectDay: Xp,
-  }),
+  /** Reaching the daily goal, once a day. */
+  bonuses: z.object({ dailyGoal: Xp }),
   levels: z.object({
     base: Positive,
     exponent: z.number().min(1).max(4),
@@ -31,26 +26,6 @@ export const GamificationRulesSchema = z.object({
   }),
   /** Workdays in a row with the daily goal reached earn XP from `fromDay` on (D75). */
   streak: z.object({ fromDay: z.int().min(1).max(30), xpPerDay: Xp, maxXp: Xp }),
-  quests: z.object({
-    dailyCount: z.int().min(0).max(10),
-    weeklyCount: z.int().min(0).max(10),
-    dailyXp: Xp,
-    weeklyXp: Xp,
-    rerollsPerDay: z.int().min(0).max(10),
-  }),
-  challenges: z.object({ xpPerUnit: Xp, maxXp: Xp }),
-  badgeXp: z.object({
-    common: Xp,
-    uncommon: Xp,
-    rare: Xp,
-    epic: Xp,
-    legendary: Xp,
-  }),
-  dayPredicates: z.object({
-    'early-bird': z.object({ startBefore: TimeOfDaySchema }),
-    'afternoon-hero': z.object({ startBetween: z.tuple([TimeOfDaySchema, TimeOfDaySchema]) }),
-    'night-owl': z.object({ startAfter: TimeOfDaySchema }),
-  }),
   mascot: z.object({ sleepyAfterInactiveWorkdays: Positive }),
 });
 export type GamificationRules = z.infer<typeof GamificationRulesSchema>;

@@ -499,15 +499,8 @@
     "streak_many": "Racha de {{count}} días",
     "streak_other": "Racha de {{count}} días",
     "lines": {
-      "exercises": "Ejercicios",
-      "completion": "Todos los pasos hechos",
-      "pace": "Cerca de la sesión anterior",
-      "reflex": "Reflejo rápido",
-      "combo_one": "Combo ×{{count}}",
-      "combo_many": "Combo ×{{count}}",
-      "combo_other": "Combo ×{{count}}",
+      "exercises": "Sesión",
       "goal": "Objetivo diario alcanzado",
-      "perfect": "Día perfecto",
       "streak_one": "{{count}} días seguidos",
       "streak_other": "{{count}} días seguidos",
       "streak_many": "{{count}} días seguidos"
@@ -526,9 +519,9 @@
     "lifetime": "Desde el principio",
     "help": {
       "title": "Cómo funciona",
-      "goal": "Objetivo del día: el anillo se llena con cada sesión que cuenta (hecha al menos a la mitad).",
+      "goal": "Objetivo diario: el anillo se llena con cada sesión hecha al menos a medias. Cumplirlo da {{xp}} XP.",
       "streak": "Racha: días laborables seguidos con tu objetivo diario cumplido. Los días libres nunca la rompen. Desde el día {{from}}: +{{xp}} XP, y +{{xp}} más cada día, hasta {{max}} XP al día.",
-      "xp": "XP: {{xp}} por sesión, menos cada ejercicio saltado, más bonus por completar todos los ejercicios, empezar en {{minutes}} min tras el aviso, sesiones seguidas y cumplir tu objetivo.",
+      "xp": "XP: {{xp}} por sesión, menos una parte por cada ejercicio saltado.",
       "level": "Nivel: la XP sube tu nivel, y cada nivel pide un poco más. Tu mascota crece contigo."
     }
   }

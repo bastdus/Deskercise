@@ -499,15 +499,8 @@
     "streak_many": "Série de {{count}} jours",
     "streak_other": "Série de {{count}} jours",
     "lines": {
-      "exercises": "Exercices",
-      "completion": "Toutes les étapes faites",
-      "pace": "Proche de la séance précédente",
-      "reflex": "Réflexe rapide",
-      "combo_one": "Combo ×{{count}}",
-      "combo_many": "Combo ×{{count}}",
-      "combo_other": "Combo ×{{count}}",
+      "exercises": "Séance",
       "goal": "Objectif du jour atteint",
-      "perfect": "Journée parfaite",
       "streak_one": "{{count}} jours d’affilée",
       "streak_other": "{{count}} jours d’affilée",
       "streak_many": "{{count}} jours d’affilée"
@@ -526,9 +519,9 @@
     "lifetime": "Depuis le début",
     "help": {
       "title": "Comment ça marche",
-      "goal": "Objectif du jour : l’anneau se remplit à chaque séance qui compte (au moins à moitié faite).",
+      "goal": "Objectif du jour : l’anneau se remplit à chaque séance faite au moins à moitié. L’atteindre rapporte {{xp}} XP.",
       "streak": "Série : jours travaillés d’affilée avec l’objectif du jour atteint. Les jours non travaillés ne la cassent jamais. Dès le {{from}}e jour : +{{xp}} XP, puis +{{xp}} de plus chaque jour, jusqu’à {{max}} XP par jour.",
-      "xp": "XP : {{xp}} par séance, moins chaque exercice passé, plus des bonus pour une séance complète, un début dans les {{minutes}} min après le rappel, des séances enchaînées et l’objectif atteint.",
+      "xp": "XP : {{xp}} par séance, moins une part pour chaque exercice passé.",
       "level": "Niveau : l’XP fait monter votre niveau, et chaque niveau en demande un peu plus. Votre mascotte grandit avec."
     }
   }

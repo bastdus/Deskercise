@@ -484,14 +484,8 @@
     "streak_one": "{{count}}-day streak",
     "streak_other": "{{count}}-day streak",
     "lines": {
-      "exercises": "Exercises",
-      "completion": "Every step done",
-      "pace": "Close to the last session",
-      "reflex": "Quick reflex",
-      "combo_one": "Combo ×{{count}}",
-      "combo_other": "Combo ×{{count}}",
+      "exercises": "Session",
       "goal": "Daily goal reached",
-      "perfect": "Perfect day",
       "streak_one": "{{count}} workdays in a row",
       "streak_other": "{{count}} workdays in a row"
     },
@@ -509,9 +503,9 @@
     "lifetime": "Since the start",
     "help": {
       "title": "How it works",
-      "goal": "Daily goal: the ring fills with each session that counts (at least half of it done).",
+      "goal": "Daily goal: the ring fills with each session at least half done. Reaching it earns {{xp}} XP.",
       "streak": "Streak: workdays in a row with your daily goal reached. Days off never break it. From day {{from}}: +{{xp}} XP, then +{{xp}} more each day, up to {{max}} XP a day.",
-      "xp": "XP: {{xp}} per session, less each exercise skipped, plus bonuses for finishing every exercise, starting within {{minutes}} min of the reminder, sessions in a row and reaching your goal.",
+      "xp": "XP: {{xp}} per session, less a share for each exercise skipped.",
       "level": "Level: XP raises your level, and each level asks a little more. Your mascot grows with it."
     }
   }

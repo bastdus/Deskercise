@@ -41,8 +41,6 @@ function dailySummarySchema<I extends InstantKind>(instant: I) {
     activeSeconds: CountSchema,
     /** XP earned in sessions. Bonuses live in fact-keyed XP events. */
     sessionXp: CountSchema,
-    quickReflexes: CountSchema,
-    maxCombo: CountSchema,
     discreetBreaks: CountSchema,
     firstStartMinute: z.int().min(0).max(1439).optional(),
     lastStartMinute: z.int().min(0).max(1439).optional(),

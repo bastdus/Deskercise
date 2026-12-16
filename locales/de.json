@@ -484,14 +484,8 @@
     "streak_one": "{{count}} Tag in Folge",
     "streak_other": "{{count}} Tage in Folge",
     "lines": {
-      "exercises": "Übungen",
-      "completion": "Alle Schritte erledigt",
-      "pace": "Kurz nach der letzten Einheit",
-      "reflex": "Schneller Reflex",
-      "combo_one": "Combo ×{{count}}",
-      "combo_other": "Combo ×{{count}}",
+      "exercises": "Einheit",
       "goal": "Tagesziel erreicht",
-      "perfect": "Perfekter Tag",
       "streak_one": "{{count}} Arbeitstage in Folge",
       "streak_other": "{{count}} Arbeitstage in Folge"
     },
@@ -509,9 +503,9 @@
     "lifetime": "Seit Beginn",
     "help": {
       "title": "So funktioniert’s",
-      "goal": "Tagesziel: Der Ring füllt sich mit jeder Einheit, die zählt (mindestens zur Hälfte gemacht).",
+      "goal": "Tagesziel: Der Ring füllt sich mit jeder mindestens zur Hälfte gemachten Einheit. Erreichst du es, gibt es {{xp}} XP.",
       "streak": "Serie: Arbeitstage in Folge mit erreichtem Tagesziel. Freie Tage unterbrechen sie nie. Ab Tag {{from}}: +{{xp}} XP, dann jeden Tag +{{xp}} mehr, bis {{max}} XP pro Tag.",
-      "xp": "XP: {{xp}} pro Einheit, abzüglich jeder übersprungenen Übung, plus Bonus für alle Übungen, einen Start innerhalb von {{minutes}} Min. nach der Erinnerung, Einheiten in Folge und das erreichte Ziel.",
+      "xp": "XP: {{xp}} pro Einheit, abzüglich eines Anteils für jede übersprungene Übung.",
       "level": "Level: XP lassen dein Level steigen, und jedes Level verlangt etwas mehr. Dein Maskottchen wächst mit."
     }
   }

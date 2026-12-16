@@ -158,7 +158,7 @@ export function* generateDataset(options: DatasetOptions): Generator<DayBatch, D
     const detailed = cutoff === undefined || date >= cutoff;
     const batch: DayBatch = { date, sessions: [], exerciseLogs: [], dailySummaries: [], xpEvents: [] };
     let countedToday = 0;
-    let interruptions = 0;
+    let _interruptions = 0;
 
     for (const deviceId of devices) {
       const daySessions: Session[] = [];
@@ -202,7 +202,7 @@ export function* generateDataset(options: DatasetOptions): Generator<DayBatch, D
           updatedAt: remindedAt,
         };
         if (base.status === 'skipped' || base.status === 'missed') {
-          interruptions++;
+          _interruptions++;
           const ended = remindedAt + (base.status === 'missed' ? 30 * MINUTE : MINUTE);
           daySessions.push({ ...base, endedAt: ended, updatedAt: ended });
           continue;
@@ -255,7 +255,6 @@ export function* generateDataset(options: DatasetOptions): Generator<DayBatch, D
         const rewarded: Session = {
           ...ended,
           xp: reward.xp,
-          ...(ended.counted ? { comboIndex: reward.comboIndex } : {}),
         };
         daySessions.push(rewarded);
         if (rewarded.counted) {
@@ -286,7 +285,7 @@ export function* generateDataset(options: DatasetOptions): Generator<DayBatch, D
     }
     const at = instantAt(date, 18 * 60, tz);
     const deviceId = devices[0] ?? '';
-    const bonuses = dayBonuses({ localDate: date, countedToday, goal, interruptions, granted: new Set() }, rules);
+    const bonuses = dayBonuses({ localDate: date, countedToday, goal, granted: new Set() }, rules);
     if (isWeekday(date)) {
       run = bonuses.some((bonus) => bonus.kind === 'goal') ? run + 1 : 0;
       const amount = run > 0 ? streakXp(run, rules) : 0;

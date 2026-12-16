@@ -6,7 +6,12 @@ import { BONUS_RULES, STREAK_RULES, XP_RULES } from '@/ui/gamification/data';
 export function GamificationHelp() {
   const { t } = useTranslation();
   const items = [
-    { icon: Target, className: 'text-primary', text: t('profile.help.goal') },
+    {
+      icon: Star,
+      className: 'text-amber-500',
+      text: t('profile.help.xp', { xp: XP_RULES.perSession }),
+    },
+    { icon: Target, className: 'text-primary', text: t('profile.help.goal', { xp: BONUS_RULES.dailyGoal }) },
     {
       icon: Flame,
       className: 'text-orange-500',
@@ -14,14 +19,6 @@ export function GamificationHelp() {
         from: STREAK_RULES.fromDay,
         xp: STREAK_RULES.xpPerDay,
         max: STREAK_RULES.maxXp,
-      }),
-    },
-    {
-      icon: Star,
-      className: 'text-amber-500',
-      text: t('profile.help.xp', {
-        xp: XP_RULES.perSession,
-        minutes: BONUS_RULES.quickReflex.withinSeconds / 60,
       }),
     },
     { icon: TrendingUp, className: 'text-violet-500', text: t('profile.help.level') },

@@ -58,9 +58,7 @@ describe('progress', () => {
   it('rewards a reminded break and counts it for today', async () => {
     const { db, browser, doBreak } = await started();
     const { session, reward } = await doBreak({ reminded: true });
-    expect(session.xp).toMatchObject({ completion: 10, reflex: 10, combo: 0, paceFactor: 1 });
-    expect(session.xp?.exercises).toBeGreaterThan(0);
-    expect(session.comboIndex).toBe(1);
+    expect(session.xp).toEqual({ exercises: 50, total: 50 });
     expect(reward).toEqual({
       bonuses: [],
       xpBefore: 0,
@@ -79,7 +77,6 @@ describe('progress', () => {
       completed: 1,
       counted: 1,
       sessionXp: session.xp?.total,
-      quickReflexes: 1,
     });
     const totals = await getTotals(db);
     expect(Object.values(totals.devices)[0]).toMatchObject({
@@ -90,25 +87,25 @@ describe('progress', () => {
     expect(browser.badge).toBe('1/6');
   });
 
-  it('grants the daily goal and a perfect day once, and shows a check mark', async () => {
+  it('grants the daily goal once, and shows a check mark', async () => {
     const { app, db, browser, doBreak } = await started();
     ok(await command(app, 'settings.update', { goal: { dailyBreaks: 2 } }));
     await doBreak();
     expect(browser.badge).toBe('1/2');
     const { session, reward, steps } = await doBreak();
-    expect(reward.bonuses.map((bonus) => bonus.id)).toEqual(['goal:2026-12-15', 'perfect:2026-12-15']);
-    expect(reward.xpAfter - reward.xpBefore).toBe((session.xp?.total ?? 0) + 50);
+    expect(reward.bonuses.map((bonus) => bonus.id)).toEqual(['goal:2026-12-15']);
+    expect(reward.xpAfter - reward.xpBefore).toBe((session.xp?.total ?? 0) + 25);
     expect(browser.badge).toBe('✓');
 
     // Finishing again changes nothing.
     const again = ok(await command(app, 'session.complete', { id: session.id, steps, activeSeconds: 200 }));
     expect(again.reward.bonuses).toEqual([]);
     expect(again.reward.xpAfter).toBe(reward.xpAfter);
-    expect(await db.xpEvents.count()).toBe(2);
-    expect(Object.values((await getTotals(db)).devices)[0]?.bonusXp).toBe(50);
+    expect(await db.xpEvents.count()).toBe(1);
+    expect(Object.values((await getTotals(db)).devices)[0]?.bonusXp).toBe(25);
   });
 
-  it('gives no perfect day after a skipped reminder, and a partial break counts from half', async () => {
+  it('counts a partial session from half, even after a skipped reminder', async () => {
     const { app, db, browser, doBreak } = await started();
     ok(await command(app, 'settings.update', { goal: { dailyBreaks: 1 } }));
     ok(await command(app, 'dev.remindNow', {}));
@@ -118,7 +115,7 @@ describe('progress', () => {
 
     const { session, reward } = await doBreak({ done: 4 });
     expect(session).toMatchObject({ status: 'partial', counted: true });
-    expect(session.xp?.completion).toBe(0);
+    expect(session.xp?.total).toBeLessThan(50);
     expect(reward.bonuses.map((bonus) => bonus.kind)).toEqual(['goal']);
   });
 

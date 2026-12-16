@@ -2,26 +2,11 @@
   "version": 1,
   "xp": {
     "perSession": 50,
-    "completionBonus": 10,
     "countedThreshold": 0.5,
-    "pace": {
-      "minGapMinutes": 10,
-      "factor": 0.5
-    },
     "maxXpBreaksPerDay": 24
   },
   "bonuses": {
-    "quickReflex": {
-      "withinSeconds": 120,
-      "xp": 10,
-      "afterSnooze": false
-    },
-    "combo": {
-      "xpPerStep": 5,
-      "maxSteps": 4
-    },
-    "dailyGoal": 25,
-    "perfectDay": 25
+    "dailyGoal": 25
   },
   "levels": {
     "base": 100,
@@ -33,35 +18,6 @@
     "fromDay": 3,
     "xpPerDay": 10,
     "maxXp": 100
-  },
-  "quests": {
-    "dailyCount": 3,
-    "weeklyCount": 2,
-    "dailyXp": 30,
-    "weeklyXp": 120,
-    "rerollsPerDay": 1
-  },
-  "challenges": {
-    "xpPerUnit": 20,
-    "maxXp": 300
-  },
-  "badgeXp": {
-    "common": 20,
-    "uncommon": 40,
-    "rare": 80,
-    "epic": 150,
-    "legendary": 300
-  },
-  "dayPredicates": {
-    "early-bird": {
-      "startBefore": "09:00"
-    },
-    "afternoon-hero": {
-      "startBetween": ["14:00", "16:00"]
-    },
-    "night-owl": {
-      "startAfter": "21:00"
-    }
   },
   "mascot": {
     "sleepyAfterInactiveWorkdays": 2

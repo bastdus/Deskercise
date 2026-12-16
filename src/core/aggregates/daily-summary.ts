@@ -89,8 +89,6 @@ export function buildDailySummary(input: SummaryInput): DailySummary {
       0,
     ),
     sessionXp: sessions.reduce((sum, session) => sum + (session.xp?.total ?? 0), 0),
-    quickReflexes: sessions.filter((session) => (session.xp?.reflex ?? 0) > 0).length,
-    maxCombo: sessions.reduce((max, session) => Math.max(max, session.comboIndex ?? 0), 0),
     discreetBreaks: counted.filter((session) => {
       const sessionLogs = logsBySession.get(session.id) ?? [];
       return sessionLogs.length > 0 && sessionLogs.every((log) => log.discreet);
