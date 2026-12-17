@@ -409,7 +409,7 @@
     "snooze": "Dans {{minutes}} min"
   },
   "schedule": {
-    "title": "Journée de travail et rappels",
+    "title": "Ma journée",
     "days": "Jours de travail",
     "end": "Fin de journée",
     "lunch": "Pause déjeuner",

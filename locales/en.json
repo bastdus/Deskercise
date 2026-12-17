@@ -400,7 +400,7 @@
     "snooze": "In {{minutes}} min"
   },
   "schedule": {
-    "title": "Workday and reminders",
+    "title": "My day",
     "days": "Work days",
     "end": "Workday ends at",
     "lunch": "Lunch break",

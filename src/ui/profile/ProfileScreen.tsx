@@ -3,11 +3,13 @@ import { levelOf } from '@/core/gamification/levels';
 import { mascotMood, mascotStage } from '@/core/gamification/mascot';
 import { localDateOf } from '@/core/time/local-date';
 import { readProgress } from '@/db/read/progress';
+import { Card, CardContent, CardHeader, CardTitle } from '@/ui/components/ui/card';
 import { LEVEL_RULES, SLEEPY_AFTER } from '@/ui/gamification/data';
 import { GoalRing } from '@/ui/gamification/GoalRing';
 import { LevelProgress } from '@/ui/gamification/LevelProgress';
 import { Mascot } from '@/ui/gamification/Mascot';
 import { useDbQuery } from '@/ui/hooks/use-db-query';
+import { ScheduleForm } from '@/ui/schedule/ScheduleForm';
 import { GamificationHelp } from './GamificationHelp';
 
 const TABLES = ['dailySummaries', 'aggregates', 'settings', 'xpEvents'] as const;
@@ -29,7 +31,7 @@ function Stat({ value, label }: { value: string; label: string }) {
   );
 }
 
-/** Profile: the mascot, level, today's goal, streaks and lifetime counters. */
+/** Profile: the mascot, level, today's goal, streaks, lifetime counters and the workday. */
 export function ProfileScreen() {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
@@ -74,6 +76,15 @@ export function ProfileScreen() {
         </dl>
       </section>
       <GamificationHelp />
+      {/* The workday sits with the goal it sets (D83). */}
+      <Card>
+        <CardHeader>
+          <CardTitle>{t('schedule.title')}</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ScheduleForm />
+        </CardContent>
+      </Card>
     </div>
   );
 }

@@ -409,7 +409,7 @@
     "snooze": "Daqui a {{minutes}} min"
   },
   "schedule": {
-    "title": "Dia de trabalho e lembretes",
+    "title": "O meu dia",
     "days": "Dias de trabalho",
     "end": "Fim do dia",
     "lunch": "Pausa para almoço",

@@ -1,9 +1,10 @@
 import { expect, test } from './fixtures';
 
-test('the workday and reminders are saved as they change', async ({ context, extensionUrl }) => {
+test('the workday is saved as it changes, on Profile', async ({ context, extensionUrl }) => {
   const page = await context.newPage();
-  await page.goto(extensionUrl('options.html#/settings'));
-  await expect(page.getByRole('heading', { name: 'Workday and reminders' })).toBeVisible();
+  // The workday sits on Profile, with the goal it sets (D83).
+  await page.goto(extensionUrl('options.html#/profile'));
+  await expect(page.getByRole('heading', { name: 'My day' })).toBeVisible();
 
   await expect(page.getByRole('checkbox', { name: 'Monday' })).toBeChecked();
   await expect(page.getByRole('checkbox', { name: 'Saturday' })).not.toBeChecked();
