@@ -351,10 +351,27 @@ export function createReminderService(context: BackgroundContext, platform: Remi
       platform.setIdleThreshold(REMINDER_OPTIONS.idleThresholdMinutes * 60);
       await reschedule({ ...(await readState()), activeSince: clock.now() });
     }),
+    /**
+     * Away and back. An absence as long as an interval counts as a rest: the next reminder comes one
+     * interval after the return. A shorter one (a call, some reading) changes nothing, and a reminder
+     * that came due meanwhile is shown at once: it no longer waits a whole interval again.
+     */
     onIdleChange: guarded(async (idle: IdleState) => {
-      if (idle === 'active') {
-        await reschedule({ ...(await readState()), activeSince: clock.now() });
+      const state = await readState();
+      const now = clock.now();
+      if (idle !== 'active') {
+        if (state.awaySince === undefined) {
+          // `idle` is reported once the threshold has passed without input.
+          const threshold = idle === 'idle' ? REMINDER_OPTIONS.idleThresholdMinutes * MINUTE : 0;
+          await platform.writeRuntime({ ...state, awaySince: now - threshold });
+        }
+        return;
       }
+      const { awaySince, ...rest } = state;
+      const current = await settings();
+      const interval = (await scheduleInput(rest, current)).reminders.intervalMinutes * MINUTE;
+      const longAway = awaySince === undefined || now - awaySince >= interval;
+      await reschedule(longAway ? { ...rest, activeSince: now } : rest);
     }),
     onAlarm: guarded(async (name: string) => {
       if (name === 'reminder') {

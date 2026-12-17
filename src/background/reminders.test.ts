@@ -145,17 +145,45 @@ describe('reminders', () => {
     expect(await db.sessions.count()).toBe(1);
   });
 
-  it('does not remind someone away from the desk, and waits an interval after they return', async () => {
+  it('does not remind someone away from the desk, and waits an interval after a long absence', async () => {
     const { app, db, browser, fireReminder, profile } = await started();
+    profile.clock.set(at('2026-12-15', '10:40'));
     browser.idle = 'locked';
+    await app.reminders.onIdleChange('locked');
     await fireReminder();
     expect(await db.sessions.count()).toBe(0);
     expect(browser.reminderAlarm).toBeUndefined();
 
-    profile.clock.set(at('2026-12-15', '13:40'));
+    // Back after an hour away: that was a rest, the next reminder is one interval later.
+    profile.clock.set(at('2026-12-15', '11:40'));
     browser.idle = 'active';
     await app.reminders.onIdleChange('active');
-    expect(browser.reminderAlarm).toBe(at('2026-12-15', '14:25'));
+    expect(browser.reminderAlarm).toBe(at('2026-12-15', '12:25'));
+  });
+
+  it('keeps the schedule through short absences, and shows a reminder missed meanwhile on return', async () => {
+    const { app, db, browser, fireReminder, profile } = await started();
+    // Five minutes without input (a call, some reading) do not push the reminder back.
+    profile.clock.set(at('2026-12-15', '10:20'));
+    browser.idle = 'idle';
+    await app.reminders.onIdleChange('idle');
+    profile.clock.set(at('2026-12-15', '10:30'));
+    browser.idle = 'active';
+    await app.reminders.onIdleChange('active');
+    expect(browser.reminderAlarm).toBe(at('2026-12-15', '10:45'));
+
+    // Away when it comes due: it waits, then shows as soon as the user is back.
+    profile.clock.set(at('2026-12-15', '10:40'));
+    browser.idle = 'idle';
+    await app.reminders.onIdleChange('idle');
+    await fireReminder();
+    expect(await db.sessions.count()).toBe(0);
+    profile.clock.set(at('2026-12-15', '10:55'));
+    browser.idle = 'active';
+    await app.reminders.onIdleChange('active');
+    expect(browser.reminderAlarm).toBe(at('2026-12-15', '10:55'));
+    await fireReminder();
+    expect(await db.sessions.count()).toBe(1);
   });
 
   it('waits for the user to start their day, every day (D81)', async () => {

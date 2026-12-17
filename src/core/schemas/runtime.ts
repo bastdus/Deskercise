@@ -8,8 +8,10 @@ import { z } from './zod';
  */
 export const RuntimeStateSchema = z.object({
   v: z.literal(1),
-  /** Browser start, or return from idle: reminders wait one interval after it. */
+  /** Browser start, or return from an absence as long as an interval: reminders wait one interval after it. */
   activeSince: InstantSchema.optional(),
+  /** When the computer went idle or locked, while it is: how long the absence lasts decides what the return does. */
+  awaySince: InstantSchema.optional(),
   lastRemindedAt: InstantSchema.optional(),
   /** End of the last answered break (done, skipped or abandoned). */
   lastBreakEndAt: InstantSchema.optional(),

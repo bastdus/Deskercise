@@ -61,6 +61,12 @@ export function ReminderControls() {
           {t('popup.pauseToday')}
         </Button>
       )}
+      {/* `pnpm dev` only, to see a reminder without waiting for one; never in a release. */}
+      {import.meta.env.DEV ? (
+        <Button variant="ghost" size="sm" disabled={pending} onClick={() => void run('dev.remindNow', {})}>
+          Dev: remind now
+        </Button>
+      ) : null}
       {error ? (
         <p role="alert" className="text-destructive text-sm">
           {error}

@@ -214,8 +214,10 @@ Rules every contributor must follow:
    `notify | skip(not-started | after-hours | lunch | paused | cap-reached | idle)` and
    the next due time.
 2. **Idle**: `idle.queryState(threshold)`; if `idle` or `locked`, nothing is recorded (it is not a
-   missed reminder) and the next reminder is scheduled one interval after `idle.onStateChanged →
-   active`.
+   missed reminder). `idle.onStateChanged` records when the absence began (`awaySince`). On return,
+   an absence as long as an interval counts as a rest and the next reminder comes one interval
+   later; a shorter one keeps the schedule, and a reminder that came due meanwhile shows at once
+   (D84).
 3. **Notify**: insert a `sessions` row `{ status: "pending", trigger: "reminder", remindedAt }`.
    A previous unanswered pending session becomes `missed`. The notification id is the session id.
    Chromium shows **Start** and **Snooze** (10 min) buttons and the notification closes on its
