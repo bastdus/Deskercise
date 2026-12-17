@@ -23,13 +23,13 @@ after 10 years. A full backup (12 months of detail) is ~20 MB of JSON (~2–3 MB
 
 ## 2. Storage tiers
 
-| Tier                             | Holds                                                                              | Lifetime                                          |
-| -------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------- |
-| **IndexedDB** (Dexie)            | Source of truth: library, settings, history, aggregates, progress, jobs            | Until evicted (rare) or uninstall                 |
-| **`storage.local` → `critical`** | ~4 KB mirror: XP per device, recent active days, settings, last backup, `writeSeq` | Survives IndexedDB eviction; cleared on uninstall |
-| **`storage.local` → `runtime`**  | Scheduler state: next due, paused until, pending session id, `lastSeenNow`         | Volatile but persistent                           |
-| **`storage.sync`** (planned, §9) | The critical state, split into items                                               | Follows the browser account, survives reinstall   |
-| **`Downloads/Deskercise/`**      | Automatic and manual backups (`.deskercise.json.gz`)                               | User-owned files                                  |
+| Tier                             | Holds                                                                                   | Lifetime                                          |
+| -------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| **IndexedDB** (Dexie)            | Source of truth: library, settings, history, aggregates, progress, jobs                 | Until evicted (rare) or uninstall                 |
+| **`storage.local` → `critical`** | ~4 KB mirror: XP per device, recent active days, settings, last backup, `writeSeq`      | Survives IndexedDB eviction; cleared on uninstall |
+| **`storage.local` → `runtime`**  | Scheduler state: day started at, next due, paused until, pending session, `lastSeenNow` | Volatile but persistent                           |
+| **`storage.sync`** (planned, §9) | The critical state, split into items                                                    | Follows the browser account, survives reinstall   |
+| **`Downloads/Deskercise/`**      | Automatic and manual backups (`.deskercise.json.gz`)                                    | User-owned files                                  |
 
 ## 3. Write path: write units
 

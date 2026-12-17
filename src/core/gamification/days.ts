@@ -10,10 +10,19 @@ export function isWorkday(date: LocalDate, calendar: DayCalendar): boolean {
   return calendar.workdays.includes(isoWeekday(date));
 }
 
-/** Toolbar badge: progress toward today's goal, a check mark once reached, nothing on a quiet rest day. */
-export function badgeText(counted: number, goal: number, workday: boolean): string {
+/** What the toolbar badge shows. */
+export const START_BADGE = '▶';
+
+/**
+ * Toolbar badge: a check mark once today's goal is reached; ▶ on a workday not started yet
+ * (`invite`, D81); then progress toward the goal; nothing on a quiet rest day.
+ */
+export function badgeText(counted: number, goal: number, workday: boolean, invite = false): string {
   if (goal > 0 && counted >= goal) {
     return '✓';
+  }
+  if (invite) {
+    return START_BADGE;
   }
   return workday || counted > 0 ? `${counted}/${goal}` : '';
 }

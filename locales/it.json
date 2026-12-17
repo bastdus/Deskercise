@@ -25,7 +25,9 @@
     "noneScheduled": "Nessun promemoria previsto per ora.",
     "breakNow": "Inizia una sessione ora",
     "pauseToday": "Sospendi per oggi",
-    "resume": "Riprendi i promemoria"
+    "resume": "Riprendi i promemoria",
+    "startDay": "Inizia la giornata",
+    "startDayHint": "I promemoria iniziano quando avvii la giornata e si fermano alla fine della giornata lavorativa."
   },
   "session": {
     "title": "È ora della sessione",
@@ -410,20 +412,18 @@
   "schedule": {
     "title": "Giornata lavorativa e promemoria",
     "days": "Giorni lavorativi",
-    "start": "Inizio",
-    "end": "Fine",
+    "end": "Fine giornata",
     "lunch": "Pausa pranzo",
     "lunchStart": "Pranzo dalle",
     "lunchEnd": "Pranzo fino alle",
     "goal": "Sessioni al giorno",
-    "reminderEvery": "Un promemoria circa ogni {{minutes}} min",
     "skipWhenIdle": "Nessun promemoria quando non sono al computer",
     "errors": {
       "noDays": "Scegli almeno un giorno lavorativo.",
-      "endBeforeStart": "La giornata deve finire dopo l'inizio.",
       "lunchEndBeforeStart": "Il pranzo deve finire dopo l'inizio.",
-      "lunchOutside": "Il pranzo deve essere dentro la giornata lavorativa."
-    }
+      "lunchOutside": "La pausa pranzo deve finire prima della fine della giornata."
+    },
+    "goalHint": "I promemoria sono distribuiti tra l'avvio della giornata e la sua fine."
   },
   "gamification": {
     "ringLabel_one": "{{count}} sessione su {{goal}} oggi",

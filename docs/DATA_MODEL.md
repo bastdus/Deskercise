@@ -114,8 +114,7 @@ const Settings = z.object({
   }),
   workday: z.object({
     days: z.array(z.int().min(1).max(7)).min(1), // ISO weekdays, default Mon–Fri
-    start: TimeOfDay,
-    end: TimeOfDay, // default 09:00–18:00
+    end: TimeOfDay, // default 18:00; the day starts when the user clicks "Start my day" (D81)
     lunch: z.object({ start: TimeOfDay, end: TimeOfDay }).nullable(), // default 12:30–13:30
     updatedAt: Instant,
   }),
@@ -135,7 +134,7 @@ day, sessions open in a small window, notifications close on their own; automati
 week, the last 5 files kept, gzipped. Detailed history is kept 12 months. Settings and backups
 written before D79 still load: their extra fields are dropped.
 
-Volatile runtime state (paused until, pending session, snoozed until, next due reminder, last
+Volatile runtime state (when the day was started, paused until, pending session, snoozed until, next due reminder, last
 reminder, last session end, `lastSeenNow`) lives in `storage.local` under `runtime`, not in
 Settings.
 

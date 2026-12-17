@@ -82,8 +82,10 @@ describe('settings updates', () => {
   it('reject invalid values', async () => {
     await freshDb();
     await expect(
-      runWriteUnit(db, ['settings'], () => updateSettings(db, { workday: { start: '18:00', end: '09:00' } }, NOW + 5)),
+      runWriteUnit(db, ['settings'], () =>
+        updateSettings(db, { workday: { end: '12:00', lunch: { start: '12:30', end: '13:30' } } }, NOW + 5),
+      ),
     ).rejects.toThrow();
-    expect((await db.settings.get('settings'))?.workday.start).toBe('09:00');
+    expect((await db.settings.get('settings'))?.workday.end).toBe('18:00');
   });
 });

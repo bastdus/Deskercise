@@ -211,7 +211,7 @@ Rules every contributor must follow:
 ### Reminder pipeline
 
 1. `reminder` fires → `decide(now, settings, runtimeState)` (pure) returns
-   `notify | skip(before-hours | after-hours | lunch | paused | day-off | cap-reached | idle)` and
+   `notify | skip(not-started | after-hours | lunch | paused | cap-reached | idle)` and
    the next due time.
 2. **Idle**: `idle.queryState(threshold)`; if `idle` or `locked`, nothing is recorded (it is not a
    missed reminder) and the next reminder is scheduled one interval after `idle.onStateChanged →
@@ -220,12 +220,15 @@ Rules every contributor must follow:
    A previous unanswered pending session becomes `missed`. The notification id is the session id.
    Chromium shows **Start** and **Snooze** (10 min) buttons and the notification closes on its
    own; Firefox (no buttons) opens the session page on click, where snooze is available.
-4. **Next reminder** (`core/schedule/next-reminder.ts`) = one interval after the latest of the
-   last reminder, the last break's end, and the browser start or return from idle; also at least
-   one interval into each working segment (morning, afternoon). The interval is not a setting: it
-   fits the sessions a day (`goal.dailyBreaks`) into the work hours (`reminderInterval`: the
-   working minutes divided by sessions + 1, rounded down to 5 min, 15 min–4 h; D76). It skips lunch, days off,
-   "pause for today" and days whose cap is reached. A snoozed reminder comes back at the end of the
+4. **Next reminder** (`core/schedule/next-reminder.ts`): only on a day the user started with
+   "Start my day" on Home (`RuntimeState.dayStartedAt`, D81), until the end of the workday. One
+   interval after the latest of the last reminder, the last session's end, and the browser start
+   or return from idle; also at least one interval into each working segment (from the start to
+   lunch, after lunch). The interval is not a setting: it fits the sessions a day
+   (`goal.dailyBreaks`) into what is left of the day (`reminderInterval`: the working minutes from
+   the start divided by sessions + 1, rounded down to 5 min, 15 min–4 h; D76). It skips lunch,
+   "pause for today" and the daily cap. Until the day is started, the toolbar badge shows ▶ on a
+   workday before its end. A snoozed reminder comes back at the end of the
    snooze, as the same pending session. Scheduler state (`RuntimeState`) lives in `storage.local`
    under `runtime`; the logic is in `background/reminders.ts`, the browser calls behind
    `platform/reminders.ts`.

@@ -27,6 +27,7 @@ async function started(date = '2026-12-15', time = '10:00') {
   const { app, db } = profile.start();
   await app.ensureReady();
   await app.reminders.onBrowserStart();
+  ok(await command(app, 'schedule.startDay', {}));
   const browser = profile.browser.state;
 
   /** Start a break (a reminder's, or a new one) and do every step, or the first `done` ones. */

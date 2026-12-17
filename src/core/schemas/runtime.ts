@@ -13,6 +13,8 @@ export const RuntimeStateSchema = z.object({
   lastRemindedAt: InstantSchema.optional(),
   /** End of the last answered break (done, skipped or abandoned). */
   lastBreakEndAt: InstantSchema.optional(),
+  /** When the user started their day (D81): reminders only come on the day it falls on. */
+  dayStartedAt: InstantSchema.optional(),
   /** "Pause for today": no reminders before this instant. */
   pausedUntil: InstantSchema.optional(),
   /** The reminder waiting for an answer, and when a snoozed one comes back. */

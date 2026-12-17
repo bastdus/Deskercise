@@ -6,6 +6,9 @@ test('a finished session earns XP and moves the ring, the streak and the toolbar
   extensionUrl,
 }) => {
   const page = await context.newPage();
+  await page.goto(extensionUrl('popup.html'));
+  // A started day: the badge shows progress, not the invitation to start (D81).
+  expect(await command(page, 'schedule.startDay', {})).toMatchObject({ ok: true });
   await doBreak(page, extensionUrl('session.html'));
   await expect(page.getByText('+50 XP', { exact: true })).toBeVisible();
   await expect(page.getByText('Sessions today: 1 of 6')).toBeVisible();

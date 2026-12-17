@@ -87,7 +87,7 @@ export function createBrowserReminderPlatform(): ReminderPlatform {
     async setBadge(text) {
       await browser.action.setBadgeText({ text });
       if (text) {
-        await browser.action.setBadgeBackgroundColor({ color: text === '✓' ? '#15803d' : '#475569' });
+        await browser.action.setBadgeBackgroundColor({ color: text === '✓' || text === '▶' ? '#15803d' : '#475569' });
       }
     },
     openSession: openSessionPage,

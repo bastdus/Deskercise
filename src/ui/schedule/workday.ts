@@ -1,20 +1,17 @@
 import type { Settings } from '@/core/schemas/settings';
 
-export type WorkdayDraft = Pick<Settings['workday'], 'days' | 'start' | 'end' | 'lunch'>;
+export type WorkdayDraft = Pick<Settings['workday'], 'days' | 'end' | 'lunch'>;
 
 /** Why a workday cannot be saved, as a message key; undefined when it can. */
 export function workdayProblem(workday: WorkdayDraft): string | undefined {
   if (workday.days.length === 0) {
     return 'schedule.errors.noDays';
   }
-  if (workday.start >= workday.end) {
-    return 'schedule.errors.endBeforeStart';
-  }
   const { lunch } = workday;
   if (lunch && lunch.start >= lunch.end) {
     return 'schedule.errors.lunchEndBeforeStart';
   }
-  if (lunch && (lunch.start < workday.start || lunch.end > workday.end)) {
+  if (lunch && lunch.end > workday.end) {
     return 'schedule.errors.lunchOutside';
   }
   return undefined;

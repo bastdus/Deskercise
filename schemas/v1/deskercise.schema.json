@@ -1006,10 +1006,6 @@
                 "maximum": 7
               }
             },
-            "start": {
-              "type": "string",
-              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
-            },
             "end": {
               "type": "string",
               "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
@@ -1047,7 +1043,6 @@
           },
           "required": [
             "days",
-            "start",
             "end",
             "lunch",
             "updatedAt"

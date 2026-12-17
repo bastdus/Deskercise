@@ -115,6 +115,8 @@ export const COMMAND_PAYLOADS = {
   'session.abandon': SessionEndPayload,
   'session.skip': z.object({ id: UuidSchema }).strict(),
   'session.snooze': z.object({ id: UuidSchema }).strict(),
+  /** The user starts their day: reminders come until the end of the workday (D81). */
+  'schedule.startDay': EmptyPayload,
   /** No reminders until midnight. */
   'schedule.pauseToday': EmptyPayload,
   'schedule.resume': EmptyPayload,
@@ -175,6 +177,7 @@ export interface CommandResults {
   'session.abandon': { session: Session; reward: BreakReward };
   'session.skip': { writeSeq?: number };
   'session.snooze': { until: number };
+  'schedule.startDay': { startedAt: number };
   'schedule.pauseToday': { until: number };
   'schedule.resume': Record<string, never>;
   'dev.remindNow': Record<string, never>;

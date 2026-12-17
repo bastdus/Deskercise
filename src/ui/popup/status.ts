@@ -2,6 +2,7 @@
 export interface ReminderStatus {
   nextDueAt?: number;
   pausedUntil?: number;
+  dayStartedAt?: number;
 }
 
 const instant = (value: unknown) =>
@@ -13,7 +14,7 @@ export function readReminderStatus(raw: unknown): ReminderStatus {
   }
   const record = raw as Record<string, unknown>;
   const status: ReminderStatus = {};
-  for (const key of ['nextDueAt', 'pausedUntil'] as const) {
+  for (const key of ['nextDueAt', 'pausedUntil', 'dayStartedAt'] as const) {
     const value = instant(record[key]);
     if (value !== undefined) {
       status[key] = value;

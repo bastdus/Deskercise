@@ -25,7 +25,9 @@
     "noneScheduled": "Nenhum lembrete previsto por agora.",
     "breakNow": "Começar uma sessão agora",
     "pauseToday": "Pausar por hoje",
-    "resume": "Retomar lembretes"
+    "resume": "Retomar lembretes",
+    "startDay": "Começar o meu dia",
+    "startDayHint": "Os lembretes começam quando inicia o seu dia e param no fim do seu dia de trabalho."
   },
   "session": {
     "title": "Hora da sessão",
@@ -410,20 +412,18 @@
   "schedule": {
     "title": "Dia de trabalho e lembretes",
     "days": "Dias de trabalho",
-    "start": "Início",
-    "end": "Fim",
+    "end": "Fim do dia",
     "lunch": "Pausa para almoço",
     "lunchStart": "Almoço das",
     "lunchEnd": "Almoço até",
     "goal": "Sessões por dia",
-    "reminderEvery": "Um lembrete a cada {{minutes}} min, mais ou menos",
     "skipWhenIdle": "Sem lembretes quando não estiver no computador",
     "errors": {
       "noDays": "Escolha pelo menos um dia de trabalho.",
-      "endBeforeStart": "O dia de trabalho deve terminar depois de começar.",
       "lunchEndBeforeStart": "O almoço deve terminar depois de começar.",
-      "lunchOutside": "O almoço deve estar dentro do dia de trabalho."
-    }
+      "lunchOutside": "O almoço tem de terminar antes do fim do dia."
+    },
+    "goalHint": "Os lembretes são distribuídos entre o início do seu dia e o fim."
   },
   "gamification": {
     "ringLabel_one": "{{count}} de {{goal}} sessões hoje",

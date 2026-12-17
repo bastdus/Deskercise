@@ -2,7 +2,15 @@ import Dexie from 'dexie';
 import { badgeText } from '@/core/gamification/days';
 import { localizeTexts } from '@/core/i18n/content';
 import { isLanguagePreference, type Language, resolveLanguage } from '@/core/i18n/languages';
-import { endOfLocalDay, nextReminderAt, reminderInterval, type ScheduleInput } from '@/core/schedule/next-reminder';
+import {
+  daySegments,
+  dayStartMinute,
+  endOfLocalDay,
+  INTERVAL_LIMITS,
+  nextReminderAt,
+  reminderInterval,
+  type ScheduleInput,
+} from '@/core/schedule/next-reminder';
 import { REMINDER_OPTIONS } from '@/core/schedule/options';
 import type { Session } from '@/core/schemas/history';
 import { SETTINGS_ROW_ID } from '@/core/schemas/keys';
@@ -12,7 +20,8 @@ import { parseRuntimeState, type RuntimeState } from '@/core/schemas/runtime';
 import type { Settings } from '@/core/schemas/settings';
 import { applySessionEvent, createSession, type SessionEvent } from '@/core/session/lifecycle';
 import { planSession, type SessionPlan } from '@/core/session/plan';
-import { localDateOf } from '@/core/time/local-date';
+import { localDateOf, minuteOfDay } from '@/core/time/local-date';
+import { minutesOfTime } from '@/core/time/zoned';
 import { getMeta } from '@/db/meta';
 import { CommandFailure } from '@/messaging/server';
 import type { IdleState, ReminderPlatform, Translate } from '@/platform/reminders';
@@ -61,10 +70,16 @@ export function createReminderService(context: BackgroundContext, platform: Remi
     }
   }
 
-  /** Toolbar badge: today's counted breaks against the goal. */
-  async function refreshBadge(): Promise<void> {
+  /** Toolbar badge: today's counted sessions against the goal, or ▶ to start the day (D81). */
+  async function refreshBadge(state: RuntimeState, current: Settings): Promise<void> {
+    const now = clock.now();
+    const timeZone = clock.timeZone();
     const view = await progress.today(today());
-    await platform.setBadge(badgeText(view.counted, view.goal, view.workday));
+    const invite =
+      view.workday &&
+      dayStartMinute({ now, timeZone, runtime: state }) === undefined &&
+      minuteOfDay(now, timeZone) < minutesOfTime(current.workday.end);
+    await platform.setBadge(badgeText(view.counted, view.goal, view.workday, invite));
   }
 
   const readState = async () => parseRuntimeState(await platform.readRuntime());
@@ -87,14 +102,18 @@ export function createReminderService(context: BackgroundContext, platform: Remi
       .equals(today)
       .filter((session) => session.trigger === 'reminder')
       .count();
+    const start = dayStartMinute({ now, timeZone, runtime: state });
     return {
       now,
       timeZone,
       workday: current.workday,
       reminders: {
         maxPerDay: REMINDER_OPTIONS.maxPerDay,
-        // One setting: the sessions a day space the reminders out (D76).
-        intervalMinutes: reminderInterval(current.workday, current.goal.dailyBreaks),
+        // One setting: the sessions a day space the reminders out over the rest of the day (D76, D81).
+        intervalMinutes:
+          start === undefined
+            ? INTERVAL_LIMITS.max
+            : reminderInterval(daySegments(current.workday, start), current.goal.dailyBreaks),
       },
       remindersToday,
       runtime: state,
@@ -111,7 +130,7 @@ export function createReminderService(context: BackgroundContext, platform: Remi
     const { nextDueAt: _previous, ...rest } = state;
     const next: RuntimeState = due === undefined ? rest : { ...rest, nextDueAt: due };
     await platform.writeRuntime(next);
-    await refreshBadge();
+    await refreshBadge(next, current);
     return next;
   }
 
@@ -456,6 +475,20 @@ export function createReminderService(context: BackgroundContext, platform: Remi
         const until = now + REMINDER_OPTIONS.snoozeMinutes * MINUTE;
         await reschedule({ ...(await readState()), pendingSessionId: sessionId, snoozedUntil: until });
         return { until };
+      }),
+
+    /** The user starts their day (D81): reminders come from now until the end of the workday. */
+    startDay: (): Promise<{ startedAt: number }> =>
+      queue(async () => {
+        await context.writable();
+        const state = await readState();
+        const now = clock.now();
+        if (dayStartMinute({ now, timeZone: clock.timeZone(), runtime: state }) !== undefined && state.dayStartedAt) {
+          return { startedAt: state.dayStartedAt };
+        }
+        const { pausedUntil: _paused, ...rest } = state;
+        await reschedule({ ...rest, dayStartedAt: now });
+        return { startedAt: now };
       }),
 
     pauseToday: (): Promise<{ until: number }> =>

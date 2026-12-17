@@ -25,7 +25,9 @@
     "noneScheduled": "Gerade ist keine Erinnerung geplant.",
     "breakNow": "Jetzt eine Einheit starten",
     "pauseToday": "Heute pausieren",
-    "resume": "Erinnerungen fortsetzen"
+    "resume": "Erinnerungen fortsetzen",
+    "startDay": "Meinen Tag starten",
+    "startDayHint": "Erinnerungen beginnen, wenn du deinen Tag startest, und enden mit deinem Arbeitstag."
   },
   "session": {
     "title": "Zeit für eine Einheit",
@@ -401,20 +403,18 @@
   "schedule": {
     "title": "Arbeitstag und Erinnerungen",
     "days": "Arbeitstage",
-    "start": "Beginn",
-    "end": "Ende",
+    "end": "Arbeitsende",
     "lunch": "Mittagspause",
     "lunchStart": "Mittag ab",
     "lunchEnd": "Mittag bis",
     "goal": "Einheiten pro Tag",
-    "reminderEvery": "Etwa alle {{minutes}} Min. eine Erinnerung",
     "skipWhenIdle": "Keine Erinnerungen, wenn ich nicht am Computer bin",
     "errors": {
       "noDays": "Wähle mindestens einen Arbeitstag.",
-      "endBeforeStart": "Der Arbeitstag muss nach seinem Beginn enden.",
       "lunchEndBeforeStart": "Die Mittagspause muss nach ihrem Beginn enden.",
-      "lunchOutside": "Die Mittagspause muss im Arbeitstag liegen."
-    }
+      "lunchOutside": "Die Mittagspause muss vor dem Arbeitsende enden."
+    },
+    "goalHint": "Die Erinnerungen werden vom Start deines Tages bis zu seinem Ende verteilt."
   },
   "gamification": {
     "ringLabel_one": "{{count}} von {{goal}} Einheiten heute",

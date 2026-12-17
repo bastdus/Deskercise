@@ -25,7 +25,9 @@
     "noneScheduled": "No reminder planned for now.",
     "breakNow": "Start a session now",
     "pauseToday": "Pause for today",
-    "resume": "Resume reminders"
+    "resume": "Resume reminders",
+    "startDay": "Start my day",
+    "startDayHint": "Reminders begin when you start your day, and stop at the end of your workday."
   },
   "session": {
     "title": "Session time",
@@ -401,20 +403,18 @@
   "schedule": {
     "title": "Workday and reminders",
     "days": "Work days",
-    "start": "Start",
-    "end": "End",
+    "end": "Workday ends at",
     "lunch": "Lunch break",
     "lunchStart": "Lunch from",
     "lunchEnd": "Lunch until",
     "goal": "Sessions per day",
-    "reminderEvery": "A reminder about every {{minutes}} min",
     "skipWhenIdle": "No reminders when I'm away from the computer",
     "errors": {
       "noDays": "Choose at least one work day.",
-      "endBeforeStart": "The workday must end after it starts.",
       "lunchEndBeforeStart": "Lunch must end after it starts.",
-      "lunchOutside": "Lunch must be within the workday."
-    }
+      "lunchOutside": "Lunch must end before the workday ends."
+    },
+    "goalHint": "Reminders are spread from when you start your day until it ends."
   },
   "gamification": {
     "ringLabel_one": "{{count}} of {{goal}} sessions today",

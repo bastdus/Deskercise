@@ -25,7 +25,9 @@
     "noneScheduled": "Aucun rappel prévu pour le moment.",
     "breakNow": "Lancer une séance maintenant",
     "pauseToday": "Suspendre aujourd'hui",
-    "resume": "Reprendre les rappels"
+    "resume": "Reprendre les rappels",
+    "startDay": "Commencer ma journée",
+    "startDayHint": "Les rappels commencent quand vous lancez votre journée, et s'arrêtent à la fin de votre journée de travail."
   },
   "session": {
     "title": "C'est l'heure de la séance",
@@ -410,20 +412,18 @@
   "schedule": {
     "title": "Journée de travail et rappels",
     "days": "Jours de travail",
-    "start": "Début",
-    "end": "Fin",
+    "end": "Fin de journée",
     "lunch": "Pause déjeuner",
     "lunchStart": "Déjeuner de",
     "lunchEnd": "Déjeuner jusqu'à",
     "goal": "Séances par jour",
-    "reminderEvery": "Un rappel environ toutes les {{minutes}} min",
     "skipWhenIdle": "Pas de rappel quand je ne suis pas devant l'ordinateur",
     "errors": {
       "noDays": "Choisissez au moins un jour de travail.",
-      "endBeforeStart": "La journée doit finir après son début.",
       "lunchEndBeforeStart": "Le déjeuner doit finir après son début.",
-      "lunchOutside": "Le déjeuner doit être dans la journée de travail."
-    }
+      "lunchOutside": "Le déjeuner doit finir avant la fin de la journée."
+    },
+    "goalHint": "Les rappels sont répartis entre le lancement de votre journée et sa fin."
   },
   "gamification": {
     "ringLabel_one": "{{count}} séance sur {{goal}} aujourd'hui",

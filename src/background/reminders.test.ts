@@ -19,14 +19,19 @@ function ok<T>(response: { ok: true; result: T } | { ok: false; error: unknown }
   return response.result;
 }
 
-/** A worker started on Tuesday 2026-12-15 at 10:00 in Paris, 9 sessions a day: reminders 45 min apart. */
+/**
+ * A worker who started their day on Tuesday 2026-12-15 at 9:00 in Paris, with the browser started
+ * at 10:00; 9 sessions a day: reminders 45 min apart.
+ */
 async function started(time = '10:00') {
   const profile = createProfile();
-  profile.clock.set(at('2026-12-15', time));
+  profile.clock.set(at('2026-12-15', '09:00'));
   profile.clock.setTimeZone(TZ);
   const { app, db } = profile.start();
   await app.ensureReady();
   ok(await command(app, 'settings.update', { goal: { dailyBreaks: 9 } }));
+  ok(await command(app, 'schedule.startDay', {}));
+  profile.clock.set(at('2026-12-15', time));
   await app.reminders.onBrowserStart();
   const browser = profile.browser.state;
   const runtime = () => parseRuntimeState(browser.runtime);
@@ -153,10 +158,37 @@ describe('reminders', () => {
     expect(browser.reminderAlarm).toBe(at('2026-12-15', '14:25'));
   });
 
+  it('waits for the user to start their day, every day (D81)', async () => {
+    const profile = createProfile();
+    profile.clock.set(at('2026-12-15', '08:30'));
+    profile.clock.setTimeZone(TZ);
+    const { app } = profile.start();
+    await app.ensureReady();
+    await app.reminders.onBrowserStart();
+    const browser = profile.browser.state;
+    expect(browser.reminderAlarm).toBeUndefined();
+    expect(browser.badge).toBe('▶');
+
+    // 6 sessions from 8:30 to 18:00 with an hour for lunch: about every 70 min.
+    ok(await command(app, 'schedule.startDay', {}));
+    expect(browser.reminderAlarm).toBe(at('2026-12-15', '09:40'));
+    expect(browser.badge).toBe('0/6');
+
+    // The next morning, the day waits for a new start.
+    profile.clock.set(at('2026-12-16', '08:00'));
+    await app.reminders.onAlarm('tick');
+    expect(browser.reminderAlarm).toBeUndefined();
+    expect(browser.badge).toBe('▶');
+    // After the end of the workday, nothing invites to start.
+    profile.clock.set(at('2026-12-16', '18:30'));
+    await app.reminders.onAlarm('tick');
+    expect(browser.badge).toBe('0/6');
+  });
+
   it('pauses for the day and resumes', async () => {
     const { app, browser } = await started();
     ok(await command(app, 'schedule.pauseToday', {}));
-    expect(browser.reminderAlarm).toBe(at('2026-12-16', '09:45'));
+    expect(browser.reminderAlarm).toBeUndefined();
     ok(await command(app, 'schedule.resume', {}));
     expect(browser.reminderAlarm).toBe(at('2026-12-15', '10:45'));
   });

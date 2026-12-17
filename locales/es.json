@@ -25,7 +25,9 @@
     "noneScheduled": "No hay recordatorios previstos por ahora.",
     "breakNow": "Empezar una sesión ahora",
     "pauseToday": "Pausar por hoy",
-    "resume": "Reanudar recordatorios"
+    "resume": "Reanudar recordatorios",
+    "startDay": "Empezar mi jornada",
+    "startDayHint": "Los recordatorios empiezan cuando inicias tu jornada y terminan al final de tu jornada laboral."
   },
   "session": {
     "title": "Hora de la sesión",
@@ -410,20 +412,18 @@
   "schedule": {
     "title": "Jornada y recordatorios",
     "days": "Días laborables",
-    "start": "Inicio",
-    "end": "Fin",
+    "end": "Fin de la jornada",
     "lunch": "Pausa para comer",
     "lunchStart": "Comida desde",
     "lunchEnd": "Comida hasta",
     "goal": "Sesiones al día",
-    "reminderEvery": "Un aviso cada {{minutes}} min, más o menos",
     "skipWhenIdle": "Sin recordatorios cuando no estoy frente al ordenador",
     "errors": {
       "noDays": "Elige al menos un día laborable.",
-      "endBeforeStart": "La jornada debe terminar después de empezar.",
       "lunchEndBeforeStart": "La comida debe terminar después de empezar.",
-      "lunchOutside": "La comida debe estar dentro de la jornada."
-    }
+      "lunchOutside": "La comida debe terminar antes del final de la jornada."
+    },
+    "goalHint": "Los recordatorios se reparten entre el inicio de tu jornada y su final."
   },
   "gamification": {
     "ringLabel_one": "{{count}} de {{goal}} sesiones hoy",

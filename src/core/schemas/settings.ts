@@ -29,12 +29,15 @@ function settingsSchema<I extends InstantKind>(instant: I) {
           .min(1)
           .max(7)
           .refine((days) => new Set(days).size === days.length, { error: 'list.duplicates' }),
-        start: TimeOfDaySchema,
+        /** Reminders stop then. The day starts when the user says so (D81). */
         end: TimeOfDaySchema,
         lunch: TimeRangeSchema.nullable(),
         updatedAt: instant,
       })
-      .refine((workday) => workday.start < workday.end, { error: 'time.endBeforeStart', path: ['end'] }),
+      .refine((workday) => !workday.lunch || workday.lunch.end <= workday.end, {
+        error: 'time.lunchAfterEnd',
+        path: ['lunch'],
+      }),
     reminders: z.object({
       /** No reminder while the computer is idle (D79: the other reminder options are fixed). */
       skipWhenIdle: z.boolean(),
@@ -66,7 +69,6 @@ export function createDefaultSettings(now: Instant, activeProgramIds: readonly s
     general: { language: 'auto', theme: 'system', updatedAt: now },
     workday: {
       days: [1, 2, 3, 4, 5],
-      start: '09:00',
       end: '18:00',
       lunch: { start: '12:30', end: '13:30' },
       updatedAt: now,

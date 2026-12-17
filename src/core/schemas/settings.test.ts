@@ -10,7 +10,7 @@ describe('settings', () => {
     const settings = createDefaultSettings(NOW, PROGRAMS);
     expect(settings.goal.dailyBreaks).toBe(6);
     expect(settings.reminders).toMatchObject({ skipWhenIdle: true });
-    expect(settings.workday).toMatchObject({ start: '09:00', end: '18:00', lunch: { start: '12:30', end: '13:30' } });
+    expect(settings.workday).toMatchObject({ end: '18:00', lunch: { start: '12:30', end: '13:30' } });
     expect(settings.backup).toMatchObject({ auto: true });
     expect(settings.programs.activeIds).toEqual(PROGRAMS);
   });

@@ -1,6 +1,5 @@
 import { useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { reminderInterval } from '@/core/schedule/next-reminder';
 import type { Settings } from '@/core/schemas/settings';
 import { readSettings } from '@/db/read/settings';
 import { Checkbox, Field, Input, Select } from '@/ui/components/ui/field';
@@ -87,23 +86,12 @@ function ScheduleFields({ settings, compact }: { settings: Settings; compact: bo
       </fieldset>
 
       <div className="grid grid-cols-2 gap-4">
-        <Field id={`${id}-start`} label={t('schedule.start')}>
-          <Input
-            id={`${id}-start`}
-            type="time"
-            required
-            value={workday.start}
-            aria-invalid={problem === 'schedule.errors.endBeforeStart' || undefined}
-            onChange={(event) => event.target.value && changeWorkday({ ...workday, start: event.target.value })}
-          />
-        </Field>
         <Field id={`${id}-end`} label={t('schedule.end')}>
           <Input
             id={`${id}-end`}
             type="time"
             required
             value={workday.end}
-            aria-invalid={problem === 'schedule.errors.endBeforeStart' || undefined}
             onChange={(event) => event.target.value && changeWorkday({ ...workday, end: event.target.value })}
           />
         </Field>
@@ -154,18 +142,8 @@ function ScheduleFields({ settings, compact }: { settings: Settings; compact: bo
       )}
 
       <div className="grid gap-4 sm:grid-cols-2">
-        {/* One setting: the sessions a day also space the reminders out (D76). */}
-        <Field
-          id={`${id}-goal`}
-          label={t('schedule.goal')}
-          hint={
-            workdayProblem(workday)
-              ? undefined
-              : t('schedule.reminderEvery', {
-                  minutes: reminderInterval(workday, goal),
-                })
-          }
-        >
+        {/* One setting: the sessions a day also space the reminders out over the day (D76, D81). */}
+        <Field id={`${id}-goal`} label={t('schedule.goal')} hint={t('schedule.goalHint')}>
           <Select
             id={`${id}-goal`}
             aria-describedby={`${id}-goal-hint`}
