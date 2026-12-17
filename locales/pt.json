@@ -400,8 +400,7 @@
   },
   "home": {
     "title": "O seu programa",
-    "current": "Programa atual",
-    "start": "Iniciar {{name}}"
+    "current": "Programa atual"
   },
   "reminder": {
     "title": "Hora de uma sessão curta",

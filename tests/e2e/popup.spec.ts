@@ -87,7 +87,7 @@ test('a long program name is cut, never wider than the popup', async ({ context,
 
   await popup.getByRole('link', { name: 'Home' }).click();
   await popup.getByRole('radio', { name }).check({ force: true });
-  await expect(popup.getByRole('button', { name: `Start ${name}` })).toBeVisible();
+  await expect(popup.getByRole('radio', { name })).toBeChecked();
   const widths = await popup.evaluate(() => [
     document.documentElement.scrollWidth,
     document.querySelector('main')?.scrollWidth,

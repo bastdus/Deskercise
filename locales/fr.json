@@ -400,8 +400,7 @@
   },
   "home": {
     "title": "Votre programme",
-    "current": "Programme actuel",
-    "start": "Lancer {{name}}"
+    "current": "Programme actuel"
   },
   "reminder": {
     "title": "C'est l'heure d'une petite séance",

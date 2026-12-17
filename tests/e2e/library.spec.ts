@@ -9,7 +9,7 @@ test('the tabs are in order and Home selects the program reminders use', async (
   await expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Home');
-  await expect(page.getByRole('button', { name: 'Start 🏋 Full Body' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Start my day' })).toBeVisible();
   await expect(page.getByRole('group', { name: 'Your program' })).toBeVisible();
   // Each program opens and closes on its own, whether chosen or not.
   const steps = page.getByRole('group', { name: 'Your program' }).getByRole('listitem');

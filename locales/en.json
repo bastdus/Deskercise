@@ -391,8 +391,7 @@
   },
   "home": {
     "title": "Your program",
-    "current": "Current program",
-    "start": "Start {{name}}"
+    "current": "Current program"
   },
   "reminder": {
     "title": "Time for a short session",

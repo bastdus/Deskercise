@@ -1,10 +1,8 @@
-import { ChevronDown, CircleCheck, Play } from 'lucide-react';
+import { ChevronDown, CircleCheck } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { localizeTexts } from '@/core/i18n/content';
 import { compareNames } from '@/core/library/filter';
-import { REMINDER_OPTIONS } from '@/core/schedule/options';
-import { openSessionPage } from '@/platform/runtime';
 import { Button } from '@/ui/components/ui/button';
 import { useCommand } from '@/ui/hooks/use-command';
 import { cn } from '@/ui/lib/cn';
@@ -12,13 +10,12 @@ import { ACCENT_CLASSES } from '@/ui/library/format';
 import { ProgramDetails } from '@/ui/library/ProgramDetails';
 import { useLibrary } from '@/ui/library/use-library';
 import { useToggleSet } from '@/ui/library/use-toggle-set';
-import { closeIfPopup } from '@/ui/surface';
 import { ProfileSummary } from './ProfileSummary';
 import { ReminderControls } from './ReminderControls';
 
 /**
- * Home: today at a glance, the next reminder, and the program reminders use (D31), with a
- * button to start it now. The programs are a radio group; each one's arrow unfolds it.
+ * Home: today at a glance, starting the day and the next reminder, and the program reminders use
+ * (D31). The programs are a radio group; each one's arrow unfolds it.
  */
 export function HomeScreen() {
   const { t, i18n } = useTranslation();
@@ -85,17 +82,6 @@ export function HomeScreen() {
                       </span>
                       {isSelected ? <CircleCheck aria-hidden="true" className="size-4 shrink-0 text-primary" /> : null}
                     </label>
-                    {isSelected ? (
-                      <Button
-                        size="icon"
-                        className="shrink-0"
-                        aria-label={t('home.start', { name })}
-                        title={t('home.start', { name })}
-                        onClick={() => void openSessionPage(undefined, REMINDER_OPTIONS.openIn).then(closeIfPopup)}
-                      >
-                        <Play aria-hidden="true" />
-                      </Button>
-                    ) : null}
                     <Button
                       variant="ghost"
                       size="icon"

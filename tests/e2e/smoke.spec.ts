@@ -40,7 +40,7 @@ test('the popup holds the whole app, one tab at a time', async ({ context, exten
   await page.setViewportSize({ width: 400, height: 600 });
   await page.goto(extensionUrl('popup.html'));
   await expect(page.getByRole('heading', { level: 1, name: 'Home' })).toBeAttached();
-  await expect(page.getByRole('button', { name: 'Start 🏋 Full Body' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Start my day' })).toBeVisible();
   // Home also holds the program reminders use.
   await expect(page.getByRole('radio', { name: /^🏋 Full Body/ })).toBeChecked();
   const tabs = page.getByRole('navigation', { name: 'Sections' });

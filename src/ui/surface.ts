@@ -9,13 +9,6 @@ export function isPopup(): boolean {
   return document.documentElement.dataset.surface === 'popup';
 }
 
-/** Close the popup after opening another window; a tab stays where it is. */
-export function closeIfPopup(): void {
-  if (isPopup()) {
-    window.close();
-  }
-}
-
 /** Show a screen of the app in a tab, then close the popup: the tab can open a file picker. */
 export async function openInTab(route: Route): Promise<void> {
   if (!isPopup()) {

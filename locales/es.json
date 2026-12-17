@@ -400,8 +400,7 @@
   },
   "home": {
     "title": "Tu programa",
-    "current": "Programa actual",
-    "start": "Empezar {{name}}"
+    "current": "Programa actual"
   },
   "reminder": {
     "title": "Es hora de una sesión corta",

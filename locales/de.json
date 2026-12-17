@@ -391,8 +391,7 @@
   },
   "home": {
     "title": "Dein Programm",
-    "current": "Aktuelles Programm",
-    "start": "{{name}} starten"
+    "current": "Aktuelles Programm"
   },
   "reminder": {
     "title": "Zeit für eine kurze Einheit",
