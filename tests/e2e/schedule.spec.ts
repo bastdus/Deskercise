@@ -19,7 +19,11 @@ test('the workday and reminders are saved as they change', async ({ context, ext
   await expect(page.getByRole('alert')).toHaveText('Lunch must end before the workday ends.');
   await page.getByLabel('Workday ends at').fill('17:30');
   await expect(page.getByRole('alert')).toHaveCount(0);
+  // Lunch is explained, and reminders always skip someone away from the computer (no option).
+  await expect(page.getByText('No session during lunch: reminders wait until it ends.')).toBeVisible();
+  await expect(page.getByText("No reminders when I'm away", { exact: false })).toHaveCount(0);
   await page.getByRole('checkbox', { name: 'Lunch break' }).click();
+  await expect(page.getByText('No session during lunch', { exact: false })).toHaveCount(0);
   await expect(page.getByLabel('Lunch from')).toHaveCount(0);
 
   await page.reload();

@@ -38,11 +38,6 @@ function settingsSchema<I extends InstantKind>(instant: I) {
         error: 'time.lunchAfterEnd',
         path: ['lunch'],
       }),
-    reminders: z.object({
-      /** No reminder while the computer is idle (D79: the other reminder options are fixed). */
-      skipWhenIdle: z.boolean(),
-      updatedAt: instant,
-    }),
     programs: z.object({
       activeIds: z.array(UuidSchema).min(1).max(10),
       updatedAt: instant,
@@ -73,7 +68,6 @@ export function createDefaultSettings(now: Instant, activeProgramIds: readonly s
       lunch: { start: '12:30', end: '13:30' },
       updatedAt: now,
     },
-    reminders: { skipWhenIdle: true, updatedAt: now },
     programs: { activeIds: [...activeProgramIds], updatedAt: now },
     goal: { dailyBreaks: 6, updatedAt: now },
     backup: { auto: true, updatedAt: now },

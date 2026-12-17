@@ -407,13 +407,13 @@
     "lunchStart": "Mittag ab",
     "lunchEnd": "Mittag bis",
     "goal": "Einheiten pro Tag",
-    "skipWhenIdle": "Keine Erinnerungen, wenn ich nicht am Computer bin",
     "errors": {
       "noDays": "Wähle mindestens einen Arbeitstag.",
       "lunchEndBeforeStart": "Die Mittagspause muss nach ihrem Beginn enden.",
       "lunchOutside": "Die Mittagspause muss vor dem Arbeitsende enden."
     },
-    "goalHint": "Die Erinnerungen werden vom Start deines Tages bis zu seinem Ende verteilt."
+    "goalHint": "Die Erinnerungen werden vom Start deines Tages bis zu seinem Ende verteilt.",
+    "lunchHint": "Keine Einheit während der Mittagspause: Erinnerungen warten, bis sie vorbei ist."
   },
   "gamification": {
     "ringLabel_one": "{{count}} von {{goal}} Einheiten heute",

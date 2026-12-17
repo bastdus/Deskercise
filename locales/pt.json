@@ -416,13 +416,13 @@
     "lunchStart": "Almoço das",
     "lunchEnd": "Almoço até",
     "goal": "Sessões por dia",
-    "skipWhenIdle": "Sem lembretes quando não estiver no computador",
     "errors": {
       "noDays": "Escolha pelo menos um dia de trabalho.",
       "lunchEndBeforeStart": "O almoço deve terminar depois de começar.",
       "lunchOutside": "O almoço tem de terminar antes do fim do dia."
     },
-    "goalHint": "Os lembretes são distribuídos entre o início do seu dia e o fim."
+    "goalHint": "Os lembretes são distribuídos entre o início do seu dia e o fim.",
+    "lunchHint": "Sem sessões durante o almoço: os lembretes esperam até que termine."
   },
   "gamification": {
     "ringLabel_one": "{{count}} de {{goal}} sessões hoje",

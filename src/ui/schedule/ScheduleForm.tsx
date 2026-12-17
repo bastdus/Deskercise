@@ -10,24 +10,21 @@ import { type WorkdayDraft, weekdayNames, workdayProblem } from './workday';
 const TABLES = ['settings'] as const;
 const DEFAULT_LUNCH = { start: '12:30', end: '13:30' };
 
-type ReminderChoices = Pick<Settings['reminders'], 'skipWhenIdle'>;
-
 /** Work hours and reminders. Every valid change is saved at once, like the appearance choices. */
-export function ScheduleForm({ compact = false }: { compact?: boolean }) {
+export function ScheduleForm() {
   const settings = useDbQuery(TABLES, readSettings, []);
   if (!settings) {
     return null;
   }
-  return <ScheduleFields settings={settings} compact={compact} />;
+  return <ScheduleFields settings={settings} />;
 }
 
-function ScheduleFields({ settings, compact }: { settings: Settings; compact: boolean }) {
+function ScheduleFields({ settings }: { settings: Settings }) {
   const { t, i18n } = useTranslation();
   const { run, error } = useCommand();
   const id = useId();
   const [workday, setWorkday] = useState<WorkdayDraft>(settings.workday);
   const [lastLunch, setLastLunch] = useState(settings.workday.lunch ?? DEFAULT_LUNCH);
-  const [reminders, setReminders] = useState<ReminderChoices>(settings.reminders);
   const [goal, setGoal] = useState(settings.goal.dailyBreaks);
   const days = weekdayNames(i18n.language);
   const longDays = weekdayNames(i18n.language, 'long');
@@ -35,7 +32,6 @@ function ScheduleFields({ settings, compact }: { settings: Settings; compact: bo
   // Another page (or the onboarding) changed the settings: show them.
   useEffect(() => {
     setWorkday(settings.workday);
-    setReminders(settings.reminders);
     setGoal(settings.goal.dailyBreaks);
   }, [settings]);
 
@@ -48,10 +44,6 @@ function ScheduleFields({ settings, compact }: { settings: Settings; compact: bo
     if (!workdayProblem(next)) {
       void run('settings.update', { workday: { ...next, days: [...next.days].sort() } });
     }
-  };
-  const changeReminders = (patch: Partial<ReminderChoices>) => {
-    setReminders({ ...reminders, ...patch });
-    void run('settings.update', { reminders: patch });
   };
   const changeGoal = (dailyBreaks: number) => {
     setGoal(dailyBreaks);
@@ -103,6 +95,7 @@ function ScheduleFields({ settings, compact }: { settings: Settings; compact: bo
           checked={workday.lunch !== null}
           onChange={(event) => changeWorkday({ ...workday, lunch: event.target.checked ? lastLunch : null })}
         />
+        {workday.lunch && <p className="text-muted-foreground text-xs">{t('schedule.lunchHint')}</p>}
         {workday.lunch && (
           <div className="grid grid-cols-2 gap-4">
             <Field id={`${id}-lunch-start`} label={t('schedule.lunchStart')}>
@@ -158,16 +151,6 @@ function ScheduleFields({ settings, compact }: { settings: Settings; compact: bo
           </Select>
         </Field>
       </div>
-
-      {!compact && (
-        <div className="flex flex-col gap-2">
-          <Checkbox
-            label={t('schedule.skipWhenIdle')}
-            checked={reminders.skipWhenIdle}
-            onChange={(event) => changeReminders({ skipWhenIdle: event.target.checked })}
-          />
-        </div>
-      )}
 
       {error && (
         <p role="alert" className="text-destructive text-sm">

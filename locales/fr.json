@@ -416,13 +416,13 @@
     "lunchStart": "Déjeuner de",
     "lunchEnd": "Déjeuner jusqu'à",
     "goal": "Séances par jour",
-    "skipWhenIdle": "Pas de rappel quand je ne suis pas devant l'ordinateur",
     "errors": {
       "noDays": "Choisissez au moins un jour de travail.",
       "lunchEndBeforeStart": "Le déjeuner doit finir après son début.",
       "lunchOutside": "Le déjeuner doit finir avant la fin de la journée."
     },
-    "goalHint": "Les rappels sont répartis entre le lancement de votre journée et sa fin."
+    "goalHint": "Les rappels sont répartis entre le lancement de votre journée et sa fin.",
+    "lunchHint": "Pas de séance pendant le déjeuner : les rappels attendent qu'il soit fini."
   },
   "gamification": {
     "ringLabel_one": "{{count}} séance sur {{goal}} aujourd'hui",

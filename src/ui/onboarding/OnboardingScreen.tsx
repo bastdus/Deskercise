@@ -42,7 +42,7 @@ export function OnboardingScreen() {
           <CardTitle>{t('onboarding.workdayTitle')}</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
-          <ScheduleForm compact />
+          <ScheduleForm />
         </CardContent>
       </Card>
       <p className="flex flex-wrap items-center gap-x-2 text-muted-foreground text-sm">

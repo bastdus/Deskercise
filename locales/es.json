@@ -416,13 +416,13 @@
     "lunchStart": "Comida desde",
     "lunchEnd": "Comida hasta",
     "goal": "Sesiones al día",
-    "skipWhenIdle": "Sin recordatorios cuando no estoy frente al ordenador",
     "errors": {
       "noDays": "Elige al menos un día laborable.",
       "lunchEndBeforeStart": "La comida debe terminar después de empezar.",
       "lunchOutside": "La comida debe terminar antes del final de la jornada."
     },
-    "goalHint": "Los recordatorios se reparten entre el inicio de tu jornada y su final."
+    "goalHint": "Los recordatorios se reparten entre el inicio de tu jornada y su final.",
+    "lunchHint": "No hay sesiones durante la comida: los recordatorios esperan a que termine."
   },
   "gamification": {
     "ringLabel_one": "{{count}} de {{goal}} sesiones hoy",

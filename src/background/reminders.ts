@@ -261,16 +261,14 @@ export function createReminderService(context: BackgroundContext, platform: Remi
     }
     const due = nextReminderAt(await scheduleInput(state, current));
     if (due !== undefined && due <= now + DUE_TOLERANCE) {
-      if (current.reminders.skipWhenIdle) {
-        const idle = await platform.idleState(REMINDER_OPTIONS.idleThresholdMinutes * 60);
-        if (idle !== 'active') {
-          // Away from the desk: no reminder and nothing missed. The next one comes one interval
-          // after the user is back (`onIdleChange`).
-          await platform.setReminderAlarm(undefined);
-          const { nextDueAt: _due, ...rest } = state;
-          await platform.writeRuntime(rest);
-          return;
-        }
+      const idle = await platform.idleState(REMINDER_OPTIONS.idleThresholdMinutes * 60);
+      if (idle !== 'active') {
+        // Away from the desk: no reminder and nothing missed. The next one comes one interval
+        // after the user is back (`onIdleChange`).
+        await platform.setReminderAlarm(undefined);
+        const { nextDueAt: _due, ...rest } = state;
+        await platform.writeRuntime(rest);
+        return;
       }
       state = await remind(state);
     }

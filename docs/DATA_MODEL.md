@@ -118,7 +118,6 @@ const Settings = z.object({
     lunch: z.object({ start: TimeOfDay, end: TimeOfDay }).nullable(), // default 12:30–13:30
     updatedAt: Instant,
   }),
-  reminders: z.object({ skipWhenIdle: z.boolean(), updatedAt: Instant }), // default true
   programs: z.object({
     activeIds: z.array(Uuid).min(1).max(10), // one id today: the program chosen on Home (D31)
     updatedAt: Instant,

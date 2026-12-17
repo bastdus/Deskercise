@@ -416,13 +416,13 @@
     "lunchStart": "Pranzo dalle",
     "lunchEnd": "Pranzo fino alle",
     "goal": "Sessioni al giorno",
-    "skipWhenIdle": "Nessun promemoria quando non sono al computer",
     "errors": {
       "noDays": "Scegli almeno un giorno lavorativo.",
       "lunchEndBeforeStart": "Il pranzo deve finire dopo l'inizio.",
       "lunchOutside": "La pausa pranzo deve finire prima della fine della giornata."
     },
-    "goalHint": "I promemoria sono distribuiti tra l'avvio della giornata e la sua fine."
+    "goalHint": "I promemoria sono distribuiti tra l'avvio della giornata e la sua fine.",
+    "lunchHint": "Nessuna sessione durante la pausa pranzo: i promemoria aspettano che finisca."
   },
   "gamification": {
     "ringLabel_one": "{{count}} sessione su {{goal}} oggi",
