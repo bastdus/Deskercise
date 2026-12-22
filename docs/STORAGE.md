@@ -53,16 +53,14 @@ About 20 small IndexedDB operations, budget **< 50 ms**.
 
 ## 4. Aggregates and read paths
 
-Views never scan history. They read the aggregate cache and daily summaries:
+Views never scan history. They read the aggregate cache, daily summaries and small keyed rows:
 
-| View                   | Reads                                                                                                  | Rows            |
-| ---------------------- | ------------------------------------------------------------------------------------------------------ | --------------- |
-| Popup                  | settings, `aggregates[totals]`, today's summaries, recent goal events, `runtime`                       | ≤ 15            |
-| Dashboard              | + last 7 days of summaries                                                                             | ≤ 30            |
-| Stats + yearly heatmap | `dailySummaries` by `localDate` range                                                                  | ≤ 366 × devices |
-| Personal records       | `aggregates[records]`                                                                                  | 1               |
-| History list           | `sessions` by `localDate` desc, keyset pages of 50, virtualised list; rolled-up days shown as day rows | 50              |
-| Exercise detail        | `aggregates[exercise:<id>]` + recent logs via `[exerciseId+localDate]`                                 | small           |
+| View             | Reads                                                                                | Rows            |
+| ---------------- | ------------------------------------------------------------------------------------ | --------------- |
+| Home             | settings, the program in use, today's summaries, recent goal events, `runtime`       | ≤ 30            |
+| Profile          | `aggregates[totals]`, `aggregates[carryOver]`, today's summaries, recent goal events | ≤ 30            |
+| Planned: heatmap | `dailySummaries` by `localDate` range                                                | ≤ 366 × devices |
+| Planned: history | `sessions` by `localDate` desc, keyset pages of 50; rolled-up days as day rows       | 50              |
 
 ## 5. Devices and merges
 
@@ -95,10 +93,10 @@ Properties tested with fast-check: `merge(A, B) = merge(B, A)`, `merge(A, A) = A
   2. In the same transaction, delete the sessions and logs of that day, and mark the summary
      `detail: "rolled-up"`.
   3. Save the cursor. A killed service worker resumes from it.
-- **Invariants (property-tested)**: heatmap, totals, personal records and the streak are
+- **Invariants (property-tested)**: totals, daily summaries and the streak are
   identical before and after a rollup.
-- What is lost: the per-break timeline of those days (exact times, per-break XP breakdown). The
-  history list shows rolled-up days as day rows ("6 breaks · 18 min").
+- What is lost: the per-break timeline of those days (exact times, per-break XP breakdown). Only
+  the day's counts stay.
 - Rollup deletions are **never propagated**: incremental backups and merges don't delete details
   on the other side.
 
@@ -213,7 +211,7 @@ to the old id, and `max(local, carryOver)` per device prevents double counting.
     through the backup import commands like a restored backup (about 140 batches, ~30 s on a
     laptop); the rollup job runs to the end, then the budgets are measured again.
   - The steady-state run keeps 24 months of detail so the rollup chunk has work to measure.
-  - Stats, history and options views come in phase 2: until then their budgets measure the
+  - The stats and history views are planned: until then their budgets measure the
     queries they will run (a year of summaries + totals, the 50 latest sessions).
 - Method: real Chromium IndexedDB through Vitest browser mode; 3 warm-up runs + 15 measured
   runs; p50 must be under budget, p95 is reported. Budgets live in `tests/perf/budgets.json`.
@@ -244,16 +242,16 @@ to the old id, and `max(local, carryOver)` per device prevents double counting.
   errors from moved or deleted files are ignored. Manual backups are never deleted.
 - A failure is stored (`meta.autoBackupFailedAt`): Settings says so, and the next try waits
   6 hours. The next success clears it.
-- Settings shows "Last backup: 3 days ago". If automatic backups are off, a banner on the options
-  pages offers "Turn them on", "Not now" (asks again in a week) or "Don't remind me again"
+- Settings shows "Last backup: 3 days ago". If automatic backups are off, a banner above
+  every tab offers "Turn them on", "Not now" (asks again in a week) or "Don't remind me again"
   (`meta.backupReminder`).
 
 ## 12. Migrations
 
 - Dexie `version(n).upgrade()` is used only for cheap structural changes (new table, new index,
   small reshapes), because it runs inside the `versionchange` transaction.
-- Heavy data migrations register a `migration:<n>` job processed in chunks with a cursor; rows
-  carry a `rowVersion` and readers accept both shapes until the job is done.
+- No migration has needed more so far. A heavy one would run as a resumable job, in chunks, with
+  readers accepting both shapes until it is done.
 - Every page handles `versionchange` (close the connection, reload) and `blocked` ("Deskercise is
   updating, close its other tabs", then retry). The background closes and reopens lazily.
 - New data is written before old data is deleted, always.

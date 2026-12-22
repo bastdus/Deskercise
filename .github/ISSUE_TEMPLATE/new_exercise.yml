@@ -24,7 +24,7 @@ body:
     id: measure
     attributes:
       label: Duration or repetitions
-      placeholder: e.g. 30 seconds, or 10 reps per side
+      placeholder: e.g. 30 seconds, or 10 reps
     validations:
       required: true
   - type: dropdown

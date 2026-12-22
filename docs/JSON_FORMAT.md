@@ -315,9 +315,8 @@ Zod issues are turned into human-readable, localized messages with the item's po
 - `schemaVersion` is bumped only for **breaking** changes. New optional fields don't bump it: an
   older app strips them and says so in the preview. Until the first release, fields that leave
   the format don't bump it either: newer apps drop them from older files (D73, D76, D78).
-- Older versions are migrated on import by a chain of pure functions
-  (`core/exchange/migrations/v1-to-v2.ts`…), each tested against fixture files kept forever in
-  `tests/fixtures/exchange/v<n>/`.
+- There is only version 1 today. When a version 2 comes, older files will be migrated on import by
+  pure functions, each tested against fixture files kept forever.
 - A newer version is rejected with: "This file was made with a newer version of Deskercise
   (format v2). Update Deskercise to import it."
 
@@ -330,6 +329,5 @@ Zod issues are turned into human-readable, localized messages with the item's po
   Settings…) appear once under `$defs`; every object is strict (`additionalProperties: false`).
 - `scripts/lib/json-schemas.test.ts` checks that the JSON Schemas accept what Zod accepts (every
   built-in exercise, a shared program) and reject unknown properties.
-- Published on GitHub Pages at `https://bastdus.github.io/Deskercise/schemas/v1/…`. Published
+- Planned: published on GitHub Pages at `https://bastdus.github.io/Deskercise/schemas/v1/…`. Published
   versions are immutable; a breaking change gets a new `v2/` folder.
-- This document is mirrored on the site with downloadable example files.

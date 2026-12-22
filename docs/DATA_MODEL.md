@@ -276,7 +276,8 @@ const Meta = z.object({ key: z.string(), value: z.unknown() });
 // keys: deviceId, previousDeviceIds (older epochs), installedAt, writeSeq, lastBackupAt,
 //       recentOps (ring of 200 { opId, result }), restoredFromMirrorAt, recoveryNotice
 //       ({ kind: 'evicted' | 'partial-loss', at }, until dismissed), seedVersion
-//       ("<count>:<latest updatedAt>" of the shipped content)
+//       ("<count>:<latest updatedAt>" of the shipped content), autoBackups,
+//       autoBackupFailedAt, backupReminder (STORAGE §11), onboardingPending (the welcome)
 const Job = z.object({
   id: z.string(),
   kind: z.enum(['rollup', 'import']),
@@ -310,9 +311,9 @@ db.version(4).stores({
 Version 1 also had `timeOff` (dropped in version 3, D73) and `achievements`, `milestones`,
 `quests` and `challenges` (dropped in version 4, D78).
 
-Every queried field is indexed: history pages use `sessions.localDate` (keyset pagination),
-heatmaps use `dailySummaries.localDate`, per-exercise drill-downs use
-`[exerciseId+localDate]`, incremental backups use `updatedAt`.
+Every queried field is indexed: the rollup uses `sessions.localDate`, today's counts use
+`dailySummaries.localDate`, incremental backups use `updatedAt`. The planned history pages and
+heatmap will use the `localDate` indexes too.
 
 ## 9. Critical-state mirror (`storage.local` → key `critical`)
 
@@ -349,6 +350,6 @@ them.
 | `data/rules/*.json`     | `GamificationRules`, `SchedulerRules`  | Every tunable number                                       |
 
 `pnpm check:data` (CI) checks, beyond schema validation: unknown fields, unique ids across files,
-file names matching the English name, complete translations in the six interface languages, every
-program step references an existing exercise, every translation key exists in `en`, and no locale
-has placeholders that differ from `en`.
+file names matching the English name, complete translations in the six interface languages, and
+every program step references an existing exercise. Interface translations have their own check,
+`pnpm check:locales`.

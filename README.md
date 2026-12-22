@@ -14,8 +14,8 @@ your workday — with no account, no tracking, and everything stored on your dev
 
 </div>
 
-> **Status: early development.** The design is validated and the first iteration is being built
-> in small increments (see the [roadmap](docs/ROADMAP.md)). Store releases will follow v0.1.
+> **Status: early development.** The extension works and can be built from source, but
+> nothing is released yet (see the [roadmap](docs/ROADMAP.md)). Store releases will follow v0.1.
 
 ## Why Deskercise?
 
@@ -91,6 +91,7 @@ pnpm dev:firefox            # same with Firefox
 | `pnpm data:new exercise "Name"`                             | Creates a new built-in exercise (or `program`) with a fresh id                                      |
 | `pnpm test` / `test:coverage`                               | Unit tests (Vitest); `src/core` must stay ≥ 80 % covered                                            |
 | `pnpm e2e`                                                  | Builds, then runs end-to-end tests in Chromium (Playwright)                                         |
+| `pnpm test:perf`                                            | Performance budgets on a generated 10-year history, in Chromium                                     |
 | `pnpm check:licenses`                                       | Production dependencies must use permissive licences                                                |
 | `pnpm gen:icons`                                            | Regenerates the store icons from `assets/icon.svg`                                                  |
 

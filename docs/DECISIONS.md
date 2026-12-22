@@ -11,7 +11,7 @@ decisions are appended with the date.
 | [STORAGE](STORAGE.md)           | Volumes, write path, aggregates, merges, rollup, durability and recovery, sync, budgets, backups, migrations     |
 | [JSON_FORMAT](JSON_FORMAT.md)   | Exchange format v1: envelope, file types, examples, conflicts, backups, limits, media guard, versioning          |
 | [GAMIFICATION](GAMIFICATION.md) | XP, levels and titles, daily goal, streak, mascot, feedback, config file                                         |
-| [ROADMAP](ROADMAP.md)           | Phases, the 7 increments of the first iteration, seed content draft                                              |
+| [ROADMAP](ROADMAP.md)           | What is built and what comes next                                                                                |
 | [PRIVACY](PRIVACY.md)           | Privacy policy                                                                                                   |
 
 ## Summary in ten lines

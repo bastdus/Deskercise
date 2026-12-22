@@ -65,11 +65,13 @@ dependency-cruiser:
 
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org):
   `feat: add wrist exercises`, `fix(scheduler): skip reminders during lunch`,
-  `docs: explain streak freezes`. Releases and the changelog are generated from them by
+  `docs: explain how the streak works`. Releases and the changelog are generated from them by
   release-please.
 - Keep pull requests small and focused; describe how you tested.
-- New user-facing text goes into `locales/en.json`. You don't have to translate it into every
-  language: missing keys fall back to English, and translators will catch up.
+- New user-facing text goes into `locales/en.json`. It must exist in
+  every other `locales/*.json` too, because nothing falls back to English and
+  `pnpm check:locales` fails on missing or unused keys. Not sure of a translation? Do your best
+  and say so in the pull request.
 - CI must be green: lint, types, architecture, translations, licences, unit tests with coverage,
   builds for Chrome, Edge and Firefox, and E2E tests.
 

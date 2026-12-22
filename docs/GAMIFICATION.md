@@ -79,7 +79,7 @@ Titles, one every 5 levels (in `data/levels.json`, translated):
 
 ### 5.1 Daily goal
 
-- "Sessions per day", default **6**, 1–16, chosen in the welcome and in Settings. It also spaces
+- "Sessions per day", default **6**, 1–16, chosen in the welcome and in Profile, "My day". It also spaces
   the reminders out (D76).
 - Home and Profile show a progress ring with "3 of 6"; the toolbar badge shows `3/6`, then `✓`
   once reached.

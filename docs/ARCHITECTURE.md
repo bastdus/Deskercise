@@ -24,7 +24,7 @@
 ```
  ┌──────────────────────── Extension pages (React 19) ────────────────────────┐
  │  popup ("the app", welcome)   options (same app in a tab)   session         │
- │    │  read-only Dexie + useLiveQuery          │  commands (typed RPC)       │
+ │    │  read-only IndexedDB + useDbQuery        │  commands (typed RPC)       │
  └────┼──────────────────────────────────────────┼─────────────────────────────┘
       │ reads                                    │ runtime.sendMessage
       ▼                                          ▼
@@ -35,8 +35,8 @@
                                    │  • alarms: reminder, tick, maintenance…    │
  ┌──────────────────────────┐      │  • notifications, idle, toolbar badge      │
  │ storage.local  (mirror,  │◄─────│  • critical-state mirror                   │
- │ scheduler runtime state) │      │  • resumable jobs (rollup, migrations,     │
- └──────────────────────────┘      │    imports, recomputes)                    │
+ │ scheduler runtime state) │      │  • resumable jobs (rollup, backup          │
+ └──────────────────────────┘      │    imports)                                │
                                    │  • automatic backups → Downloads/Deskercise│
                                    └───────────────────────────────────────────┘
 ```
@@ -49,10 +49,9 @@
 | `session`         | Guided session: timer, steps, done / skip / snooze, completion screen                                                                                                                                                                                                                                        | read-only    |
 | Recovery screen   | Rendered by any page when the DB check fails (see STORAGE §7)                                                                                                                                                                                                                                                | via commands |
 
-**Read path.** Pages open Dexie through a read-only facade (only `get`/`where`/`toArray`/… are
-exposed) and use `useLiveQuery`. Dexie notifies other same-origin contexts when a transaction
-commits, so the popup updates live when the background writes. This is verified in increment 3;
-the background also broadcasts a `db/changed` event with the touched tables as a fallback.
+**Read path.** Pages read through a small read-only store on plain IndexedDB
+(`db/read/store.ts`), without Dexie. After each committed write unit the background posts the
+touched tables on a BroadcastChannel, and `useDbQuery` reads again: an open page updates live.
 
 **Write path.** Every mutation is a **command** (`runtime.sendMessage`), validated with Zod in the
 background, executed as one short Dexie transaction (a _write unit_), then mirrored to
@@ -93,7 +92,8 @@ a `dependency-cruiser` rule set run in CI (`pnpm check:arch`).
 deskercise/
 ├── .devcontainer/devcontainer.json        # Node + pnpm + Playwright browsers
 ├── .github/
-│   ├── workflows/  ci.yml · release-please.yml · pages.yml · nightly-perf.yml · labels.yml
+│   ├── workflows/  ci.yml · release-please.yml · nightly-perf.yml · labels.yml
+│   ├── actions/setup/                     # pnpm, Node.js and dependencies, shared by the jobs
 │   ├── ISSUE_TEMPLATE/  bug_report.yml · feature_request.yml · new_exercise.yml
 │   │                    · new_translation.yml · config.yml
 │   ├── PULL_REQUEST_TEMPLATE.md
@@ -105,16 +105,16 @@ deskercise/
 │   ├── levels.json
 │   └── rules/gamification.json · scheduler.json
 ├── locales/  en · fr · es · it · de · pt (.json)   # UI strings (i18next JSON v4)
-├── schemas/v1/*.schema.json                # GENERATED from Zod, committed, published on Pages
+├── schemas/v1/*.schema.json                # GENERATED from Zod, committed
 ├── docs/   ARCHITECTURE · DATA_MODEL · STORAGE · JSON_FORMAT · GAMIFICATION · ROADMAP
 │           · PRIVACY · CONTENT_GUIDE (how to contribute an exercise/program/translation)
-├── site/                                   # GitHub Pages: landing, privacy policy, format docs
 ├── scripts/
 │   ├── gen-schemas.ts                      # Zod → JSON Schema
 │   ├── validate-data.ts                    # data/** against schemas + cross-file checks
-│   ├── check-locales.ts                    # missing keys, placeholder mismatches
+│   ├── check-locales.ts                    # missing and unused keys, placeholder mismatches
 │   ├── gen-dataset.ts                      # synthetic N-year power-user dataset
 │   ├── new-content.ts                      # `pnpm data:new exercise "Name"` → file with fresh UUIDv7
+│   ├── check-bundle.ts                     # page JavaScript sizes against their budgets
 │   ├── check-licenses.ts                   # production dependencies use permissive licences
 │   ├── lib/                                # pure helpers for the scripts (tested)
 │   └── gen-icons.ts                        # store PNG icons from the SVG source (via Playwright's Chromium)
@@ -160,7 +160,7 @@ deskercise/
 ├── assets/icon.svg                         # source of the store icons
 ├── public/icon/16.png … 128.png            # generated; the only image files in the repo
 ├── wxt.config.ts · biome.json · tsconfig.json · vitest.config.ts · vitest.perf.config.ts
-├── playwright.config.ts · .dependency-cruiser.cjs · commitlint.config.ts
+├── playwright.config.ts · .dependency-cruiser.cjs · commitlint.config.js
 ├── release-please-config.json · .release-please-manifest.json · .nvmrc
 └── README.md · LICENSE · CONTRIBUTING.md · CODE_OF_CONDUCT.md · SECURITY.md · CHANGELOG.md
 ```
@@ -174,11 +174,11 @@ export interface Clock {
 }
 ```
 
-- Production uses `systemClock`; tests use `manualClock` (`set`, `advance`, `setTimeZone`).
+- Production uses `systemClock`; tests use `createManualClock` (`set`, `advance`, `setTimeZone`).
   Every core function takes `now`/`tz` (or a `Clock`) as a parameter: no hidden `Date.now()`.
   Biome bans `Date.now()` and `new Date()` without arguments in `src/core`.
-- Calendar logic uses **Temporal** (native in Chrome/Edge ≥ 144 and Firefox ≥ 139).
-  `temporal-polyfill` is used only by the Node test runner.
+- Calendar logic uses **Temporal** (native in Chrome/Edge ≥ 144 and Firefox ≥ 139),
+  without a polyfill.
 - Every history record stores its `localDate` (`YYYY-MM-DD`) and `tz` at the time it happened.
   History is never re-bucketed when the user travels or DST changes.
 - Wall-clock settings (`09:00`) are resolved with `ZonedDateTime` and
@@ -195,7 +195,7 @@ Rules every contributor must follow:
 2. Listeners are registered synchronously at the top level of `background.ts`.
 3. Every handler is **idempotent**.
 4. Alarms are re-armed on `runtime.onInstalled`, `runtime.onStartup` and on every `tick`.
-5. Long work (rollup, migrations, big imports, recomputes) is a **resumable job**: a row in the
+5. Long work (rollup, backup imports) is a **resumable job**: a row in the
    `jobs` table with a cursor, processed in chunks of ≤ 200 ms, cursor saved after each chunk.
 6. `setTimeout`/`setInterval` are banned in `src/background` (lint rule) except for sub-second UI
    debounce that is safe to lose.
@@ -206,7 +206,6 @@ Rules every contributor must follow:
 | `tick`        | every 5 min                                                           | day rollover, re-arm `reminder`, refresh toolbar badge                         |
 | `maintenance` | every 6 h + 1 min after startup                                       | rollup chunks, pending jobs, integrity check                                   |
 | `backup`      | every hour, first run 2 min after start                               | automatic backup if due and the user is active, delete files beyond the last N |
-| `sync-flush`  | 1 min after a dirty mark (phase 2)                                    | push critical state to `storage.sync` within quotas                            |
 
 ### Reminder pipeline
 
@@ -238,7 +237,8 @@ Rules every contributor must follow:
    snooze length, idle threshold (5 min), daily cap (24) and window are fixed values in
    `core/schedule/options.ts` (D79).
 6. **Tick** closes what was left open: a pending session from an earlier day becomes `missed`, a
-   break in progress for over 2 hours becomes `abandoned` (or `partial` if half was done).
+   break in progress for over 30 minutes (`abandonAfterMinutes` in `data/rules/scheduler.json`)
+   becomes `abandoned` (or `partial` if half was done).
 
 ## 7. Command API (messaging)
 
@@ -252,7 +252,7 @@ Rules every contributor must follow:
 | settings   | `settings.update` (partial, per section) · `onboarding.finish` (the welcome's Continue)                                                                                                                                      |
 | library    | `exercise.save` · `exercise.delete` · `program.save` · `program.delete` (refused for the current program) · `program.select` (duplicating opens the editor on a copy, then saves)                                            |
 | session    | `session.start` · `session.complete` · `session.skip` · `session.snooze` · `session.abandon`                                                                                                                                 |
-| schedule   | `schedule.pauseToday` · `schedule.resume`                                                                                                                                                                                    |
+| schedule   | `schedule.startDay` · `schedule.pauseToday` · `schedule.resume`                                                                                                                                                              |
 | exchange   | `exchange.import` (file text + choices; the background parses and plans again)                                                                                                                                               |
 | backup     | `backup.recorded` (a page saved a backup file: `lastBackupAt`)                                                                                                                                                               |
 | dev        | `dev.remindNow` · `dev.autoBackup`: development and E2E builds only (`wxt build --mode e2e`), refused in release builds                                                                                                      |
@@ -296,14 +296,14 @@ Rules every contributor must follow:
   `localStorage` so the first paint never flashes the wrong theme or language. The background uses
   the same `src/i18n` setup for notification text. Manifest strings (name, description) live in
   `public/_locales/*/messages.json` (`pt` maps to `pt_BR` and `pt_PT`). `pnpm check:locales`
-  reports missing keys, unknown keys and placeholder mismatches. Core code never contains
+  reports missing, unknown and unused keys, and placeholder mismatches. Core code never contains
   user-facing strings: it returns message keys + params. Built-in content (exercise names and
   instructions, level titles) carries its own translations for the same six
   languages in `data/`.
 - **Accessibility (WCAG AA)**: Radix primitives, visible focus, every control labelled, colour is
   never the only signal, `aria-live="polite"` for step changes and timer milestones (not every
   second), session shortcuts (Space pause/resume, Enter done, S skip, Esc close),
-  `prefers-reduced-motion` honoured, axe scans in E2E.
+  `prefers-reduced-motion` honoured.
 - **Performance**: popup JS budget ≤ 120 KB gzip, checked in CI by `pnpm check:bundle`; it
   covers Home, and every other tab of the app is lazy-loaded on first visit. Pages read IndexedDB through a
   small plain-IndexedDB store (`db/read/store.ts`) and never bundle Dexie (~33 KB gzip), which
@@ -336,19 +336,19 @@ Rules every contributor must follow:
   text normalisation, media guard, human-readable errors (see JSON_FORMAT §8).
 - Imported text is never rendered as HTML: React escaping only; `dangerouslySetInnerHTML` is a
   lint error. The only SVG rendered is the app's own generated tree.
-- Supply chain: committed lockfile, Dependabot, `pnpm audit` and a licence allowlist check
+- Supply chain: committed lockfile, Dependabot, a licence allowlist check
   (`pnpm licenses list --prod`: MIT, Apache-2.0, BSD, ISC only) in CI, GitHub Actions pinned by
-  SHA, release artifacts with build provenance.
+  SHA.
 
 ## 11. Testing strategy
 
 | Level          | Tool                                                              | Scope                                                                                             |
 | -------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Unit           | Vitest (Node) + `manualClock`                                     | All of `core`: scheduler, XP, levels, streak, codec, migrations, merges, mirror                   |
+| Unit           | Vitest (Node) + `createManualClock`                               | All of `core`: scheduler, XP, levels, streak, codec, migrations, merges, mirror                   |
 | Property       | fast-check                                                        | Merge is commutative and idempotent, rollup invariance                                            |
 | DB integration | Vitest + fake-indexeddb                                           | Write units, aggregate consistency, idempotency, migrations, jobs resuming after a simulated kill |
 | Performance    | Vitest browser mode (Chromium via Playwright), **real IndexedDB** | Budgets on the synthetic 10-year dataset (STORAGE §10)                                            |
-| E2E            | Playwright with the built extension (Chromium)                    | Welcome, reminder → session → XP, import/export, backups, recovery screen, axe scans              |
+| E2E            | Playwright with the built extension (Chromium)                    | Welcome, reminder → session → XP, import/export, backups, recovery screen                         |
 | Firefox        | `web-ext lint` + build smoke test                                 | Manifest and API compatibility                                                                    |
 
 Coverage threshold: 80 % lines and branches on `src/core` (enforced by Vitest).
@@ -364,11 +364,11 @@ Coverage threshold: 80 % lines and branches on `src/core` (enforced by Vitest).
   dependency-cruiser parses sources with swc.
 - GitHub Actions:
   - `ci.yml` (PR + main): install → check → unit/integration tests with coverage → data
-    validation → generated schemas up to date (`git diff --exit-code schemas/`) → build
+    validation → generated schemas up to date (`pnpm check:schemas`) → build
     Chrome/Edge/Firefox → zip artifacts → E2E → perf budgets.
   - `nightly-perf.yml`: full 10-year pre-rollup dataset, including import and rollup timings.
   - `release-please.yml`: changelog, semver tag, GitHub Release with store zips.
-  - `pages.yml`: landing page, privacy policy, JSON Schemas, format docs.
+  - `labels.yml`: keeps the repository's labels in step with `.github/labels.yml`.
 - Store submission is manual at first; later `wxt submit` with store credentials stored as GitHub
   environment secrets (never in the repo).
 
@@ -382,18 +382,16 @@ Coverage threshold: 80 % lines and branches on `src/core` (enforced by Vitest).
 
 ## 14. Tech stack and licences
 
-| Area                   | Choice                                                                               | Licence                                   |
-| ---------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------- |
-| Extension framework    | WXT 0.21 (Vite)                                                                      | MIT                                       |
-| UI                     | React 19.3, Tailwind CSS 4.3, shadcn/ui, Radix, lucide-react                         | MIT / MIT / MIT / MIT / ISC               |
-| Data                   | Dexie 4.4 + dexie-react-hooks                                                        | Apache-2.0                                |
-| Schemas                | Zod 4.6 (`z.toJSONSchema`, codecs)                                                   | MIT                                       |
-| i18n                   | i18next + react-i18next                                                              | MIT                                       |
-| IDs                    | uuid (v7)                                                                            | MIT                                       |
-| Lists                  | @tanstack/react-virtual                                                              | MIT                                       |
-| Dev: lint/format/types | Biome 2, TypeScript 7, dependency-cruiser                                            | MIT·Apache / Apache-2.0 / MIT             |
-| Dev: tests             | Vitest 5 (+ browser mode), Playwright, fake-indexeddb, fast-check, temporal-polyfill | MIT / Apache-2.0 / Apache-2.0 / MIT / MIT |
-| Dev: a11y, Firefox     | @axe-core/playwright, web-ext                                                        | MPL-2.0 (dev only, never bundled)         |
+| Area                   | Choice                                                            | Licence                             |
+| ---------------------- | ----------------------------------------------------------------- | ----------------------------------- |
+| Extension framework    | WXT 0.21 (Vite)                                                   | MIT                                 |
+| UI                     | React 19.3, Tailwind CSS 4.3, shadcn/ui, Radix, lucide-react      | MIT / MIT / MIT / MIT / ISC         |
+| Data                   | Dexie 4.4 (background only)                                       | Apache-2.0                          |
+| Schemas                | Zod 4.6 (`z.toJSONSchema`, codecs)                                | MIT                                 |
+| i18n                   | i18next + react-i18next                                           | MIT                                 |
+| Dev: lint/format/types | Biome 2, TypeScript 7, dependency-cruiser                         | MIT·Apache / Apache-2.0 / MIT       |
+| Dev: tests             | Vitest 5 (+ browser mode), Playwright, fake-indexeddb, fast-check | MIT / Apache-2.0 / Apache-2.0 / MIT |
+| Dev: Firefox           | web-ext (run in CI)                                               | MPL-2.0 (dev only, never bundled)   |
 
 No charting or confetti library: the goal ring, the mascot and the confetti are small
 hand-written components.
