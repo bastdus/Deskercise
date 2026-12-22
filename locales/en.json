@@ -345,7 +345,7 @@
           "notDeskercise": "This is not a Deskercise share file.",
           "newerVersion": "This file was made by a newer version of Deskercise (format {{version}}). Update the extension to import it.",
           "backupNotSupported": "This is a backup: restore it from Settings › Backups.",
-          "challengeNotSupported": "Challenges cannot be imported yet.",
+          "challengeNotSupported": "Challenges are not supported.",
           "unknownType": "This kind of Deskercise file is not supported.",
           "tooDeep": "This file is nested too deeply (more than {{max}} levels).",
           "media": "Images, sounds, videos and media links are not allowed ({{path}}).",

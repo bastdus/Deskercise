@@ -35,6 +35,7 @@ export interface ReminderPlatform {
   browserLanguages(): readonly string[];
 }
 
+/** Day rollover, re-arming the reminder, refreshing the toolbar badge. */
 const TICK_MINUTES = 5;
 const MAINTENANCE_MINUTES = 6 * 60;
 const BACKUP_CHECK_MINUTES = 60;

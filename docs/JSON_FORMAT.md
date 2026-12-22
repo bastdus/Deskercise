@@ -22,16 +22,16 @@ edit or generate Deskercise files with other tools using the public JSON Schemas
 }
 ```
 
-| Field             | Type                                                                       | Rules                                                       |
-| ----------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| `$schema`         | string (URL)                                                               | Optional, informational. The importer **never fetches it**. |
-| `format`          | `"deskercise"`                                                             | Required, exact.                                            |
-| `schemaVersion`   | integer ≥ 1                                                                | Required. Bumped only for breaking changes (§9).            |
-| `type`            | `exercise` · `exercises` · `program` · `programs` · `challenge` · `backup` | Required.                                                   |
-| `exportedAt`      | ISO 8601 UTC                                                               | Required.                                                   |
-| `appVersion`      | semver                                                                     | Required (`"0.0.0"` for files made by other tools).         |
-| `author.nickname` | string ≤ 40                                                                | Optional. The app never writes it; the preview shows it.    |
-| `data`            | object                                                                     | Shape depends on `type` (§2).                               |
+| Field             | Type                                                         | Rules                                                       |
+| ----------------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
+| `$schema`         | string (URL)                                                 | Optional, informational. The importer **never fetches it**. |
+| `format`          | `"deskercise"`                                               | Required, exact.                                            |
+| `schemaVersion`   | integer ≥ 1                                                  | Required. Bumped only for breaking changes (§9).            |
+| `type`            | `exercise` · `exercises` · `program` · `programs` · `backup` | Required.                                                   |
+| `exportedAt`      | ISO 8601 UTC                                                 | Required.                                                   |
+| `appVersion`      | semver                                                       | Required (`"0.0.0"` for files made by other tools).         |
+| `author.nickname` | string ≤ 40                                                  | Optional. The app never writes it; the preview shows it.    |
+| `data`            | object                                                       | Shape depends on `type` (§2).                               |
 
 All instants are ISO 8601 UTC strings with milliseconds (`2026-12-15T16:42:07.000Z`); local
 dates are `YYYY-MM-DD`.
@@ -44,7 +44,6 @@ dates are `YYYY-MM-DD`.
 | `exercises` | `{ exercises: Exercise[] }` (1–200)                     | Share several exercises                                           |
 | `program`   | `{ program, exercises: Exercise[] }`                    | Share one program, **self-contained**                             |
 | `programs`  | `{ programs: Program[] (1–50), exercises: Exercise[] }` | Share several programs                                            |
-| `challenge` | `{ challenge, program, exercises: Exercise[] }`         | A program + a goal; recognised, never imported (D78)              |
 | `backup`    | see §5                                                  | Full or incremental copy of everything; device-to-device transfer |
 
 **Self-contained programs**: `exercises` contains **every** exercise referenced by the steps,
@@ -52,12 +51,11 @@ built-in ones included. Importing deduplicates by id, so built-ins don't duplica
 still works on an older install that lacks a newer built-in exercise. Every `steps[].exerciseId`
 must resolve to an entry of `exercises`, otherwise the file is invalid.
 
-Entity fields are defined in [DATA_MODEL](DATA_MODEL.md) §3 (Exercise, Program) and below for
-challenges. Local-only fields (`origin`, `userModified`, `importedAt`) are never exported.
+Entity fields are defined in [DATA_MODEL](DATA_MODEL.md) §3 (Exercise, Program). Local-only fields (`origin`, `userModified`, `importedAt`) are never exported.
 
 The import screen accepts `exercise`, `exercises`, `program` and `programs` files. A `backup`
-file is refused there with a pointer to Settings › Backups. A `challenge` file is recognised and
-refused with a clear message: Deskercise has no challenges, quests or badges (D78).
+file is refused there with a pointer to Settings › Backups. A `challenge` file (a type from
+the drafts of this format) is refused with its own message: Deskercise has no challenges (D85).
 
 ## 3. Examples
 
@@ -136,43 +134,6 @@ refused with a clear message: Deskercise has no challenges, quests or badges (D7
   }
 }
 ```
-
-### `challenge`
-
-```json
-{
-  "format": "deskercise",
-  "schemaVersion": 1,
-  "type": "challenge",
-  "exportedAt": "2026-12-15T16:42:07.000Z",
-  "appVersion": "1.0.0",
-  "author": { "nickname": "Camille" },
-  "data": {
-    "challenge": {
-      "id": "019b2190-1c2d-7e3f-8a4b-5c6d7e8f9a0b",
-      "createdAt": "2026-12-15T16:41:00.000Z",
-      "updatedAt": "2026-12-15T16:41:00.000Z",
-      "name": "Leg Week",
-      "description": "Leg Burner on 5 workdays in a row. Who's in?",
-      "programId": "019b2183-5a3e-7c41-9d2f-3b8e6a0c1d22",
-      "goal": { "kind": "program-days", "count": 5, "consecutiveWorkdays": true },
-      "endsOn": "2027-01-31"
-    },
-    "program": { "id": "019b2183-5a3e-7c41-9d2f-3b8e6a0c1d22", "…": "as above" },
-    "exercises": ["…"]
-  }
-}
-```
-
-Challenge goals (v1):
-
-| `goal.kind`        | Fields                                      | Meaning                                                                                              |
-| ------------------ | ------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `program-days`     | `count` 1–30, `consecutiveWorkdays` boolean | Complete the program on `count` distinct days (consecutive workdays if set; weekends never break it) |
-| `program-sessions` | `count` 1–50, `withinDays` 1–60             | Complete the program `count` times within `withinDays` days of accepting                             |
-
-Deskercise recognises `challenge` files and refuses them (§2); the format stays documented so
-that such files keep validating.
 
 ## 4. Identity and conflicts
 
@@ -365,7 +326,7 @@ Zod issues are turned into human-readable, localized messages with the item's po
 - Generated from the Zod schemas with `z.toJSONSchema(…, { target: "draft-2020-12" })` by
   `pnpm gen:schemas`, committed under `/schemas/v1/`, checked for drift in CI.
 - Files: `deskercise.schema.json` (any file), `exercise`, `exercises`, `program`, `programs`,
-  `challenge`, `backup` (`*.schema.json`). Shared definitions (Exercise, Program, Measure,
+  `backup` (`*.schema.json`). Shared definitions (Exercise, Program, Measure,
   Settings…) appear once under `$defs`; every object is strict (`additionalProperties: false`).
 - `scripts/lib/json-schemas.test.ts` checks that the JSON Schemas accept what Zod accepts (every
   built-in exercise, a shared program) and reject unknown properties.

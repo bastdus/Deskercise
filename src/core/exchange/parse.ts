@@ -115,6 +115,7 @@ export function parseShareText(text: string): ParseResult {
   if (type === 'backup') {
     return fail({ key: 'import.backupNotSupported' });
   }
+  // Drafts of the format had challenges (D85): say so rather than "unknown type".
   if (type === 'challenge') {
     return fail({ key: 'import.challengeNotSupported' });
   }

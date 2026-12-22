@@ -26,7 +26,6 @@ export type Accent = (typeof ACCENTS)[number];
 export const TEXT_LIMITS = {
   name: 80,
   instructions: 1000,
-  description: 500,
   nickname: 40,
 } as const;
 

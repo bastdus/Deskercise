@@ -16,7 +16,7 @@ week. Once fixed, the advisory is published with credit to you (unless you prefe
 
 Deskercise has no server and makes no network requests. The most sensitive areas are:
 
-- **Importing files** (shared exercises, programs, challenges and backups): every file is treated
+- **Importing files** (shared exercises, programs and backups): every file is treated
   as untrusted, size-capped, strictly validated and never rendered as HTML.
   See [docs/JSON_FORMAT.md](docs/JSON_FORMAT.md) §8.
 - **Extension permissions**: any way to make the extension read websites, run remote code or send

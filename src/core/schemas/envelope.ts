@@ -1,5 +1,5 @@
 import { ExerciseLogSchema, SessionWire, XpEventWire } from './history';
-import { ChallengeWire, ExerciseWire, MAX_PROGRAM_STEPS, ProgramWire, TEXT_LIMITS } from './library';
+import { ExerciseWire, MAX_PROGRAM_STEPS, ProgramWire, TEXT_LIMITS } from './library';
 import { InstantCodec, SemverSchema, UuidSchema } from './primitives';
 import { SettingsWire } from './settings';
 import { CarryOverSchema, DailySummaryWire } from './summary';
@@ -12,7 +12,7 @@ import { z } from './zod';
  */
 export const FORMAT = 'deskercise';
 export const SCHEMA_VERSION = 1;
-export const FILE_TYPES = ['exercise', 'exercises', 'program', 'programs', 'challenge', 'backup'] as const;
+export const FILE_TYPES = ['exercise', 'exercises', 'program', 'programs', 'backup'] as const;
 export type FileType = (typeof FILE_TYPES)[number];
 
 export const SCHEMA_BASE_URL = 'https://bastdus.github.io/Deskercise/schemas/v1';
@@ -114,28 +114,6 @@ export const ProgramsFileSchema = envelope(
     }),
 );
 
-export const ChallengeFileSchema = envelope(
-  'challenge',
-  z
-    .object({
-      challenge: ChallengeWire,
-      program: ProgramWire,
-      exercises: z.array(ExerciseWire).max(MAX_PROGRAM_STEPS),
-    })
-    .superRefine((data, ctx) => {
-      if (data.challenge.programId !== data.program.id) {
-        ctx.addIssue({
-          code: 'custom',
-          message: 'challenge.programMismatch',
-          path: ['challenge', 'programId'],
-          input: data.challenge.programId,
-        });
-      }
-      checkUniqueIds(data.exercises, ['exercises'], ctx);
-      checkStepsResolve([data.program], data.exercises, () => ['program'], ctx);
-    }),
-);
-
 const rows = <T extends z.ZodType>(row: T) => z.array(row).max(BACKUP_LIMITS.historyRows);
 
 export const BackupDataSchema = z
@@ -183,7 +161,6 @@ export const DeskerciseFileSchema = z.discriminatedUnion('type', [
   ExercisesFileSchema,
   ProgramFileSchema,
   ProgramsFileSchema,
-  ChallengeFileSchema,
   BackupFileSchema,
 ]);
 
@@ -193,6 +170,5 @@ export const FILE_SCHEMAS = {
   exercises: ExercisesFileSchema,
   program: ProgramFileSchema,
   programs: ProgramsFileSchema,
-  challenge: ChallengeFileSchema,
   backup: BackupFileSchema,
 } as const satisfies Record<FileType, z.ZodType>;

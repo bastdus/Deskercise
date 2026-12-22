@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   DEVICE_ID,
-  EXERCISE_ID,
   envelope,
   exerciseWire,
   OTHER_EXERCISE_ID,
@@ -66,29 +65,10 @@ describe('cross-reference checks', () => {
     expect(messages(ExercisesFileSchema.safeParse(file))).toEqual(['data.exercises.1.id: ids.duplicate']);
   });
 
-  it('checks programs files and challenges', () => {
+  it('checks programs files', () => {
     const exercises = [exerciseWire(), exerciseWire({ id: OTHER_EXERCISE_ID })];
     const programs = envelope('programs', { programs: [programWire(), programWire()], exercises });
     expect(messages(DeskerciseFileSchema.safeParse(programs))).toEqual(['data.programs.1.id: ids.duplicate']);
-
-    const challenge = {
-      id: '019b2190-1c2d-7e3f-8a4b-5c6d7e8f9a0b',
-      createdAt: '2026-12-15T16:41:00.000Z',
-      updatedAt: '2026-12-15T16:41:00.000Z',
-      name: 'Leg Week',
-      programId: PROGRAM_ID,
-      goal: { kind: 'program-days', count: 5, consecutiveWorkdays: true },
-    };
-    const valid = envelope('challenge', { challenge, program: programWire(), exercises });
-    expect(DeskerciseFileSchema.safeParse(valid).success).toBe(true);
-    const mismatch = envelope('challenge', {
-      challenge: { ...challenge, programId: EXERCISE_ID },
-      program: programWire(),
-      exercises,
-    });
-    expect(messages(DeskerciseFileSchema.safeParse(mismatch))).toEqual([
-      'data.challenge.programId: challenge.programMismatch',
-    ]);
   });
 });
 

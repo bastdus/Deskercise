@@ -1,9 +1,4 @@
 {
   "version": 1,
-  "alarms": {
-    "tickMinutes": 5,
-    "maintenanceHours": 6,
-    "maintenanceDelayMinutes": 1
-  },
   "abandonAfterMinutes": 30
 }

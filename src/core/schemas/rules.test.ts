@@ -12,7 +12,7 @@ describe('rule files', () => {
       max: 100,
       starEveryXp: 250_000,
     });
-    expect(SchedulerRulesSchema.parse(scheduler).alarms.tickMinutes).toBe(5);
+    expect(SchedulerRulesSchema.parse(scheduler).abandonAfterMinutes).toBe(30);
     expect(LevelTitlesSchema.parse(levels).titles).toHaveLength(21);
   });
 

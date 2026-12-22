@@ -354,7 +354,7 @@
           "notDeskercise": "Ce n'est pas un fichier de partage Deskercise.",
           "newerVersion": "Ce fichier vient d'une version plus récente de Deskercise (format {{version}}). Mettez l'extension à jour pour l'importer.",
           "backupNotSupported": "C'est une sauvegarde : restaurez-la depuis Réglages › Sauvegardes.",
-          "challengeNotSupported": "Les défis ne peuvent pas encore être importés.",
+          "challengeNotSupported": "Les défis ne sont pas pris en charge.",
           "unknownType": "Ce type de fichier Deskercise n'est pas pris en charge.",
           "tooDeep": "Ce fichier est trop imbriqué (plus de {{max}} niveaux).",
           "media": "Les images, sons, vidéos et liens vers des médias ne sont pas autorisés ({{path}}).",

@@ -5,7 +5,6 @@ import {
   InstantCodec,
   type InstantKind,
   InstantSchema,
-  LocalDateSchema,
   LocaleSchema,
   MeasureSchema,
   UuidSchema,
@@ -76,45 +75,3 @@ function programSchema<I extends InstantKind>(instant: I) {
 export const ProgramSchema = programSchema(InstantSchema);
 export const ProgramWire = programSchema(InstantCodec);
 export type Program = z.output<typeof ProgramSchema>;
-
-export const ChallengeGoalSchema = z.discriminatedUnion('kind', [
-  z.object({
-    /** Complete the program on `count` distinct days. */
-    kind: z.literal('program-days'),
-    count: z.int().min(1).max(30),
-    /** Days must be consecutive workdays (weekends and time off never break the run). */
-    consecutiveWorkdays: z.boolean().default(false),
-  }),
-  z.object({
-    /** Complete the program `count` times within `withinDays` days of accepting. */
-    kind: z.literal('program-sessions'),
-    count: z.int().min(1).max(50),
-    withinDays: z.int().min(1).max(60),
-  }),
-]);
-export type ChallengeGoal = z.infer<typeof ChallengeGoalSchema>;
-
-function challengeSchema<I extends InstantKind>(instant: I) {
-  return z
-    .object({
-      id: UuidSchema,
-      createdAt: instant,
-      updatedAt: instant,
-      deletedAt: instant.optional(),
-      name: plainText(TEXT_LIMITS.name),
-      description: plainText(TEXT_LIMITS.description).optional(),
-      programId: UuidSchema,
-      goal: ChallengeGoalSchema,
-      startsOn: LocalDateSchema.optional(),
-      endsOn: LocalDateSchema.optional(),
-      authorNickname: plainText(TEXT_LIMITS.nickname).optional(),
-    })
-    .refine((challenge) => !challenge.startsOn || !challenge.endsOn || challenge.startsOn <= challenge.endsOn, {
-      error: 'dates.endBeforeStart',
-      path: ['endsOn'],
-    });
-}
-
-export const ChallengeSchema = challengeSchema(InstantSchema);
-export const ChallengeWire = challengeSchema(InstantCodec);
-export type Challenge = z.output<typeof ChallengeSchema>;

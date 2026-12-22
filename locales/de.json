@@ -345,7 +345,7 @@
           "notDeskercise": "Das ist keine Deskercise-Datei zum Teilen.",
           "newerVersion": "Diese Datei stammt aus einer neueren Deskercise-Version (Format {{version}}). Aktualisiere die Erweiterung, um sie zu importieren.",
           "backupNotSupported": "Das ist eine Sicherung: Stelle sie unter Einstellungen › Sicherungen wieder her.",
-          "challengeNotSupported": "Challenges können noch nicht importiert werden.",
+          "challengeNotSupported": "Challenges werden nicht unterstützt.",
           "unknownType": "Diese Art von Deskercise-Datei wird nicht unterstützt.",
           "tooDeep": "Diese Datei ist zu tief verschachtelt (mehr als {{max}} Ebenen).",
           "media": "Bilder, Töne, Videos und Medienlinks sind nicht erlaubt ({{path}}).",

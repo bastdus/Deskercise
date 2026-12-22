@@ -23,9 +23,7 @@ const validator = (file: string) => {
 describe('public JSON Schemas', () => {
   it('cover every file type and compile in strict mode', () => {
     expect([...schemas.keys()].sort()).toEqual(
-      ['backup', 'challenge', 'deskercise', 'exercise', 'exercises', 'program', 'programs'].map(
-        (name) => `${name}.schema.json`,
-      ),
+      ['backup', 'deskercise', 'exercise', 'exercises', 'program', 'programs'].map((name) => `${name}.schema.json`),
     );
     for (const schema of schemas.values()) {
       expect(schema.$schema).toBe('https://json-schema.org/draft/2020-12/schema');

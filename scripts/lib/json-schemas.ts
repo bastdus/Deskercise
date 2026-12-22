@@ -11,14 +11,7 @@ import {
   schemaUrl,
 } from '../../src/core/schemas/envelope';
 import { ExerciseLogSchema, SessionWire, XpEventWire } from '../../src/core/schemas/history';
-import {
-  ChallengeGoalSchema,
-  ChallengeWire,
-  ExerciseWire,
-  ProgramStepSchema,
-  ProgramWire,
-  TranslationSchema,
-} from '../../src/core/schemas/library';
+import { ExerciseWire, ProgramStepSchema, ProgramWire, TranslationSchema } from '../../src/core/schemas/library';
 import { MeasureSchema } from '../../src/core/schemas/primitives';
 import { SettingsWire } from '../../src/core/schemas/settings';
 import { DailySummaryWire } from '../../src/core/schemas/summary';
@@ -35,8 +28,6 @@ function definitions() {
     [ProgramStepSchema, 'ProgramStep', 'One step of a program, with an optional measure override.'],
     [MeasureSchema, 'Measure', 'A duration in seconds, or a number of repetitions.'],
     [TranslationSchema, 'Translation', 'Translated texts; missing fields fall back to the main text.'],
-    [ChallengeWire, 'Challenge', 'A program plus a goal. The XP reward is computed by the app.'],
-    [ChallengeGoalSchema, 'ChallengeGoal', 'What a challenge asks for.'],
     [SettingsWire, 'Settings', 'All settings, one section per topic, each with its own updatedAt.'],
     [SessionWire, 'Session', 'One break or reminder outcome.'],
     [ExerciseLogSchema, 'ExerciseLog', 'One exercise done or skipped during a break.'],
@@ -63,7 +54,6 @@ const TITLES: Record<FileType | 'deskercise', string> = {
   exercises: 'Deskercise exercises',
   program: 'Deskercise program',
   programs: 'Deskercise programs',
-  challenge: 'Deskercise challenge',
   backup: 'Deskercise backup',
 };
 

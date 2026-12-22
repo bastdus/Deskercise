@@ -213,7 +213,7 @@ There are no badges, milestones, quests or challenges (D78): progress is the XP 
 bonus XP events (D77), the level derived from it, and the streak derived from `goal:<date>` events.
 Databases from before D78 lose their `achievements`, `milestones`, `quests` and `challenges`
 tables (Dexie version 4); backups and mirrors that still hold them load without them. A
-`challenge` share file is still recognised by the importer and refused (JSON_FORMAT §2).
+`challenge` share file is refused with its own message (JSON_FORMAT §2, D85).
 
 ## 6. Aggregates
 
@@ -279,7 +279,7 @@ const Meta = z.object({ key: z.string(), value: z.unknown() });
 //       ("<count>:<latest updatedAt>" of the shipped content)
 const Job = z.object({
   id: z.string(),
-  kind: z.enum(['rollup', 'migration', 'import', 'recompute']),
+  kind: z.enum(['rollup', 'import']),
   state: z.enum(['pending', 'running', 'done', 'failed', 'cancelled']),
   cursor: z.unknown(),
   progress: z.object({ done: z.int(), total: z.int() }),

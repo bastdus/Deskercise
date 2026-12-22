@@ -33,12 +33,6 @@ export type GamificationRules = z.infer<typeof GamificationRulesSchema>;
 /** Tunable numbers of the reminder engine (`data/rules/scheduler.json`). */
 export const SchedulerRulesSchema = z.object({
   version: z.literal(1),
-  alarms: z.object({
-    /** Day rollover, re-arming the reminder, toolbar badge refresh. */
-    tickMinutes: z.int().min(1).max(60),
-    maintenanceHours: z.int().min(1).max(24),
-    maintenanceDelayMinutes: z.int().min(1).max(60),
-  }),
   /** A break that started but was neither finished nor closed is abandoned after this delay. */
   abandonAfterMinutes: z.int().min(5).max(240),
 });
