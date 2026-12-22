@@ -1,8 +1,7 @@
 name: Nightly performance
 
 # The 10-year power history before any rollup (~690k rows): seed, roll it all up, then check
-# the budgets on what is left (docs/STORAGE.md §10). Phase 2 seeds it through the real backup
-# import instead of writing rows directly.
+# the budgets on what is left (docs/STORAGE.md §10). It is seeded through the real backup import.
 on:
   schedule:
     - cron: "17 3 * * *"
@@ -18,12 +17,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/setup
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:perf
         env:

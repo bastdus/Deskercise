@@ -13,7 +13,7 @@
   description: New feature or improvement
 - name: content
   color: "2f7d4a"
-  description: Exercises, programs, achievements, quests or events (data files)
+  description: Exercises, programs, level titles or rules (data files)
 - name: i18n
   color: "fbca04"
   description: Translations and localisation
