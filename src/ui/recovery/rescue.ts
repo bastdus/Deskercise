@@ -1,6 +1,6 @@
 import { DATABASE_NAME, TABLE_NAMES } from '@/db/names';
 
-/** A raw copy of whatever could be read from a damaged database. Backup import accepts it (phase 2). */
+/** A raw copy of whatever could be read from a damaged database. Settings › Backups imports it. */
 export interface RescueDump {
   format: 'deskercise-rescue';
   version: 1;

@@ -9,6 +9,8 @@ export default defineConfig({
     environment: 'node',
     setupFiles: ['tests/setup/indexeddb.ts'],
     restoreMocks: true,
+    // The heaviest tests take about 0.5 s alone, but over the default 5 s on a busy machine.
+    testTimeout: 20_000,
     coverage: {
       provider: 'v8',
       // The 80 % gate applies to the pure core; other layers are covered by integration and E2E tests.

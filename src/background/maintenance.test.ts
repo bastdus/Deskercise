@@ -172,6 +172,5 @@ describe('rollup', () => {
       ),
       { numRuns: 12 },
     );
-    // Twelve whole histories: about 0.5 s alone, but over the default 5 s on a busy machine.
-  }, 20_000);
+  });
 });
