@@ -6,7 +6,7 @@ import {
   resolveLanguage,
   SUPPORTED_LANGUAGES,
 } from '@/core/i18n/languages';
-import { selectClassName } from '@/ui/components/ui/field';
+import { Field, Select } from '@/ui/components/ui/field';
 import { usePreferences } from '@/ui/preferences-context';
 import { isThemePreference, THEME_PREFERENCES } from '@/ui/theme/theme';
 
@@ -20,13 +20,9 @@ export function PreferencesForm() {
 
   return (
     <div className="grid gap-4 sm:grid-cols-2">
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor={themeId} className="font-medium text-sm">
-          {t('preferences.theme.label')}
-        </label>
-        <select
+      <Field id={themeId} label={t('preferences.theme.label')}>
+        <Select
           id={themeId}
-          className={selectClassName}
           value={preferences.theme}
           onChange={(event) => {
             const theme = event.target.value;
@@ -40,15 +36,11 @@ export function PreferencesForm() {
               {t(`preferences.theme.${theme}`)}
             </option>
           ))}
-        </select>
-      </div>
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor={languageId} className="font-medium text-sm">
-          {t('preferences.language.label')}
-        </label>
-        <select
+        </Select>
+      </Field>
+      <Field id={languageId} label={t('preferences.language.label')}>
+        <Select
           id={languageId}
-          className={selectClassName}
           value={preferences.language}
           onChange={(event) => {
             const language = event.target.value;
@@ -65,8 +57,8 @@ export function PreferencesForm() {
               {LANGUAGE_NATIVE_NAMES[language]}
             </option>
           ))}
-        </select>
-      </div>
+        </Select>
+      </Field>
     </div>
   );
 }

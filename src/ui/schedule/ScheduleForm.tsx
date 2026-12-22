@@ -2,6 +2,7 @@ import { useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Settings } from '@/core/schemas/settings';
 import { readSettings } from '@/db/read/settings';
+import { ErrorText } from '@/ui/components/ErrorText';
 import { Checkbox, Field, Input, Select } from '@/ui/components/ui/field';
 import { useCommand } from '@/ui/hooks/use-command';
 import { useDbQuery } from '@/ui/hooks/use-db-query';
@@ -128,11 +129,7 @@ function ScheduleFields({ settings }: { settings: Settings }) {
         )}
       </div>
 
-      {problem && (
-        <p role="alert" className="text-destructive text-sm">
-          {t(problem as 'schedule.errors.noDays')}
-        </p>
-      )}
+      <ErrorText>{problem && t(problem as 'schedule.errors.noDays')}</ErrorText>
 
       <div className="grid gap-4 sm:grid-cols-2">
         {/* One setting: the sessions a day also space the reminders out over the day (D76, D81). */}
@@ -152,11 +149,7 @@ function ScheduleFields({ settings }: { settings: Settings }) {
         </Field>
       </div>
 
-      {error && (
-        <p role="alert" className="text-destructive text-sm">
-          {error}
-        </p>
-      )}
+      <ErrorText>{error}</ErrorText>
     </div>
   );
 }

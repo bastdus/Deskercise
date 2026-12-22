@@ -1,18 +1,12 @@
 import { useTranslation } from 'react-i18next';
-import { levelOf } from '@/core/gamification/levels';
-import { mascotMood, mascotStage } from '@/core/gamification/mascot';
-import { localDateOf } from '@/core/time/local-date';
-import { readProgress } from '@/db/read/progress';
+import { LoadingText } from '@/ui/components/LoadingText';
 import { Card, CardContent, CardHeader, CardTitle } from '@/ui/components/ui/card';
-import { LEVEL_RULES, SLEEPY_AFTER } from '@/ui/gamification/data';
 import { GoalRing } from '@/ui/gamification/GoalRing';
 import { LevelProgress } from '@/ui/gamification/LevelProgress';
 import { Mascot } from '@/ui/gamification/Mascot';
-import { useDbQuery } from '@/ui/hooks/use-db-query';
+import { useProgress } from '@/ui/gamification/use-progress';
 import { ScheduleForm } from '@/ui/schedule/ScheduleForm';
 import { GamificationHelp } from './GamificationHelp';
-
-const TABLES = ['dailySummaries', 'aggregates', 'settings', 'xpEvents'] as const;
 
 /** "12 min", "3.5 h": active time in the unit that reads best. */
 function formatActiveTime(seconds: number, locale: string): string {
@@ -35,10 +29,9 @@ function Stat({ value, label }: { value: string; label: string }) {
 export function ProfileScreen() {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
-  const today = localDateOf(Date.now(), Intl.DateTimeFormat().resolvedOptions().timeZone);
-  const progress = useDbQuery(TABLES, (store) => readProgress(store, today), [today]);
+  const progress = useProgress();
   if (!progress) {
-    return <p className="text-muted-foreground text-sm">{t('library.loading')}</p>;
+    return <LoadingText />;
   }
   const number = (value: number) => value.toLocaleString(locale);
 
@@ -50,18 +43,7 @@ export function ProfileScreen() {
         <h2 id="profile-today" className="min-w-0 flex-1 font-semibold">
           {t('popup.progress', { done: progress.countedToday, goal: progress.goal })}
         </h2>
-        <Mascot
-          size={72}
-          stage={mascotStage(levelOf(progress.totalXp, LEVEL_RULES).level)}
-          mood={mascotMood({
-            countedToday: progress.countedToday,
-            goal: progress.goal,
-            today,
-            lastActiveDate: progress.lastActiveDate,
-            calendar: { workdays: progress.workdays },
-            sleepyAfter: SLEEPY_AFTER,
-          })}
-        />
+        <Mascot size={72} {...progress.mascot} />
       </section>
       <LevelProgress totalXp={progress.totalXp} />
       <section aria-labelledby="profile-lifetime" className="flex flex-col gap-2">

@@ -12,13 +12,14 @@ import {
 import { SHARE_MAX_BYTES } from '@/core/exchange/limits';
 import { type ParseResult, parseShareText } from '@/core/exchange/parse';
 import { localizeTexts } from '@/core/i18n/content';
-import { Button, buttonVariants } from '@/ui/components/ui/button';
+import { ErrorText } from '@/ui/components/ErrorText';
+import { FilePicker, useFileDrop } from '@/ui/components/FilePicker';
+import { Button } from '@/ui/components/ui/button';
 import { Card, CardContent } from '@/ui/components/ui/card';
 import { Select } from '@/ui/components/ui/field';
 import { useCommand } from '@/ui/hooks/use-command';
 import { cn } from '@/ui/lib/cn';
 import type { LibraryData } from '@/ui/library/use-library';
-import { isPopup, openInTab } from '@/ui/surface';
 import { issueMessage } from './issues';
 
 type Counts = Record<'added' | 'updated' | 'restored' | 'copied' | 'skipped', number>;
@@ -28,12 +29,11 @@ const tooLarge: ParseResult = {
   issues: [{ key: 'import.tooLarge', params: { maxKb: SHARE_MAX_BYTES / 1024 } }],
 };
 
+/** Choose or drop a share file, see what it holds, pick what to do with each item, import. */
 export function ImportPanel({ data }: { data: LibraryData }) {
   const { t } = useTranslation();
-  const ids = { file: useId() };
   const [text, setText] = useState<string>();
   const [rejected, setRejected] = useState<ParseResult>();
-  const [dragging, setDragging] = useState(false);
   const [done, setDone] = useState<Counts>();
 
   const parsed = useMemo(() => rejected ?? (text === undefined ? undefined : parseShareText(text)), [text, rejected]);
@@ -56,59 +56,22 @@ export function ImportPanel({ data }: { data: LibraryData }) {
     }
     load(await file.text());
   };
+  const { dragging, dropTarget } = useFileDrop((file) => void readFile(file));
 
   return (
-    <Card
-      aria-label={t('share.import.title')}
-      className={cn(dragging && 'ring-[3px] ring-ring/50')}
-      onDragOver={(event) => {
-        event.preventDefault();
-        setDragging(true);
-      }}
-      onDragLeave={() => setDragging(false)}
-      onDrop={(event) => {
-        event.preventDefault();
-        setDragging(false);
-        void readFile(event.dataTransfer.files[0]);
-      }}
-    >
+    <Card aria-label={t('share.import.title')} className={cn(dragging && 'ring-[3px] ring-ring/50')} {...dropTarget}>
       <CardContent className="gap-4 pt-6">
-        {isPopup() ? (
-          // A file picker would close the popup (D63): the file is chosen in a tab.
-          <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed p-4 text-center">
-            <FileUp aria-hidden="true" className="size-6 text-muted-foreground" />
-            <Button variant="outline" onClick={() => void openInTab({ screen: 'import' })}>
-              {t('share.import.file')}
-            </Button>
-            <p className="text-muted-foreground text-xs">{t('common.fileInTab')}</p>
-          </div>
-        ) : (
-          <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed p-6 text-center">
-            <FileUp aria-hidden="true" className="size-6 text-muted-foreground" />
-            {/* The native picker button would speak the system's language: it stays hidden, and
-              its label (in the interface language) is the visible button. */}
-            <input
-              id={ids.file}
-              type="file"
-              accept=".json,application/json"
-              className="peer sr-only"
-              onChange={(event) => {
-                void readFile(event.target.files?.[0]);
-                event.target.value = '';
-              }}
-            />
-            <label
-              htmlFor={ids.file}
-              className={cn(
-                buttonVariants({ variant: 'outline' }),
-                'cursor-pointer peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring/50',
-              )}
-            >
-              {t('share.import.file')}
-            </label>
-            <p className="text-muted-foreground text-xs">{t('share.import.drop')}</p>
-          </div>
-        )}
+        <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed p-6 text-center in-data-[surface=popup]:p-4">
+          <FileUp aria-hidden="true" className="size-6 text-muted-foreground" />
+          <FilePicker
+            accept=".json,application/json"
+            hint={t('share.import.drop')}
+            tabRoute={{ screen: 'import' }}
+            onFile={(file) => void readFile(file)}
+          >
+            {t('share.import.file')}
+          </FilePicker>
+        </div>
         {done ? (
           <p role="status" className="rounded-md bg-secondary px-3 py-2 text-secondary-foreground text-sm">
             {t('share.import.done', done)}
@@ -214,11 +177,7 @@ function Preview({
         required={required}
         onChoose={(key, action) => setChoices((current) => ({ ...current, [key]: action }))}
       />
-      {error ? (
-        <p role="alert" className="text-destructive text-sm">
-          {error}
-        </p>
-      ) : null}
+      <ErrorText>{error}</ErrorText>
       <div className="flex items-center gap-3">
         <Button disabled={pending || writes === 0} onClick={() => void submit()}>
           {t('share.import.confirm', { count: writes })}

@@ -2,6 +2,7 @@ import { CircleUser, House, ListChecks, type LucideIcon, Settings } from 'lucide
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackupReminder } from '@/ui/backup/BackupReminder';
+import { LoadingText } from '@/ui/components/LoadingText';
 import { Logo } from '@/ui/components/Logo';
 import { HomeScreen } from '@/ui/home/HomeScreen';
 import { useDbQuery } from '@/ui/hooks/use-db-query';
@@ -74,9 +75,9 @@ const TAB_LINK = cn(
 );
 
 /**
- * The whole app: Home, Programs (with the exercises), Profile and Settings. The toolbar popup is its main
- * home (D63), with the tabs along the bottom; the options page shows the same screens in a tab,
- * with the tabs across the top.
+ * The whole app: Home, Programs (with the exercises), Profile and Settings. The toolbar popup is
+ * its main home (D63), with the tabs along the bottom; the options page shows the same screens in
+ * a tab, with the tabs across the top.
  */
 export function AppShell({ surface }: { surface: 'popup' | 'page' }) {
   const { t } = useTranslation();
@@ -106,7 +107,7 @@ export function AppShell({ surface }: { surface: 'popup' | 'page' }) {
     <>
       <RecoveryNotice compact={surface === 'popup'} />
       <BackupReminder />
-      <Suspense fallback={<p className="text-muted-foreground text-sm">{t('library.loading')}</p>}>
+      <Suspense fallback={<LoadingText />}>
         <Screen route={route} />
       </Suspense>
     </>
@@ -114,46 +115,40 @@ export function AppShell({ surface }: { surface: 'popup' | 'page' }) {
 
   // The welcome is the popup's only (D68): a tab always shows the app, so someone moving to a
   // new computer can restore a backup there first.
-  if (surface === 'popup' && welcome !== false) {
+  if (surface === 'popup') {
+    const ready = welcome === false;
     return (
       <div className="flex h-[600px] w-[400px] flex-col">
         <main ref={scroller} className="relative flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-4">
           {welcome ? (
-            <Suspense fallback={<p className="text-muted-foreground text-sm">{t('library.loading')}</p>}>
+            <Suspense fallback={<LoadingText />}>
               <OnboardingScreen />
             </Suspense>
           ) : null}
+          {ready ? content : null}
         </main>
-      </div>
-    );
-  }
-
-  if (surface === 'popup') {
-    return (
-      <div className="flex h-[600px] w-[400px] flex-col">
-        <main ref={scroller} className="relative flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-4">
-          {content}
-        </main>
-        <nav aria-label={t('nav.label')} className="border-t bg-card">
-          <ul className="grid grid-cols-4">
-            {TABS.map(({ key, route: target, icon: Icon }) => (
-              <li key={key}>
-                <a
-                  href={routeHash(target)}
-                  aria-current={current === target.screen ? 'page' : undefined}
-                  className={cn(
-                    TAB_LINK,
-                    'flex h-14 flex-col items-center justify-center gap-0.5 font-medium text-[10px] leading-tight tracking-tight',
-                    'aria-[current=page]:bg-secondary',
-                  )}
-                >
-                  <Icon aria-hidden="true" className="size-5" />
-                  <span className="max-w-full truncate">{t(key)}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {ready ? (
+          <nav aria-label={t('nav.label')} className="border-t bg-card">
+            <ul className="grid grid-cols-4">
+              {TABS.map(({ key, route: target, icon: Icon }) => (
+                <li key={key}>
+                  <a
+                    href={routeHash(target)}
+                    aria-current={current === target.screen ? 'page' : undefined}
+                    className={cn(
+                      TAB_LINK,
+                      'flex h-14 flex-col items-center justify-center gap-0.5 font-medium text-[10px] leading-tight tracking-tight',
+                      'aria-[current=page]:bg-secondary',
+                    )}
+                  >
+                    <Icon aria-hidden="true" className="size-5" />
+                    <span className="max-w-full truncate">{t(key)}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
       </div>
     );
   }

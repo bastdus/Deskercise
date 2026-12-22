@@ -1,6 +1,7 @@
 import { HeartPulse } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { requestPersistence } from '@/platform/persist';
+import { ErrorText } from '@/ui/components/ErrorText';
 import { Logo } from '@/ui/components/Logo';
 import { Button } from '@/ui/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui/components/ui/card';
@@ -55,11 +56,7 @@ export function OnboardingScreen() {
           {t('backup.restore.title')}
         </Button>
       </p>
-      {error ? (
-        <p role="alert" className="text-destructive text-sm">
-          {error}
-        </p>
-      ) : null}
+      <ErrorText>{error}</ErrorText>
       <Button size="lg" disabled={pending} onClick={() => void finish()}>
         {t('onboarding.continue')}
       </Button>

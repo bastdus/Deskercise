@@ -5,13 +5,13 @@ import type { BackupPreview } from '@/core/backup/batches';
 import type { ReadStore } from '@/db/read/store';
 import type { JobRow } from '@/db/schema';
 import { CommandRejectedError, sendCommand } from '@/messaging/client';
-import { Button, buttonVariants } from '@/ui/components/ui/button';
+import { FilePicker, useFileDrop } from '@/ui/components/FilePicker';
+import { Button } from '@/ui/components/ui/button';
 import { Checkbox } from '@/ui/components/ui/field';
 import { issueMessage } from '@/ui/exchange/issues';
 import { useDbQuery } from '@/ui/hooks/use-db-query';
 import { cn } from '@/ui/lib/cn';
 import { downloadBlob } from '@/ui/lib/download';
-import { isPopup, openInTab } from '@/ui/surface';
 import { buildBackupFile } from './backup-file';
 import { BackupReader } from './backup-reader';
 
@@ -27,7 +27,7 @@ type State =
   | { step: 'finished'; tone: 'ok' | 'error'; text: string };
 
 /** True when the latest import was a replacement that did not finish. */
-export async function interruptedReplace(store: ReadStore): Promise<boolean> {
+async function interruptedReplace(store: ReadStore): Promise<boolean> {
   const jobs = await store.getAll<JobRow>('jobs');
   const latest = jobs.filter((job) => job.kind === 'import').sort((a, b) => b.startedAt - a.startedAt)[0];
   const mode = (latest?.cursor as { mode?: Mode } | undefined)?.mode;
@@ -42,11 +42,10 @@ export async function interruptedReplace(store: ReadStore): Promise<boolean> {
  */
 export function RestoreSection() {
   const { t, i18n } = useTranslation();
-  const fileId = useId();
+  const progressId = useId();
   const reader = useRef<BackupReader>(undefined);
   const stopRequested = useRef(false);
   const [state, setState] = useState<State>({ step: 'idle' });
-  const [dragging, setDragging] = useState(false);
   const interrupted = useDbQuery(['jobs'], interruptedReplace, []);
   const number = (value: number) => new Intl.NumberFormat(i18n.language).format(value);
   const date = (instant: number) => new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long' }).format(instant);
@@ -79,6 +78,8 @@ export function RestoreSection() {
       setState({ step: 'rejected', messages: [t('share.issues.messages.import.notJson')] });
     }
   };
+
+  const { dragging, dropTarget } = useFileDrop((file) => void open(file));
 
   /** Download a full backup of the current data before anything is emptied. */
   const saveSafetyBackup = async (): Promise<boolean> => {
@@ -154,21 +155,9 @@ export function RestoreSection() {
   };
 
   return (
-    // Dropping a file is a shortcut for pointer users; the file button does the same from the keyboard.
-    // biome-ignore lint/a11y/noStaticElementInteractions: drop target only, see above.
-    // biome-ignore lint/a11y/noNoninteractiveElementInteractions: drop target only, see above.
     <div
       className={cn('flex flex-col gap-3 rounded-lg border border-dashed p-4', dragging && 'ring-[3px] ring-ring/50')}
-      onDragOver={(event) => {
-        event.preventDefault();
-        setDragging(true);
-      }}
-      onDragLeave={() => setDragging(false)}
-      onDrop={(event) => {
-        event.preventDefault();
-        setDragging(false);
-        void open(event.dataTransfer.files[0]);
-      }}
+      {...dropTarget}
     >
       <h3 className="font-medium text-sm">{t('backup.restore.title')}</h3>
       <p className="text-muted-foreground text-sm">{t('backup.restore.description')}</p>
@@ -255,11 +244,11 @@ export function RestoreSection() {
         </div>
       ) : state.step === 'importing' ? (
         <div className="flex flex-col items-start gap-2 text-sm">
-          <label htmlFor={`${fileId}-progress`}>
+          <label htmlFor={progressId}>
             {state.mode === 'replace' ? t('backup.replace.replacing') : t('backup.restore.merging')}
           </label>
           <progress
-            id={`${fileId}-progress`}
+            id={progressId}
             className="h-2 w-full accent-primary"
             max={Math.max(state.total, 1)}
             value={state.done}
@@ -278,46 +267,19 @@ export function RestoreSection() {
             <p className="text-muted-foreground">{t('backup.replace.noStop')}</p>
           )}
         </div>
-      ) : isPopup() ? (
-        // A file picker would close the popup (D63): the file is chosen in a tab.
-        <div className="flex flex-wrap items-center gap-3">
-          <Button
-            size="sm"
-            variant="outline"
-            disabled={busy}
-            onClick={() => void openInTab({ screen: 'settings', section: 'backup' })}
-          >
-            <FileUp aria-hidden="true" className="size-4" />
-            {t('backup.restore.choose')}
-          </Button>
-          <span className="text-muted-foreground text-xs">{t('common.fileInTab')}</span>
-        </div>
       ) : (
         <div className="flex flex-wrap items-center gap-3">
-          {/* The native picker button would speak the system's language: it stays hidden, and
-              its label (in the interface language) is the visible button. */}
-          <input
-            id={fileId}
-            type="file"
+          <FilePicker
+            size="sm"
             accept=".gz,.json,application/gzip,application/json"
-            className="peer sr-only"
+            hint={t('backup.restore.drop')}
+            tabRoute={{ screen: 'settings', section: 'backup' }}
             disabled={busy}
-            onChange={(event) => {
-              void open(event.target.files?.[0]);
-              event.target.value = '';
-            }}
-          />
-          <label
-            htmlFor={fileId}
-            className={cn(
-              buttonVariants({ variant: 'outline', size: 'sm' }),
-              'cursor-pointer peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring/50',
-            )}
+            onFile={(file) => void open(file)}
           >
             <FileUp aria-hidden="true" className="size-4" />
             {t('backup.restore.choose')}
-          </label>
-          <span className="text-muted-foreground text-xs">{t('backup.restore.drop')}</span>
+          </FilePicker>
         </div>
       )}
 

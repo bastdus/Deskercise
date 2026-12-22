@@ -1,7 +1,7 @@
 import { encodeBackupRow, encodeBackupSettings, isBackedUp } from '@/core/backup/encode';
 import { FORMAT, SCHEMA_VERSION, schemaUrl } from '@/core/schemas/envelope';
 import type { ExerciseLog, Session, XpEvent } from '@/core/schemas/history';
-import { SETTINGS_ROW_ID } from '@/core/schemas/keys';
+import { SETTINGS_ROW_ID, settingsOf } from '@/core/schemas/keys';
 import type { ExerciseRow, ProgramRow, SettingsRow } from '@/core/schemas/rows';
 import { instantToIso } from '@/core/time/instant';
 import type { LocalDate } from '@/core/time/local-date';
@@ -58,7 +58,6 @@ export async function* backupChunks(
   if (typeof device?.value !== 'string' || !settings) {
     throw new BackupError('The database is not initialized');
   }
-  const { id: _id, ...sections } = settings;
   const changed = (index: string): Pick<ReadQuery, 'index' | 'range'> =>
     since === null ? {} : { index, range: IDBKeyRange.lowerBound(since, true) };
 
@@ -89,7 +88,7 @@ export async function* backupChunks(
   }
 
   yield `{"$schema":${json(schemaUrl('backup'))},"format":${json(FORMAT)},"schemaVersion":${SCHEMA_VERSION},"type":"backup","exportedAt":${json(instantToIso(now))},"appVersion":${json(appVersion)},"author":{},"data":{`;
-  yield `"kind":${json(kind)},"since":${since === null ? 'null' : json(instantToIso(since))},"until":${json(instantToIso(now))},"device":${json({ deviceId: device.value })},"settings":${json(encodeBackupSettings(sections))},`;
+  yield `"kind":${json(kind)},"since":${since === null ? 'null' : json(instantToIso(since))},"until":${json(instantToIso(now))},"device":${json({ deviceId: device.value })},"settings":${json(encodeBackupSettings(settingsOf(settings)))},`;
 
   yield '"library":{';
   yield* array<ExerciseRow>('exercises', changed('updatedAt'), isBackedUp);

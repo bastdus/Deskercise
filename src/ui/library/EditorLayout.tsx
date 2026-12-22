@@ -2,6 +2,7 @@ import { ArrowLeft } from 'lucide-react';
 import type * as React from 'react';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ErrorText } from '@/ui/components/ErrorText';
 import { Button } from '@/ui/components/ui/button';
 import { routeHash } from '@/ui/router';
 import { discardDraft } from './use-draft';
@@ -58,11 +59,7 @@ export function EditorLayout({
         ) : null}
       </div>
       <div className="flex flex-col gap-5 rounded-xl border bg-card p-5 shadow-sm">{children}</div>
-      {error ? (
-        <p role="alert" className="text-destructive text-sm">
-          {error}
-        </p>
-      ) : null}
+      <ErrorText>{error}</ErrorText>
       <div className="flex gap-2">
         <Button type="submit" disabled={pending}>
           {t('library.save')}

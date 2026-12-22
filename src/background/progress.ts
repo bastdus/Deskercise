@@ -12,7 +12,7 @@ import {
 } from '@/core/gamification/streak';
 import { type BonusFact, type DoneStep, dayBonuses, exerciseShare, sessionReward } from '@/core/gamification/xp';
 import type { ExerciseLog, Session } from '@/core/schemas/history';
-import { SETTINGS_ROW_ID } from '@/core/schemas/keys';
+import { SETTINGS_ROW_ID, settingsOf } from '@/core/schemas/keys';
 import type { Measure } from '@/core/schemas/primitives';
 import type { Settings } from '@/core/schemas/settings';
 import type { DailySummary } from '@/core/schemas/summary';
@@ -54,8 +54,7 @@ export function createProgress({ db, clock }: BackgroundContext, rules: Rules) {
     if (!row) {
       throw new Error('Settings are missing');
     }
-    const { id: _id, ...rest } = row;
-    return rest;
+    return settingsOf(row);
   }
 
   const calendar = (current: Settings): DayCalendar => ({ workdays: current.workday.days });

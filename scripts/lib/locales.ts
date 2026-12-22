@@ -88,6 +88,18 @@ export function compareLocale(language: string, reference: unknown, candidate: u
   return problems;
 }
 
+/**
+ * Keys no source file mentions, neither in full nor through a template (`library.zones.${zone}`
+ * covers every `library.zones.*`).
+ */
+export function unusedKeys(reference: unknown, sources: string): string[] {
+  const prefixes = [...sources.matchAll(/`([a-zA-Z.]+\.)\$\{/g)].map((match) => match[1] ?? '');
+  return [...flattenMessages(reference).keys()].filter((key) => {
+    const name = pluralBase(key) ?? key;
+    return !prefixes.some((prefix) => name.startsWith(prefix)) && !new RegExp(`['"\`]${name}['"\`]`).test(sources);
+  });
+}
+
 /** Chrome `_locales` folder names for a language (`pt` covers both Portuguese variants). */
 export function chromeLocaleDirs(language: string): string[] {
   return language === 'pt' ? ['pt_BR', 'pt_PT'] : [language];

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chromeLocaleDirs, compareLocale, flattenMessages, placeholdersOf } from './locales';
+import { chromeLocaleDirs, compareLocale, flattenMessages, placeholdersOf, unusedKeys } from './locales';
 
 describe('flattenMessages', () => {
   it('produces dotted keys', () => {
@@ -8,6 +8,14 @@ describe('flattenMessages', () => {
       ['a.c.d', 'y'],
       ['e', 'z'],
     ]);
+  });
+});
+
+describe('unusedKeys', () => {
+  it('reports the messages no source mentions, plurals and templates included', () => {
+    const english = { a: { used: 'x', gone: 'x' }, zones: { neck: 'x' }, breaks_one: 'x', breaks_other: 'x' };
+    const sources = `t('a.used'); t(\`zones.\${zone}\`); t('breaks', { count })`;
+    expect(unusedKeys(english, sources)).toEqual(['a.gone']);
   });
 });
 

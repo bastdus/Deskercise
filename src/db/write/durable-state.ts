@@ -1,5 +1,5 @@
 import type { LocalDurableState } from '@/core/durability/restore';
-import { SETTINGS_ROW_ID } from '@/core/schemas/keys';
+import { SETTINGS_ROW_ID, settingsOf } from '@/core/schemas/keys';
 import { getAggregate, getCarryOver, getTotals } from '../aggregates';
 import { getMeta } from '../meta';
 import type { DeskerciseDb } from '../schema';
@@ -13,16 +13,11 @@ export async function readDurableState(db: DeskerciseDb): Promise<LocalDurableSt
     getAggregate(db, 'restoredActivity'),
     db.settings.get(SETTINGS_ROW_ID),
   ]);
-  let settings: LocalDurableState['settings'];
-  if (settingsRow) {
-    const { id: _id, ...rest } = settingsRow;
-    settings = rest;
-  }
   return {
     deviceId,
     totals,
     carryOver,
-    settings,
+    settings: settingsRow && settingsOf(settingsRow),
     restoredActivity: restoredActivity ?? [],
   };
 }

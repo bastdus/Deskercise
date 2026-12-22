@@ -1,11 +1,10 @@
 import { backupFileName } from '@/core/backup/encode';
+import { systemClock } from '@/core/time/clock';
 import { localDateOf } from '@/core/time/local-date';
 import { backupChunks } from '@/db/read/backup';
 import { textToGzip } from '@/platform/files';
 import { appVersion } from '@/platform/runtime';
 import { pageStore } from '@/ui/database';
-
-export const pageTimeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 export interface BackupFile {
   file: Blob;
@@ -31,6 +30,9 @@ export async function buildBackupFile(options: {
     appVersion: appVersion(),
   });
   const file = await textToGzip(chunks);
-  const fileName = backupFileName(localDateOf(now, pageTimeZone()), options.safety ? 'safety-backup' : 'backup');
+  const fileName = backupFileName(
+    localDateOf(now, systemClock.timeZone()),
+    options.safety ? 'safety-backup' : 'backup',
+  );
   return { file, fileName, until: now };
 }

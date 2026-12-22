@@ -1,11 +1,11 @@
 /**
- * Check every interface translation against English. Run with `pnpm check:locales`
+ * Check every interface translation against English, and that every message is used. Run with `pnpm check:locales`
  * (also part of `pnpm check` and CI). See CONTRIBUTING.md → "Translations".
  */
 import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { SUPPORTED_LANGUAGES } from '../src/core/i18n/languages';
-import { chromeLocaleDirs, compareLocale, flattenMessages, type LocaleProblem } from './lib/locales';
+import { chromeLocaleDirs, compareLocale, flattenMessages, type LocaleProblem, unusedKeys } from './lib/locales';
 
 const root = resolve(import.meta.dirname, '..');
 const readJson = async (path: string): Promise<unknown> => JSON.parse(await readFile(resolve(root, path), 'utf8'));
@@ -34,6 +34,13 @@ for (const language of SUPPORTED_LANGUAGES) {
   if (language !== 'en' && fileLanguages.has(language)) {
     problems.push(...compareLocale(language, english, await readJson(`locales/${language}.json`)));
   }
+}
+
+// Messages nothing shows any more: remove them from every language.
+const sourceFiles = (await readdir(resolve(root, 'src'), { recursive: true })).filter((file) => /\.tsx?$/.test(file));
+const sources = await Promise.all(sourceFiles.map((file) => readFile(resolve(root, 'src', file), 'utf8')));
+for (const key of unusedKeys(english, sources.join('\n'))) {
+  problems.push({ language: 'all', key, message: 'not used anywhere in src/' });
 }
 
 // Manifest strings (name and description in the browser and the stores).
@@ -69,4 +76,4 @@ if (problems.length > 0) {
   }
   process.exit(1);
 }
-console.log(`✔ ${SUPPORTED_LANGUAGES.length} languages, all translations complete.`);
+console.log(`✔ ${SUPPORTED_LANGUAGES.length} languages, all translations complete and used.`);

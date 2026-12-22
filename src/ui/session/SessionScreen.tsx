@@ -12,6 +12,7 @@ import { readSettings } from '@/db/read/settings';
 import { sendCommand } from '@/messaging/client';
 import type { BreakReward } from '@/messaging/contract';
 import { closeOwnPage } from '@/platform/runtime';
+import { ErrorText } from '@/ui/components/ErrorText';
 import { Logo } from '@/ui/components/Logo';
 import { Button } from '@/ui/components/ui/button';
 import { useCommand } from '@/ui/hooks/use-command';
@@ -199,11 +200,7 @@ export function SessionScreen() {
           </>
         )}
       </div>
-      {error && (
-        <p role="alert" className="text-destructive text-sm">
-          {error}
-        </p>
-      )}
+      <ErrorText>{error}</ErrorText>
     </Frame>
   );
 }
@@ -365,11 +362,7 @@ function Running({ runner, dispatch, exercises, programName, onStop, error }: Ru
       </div>
       <p className="text-muted-foreground text-xs">{t('session.shortcuts')}</p>
       <p className="text-muted-foreground text-xs">{t('session.stopIfItHurts')}</p>
-      {error && (
-        <p role="alert" className="text-destructive text-sm">
-          {error}
-        </p>
-      )}
+      <ErrorText>{error}</ErrorText>
     </main>
   );
 }

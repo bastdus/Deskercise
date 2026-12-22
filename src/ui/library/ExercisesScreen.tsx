@@ -5,6 +5,8 @@ import { localizeTexts } from '@/core/i18n/content';
 import { compareNames, type ExerciseFilters, filterExercises, NO_FILTERS } from '@/core/library/filter';
 import type { ExerciseRow } from '@/core/schemas/rows';
 import { BODY_ZONES } from '@/core/schemas/vocabulary';
+import { ErrorText } from '@/ui/components/ErrorText';
+import { LoadingText } from '@/ui/components/LoadingText';
 import { Button } from '@/ui/components/ui/button';
 import { Input, Select } from '@/ui/components/ui/field';
 import { useShareFile } from '@/ui/exchange/use-share-file';
@@ -59,10 +61,9 @@ function IconSelect({
 
 /** Create, edit, duplicate, share and delete exercises, with search and filters. */
 export function ExercisesScreen() {
-  const { t } = useTranslation();
   const data = useLibrary();
   if (!data) {
-    return <p className="text-muted-foreground text-sm">{t('library.loading')}</p>;
+    return <LoadingText />;
   }
   return <ExerciseList exercises={data.exercises} />;
 }
@@ -144,11 +145,7 @@ function ExerciseList({ exercises }: { exercises: ExerciseRow[] }) {
         {t('library.exercises.count', { count: shown.length })}
       </p>
       {notice}
-      {error ? (
-        <p role="alert" className="text-destructive text-sm">
-          {error}
-        </p>
-      ) : null}
+      <ErrorText>{error}</ErrorText>
       <ul className="flex flex-col gap-2">
         {shown.map((exercise) => (
           <LibraryRow

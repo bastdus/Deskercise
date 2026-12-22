@@ -1,6 +1,7 @@
 import { Archive } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { systemClock } from '@/core/time/clock';
 import { daysBetween, localDateOf } from '@/core/time/local-date';
 import { readSettings } from '@/db/read/settings';
 import { Button } from '@/ui/components/ui/button';
@@ -9,7 +10,7 @@ import { useCommand } from '@/ui/hooks/use-command';
 import { useDbQuery } from '@/ui/hooks/use-db-query';
 import { downloadBlob } from '@/ui/lib/download';
 import { AutoBackupSettings } from './AutoBackupSettings';
-import { buildBackupFile, pageTimeZone } from './backup-file';
+import { buildBackupFile } from './backup-file';
 import { RestoreSection } from './RestoreSection';
 
 type Kind = 'full' | 'incremental';
@@ -17,7 +18,8 @@ type Status = { tone: 'busy' | 'ok' | 'error'; text: string };
 
 /** "today", "yesterday", "3 days ago", "2 months ago". */
 function ago(instant: number, locale: string): string {
-  const days = daysBetween(localDateOf(instant, pageTimeZone()), localDateOf(Date.now(), pageTimeZone()));
+  const timeZone = systemClock.timeZone();
+  const days = daysBetween(localDateOf(instant, timeZone), localDateOf(systemClock.now(), timeZone));
   const format = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
   return days < 60 ? format.format(-days, 'day') : format.format(-Math.round(days / 30), 'month');
 }

@@ -2,7 +2,7 @@ import { applyBonus, applySummaryChange } from '@/core/aggregates/totals';
 import { batchSize, type ImportBatch } from '@/core/backup/batches';
 import { keptSummary, mergeCarryOver, mergeSettings, newerRow } from '@/core/backup/merge';
 import type { ExerciseLog, Session } from '@/core/schemas/history';
-import { SETTINGS_ROW_ID } from '@/core/schemas/keys';
+import { SETTINGS_ROW_ID, settingsOf } from '@/core/schemas/keys';
 import type { Exercise, Program } from '@/core/schemas/library';
 import type { ExerciseRow, ProgramRow } from '@/core/schemas/rows';
 import type { DailySummary } from '@/core/schemas/summary';
@@ -148,8 +148,7 @@ export function createBackupImport(
         if (batch.settings) {
           const row = await db.settings.get(SETTINGS_ROW_ID);
           if (row) {
-            const { id: _id, ...local } = row;
-            const merged = mergeSettings(local, batch.settings, await getMeta(db, 'installedAt'));
+            const merged = mergeSettings(settingsOf(row), batch.settings, await getMeta(db, 'installedAt'));
             if (merged) {
               await db.settings.put({ id: SETTINGS_ROW_ID, ...merged });
             }

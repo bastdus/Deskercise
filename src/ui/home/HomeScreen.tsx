@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { localizeTexts } from '@/core/i18n/content';
 import { compareNames } from '@/core/library/filter';
+import { ErrorText } from '@/ui/components/ErrorText';
 import { Button } from '@/ui/components/ui/button';
 import { useCommand } from '@/ui/hooks/use-command';
 import { cn } from '@/ui/lib/cn';
@@ -48,11 +49,7 @@ export function HomeScreen() {
       {data ? (
         <fieldset className="flex min-w-0 flex-col gap-2">
           <legend className="mb-2 font-semibold">{t('home.title')}</legend>
-          {error ? (
-            <p role="alert" className="text-destructive text-sm">
-              {error}
-            </p>
-          ) : null}
+          <ErrorText>{error}</ErrorText>
           {programs.map((program) => {
             const isSelected = program.id === selected;
             const detailsId = `program-${program.id}-details`;

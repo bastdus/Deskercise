@@ -1,4 +1,4 @@
-import { SETTINGS_ROW_ID } from '@/core/schemas/keys';
+import { SETTINGS_ROW_ID, settingsOf } from '@/core/schemas/keys';
 import { type Settings, SettingsSchema, type SettingsSection } from '@/core/schemas/settings';
 import type { DeskerciseDb } from '../schema';
 
@@ -24,7 +24,7 @@ export async function updateSettings(db: DeskerciseDb, patch: SettingsPatch, now
   if (!row) {
     throw new SettingsNotFoundError('Settings are missing');
   }
-  const { id: _id, ...current } = row;
+  const current = settingsOf(row);
   const next: Record<string, unknown> = { ...current };
   for (const [section, fields] of Object.entries(patch)) {
     if (fields && section in current) {

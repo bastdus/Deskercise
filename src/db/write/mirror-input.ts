@@ -1,6 +1,5 @@
-import type { CriticalStateInput } from '@/core/durability/critical-state';
-import { ACTIVITY_DAYS } from '@/core/durability/critical-state';
-import { SETTINGS_ROW_ID } from '@/core/schemas/keys';
+import { ACTIVITY_DAYS, type CriticalStateInput } from '@/core/durability/critical-state';
+import { SETTINGS_ROW_ID, settingsOf } from '@/core/schemas/keys';
 import { addDays, type LocalDate } from '@/core/time/local-date';
 import { getAggregate, getCarryOver, getTotals } from '../aggregates';
 import { getMetaValues } from '../meta';
@@ -30,7 +29,6 @@ export async function readMirrorInput(
     if (meta.deviceId === undefined || !settingsRow) {
       return undefined;
     }
-    const { id: _id, ...settings } = settingsRow;
     const activeDates = new Set(restoredActivity ?? []);
     for (const summary of summaries) {
       if (summary.counted > 0) {
@@ -45,7 +43,7 @@ export async function readMirrorInput(
       totals,
       carryOver,
       activeDates,
-      settings,
+      settings: settingsOf(settingsRow),
       lastBackupAt: meta.lastBackupAt,
     };
   });

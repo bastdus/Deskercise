@@ -2,6 +2,7 @@ import { Play } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { onLocalChange, readLocal } from '@/platform/storage';
+import { ErrorText } from '@/ui/components/ErrorText';
 import { Button } from '@/ui/components/ui/button';
 import { useCommand } from '@/ui/hooks/use-command';
 import { formatWhen, type ReminderStatus, readReminderStatus } from '@/ui/popup/status';
@@ -40,11 +41,7 @@ export function ReminderControls() {
           {t('popup.startDay')}
         </Button>
         <p className="text-muted-foreground text-sm">{t('popup.startDayHint')}</p>
-        {error ? (
-          <p role="alert" className="text-destructive text-sm">
-            {error}
-          </p>
-        ) : null}
+        <ErrorText>{error}</ErrorText>
       </section>
     );
   }
@@ -67,11 +64,7 @@ export function ReminderControls() {
           Dev: remind now
         </Button>
       ) : null}
-      {error ? (
-        <p role="alert" className="text-destructive text-sm">
-          {error}
-        </p>
-      ) : null}
+      <ErrorText>{error}</ErrorText>
     </section>
   );
 }

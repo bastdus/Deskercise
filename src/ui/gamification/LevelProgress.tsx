@@ -1,12 +1,11 @@
 import { useTranslation } from 'react-i18next';
-import { levelOf, titleFor } from '@/core/gamification/levels';
+import { levelOf, levelShare, titleFor } from '@/core/gamification/levels';
 import { LEVEL_RULES, LEVEL_TITLES } from './data';
 
 /** Level, title and the XP bar toward the next level. */
 export function LevelProgress({ totalXp }: { totalXp: number }) {
   const { t, i18n } = useTranslation();
-  const { level, stars, levelStart, nextLevelAt } = levelOf(totalXp, LEVEL_RULES);
-  const share = nextLevelAt === undefined ? 1 : (totalXp - levelStart) / (nextLevelAt - levelStart);
+  const { level, stars, nextLevelAt } = levelOf(totalXp, LEVEL_RULES);
   return (
     <div className="flex flex-col gap-1.5">
       <p className="flex items-baseline justify-between gap-2 text-sm">
@@ -32,7 +31,7 @@ export function LevelProgress({ totalXp }: { totalXp: number }) {
       <div aria-hidden className="h-1.5 overflow-hidden rounded-full bg-muted">
         <div
           className="h-full rounded-full bg-amber-500 motion-safe:transition-[width] motion-safe:duration-700"
-          style={{ width: `${Math.max(0, Math.min(1, share)) * 100}%` }}
+          style={{ width: `${levelShare(totalXp, LEVEL_RULES) * 100}%` }}
         />
       </div>
     </div>

@@ -2,6 +2,8 @@ import { Check, Dumbbell, FileUp, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { localizeTexts } from '@/core/i18n/content';
 import { compareNames } from '@/core/library/filter';
+import { ErrorText } from '@/ui/components/ErrorText';
+import { LoadingText } from '@/ui/components/LoadingText';
 import { Button } from '@/ui/components/ui/button';
 import { useShareFile } from '@/ui/exchange/use-share-file';
 import { useCommand } from '@/ui/hooks/use-command';
@@ -24,7 +26,7 @@ export function ProgramsScreen() {
   const { share, notice } = useShareFile();
   const [open, toggle] = useToggleSet();
   if (!data) {
-    return <p className="text-muted-foreground text-sm">{t('library.loading')}</p>;
+    return <LoadingText />;
   }
   const programs = [...data.programs].sort((a, b) =>
     compareNames(localizeTexts(a, i18n.language).name, localizeTexts(b, i18n.language).name, i18n.language),
@@ -58,11 +60,7 @@ export function ProgramsScreen() {
         </Button>
       </div>
       {notice}
-      {error ? (
-        <p role="alert" className="text-destructive text-sm">
-          {error}
-        </p>
-      ) : null}
+      <ErrorText>{error}</ErrorText>
       <ul className="flex flex-col gap-2">
         {programs.map((program) => {
           const name = localizeTexts(program, i18n.language).name;

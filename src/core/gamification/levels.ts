@@ -29,6 +29,12 @@ export function levelOf(totalXp: number, rules: LevelRules): LevelProgress {
   return { level, stars: 0, levelStart, nextLevelAt: xpForLevel(level + 1, rules) };
 }
 
+/** How far into its level this XP is, from 0 to 1 (1 at the last level). */
+export function levelShare(totalXp: number, rules: LevelRules): number {
+  const { levelStart, nextLevelAt } = levelOf(totalXp, rules);
+  return nextLevelAt === undefined ? 1 : (Math.max(0, totalXp) - levelStart) / (nextLevelAt - levelStart);
+}
+
 export interface LevelTitle {
   level: number;
   /** Translations by language; English is always there (checked by `pnpm check:data`). */

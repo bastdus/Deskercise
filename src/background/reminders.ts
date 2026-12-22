@@ -13,7 +13,7 @@ import {
 } from '@/core/schedule/next-reminder';
 import { REMINDER_OPTIONS } from '@/core/schedule/options';
 import type { Session } from '@/core/schemas/history';
-import { SETTINGS_ROW_ID } from '@/core/schemas/keys';
+import { SETTINGS_ROW_ID, settingsOf } from '@/core/schemas/keys';
 import type { Exercise } from '@/core/schemas/library';
 import type { ProgramRow } from '@/core/schemas/rows';
 import { parseRuntimeState, type RuntimeState } from '@/core/schemas/runtime';
@@ -89,8 +89,7 @@ export function createReminderService(context: BackgroundContext, platform: Remi
     if (!row) {
       throw new CommandFailure({ code: 'unavailable', messageKey: 'errors.internal' });
     }
-    const { id: _id, ...rest } = row;
-    return rest;
+    return settingsOf(row);
   }
 
   async function scheduleInput(state: RuntimeState, current: Settings): Promise<ScheduleInput> {
