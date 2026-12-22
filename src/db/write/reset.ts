@@ -1,4 +1,3 @@
-import type { LocalDate } from '@/core/time/local-date';
 import { getMeta } from '../meta';
 import type { DeskerciseDb, TableName } from '../schema';
 import { initializeDatabase } from './initialize';
@@ -20,7 +19,6 @@ export const RESET_TABLES: readonly TableName[] = [...USER_DATA_TABLES, 'meta'];
 
 export interface ResetContext {
   now: number;
-  today: LocalDate;
   newDeviceId: () => string;
   builtins: Builtins & { defaultProgramIds: readonly string[] };
 }
@@ -38,7 +36,6 @@ export async function resetUserData(db: DeskerciseDb, context: ResetContext): Pr
   const installedAt = (await getMeta(db, 'installedAt')) ?? context.now;
   await initializeDatabase(db, {
     now: installedAt,
-    today: context.today,
     newDeviceId: context.newDeviceId,
     defaultProgramIds: context.builtins.defaultProgramIds,
   });

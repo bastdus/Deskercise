@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-/** The options page's screens, addressed by the URL hash so they can be bookmarked and reloaded. */
+/** The app's screens, addressed by the URL hash so they can be bookmarked and reloaded. */
 export type Route =
   | { screen: 'home' }
   | { screen: 'programs' }

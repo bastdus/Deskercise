@@ -17,12 +17,8 @@ function daysInMonth(year: number, month: number): number {
 /**
  * The first date whose detail is kept: `detailMonths` calendar months before today (the day of
  * month is clamped, so 31 March − 1 month is 28 or 29 February). Earlier dates are rolled up.
- * Undefined when detail is kept forever.
  */
-export function rollupCutoff(today: LocalDate, detailMonths: number | 'forever'): LocalDate | undefined {
-  if (detailMonths === 'forever') {
-    return undefined;
-  }
+export function rollupCutoff(today: LocalDate, detailMonths: number): LocalDate {
   const [year = 1970, month = 1, day = 1] = today.split('-').map(Number);
   const total = year * 12 + (month - 1) - detailMonths;
   const targetYear = Math.floor(total / 12);

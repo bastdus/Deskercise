@@ -117,7 +117,6 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
       }
       await initializeDatabase(db, {
         now: clock.now(),
-        today: today(),
         newDeviceId: deps.newId,
         defaultProgramIds: builtins.defaultProgramIds,
       });
@@ -170,7 +169,7 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
   const context: BackgroundContext = { db, clock, newId: deps.newId, commit, writable, rules: loadRules() };
   const reminders = createReminderService(context, deps.platform);
   const imports = createBackupImport(context, reminders.progress, () =>
-    resetUserData(db, { now: clock.now(), today: today(), newDeviceId: deps.newId, builtins: deps.builtins() }),
+    resetUserData(db, { now: clock.now(), newDeviceId: deps.newId, builtins: deps.builtins() }),
   );
   const maintenance = createMaintenance(context, reminders.progress, imports);
   const autoBackup = createAutoBackup(context, {
@@ -183,10 +182,10 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
     ...libraryHandlers(context),
     ...exchangeHandlers(context),
     ...sessionHandlers(context, reminders, { devCommands: deps.devCommands }),
-    ...scheduleHandlers(context, reminders),
-    // Settings may have changed: work hours, interval, the program in use.
+    ...scheduleHandlers(reminders),
     ...backupHandlers(
       context,
+      // An import may change the work hours, the goal or the program in use.
       { imports, autoBackup, afterImport: () => reminders.reschedule() },
       { devCommands: deps.devCommands },
     ),
@@ -203,7 +202,7 @@ export function createBackgroundApp(deps: BackgroundDeps): BackgroundApp {
         },
         opId,
       );
-      // Work hours, sessions a day or idle threshold may have changed.
+      // The work hours or the sessions a day may have changed.
       await reminders.reschedule();
       return { writeSeq };
     },

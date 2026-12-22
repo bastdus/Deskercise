@@ -8,7 +8,6 @@ import type { LibraryData } from './use-library';
 /** What an unfolded program shows: its length and every exercise, in order. */
 export function ProgramDetails({ program, data, id }: { program: ProgramRow; data: LibraryData; id?: string }) {
   const { t, i18n } = useTranslation();
-  const _texts = localizeTexts(program, i18n.language);
   return (
     <div id={id} className="flex flex-col gap-2 text-sm">
       <p className="text-muted-foreground text-xs">

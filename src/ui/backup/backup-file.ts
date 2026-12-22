@@ -1,7 +1,7 @@
 import { backupFileName } from '@/core/backup/encode';
 import { localDateOf } from '@/core/time/local-date';
 import { backupChunks } from '@/db/read/backup';
-import { textToFile } from '@/platform/files';
+import { textToGzip } from '@/platform/files';
 import { appVersion } from '@/platform/runtime';
 import { pageStore } from '@/ui/database';
 
@@ -21,7 +21,6 @@ export interface BackupFile {
 export async function buildBackupFile(options: {
   kind: 'full' | 'incremental';
   since: number | null;
-  compress: boolean;
   safety?: boolean;
 }): Promise<BackupFile> {
   const now = Date.now();
@@ -31,11 +30,7 @@ export async function buildBackupFile(options: {
     now,
     appVersion: appVersion(),
   });
-  const file = await textToFile(chunks, { gzip: options.compress });
-  const fileName = backupFileName(
-    localDateOf(now, pageTimeZone()),
-    options.compress,
-    options.safety ? 'safety-backup' : 'backup',
-  );
+  const file = await textToGzip(chunks);
+  const fileName = backupFileName(localDateOf(now, pageTimeZone()), options.safety ? 'safety-backup' : 'backup');
   return { file, fileName, until: now };
 }

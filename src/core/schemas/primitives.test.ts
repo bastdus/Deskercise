@@ -1,13 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  InstantCodec,
-  LocaleSchema,
-  MeasureSchema,
-  setOf,
-  TimeOfDaySchema,
-  TimeZoneSchema,
-  UuidSchema,
-} from './primitives';
+import { InstantCodec, LocaleSchema, MeasureSchema, TimeOfDaySchema, TimeZoneSchema, UuidSchema } from './primitives';
 import { z } from './zod';
 
 const valid = (schema: z.ZodType, value: unknown) => schema.safeParse(value).success;
@@ -42,12 +34,5 @@ describe('primitives', () => {
     expect(MeasureSchema.parse({ kind: 'reps', reps: 10 })).toEqual({ kind: 'reps', reps: 10, secondsPerRep: 3 });
     expect(valid(MeasureSchema, { kind: 'duration', seconds: 4 })).toBe(false);
     expect(valid(MeasureSchema, { kind: 'distance', meters: 10 })).toBe(false);
-  });
-
-  it('builds set-like lists without duplicates', () => {
-    const ids = setOf(LocaleSchema, 2);
-    expect(ids.parse(undefined)).toEqual([]);
-    expect(valid(ids, ['fr', 'fr'])).toBe(false);
-    expect(valid(ids, ['fr', 'de', 'it'])).toBe(false);
   });
 });

@@ -14,7 +14,7 @@ export type SessionEventResult =
 
 const FINAL: ReadonlySet<Session['status']> = new Set(['completed', 'partial', 'skipped', 'missed', 'abandoned']);
 
-/** A break counts for the goal, the streak and combos when at least half of its steps are done. */
+/** A break counts for the goal and the streak when at least half of its steps are done. */
 export function isCounted(stepsDone: number, stepsTotal: number): boolean {
   return stepsDone > 0 && stepsDone * 2 >= stepsTotal;
 }

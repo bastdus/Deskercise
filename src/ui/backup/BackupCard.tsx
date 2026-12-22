@@ -1,7 +1,6 @@
 import { Archive } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BACKUP_OPTIONS } from '@/core/schedule/options';
 import { daysBetween, localDateOf } from '@/core/time/local-date';
 import { readSettings } from '@/db/read/settings';
 import { Button } from '@/ui/components/ui/button';
@@ -48,7 +47,6 @@ export function BackupCard() {
       return {
         lastBackupAt: last?.value,
         autoFailedAt: settings?.backup.auto ? failed?.value : undefined,
-        compress: BACKUP_OPTIONS.compress,
       };
     },
     [],
@@ -62,7 +60,7 @@ export function BackupCard() {
     setStatus({ tone: 'busy', text: t('backup.preparing') });
     try {
       const since = kind === 'incremental' ? (data.lastBackupAt ?? null) : null;
-      const { file, fileName, until } = await buildBackupFile({ kind, since, compress: data.compress });
+      const { file, fileName, until } = await buildBackupFile({ kind, since });
       await downloadBlob(fileName, file);
       await run('backup.recorded', { kind, until });
       setStatus({ tone: 'ok', text: t('backup.saved', { fileName, size: megabytes(file.size, i18n.language) }) });

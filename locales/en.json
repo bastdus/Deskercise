@@ -1,7 +1,6 @@
 {
   "common": {
     "appName": "Deskercise",
-    "tagline": "Small sessions, big difference.",
     "privacy": "Your data stays on this device. No account, no tracking.",
     "fileInTab": "Opens Deskercise in a tab to choose the file."
   },
@@ -23,7 +22,6 @@
     "next": "Next session around {{time}}",
     "paused": "Reminders paused until tomorrow.",
     "noneScheduled": "No reminder planned for now.",
-    "breakNow": "Start a session now",
     "pauseToday": "Pause for today",
     "resume": "Resume reminders",
     "startDay": "Start my day",
@@ -187,11 +185,8 @@
     "save": "Save",
     "cancel": "Cancel",
     "edit": "Edit",
-    "editNamed": "Edit {{name}}",
     "duplicate": "Duplicate",
-    "duplicateNamed": "Duplicate {{name}}",
     "delete": "Delete",
-    "deleteNamed": "Delete {{name}}",
     "confirmDelete": "Confirm deletion",
     "copyName": "{{name}} (copy)",
     "missing": "This item no longer exists.",
@@ -294,7 +289,6 @@
       "slate": "Slate"
     },
     "share": "Share",
-    "shareNamed": "Share {{name}}",
     "backToPrograms": "Back to programs",
     "backToExercises": "Back to exercises",
     "draftRestored": "Your unsaved changes were kept.",
@@ -457,7 +451,6 @@
     "breaks": "Sessions",
     "exercises": "Exercises",
     "activeTime": "Active time",
-    "xp": "XP",
     "lifetime": "Since the start",
     "help": {
       "title": "How it works",

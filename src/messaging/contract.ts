@@ -22,11 +22,6 @@ export interface BreakReward {
   streak: number;
 }
 
-/**
- * The typed command API between pages and the background, the single writer
- * (docs/ARCHITECTURE.md §7). Payloads are validated on arrival; results are plain data.
- */
-
 const EmptyPayload = z.object({}).strict();
 
 const batchRows = <T extends z.ZodType>(row: T) => z.array(row).max(IMPORT_BATCH_ROWS * 2);
@@ -84,6 +79,10 @@ const SessionEndPayload = z
   })
   .strict();
 
+/**
+ * The typed command API between pages and the background, the single writer
+ * (docs/ARCHITECTURE.md §7). Payloads are validated on arrival; results are plain data.
+ */
 export const COMMAND_PAYLOADS = {
   /** Wait until the background is ready and report the startup diagnosis. Read-only. */
   'app.status': EmptyPayload,
@@ -104,10 +103,6 @@ export const COMMAND_PAYLOADS = {
   'program.delete': z.object({ id: UuidSchema }).strict(),
   /** Make this program the one reminders use (one at a time, D31). */
   'program.select': z.object({ id: UuidSchema }).strict(),
-  /**
-   * Import a share file. The background parses and plans it again: the page's preview is never
-   * trusted. `choices` maps item keys (`exercise:<id>`) to actions.
-   */
   /** Start the break of a reminder (`id`), or a new break now (no id). Returns the steps. */
   'session.start': z.object({ id: UuidSchema.optional() }).strict(),
   /** End a break: all steps done (`complete`), or the page was closed early (`abandon`). */
@@ -142,6 +137,10 @@ export const COMMAND_PAYLOADS = {
   'import.batch': ImportBatchPayload,
   'import.commit': ImportJobPayload,
   'import.cancel': ImportJobPayload,
+  /**
+   * Import a share file. The background parses and plans it again: the page's preview is never
+   * trusted. `choices` maps item keys (`exercise:<id>`) to actions.
+   */
   'exchange.import': z
     .object({
       text: z.string().max(SHARE_MAX_BYTES),
@@ -155,7 +154,7 @@ export type CommandPayload<C extends CommandName> = z.input<(typeof COMMAND_PAYL
 
 export interface AppStatus {
   diagnosis: Diagnosis;
-  /** The database cannot be used: reminders run from the mirrored settings, nothing is written. */
+  /** The database cannot be used: nothing is written and reminders are skipped. */
   safeMode: boolean;
   mirrorAvailable: boolean;
 }

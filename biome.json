@@ -166,8 +166,8 @@
               "level": "error",
               "options": {
                 "deniedGlobals": {
-                  "setTimeout": "The service worker can stop at any time: schedule work with alarms (src/platform/alarms.ts).",
-                  "setInterval": "The service worker can stop at any time: schedule work with alarms (src/platform/alarms.ts)."
+                  "setTimeout": "The service worker can stop at any time: schedule work with alarms (src/platform/reminders.ts).",
+                  "setInterval": "The service worker can stop at any time: schedule work with alarms (src/platform/reminders.ts)."
                 }
               }
             }

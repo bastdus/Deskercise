@@ -7,7 +7,6 @@ import type { Builtins } from '@/db/write/seed';
 const exerciseFiles = import.meta.glob<unknown>('../../data/exercises/*.json', { eager: true, import: 'default' });
 const programFiles = import.meta.glob<unknown>('../../data/programs/*.json', { eager: true, import: 'default' });
 
-/** Programs active on a new install. Discreet mode is used on demand, not in the rotation. */
 /** The program reminders use on a new install (one at a time, D31). */
 export const DEFAULT_PROGRAM_SLUGS = ['full-body'] as const;
 

@@ -4,6 +4,7 @@ import type { CommandHandlers } from '@/messaging/server';
 import { CommandFailure } from '@/messaging/server';
 import { type AutoBackup, RECORD_BACKUP_TABLES, recordBackup } from '../auto-backup';
 import type { BackupImport } from '../backup-import';
+import type { BackgroundContext } from '../context';
 
 type BackupCommands =
   | 'backup.recorded'
@@ -14,12 +15,7 @@ type BackupCommands =
   | 'import.commit'
   | 'import.cancel';
 
-import type { BackgroundContext } from '../context';
-
-/**
- * A page saved a backup file: remember when (the next incremental backup starts there, Settings
- * shows "Last backup: …").
- */
+/** Backups: importing one batch by batch, remembering when one was saved, and the reminder. */
 export function backupHandlers(
   { db, clock, commit, writable }: BackgroundContext,
   {
@@ -52,6 +48,7 @@ export function backupHandlers(
       await afterImport();
       return { ...result, writeSeq };
     },
+    /** The next incremental backup starts at `until`, and Settings shows "Last backup: …". */
     'backup.recorded': async ({ until }, { opId }) => {
       await writable();
       const { result, writeSeq } = await commit(

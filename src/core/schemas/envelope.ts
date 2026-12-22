@@ -186,8 +186,6 @@ export const DeskerciseFileSchema = z.discriminatedUnion('type', [
   ChallengeFileSchema,
   BackupFileSchema,
 ]);
-export type DeskerciseFile = z.output<typeof DeskerciseFileSchema>;
-export type DeskerciseFileInput = z.input<typeof DeskerciseFileSchema>;
 
 /** The schema of each file type, used to generate the public JSON Schemas. */
 export const FILE_SCHEMAS = {

@@ -1,13 +1,10 @@
 import { ExerciseSchema, ProgramSchema } from '../schemas/library';
 import type { ExerciseRow, ProgramRow } from '../schemas/rows';
-import type { z } from '../schemas/zod';
 
 /** What the editor sends: everything but the identity and the timestamps. */
 export const ExerciseDraftSchema = ExerciseSchema.omit({ id: true, createdAt: true, updatedAt: true, deletedAt: true });
-export type ExerciseDraft = z.input<typeof ExerciseDraftSchema>;
 
 export const ProgramDraftSchema = ProgramSchema.omit({ id: true, createdAt: true, updatedAt: true, deletedAt: true });
-export type ProgramDraft = z.input<typeof ProgramDraftSchema>;
 
 interface SaveContext {
   now: number;

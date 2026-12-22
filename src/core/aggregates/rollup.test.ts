@@ -17,10 +17,6 @@ describe('rollup cutoff', () => {
     expect(rollupCutoff('2000-03-31', 1)).toBe('2000-02-29');
     expect(rollupCutoff('2026-01-31', 2)).toBe('2025-11-30');
   });
-
-  it('never rolls up when detail is kept forever', () => {
-    expect(rollupCutoff('2026-12-15', 'forever')).toBeUndefined();
-  });
 });
 
 describe('dates of a rollup chunk', () => {

@@ -22,7 +22,6 @@ export function ProgramsScreen() {
   const data = useLibrary();
   const { run, pending, error } = useCommand();
   const { share, notice } = useShareFile();
-  // Unfolded programs: their description and every exercise.
   const [open, toggle] = useToggleSet();
   if (!data) {
     return <p className="text-muted-foreground text-sm">{t('library.loading')}</p>;

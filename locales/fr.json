@@ -1,7 +1,6 @@
 {
   "common": {
     "appName": "Deskercise",
-    "tagline": "De petites séances, une grande différence.",
     "privacy": "Vos données restent sur cet appareil. Pas de compte, pas de pistage.",
     "fileInTab": "Ouvre Deskercise dans un onglet pour choisir le fichier."
   },
@@ -23,7 +22,6 @@
     "next": "Prochaine séance vers {{time}}",
     "paused": "Rappels suspendus jusqu'à demain.",
     "noneScheduled": "Aucun rappel prévu pour le moment.",
-    "breakNow": "Lancer une séance maintenant",
     "pauseToday": "Suspendre aujourd'hui",
     "resume": "Reprendre les rappels",
     "startDay": "Commencer ma journée",
@@ -188,11 +186,8 @@
     "save": "Enregistrer",
     "cancel": "Annuler",
     "edit": "Modifier",
-    "editNamed": "Modifier {{name}}",
     "duplicate": "Dupliquer",
-    "duplicateNamed": "Dupliquer {{name}}",
     "delete": "Supprimer",
-    "deleteNamed": "Supprimer {{name}}",
     "confirmDelete": "Confirmer la suppression",
     "copyName": "{{name}} (copie)",
     "missing": "Cet élément n'existe plus.",
@@ -301,7 +296,6 @@
       "slate": "Ardoise"
     },
     "share": "Partager",
-    "shareNamed": "Partager {{name}}",
     "backToPrograms": "Retour aux programmes",
     "backToExercises": "Retour aux exercices",
     "draftRestored": "Vos modifications non enregistrées ont été conservées.",
@@ -470,7 +464,6 @@
     "breaks": "Séances",
     "exercises": "Exercices",
     "activeTime": "Temps actif",
-    "xp": "XP",
     "lifetime": "Depuis le début",
     "help": {
       "title": "Comment ça marche",

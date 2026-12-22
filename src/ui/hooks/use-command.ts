@@ -5,7 +5,7 @@ import type { CommandName, CommandPayload, CommandResults } from '@/messaging/co
 
 /**
  * Send commands from a component, with a pending flag and a translated error message. A failed
- * command resolves to undefined; the error stays until the next command or `clearError`.
+ * command resolves to undefined; the error stays until the next command.
  */
 export function useCommand() {
   const { t } = useTranslation();
@@ -29,5 +29,5 @@ export function useCommand() {
     [t],
   );
 
-  return { run, pending, error, clearError: useCallback(() => setError(undefined), []) };
+  return { run, pending, error };
 }

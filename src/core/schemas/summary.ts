@@ -53,4 +53,3 @@ export const CarryOverSchema = z.object({
   breaks: CountSchema,
   activeSeconds: CountSchema,
 });
-export type CarryOver = z.infer<typeof CarryOverSchema>;

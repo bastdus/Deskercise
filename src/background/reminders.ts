@@ -161,7 +161,7 @@ export function createReminderService(context: BackgroundContext, platform: Remi
     return planSession(program, byId);
   }
 
-  async function notify(session: Session, current: Settings, _state: RuntimeState): Promise<void> {
+  async function notify(session: Session, current: Settings): Promise<void> {
     const { t, language } = await languageOf(current);
     const program = await programFor(current, session.programId);
     const plan = program ? await planFor(program) : undefined;
@@ -171,7 +171,6 @@ export function createReminderService(context: BackgroundContext, platform: Remi
       title: t('reminder.title'),
       message: t('reminder.message', { program: name, minutes: Math.max(1, Math.ceil(seconds / 60)) }),
       buttons: [t('reminder.start'), t('reminder.snooze', { minutes: REMINDER_OPTIONS.snoozeMinutes })],
-      requireInteraction: REMINDER_OPTIONS.requireInteraction,
     });
   }
 
@@ -240,7 +239,7 @@ export function createReminderService(context: BackgroundContext, platform: Remi
     }
     const { snoozedUntil: _snoozed, ...rest } = state;
     const next: RuntimeState = { ...rest, lastRemindedAt: now, pendingSessionId: session.id };
-    await notify(session, current, next);
+    await notify(session, current);
     return next;
   }
 
@@ -254,7 +253,7 @@ export function createReminderService(context: BackgroundContext, platform: Remi
       const { snoozedUntil: _snoozed, ...rest } = state;
       state = rest;
       if (session?.status === 'pending') {
-        await notify(session, current, state);
+        await notify(session, current);
         await reschedule(state);
         return;
       }
@@ -306,8 +305,6 @@ export function createReminderService(context: BackgroundContext, platform: Remi
         await db.sessions.bulkPut(updates);
         await refreshDays(updates);
       });
-    }
-    if (updates.length > 0) {
       if (state.pendingSessionId && updates.some((session) => session.id === state.pendingSessionId)) {
         await platform.clearNotification(state.pendingSessionId);
         const { pendingSessionId: _pending, snoozedUntil: _snoozed, ...rest } = state;
@@ -347,7 +344,6 @@ export function createReminderService(context: BackgroundContext, platform: Remi
     /** Browser start or extension install: reminders wait one interval from now. */
     onBrowserStart: guarded(async () => {
       await platform.ensureAlarms();
-      const _current = await settings();
       platform.setIdleThreshold(REMINDER_OPTIONS.idleThresholdMinutes * 60);
       await reschedule({ ...(await readState()), activeSince: clock.now() });
     }),
@@ -380,15 +376,14 @@ export function createReminderService(context: BackgroundContext, platform: Remi
         await tick();
       }
     }),
-    /** Settings, time off or the pause changed. */
+    /** The work hours, the goal or the program changed. */
     reschedule: guarded(async () => {
-      const _current = await settings();
       platform.setIdleThreshold(REMINDER_OPTIONS.idleThresholdMinutes * 60);
       await reschedule(await readState());
     }),
-    /** Open the break page where the user wants it (a small window by default). */
+    /** Open the break page in its small window. */
     openBreak: guarded(async (sessionId?: string) => {
-      await platform.openSession(sessionId, REMINDER_OPTIONS.openIn);
+      await platform.openSession(sessionId);
     }),
     /** Dev and E2E builds only: remind now, whatever the schedule says. */
     remindNow: guarded(async () => {
@@ -483,7 +478,6 @@ export function createReminderService(context: BackgroundContext, platform: Remi
     snooze: (sessionId: string): Promise<{ until: number }> =>
       queue(async () => {
         await context.writable();
-        const _current = await settings();
         const now = clock.now();
         await answer(sessionId, { type: 'snooze', at: now });
         await platform.clearNotification(sessionId);

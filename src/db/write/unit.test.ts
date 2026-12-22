@@ -13,7 +13,6 @@ async function freshDb(): Promise<DeskerciseDb> {
   await runWriteUnit(db, ['meta', 'settings', 'aggregates'], () =>
     initializeDatabase(db, {
       now: NOW,
-      today: '2026-12-15',
       newDeviceId: () => '0199a8e0-0000-7000-8000-00000000aaaa',
       defaultProgramIds: ['0199a8e0-0000-7000-8000-100000000001'],
     }),

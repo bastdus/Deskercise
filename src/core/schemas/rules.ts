@@ -62,4 +62,3 @@ export const LevelTitlesSchema = z.object({
     })
     .refine((titles) => titles[0]?.level === 1, { error: 'levels.mustStartAtOne' }),
 });
-export type LevelTitles = z.infer<typeof LevelTitlesSchema>;

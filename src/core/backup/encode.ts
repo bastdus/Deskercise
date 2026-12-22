@@ -70,6 +70,6 @@ export function isBackedUp(row: ExerciseRow | ProgramRow): boolean {
 }
 
 /** `deskercise-backup-2026-12-15.deskercise.json.gz` (docs/JSON_FORMAT.md §6). */
-export function backupFileName(localDate: LocalDate, compressed: boolean, kind: 'backup' | 'safety-backup' = 'backup') {
-  return `deskercise-${kind}-${localDate}.deskercise.json${compressed ? '.gz' : ''}`;
+export function backupFileName(localDate: LocalDate, kind: 'backup' | 'safety-backup' = 'backup') {
+  return `deskercise-${kind}-${localDate}.deskercise.json.gz`;
 }

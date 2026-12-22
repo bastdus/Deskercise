@@ -77,9 +77,9 @@ describe('backup row encoding', () => {
   });
 
   it('names files after the local date', () => {
-    expect(backupFileName('2026-12-15', true)).toBe('deskercise-backup-2026-12-15.deskercise.json.gz');
-    expect(backupFileName('2026-12-15', false, 'safety-backup')).toBe(
-      'deskercise-safety-backup-2026-12-15.deskercise.json',
+    expect(backupFileName('2026-12-15')).toBe('deskercise-backup-2026-12-15.deskercise.json.gz');
+    expect(backupFileName('2026-12-15', 'safety-backup')).toBe(
+      'deskercise-safety-backup-2026-12-15.deskercise.json.gz',
     );
   });
 });

@@ -253,6 +253,6 @@ describe('reminders', () => {
     expect(await db.sessions.count()).toBe(1);
     expect(browser.notifications.size).toBe(1);
     await app.reminders.openBreak('x');
-    expect(browser.opened).toEqual([{ sessionId: 'x', openIn: 'window' }]);
+    expect(browser.opened).toEqual(['x']);
   });
 });

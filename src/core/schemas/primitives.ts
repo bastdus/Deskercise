@@ -63,12 +63,7 @@ export const MeasureSchema = z.discriminatedUnion('kind', [
 ]);
 export type Measure = z.infer<typeof MeasureSchema>;
 
-/** Arrays used as sets (tags, zones…) must not repeat values. */
+/** Arrays used as sets (an exercise's zones) must not repeat values. */
 export function hasNoDuplicates(values: readonly unknown[]): boolean {
   return new Set(values).size === values.length;
-}
-
-/** A list used as a set: no duplicates, at most `max` items, empty by default. */
-export function setOf<T extends z.ZodType>(item: T, max: number) {
-  return z.array(item).max(max).refine(hasNoDuplicates, { error: 'list.duplicates' }).default([]);
 }

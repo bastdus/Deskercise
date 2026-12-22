@@ -8,7 +8,7 @@ import { backupChunks } from '@/db/read/backup';
 import { readProgress } from '@/db/read/progress';
 import { openReadStore, type ReadStore } from '@/db/read/store';
 import type { DeskerciseDb } from '@/db/schema';
-import { textToFile } from '@/platform/files';
+import { textToGzip } from '@/platform/files';
 import { command, createProfile, deleteProfiles } from '../fixtures/background';
 import { importHistory, seedHistory } from '../fixtures/history';
 import budgets from './budgets.json';
@@ -166,7 +166,7 @@ describe(`budgets on the ${dataset} history`, () => {
       budget('fullBackup'),
       async () => {
         const chunks = backupChunks(store, { kind: 'full', since: null, now: Date.now(), appVersion: '0.0.0' });
-        size = (await textToFile(chunks, { gzip: true })).size;
+        size = (await textToGzip(chunks)).size;
       },
       undefined,
       { warmUp: 1, runs: 3 },

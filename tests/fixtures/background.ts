@@ -86,7 +86,7 @@ export function createFakeBrowser() {
     idle: 'active' as IdleState,
     idleThreshold: 0,
     notifications: new Map<string, ReminderNotification>(),
-    opened: [] as { sessionId: string | undefined; openIn: 'window' | 'tab' }[],
+    opened: [] as (string | undefined)[],
     runtime: undefined as unknown,
     badge: '',
     backupCheck: false,
@@ -130,8 +130,8 @@ export function createFakeBrowser() {
     async setBadge(text) {
       state.badge = text;
     },
-    async openSession(sessionId, openIn) {
-      state.opened.push({ sessionId, openIn });
+    async openSession(sessionId) {
+      state.opened.push(sessionId);
     },
     readRuntime: async () => state.runtime,
     async writeRuntime(runtime) {

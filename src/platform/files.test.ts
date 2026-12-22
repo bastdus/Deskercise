@@ -1,6 +1,6 @@
 import { gzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
-import { FileTooLargeError, readTextFile, textToFile, UnreadableFileError } from './files';
+import { FileTooLargeError, readTextFile, textToGzip, UnreadableFileError } from './files';
 
 const limits = { maxBytes: 1000, maxCompressedBytes: 100 };
 
@@ -9,11 +9,10 @@ async function* pieces(...texts: string[]) {
 }
 
 describe('text files', () => {
-  it('writes pieces as a file, gzipped or not, and reads them back', async () => {
-    const plain = await textToFile(pieces('{"a":', '"é"}'), { gzip: false });
-    expect(plain.type).toBe('application/json');
-    expect(await readTextFile(plain, limits)).toBe('{"a":"é"}');
-    const gzipped = await textToFile(pieces('x'.repeat(900)), { gzip: true });
+  it('writes pieces as a gzipped file, and reads files back, gzipped or not', async () => {
+    expect(await readTextFile(new Blob(['{"a":"é"}']), limits)).toBe('{"a":"é"}');
+    expect(await readTextFile(await textToGzip(pieces('{"a":', '"é"}')), limits)).toBe('{"a":"é"}');
+    const gzipped = await textToGzip(pieces('x'.repeat(900)));
     expect(gzipped.type).toBe('application/gzip');
     expect(gzipped.size).toBeLessThan(100);
     expect(await readTextFile(gzipped, limits)).toBe('x'.repeat(900));

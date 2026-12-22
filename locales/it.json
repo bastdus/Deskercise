@@ -1,7 +1,6 @@
 {
   "common": {
     "appName": "Deskercise",
-    "tagline": "Piccole sessioni, grande differenza.",
     "privacy": "I tuoi dati restano su questo dispositivo. Nessun account, nessun tracciamento.",
     "fileInTab": "Apre Deskercise in una scheda per scegliere il file."
   },
@@ -23,7 +22,6 @@
     "next": "Prossima sessione verso le {{time}}",
     "paused": "Promemoria sospesi fino a domani.",
     "noneScheduled": "Nessun promemoria previsto per ora.",
-    "breakNow": "Inizia una sessione ora",
     "pauseToday": "Sospendi per oggi",
     "resume": "Riprendi i promemoria",
     "startDay": "Inizia la giornata",
@@ -188,11 +186,8 @@
     "save": "Salva",
     "cancel": "Annulla",
     "edit": "Modifica",
-    "editNamed": "Modifica {{name}}",
     "duplicate": "Duplica",
-    "duplicateNamed": "Duplica {{name}}",
     "delete": "Elimina",
-    "deleteNamed": "Elimina {{name}}",
     "confirmDelete": "Conferma l'eliminazione",
     "copyName": "{{name}} (copia)",
     "missing": "Questo elemento non esiste più.",
@@ -301,7 +296,6 @@
       "slate": "Ardesia"
     },
     "share": "Condividi",
-    "shareNamed": "Condividi {{name}}",
     "backToPrograms": "Torna ai programmi",
     "backToExercises": "Torna agli esercizi",
     "draftRestored": "Le modifiche non salvate sono state conservate.",
@@ -470,7 +464,6 @@
     "breaks": "Sessioni",
     "exercises": "Esercizi",
     "activeTime": "Tempo attivo",
-    "xp": "XP",
     "lifetime": "Dall'inizio",
     "help": {
       "title": "Come funziona",

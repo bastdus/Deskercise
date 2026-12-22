@@ -8,11 +8,6 @@ import type { LocalDate } from '@/core/time/local-date';
 import type { TableName } from '../names';
 import type { ReadQuery, ReadStore } from './store';
 
-export const BACKUP_SECTIONS = {
-  library: ['exercises', 'programs'],
-  history: ['sessions', 'exerciseLogs', 'dailySummaries', 'xpEvents'],
-} as const satisfies Record<string, readonly (keyof typeof encodeBackupRow)[]>;
-
 export type BackupTable = keyof typeof encodeBackupRow;
 
 export interface BackupOptions {

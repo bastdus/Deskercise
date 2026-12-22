@@ -9,10 +9,6 @@ export const REMINDER_OPTIONS = {
   idleThresholdMinutes: 5,
   /** Reminders a day at most, whatever the goal. */
   maxPerDay: 24,
-  /** Sessions open in a small window. */
-  openIn: 'window',
-  /** Notifications close on their own. */
-  requireInteraction: false,
 } as const;
 
 export const BACKUP_OPTIONS = {
@@ -20,8 +16,6 @@ export const BACKUP_OPTIONS = {
   everyDays: 7,
   /** Automatic backup files kept in Downloads/Deskercise. */
   keep: 5,
-  /** Backups are gzipped. */
-  compress: true,
 } as const;
 
 /** Months of detailed history kept before days are rolled up. */

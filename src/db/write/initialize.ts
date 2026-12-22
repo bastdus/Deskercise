@@ -1,14 +1,12 @@
 import { EMPTY_TOTALS } from '@/core/schemas/aggregates';
 import { SETTINGS_ROW_ID } from '@/core/schemas/keys';
 import { createDefaultSettings } from '@/core/schemas/settings';
-import type { LocalDate } from '@/core/time/local-date';
 import { getAggregate, setAggregate } from '../aggregates';
 import { getMeta, setMeta } from '../meta';
 import type { DeskerciseDb, TableName } from '../schema';
 
 export interface InitializeContext {
   now: number;
-  today: LocalDate;
   newDeviceId: () => string;
   /** Built-in programs active by default. */
   defaultProgramIds: readonly string[];

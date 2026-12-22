@@ -6,7 +6,6 @@ import { PROGRAM_ID } from './exchange';
 
 export const DEVICE_A = '0199a8e0-0000-7000-8000-00000000aaaa';
 export const DEVICE_B = '0199a8e0-0000-7000-8000-00000000bbbb';
-export const DEVICE_C = '0199a8e0-0000-7000-8000-00000000cccc';
 
 /** 2026-12-15T10:00:00Z */
 export const NOW = Date.UTC(2026, 11, 15, 10);

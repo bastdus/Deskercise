@@ -27,7 +27,6 @@ export const SESSION_STATUSES = [
   'missed',
   'abandoned',
 ] as const;
-export type SessionStatus = (typeof SESSION_STATUSES)[number];
 
 export const SessionXpSchema = z.object({
   exercises: CountSchema,
@@ -54,7 +53,7 @@ function sessionSchema<I extends InstantKind>(instant: I) {
     stepsTotal: CountSchema.max(30),
     stepsDone: CountSchema.max(30),
     activeSeconds: CountSchema.max(86_400),
-    /** Completed, or partial with enough steps done: counts for the goal, the streak and combos. */
+    /** Completed, or partial with enough steps done: counts for the goal and the streak. */
     counted: z.boolean(),
     xp: SessionXpSchema.nullable(),
     createdAt: instant,

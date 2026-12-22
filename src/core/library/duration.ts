@@ -6,7 +6,7 @@ export function measureSeconds(measure: Measure): number {
   return measure.kind === 'duration' ? measure.seconds : measure.reps * measure.secondsPerRep;
 }
 
-/** Seconds an exercise takes, on both sides when it is done per side. */
+/** Seconds an exercise takes, with the program step's own measure when it has one. */
 export function exerciseSeconds(exercise: Pick<Exercise, 'measure'>, override?: Measure): number {
   return measureSeconds(override ?? exercise.measure);
 }

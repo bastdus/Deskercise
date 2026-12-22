@@ -1,4 +1,4 @@
-import { openExtensionPage } from '@/platform/runtime';
+import { openAppTab } from '@/platform/runtime';
 import { navigate, type Route, routeHash } from '@/ui/router';
 
 /**
@@ -15,6 +15,6 @@ export async function openInTab(route: Route): Promise<void> {
     navigate(route);
     return;
   }
-  await openExtensionPage('/options.html', routeHash(route));
+  await openAppTab(routeHash(route));
   window.close();
 }

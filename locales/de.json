@@ -1,7 +1,6 @@
 {
   "common": {
     "appName": "Deskercise",
-    "tagline": "Kleine Einheiten, großer Unterschied.",
     "privacy": "Deine Daten bleiben auf diesem Gerät. Kein Konto, kein Tracking.",
     "fileInTab": "Öffnet Deskercise in einem Tab, um die Datei auszuwählen."
   },
@@ -23,7 +22,6 @@
     "next": "Nächste Einheit gegen {{time}}",
     "paused": "Erinnerungen bis morgen pausiert.",
     "noneScheduled": "Gerade ist keine Erinnerung geplant.",
-    "breakNow": "Jetzt eine Einheit starten",
     "pauseToday": "Heute pausieren",
     "resume": "Erinnerungen fortsetzen",
     "startDay": "Meinen Tag starten",
@@ -187,11 +185,8 @@
     "save": "Speichern",
     "cancel": "Abbrechen",
     "edit": "Bearbeiten",
-    "editNamed": "{{name}} bearbeiten",
     "duplicate": "Duplizieren",
-    "duplicateNamed": "{{name}} duplizieren",
     "delete": "Löschen",
-    "deleteNamed": "{{name}} löschen",
     "confirmDelete": "Löschen bestätigen",
     "copyName": "{{name}} (Kopie)",
     "missing": "Dieses Element gibt es nicht mehr.",
@@ -294,7 +289,6 @@
       "slate": "Schiefer"
     },
     "share": "Teilen",
-    "shareNamed": "{{name}} teilen",
     "backToPrograms": "Zurück zu den Programmen",
     "backToExercises": "Zurück zu den Übungen",
     "draftRestored": "Deine ungespeicherten Änderungen wurden behalten.",
@@ -457,7 +451,6 @@
     "breaks": "Einheiten",
     "exercises": "Übungen",
     "activeTime": "Aktive Zeit",
-    "xp": "XP",
     "lifetime": "Seit Beginn",
     "help": {
       "title": "So funktioniert’s",

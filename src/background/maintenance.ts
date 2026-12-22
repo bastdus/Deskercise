@@ -1,6 +1,5 @@
 import { datesToRollUp, ROLLUP_CHUNK_SESSIONS, rollupCutoff } from '@/core/aggregates/rollup';
 import { DETAIL_MONTHS } from '@/core/schedule/options';
-import { SETTINGS_ROW_ID } from '@/core/schemas/keys';
 import { type LocalDate, localDateOf } from '@/core/time/local-date';
 import type { JobRow } from '@/db/schema';
 import type { BackupImport } from './backup-import';
@@ -27,24 +26,13 @@ export function createMaintenance(
   progress: Progress,
   imports?: Pick<BackupImport, 'finishStale'>,
 ) {
-  async function cutoff(): Promise<LocalDate | undefined> {
-    const settings = await db.settings.get(SETTINGS_ROW_ID);
-    if (!settings) {
-      return undefined;
-    }
-    return rollupCutoff(localDateOf(clock.now(), clock.timeZone()), DETAIL_MONTHS);
-  }
-
   /**
    * Roll up the oldest dates before the cutoff: check each day's summary against its rows (and
    * fix it), delete the sessions and logs, mark the summary rolled up. Totals, the streak and
    * every statistic read summaries, so nothing the user sees changes.
    */
   async function rollupChunk(): Promise<RollupChunk> {
-    const before = await cutoff();
-    if (!before) {
-      return { dates: [], more: false };
-    }
+    const before = rollupCutoff(localDateOf(clock.now(), clock.timeZone()), DETAIL_MONTHS);
     const { result } = await commit(ROLLUP_TABLES, async () => {
       const batch = await db.sessions.where('localDate').below(before).limit(ROLLUP_CHUNK_SESSIONS).toArray();
       const dates = datesToRollUp(batch, ROLLUP_CHUNK_SESSIONS);
@@ -107,11 +95,9 @@ export function createMaintenance(
 
   /** Run chunks until done or out of time (each chunk stays well under the 200 ms budget). */
   async function run(budgetMs = 2_000): Promise<number> {
-    const status = await writable().then(
-      () => true,
-      () => false,
-    );
-    if (!status) {
+    try {
+      await writable();
+    } catch {
       return 0;
     }
     // A backup import whose page was closed: finish it so the streak is folded again.

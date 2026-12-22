@@ -1,7 +1,15 @@
 import { buildDailySummary, sameCounts } from '@/core/aggregates/daily-summary';
 import { applyBonus, applySummaryChange, progressCounters } from '@/core/aggregates/totals';
 import { type DayCalendar, isWorkday } from '@/core/gamification/days';
-import { goalDates, goalStreak, type StreakFacts, streakFacts, streakId, streakXp } from '@/core/gamification/streak';
+import {
+  goalDates,
+  goalId,
+  goalStreak,
+  type StreakFacts,
+  streakFacts,
+  streakId,
+  streakXp,
+} from '@/core/gamification/streak';
 import { type BonusFact, type DoneStep, dayBonuses, exerciseShare, sessionReward } from '@/core/gamification/xp';
 import type { ExerciseLog, Session } from '@/core/schemas/history';
 import { SETTINGS_ROW_ID } from '@/core/schemas/keys';
@@ -241,7 +249,7 @@ export function createProgress({ db, clock }: BackgroundContext, rules: Rules) {
     current: Settings,
   ): Promise<BonusFact | undefined> {
     const id = streakId(localDate);
-    const goalMet = granted.has(`goal:${localDate}`) || facts.some((fact) => fact.kind === 'goal');
+    const goalMet = granted.has(goalId(localDate)) || facts.some((fact) => fact.kind === 'goal');
     if (!goalMet || granted.has(id) || !isWorkday(localDate, calendar(current))) {
       return undefined;
     }

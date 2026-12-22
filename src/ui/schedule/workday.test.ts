@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDateRange, weekdayNames, withCurrent, workdayProblem } from './workday';
+import { weekdayNames, workdayProblem } from './workday';
 
 describe('workday form helpers', () => {
   const workday = { days: [1, 2, 3, 4, 5], end: '18:00', lunch: { start: '12:30', end: '13:30' } };
@@ -16,16 +16,8 @@ describe('workday form helpers', () => {
     );
   });
 
-  it('keeps an unusual current value among the choices', () => {
-    expect(withCurrent([30, 45, 60], 45)).toEqual([30, 45, 60]);
-    expect(withCurrent([30, 45, 60], 50)).toEqual([30, 45, 50, 60]);
-  });
-
-  it('names weekdays and date ranges in the reader language', () => {
+  it('names weekdays in the reader language', () => {
     expect(weekdayNames('en')[0]).toBe('Mon');
     expect(weekdayNames('fr', 'long')[6]).toBe('dimanche');
-    expect(formatDateRange('en', '2026-12-22', '2026-12-22')).toBe('Dec 22');
-    expect(formatDateRange('en', '2026-12-22', '2026-12-30')).toMatch(/^Dec 22\s?–\s?30$/);
-    expect(formatDateRange('en', '2026-12-22', '2027-01-02')).toContain('2027');
   });
 });

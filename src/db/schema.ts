@@ -1,13 +1,12 @@
 import { Dexie, type EntityTable, type Table } from 'dexie';
+import { upgradeLegacyExercise, upgradeLegacyProgram } from '@/core/library/legacy';
 import type { ExerciseLog, Session, XpEvent } from '@/core/schemas/history';
 import type { ExerciseRow, ProgramRow, SettingsRow } from '@/core/schemas/rows';
 import type { DailySummary } from '@/core/schemas/summary';
+import type { LocalDate } from '@/core/time/local-date';
 import { DATABASE_NAME, type TableName } from './names';
 
 export type { TableName } from './names';
-
-import { upgradeLegacyExercise, upgradeLegacyProgram } from '@/core/library/legacy';
-import type { LocalDate } from '@/core/time/local-date';
 
 /** Key/value rows of the `meta` table. Values are typed per key in `db/meta.ts`. */
 export interface MetaRow {
@@ -23,7 +22,7 @@ export interface AggregateRow {
 
 export interface JobRow {
   id: string;
-  kind: 'rollup' | 'migration' | 'import' | 'recompute';
+  kind: 'rollup' | 'import';
   state: 'pending' | 'running' | 'done' | 'failed' | 'cancelled';
   cursor: unknown;
   progress: { done: number; total: number };

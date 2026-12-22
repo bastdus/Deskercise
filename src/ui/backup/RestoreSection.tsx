@@ -84,7 +84,7 @@ export function RestoreSection() {
   const saveSafetyBackup = async (): Promise<boolean> => {
     setState({ step: 'safety' });
     try {
-      const safety = await buildBackupFile({ kind: 'full', since: null, compress: true, safety: true });
+      const safety = await buildBackupFile({ kind: 'full', since: null, safety: true });
       await downloadBlob(safety.fileName, safety.file);
       return true;
     } catch (error) {

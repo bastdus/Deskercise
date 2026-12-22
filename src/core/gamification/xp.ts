@@ -1,5 +1,6 @@
 import type { Session, SessionXp } from '../schemas/history';
 import type { GamificationRules } from '../schemas/rules';
+import { goalId } from './streak';
 
 type XpRules = Pick<GamificationRules, 'xp' | 'bonuses'>;
 
@@ -61,9 +62,9 @@ export interface BonusFact {
 
 /** The daily goal, granted once per day and never taken back. */
 export function dayBonuses(input: DayBonusInput, rules: Pick<GamificationRules, 'bonuses'>): BonusFact[] {
-  const goalId = `goal:${input.localDate}`;
-  if (input.goal < 1 || input.countedToday < input.goal || input.granted.has(goalId)) {
+  const id = goalId(input.localDate);
+  if (input.goal < 1 || input.countedToday < input.goal || input.granted.has(id)) {
     return [];
   }
-  return [{ id: goalId, kind: 'goal', amount: rules.bonuses.dailyGoal }];
+  return [{ id, kind: 'goal', amount: rules.bonuses.dailyGoal }];
 }

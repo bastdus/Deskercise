@@ -13,7 +13,6 @@ export interface ReminderNotification {
   message: string;
   /** Start, then snooze. Browsers without notification buttons (Firefox) open the break on click. */
   buttons: [string, string];
-  requireInteraction: boolean;
 }
 
 /** Browser APIs the reminders use, injected so the logic runs in tests with fakes. */
@@ -29,7 +28,7 @@ export interface ReminderPlatform {
   /** Toolbar badge text; empty hides it. */
   setBadge(text: string): Promise<void>;
   /** Open the break page, for a given session or a new break. */
-  openSession(sessionId: string | undefined, openIn: 'window' | 'tab'): Promise<void>;
+  openSession(sessionId: string | undefined): Promise<void>;
   readRuntime(): Promise<unknown>;
   writeRuntime(state: RuntimeState): Promise<void>;
   translator(language: Language): Promise<Translate>;
@@ -72,13 +71,8 @@ export function createBrowserReminderPlatform(): ReminderPlatform {
         iconUrl: browser.runtime.getURL('/icon/128.png'),
         title: notification.title,
         message: notification.message,
-        // Firefox has neither buttons nor `requireInteraction`: a click opens the break.
-        ...(import.meta.env.FIREFOX
-          ? {}
-          : {
-              buttons: notification.buttons.map((title) => ({ title })),
-              requireInteraction: notification.requireInteraction,
-            }),
+        // Firefox has no buttons: a click opens the break.
+        ...(import.meta.env.FIREFOX ? {} : { buttons: notification.buttons.map((title) => ({ title })) }),
       });
     },
     async clearNotification(id) {

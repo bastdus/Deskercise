@@ -28,14 +28,12 @@ export const TEXT_LIMITS = {
   instructions: 1000,
   description: 500,
   nickname: 40,
-  note: 80,
 } as const;
 
 export const MAX_TRANSLATIONS = 20;
 export const MAX_PROGRAM_STEPS = 30;
 /** Body zones an exercise works, at least one. */
 export const MAX_ZONES = 4;
-export const MAX_TAGS = 10;
 export const MEASURE_LIMITS = {
   seconds: { min: 5, max: 600 },
   reps: { min: 1, max: 100 },

@@ -8,12 +8,12 @@ import { backupChunks } from '@/db/read/backup';
 import { openReadStore } from '@/db/read/store';
 import type { DeskerciseDb } from '@/db/schema';
 import type { BackupDownloads } from '@/platform/downloads';
-import { textToFile } from '@/platform/files';
+import { textToGzip } from '@/platform/files';
 import type { IdleState } from '@/platform/reminders';
 import type { BackgroundContext } from './context';
 
 /** Automatic backups go into their own folder of Downloads, so the user finds them together. */
-export const AUTO_BACKUP_FOLDER = 'Deskercise';
+const AUTO_BACKUP_FOLDER = 'Deskercise';
 /** The user counts as at the computer if active within this many seconds. */
 const ACTIVE_SECONDS = 5 * 60;
 
@@ -49,13 +49,13 @@ export interface AutoBackupDeps {
 export function createAutoBackup({ db, clock, commit, writable }: BackgroundContext, deps: AutoBackupDeps) {
   let running = false;
 
-  async function save(compress: boolean): Promise<{ downloadId: number; at: number }> {
+  async function save(): Promise<{ downloadId: number; at: number }> {
     const now = clock.now();
     const store = await openReadStore(db.name, () => store.close());
     try {
       const chunks = backupChunks(store, { kind: 'full', since: null, now, appVersion: deps.appVersion });
-      const file = await textToFile(chunks, { gzip: compress });
-      const name = backupFileName(localDateOf(now, clock.timeZone()), compress);
+      const file = await textToGzip(chunks);
+      const name = backupFileName(localDateOf(now, clock.timeZone()));
       return { downloadId: await deps.downloads.save(file, `${AUTO_BACKUP_FOLDER}/${name}`), at: now };
     } finally {
       store.close();
@@ -90,7 +90,7 @@ export function createAutoBackup({ db, clock, commit, writable }: BackgroundCont
       await writable();
       let saved: { downloadId: number; at: number };
       try {
-        saved = await save(BACKUP_OPTIONS.compress);
+        saved = await save();
       } catch (error) {
         console.warn('Deskercise: automatic backup failed', error);
         await commit(['meta'], () => setMeta(db, 'autoBackupFailedAt', clock.now()));

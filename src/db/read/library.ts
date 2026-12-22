@@ -10,7 +10,7 @@ export interface Library {
   allPrograms: ProgramRow[];
 }
 
-/** The library for the options page: a few hundred rows at most, read in one go. */
+/** The library for the pages: a few hundred rows at most, read in one go. */
 export async function readLibrary(store: ReadStore): Promise<Library> {
   const [exercises, programs] = await Promise.all([
     store.getAll<ExerciseRow>('exercises'),
